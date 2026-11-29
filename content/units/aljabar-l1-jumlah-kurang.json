@@ -1,0 +1,19 @@
+{
+  "id": "aljabar-l1-jumlah-kurang",
+  "domain": "aljabar",
+  "level": 1,
+  "title": "Jumlah & Kurang Cerdas",
+  "description": "Penjumlahan cerdas, pengurangan, dan mencari bilangan yang hilang.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr"
+  ],
+  "lessons": [
+    "menjumlah-cerdas",
+    "mengurangi",
+    "kotak-kosong"
+  ],
+  "challenges": [
+    "tantangan-aljabar-l1"
+  ]
+}

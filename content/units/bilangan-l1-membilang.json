@@ -1,0 +1,19 @@
+{
+  "id": "bilangan-l1-membilang",
+  "domain": "bilangan",
+  "level": 1,
+  "title": "Membilang & Nilai Tempat",
+  "description": "Membilang sampai 20, puluhan dan satuan, serta genap dan ganjil.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr"
+  ],
+  "lessons": [
+    "membilang-sampai-20",
+    "puluhan-dan-satuan",
+    "genap-dan-ganjil"
+  ],
+  "challenges": [
+    "tantangan-bilangan-l1"
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "id": "kalender",
+  "unit": "pengukuran-l2-waktu-kalender",
+  "title": "Kalender & Hari",
+  "summary": "Menghitung hari dengan kelompok tujuh.",
+  "skills": [
+    "kalender"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Satu minggu ada 7 hari: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu.",
+      "visual": null
+    },
+    {
+      "type": "explain",
+      "text": "Satu tahun ada 12 bulan. Ada bulan dengan 30 hari dan ada yang 31 hari. Februari 28 hari, atau 29 di tahun kabisat.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Tanggal 3 hari Senin. Tanggal 17 hari apa?",
+      "visual": null,
+      "solution": [
+        "17 − 3 = 14 hari.",
+        "14 hari = 2 minggu tepat.",
+        "Jadi tanggal 17 juga hari Senin."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kalender-c1",
+        "prompt": "Hari ini Kamis. 3 hari lagi hari apa?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Sabtu",
+            "Minggu",
+            "Senin"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Jumat, Sabtu, ..."
+        ],
+        "explanation": "Jumat, Sabtu, Minggu. Jadi Minggu.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kalender-c2",
+        "prompt": "Kemarin hari Selasa. Besok hari apa?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Rabu",
+            "Kamis",
+            "Jumat"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Hari ini hari apa?"
+        ],
+        "explanation": "Hari ini Rabu, jadi besok Kamis.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "kalender-p01",
+      "prompt": "Hari setelah Jumat adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Kamis",
+          "Sabtu",
+          "Minggu"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Ingat urutan hari."
+      ],
+      "explanation": "Setelah Jumat datang Sabtu.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kalender-p02",
+      "prompt": "Berapa hari dalam 2 minggu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 14,
+        "unit": "hari"
+      },
+      "hints": [
+        "7 + 7."
+      ],
+      "explanation": "7 + 7 = 14 hari.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kalender-p03",
+      "prompt": "Bulan apa setelah Juni?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Mei",
+          "Juli",
+          "Agustus"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Januari, Februari, Maret, ..."
+      ],
+      "explanation": "Urutannya Mei, Juni, Juli.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kalender-p04",
+      "prompt": "Tanggal 5 hari Rabu. Tanggal 12 hari apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Selasa",
+          "Rabu",
+          "Kamis"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "12 − 5 = 7."
+      ],
+      "explanation": "Selisihnya 7 hari = 1 minggu. Jadi tetap Rabu.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kalender-p05",
+      "prompt": "Hari ini Sabtu. Dua hari yang lalu hari apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Kamis",
+          "Jumat",
+          "Senin"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Mundur: Jumat, ..."
+      ],
+      "explanation": "Mundur dua hari: Jumat, Kamis.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kalender-p06",
+      "prompt": "Berapa hari di bulan Maret?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 31,
+        "unit": "hari"
+      },
+      "hints": [
+        "Coba hitung dengan buku jari."
+      ],
+      "explanation": "Maret punya 31 hari.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kalender-p07",
+      "prompt": "Tanggal 1 Mei hari Senin. Tanggal 25 Mei hari apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rabu",
+          "Kamis",
+          "Jumat",
+          "Sabtu"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Tanggal 1, 8, 15, 22 adalah Senin.",
+        "Dari 22 maju 3 hari."
+      ],
+      "explanation": "Tanggal 22 hari Senin. Tanggal 25 = 3 hari kemudian: Kamis.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kalender-p08",
+      "prompt": "Paling banyak berapa hari Minggu dalam bulan yang punya 31 hari?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "31 hari = 4 minggu + 3 hari.",
+        "Bagaimana jika tanggal 1 hari Minggu?"
+      ],
+      "explanation": "31 hari = 4 minggu lebih 3 hari. Jika tanggal 1 hari Minggu, maka tanggal 1, 8, 15, 22, 29 hari Minggu. Jadi 5.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kalender-p09",
+      "prompt": "Ulang tahun Rina 10 hari setelah hari Selasa. Hari apa ulang tahunnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Kamis",
+          "Jumat",
+          "Sabtu",
+          "Minggu"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "7 hari kemudian hari Selasa lagi."
+      ],
+      "explanation": "7 hari lagi Selasa, lalu 3 hari lagi: Rabu, Kamis, Jumat.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

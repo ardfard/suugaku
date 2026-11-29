@@ -1,0 +1,271 @@
+{
+  "id": "tantangan-geometri-l1",
+  "unit": "geometri-l1-bangun",
+  "level": 1,
+  "title": "Tantangan Bangun",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-geometri-l1-p01",
+      "prompt": "Berapa sisi segitiga?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,10 10,150 190,150\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Segi-TIGA."
+      ],
+      "explanation": "Segitiga punya 3 sisi.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l1-p02",
+      "prompt": "Ada berapa lingkaran?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔺",
+          "⚪",
+          "🟦",
+          "⚪",
+          "⚪",
+          "🔺"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Cari ⚪ saja."
+      ],
+      "explanation": "Ada 3 lingkaran ⚪.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l1-p03",
+      "prompt": "Bangun mana yang tidak punya sudut?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Segitiga",
+          "Persegi",
+          "Lingkaran",
+          "Segi lima",
+          "Persegi panjang"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Cari yang bulat."
+      ],
+      "explanation": "Lingkaran tidak punya sudut.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l1-p04",
+      "prompt": "Bola sepak berbentuk ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Kubus",
+          "Balok",
+          "Tabung",
+          "Bola",
+          "Kerucut"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Bulat ke segala arah."
+      ],
+      "explanation": "Bola sepak berbentuk bola.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l1-p05",
+      "prompt": "Berapa segitiga di gambar ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,10 10,150 190,150\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"150\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Hitung yang kecil lalu yang besar."
+      ],
+      "explanation": "Dua segitiga kecil dan satu besar: 3.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l1-p06",
+      "prompt": "Berapa sisi 2 persegi dan 1 segitiga semuanya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Persegi 4 sisi, segitiga 3 sisi."
+      ],
+      "explanation": "4 + 4 + 3 = 11.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l1-p07",
+      "prompt": "Berapa persegi di gambar ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"40\" y=\"20\" width=\"120\" height=\"120\"/><line x1=\"100\" y1=\"20\" x2=\"100\" y2=\"140\"/><line x1=\"40\" y1=\"80\" x2=\"160\" y2=\"80\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "8",
+          "9"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Jangan lupa persegi besar."
+      ],
+      "explanation": "4 persegi kecil + 1 besar = 5.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l1-p08",
+      "prompt": "Berapa segitiga di gambar ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,10 10,150 190,150\"/><line x1=\"100\" y1=\"10\" x2=\"70\" y2=\"150\"/><line x1=\"100\" y1=\"10\" x2=\"130\" y2=\"150\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Kecil: 3.",
+        "Gabungan dua: 2."
+      ],
+      "explanation": "Kecil 3, gabungan dua 2, besar 1. Jumlah 6.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-geometri-l1-p09",
+      "prompt": "Pada dadu, jumlah sisi berhadapan 7. Dadu di meja, angka atasnya 4. Berapa angka di bawah?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🎲"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Atas dan bawah saling berhadapan."
+      ],
+      "explanation": "4 + 3 = 7. Jadi angka bawah 3.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-geometri-l1-p10",
+      "prompt": "Berapa segitiga di gambar ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,10 10,150 190,150\"/><polygon points=\"55,80 145,80 100,150\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Ada 4 segitiga kecil.",
+        "Ada juga segitiga besar."
+      ],
+      "explanation": "4 kecil dan 1 besar. Jumlah 5.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

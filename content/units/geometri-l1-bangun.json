@@ -1,0 +1,19 @@
+{
+  "id": "geometri-l1-bangun",
+  "domain": "geometri",
+  "level": 1,
+  "title": "Bangun Datar & Ruang",
+  "description": "Mengenal bangun datar dan bangun ruang, lalu menghitung bangun tersembunyi.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr"
+  ],
+  "lessons": [
+    "bangun-datar",
+    "menghitung-bangun",
+    "bangun-ruang"
+  ],
+  "challenges": [
+    "tantangan-geometri-l1"
+  ]
+}

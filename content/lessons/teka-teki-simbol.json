@@ -1,0 +1,212 @@
+{
+  "id": "teka-teki-simbol",
+  "unit": "aljabar-l2-hitung-cerdas",
+  "title": "Teka-teki Simbol",
+  "summary": "Gambar yang mewakili bilangan.",
+  "skills": [
+    "persamaan-gambar"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Setiap gambar mewakili satu bilangan. Gambar yang sama berarti bilangan yang sama.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "🍎 + 🍎 + 🍎 = 12 dan 🍎 + 🍌 = 10. Berapa 🍌?",
+      "visual": null,
+      "solution": [
+        "Tiga 🍎 = 12, jadi 🍎 = 4.",
+        "4 + 🍌 = 10.",
+        "Jadi 🍌 = 6."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "teka-teki-simbol-c1",
+        "prompt": "⭐ + ⭐ = 16. Berapa ⭐?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 8
+        },
+        "hints": [
+          "Bilangan sama yang jumlahnya 16."
+        ],
+        "explanation": "8 + 8 = 16. Jadi ⭐ = 8.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Dua bilangan jumlahnya 12 dan selisihnya 2. Bilangan apa saja?",
+      "visual": null,
+      "solution": [
+        "Coba pasangan berjumlah 12: 6 dan 6, 7 dan 5, ...",
+        "7 − 5 = 2. Cocok!",
+        "Bilangannya 7 dan 5."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "teka-teki-simbol-c2",
+        "prompt": "🔺 − 3 = 9. Berapa 🔺?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 12
+        },
+        "hints": [
+          "Pikir mundur: 9 + 3."
+        ],
+        "explanation": "12 − 3 = 9. Jadi 🔺 = 12.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "teka-teki-simbol-p01",
+      "prompt": "🍊 + 5 = 11. Berapa 🍊?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "11 − 5."
+      ],
+      "explanation": "6 + 5 = 11. Jadi 🍊 = 6.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "teka-teki-simbol-p02",
+      "prompt": "🌙 + 🌙 + 🌙 = 15. Berapa 🌙?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Tiga bilangan sama yang jumlahnya 15."
+      ],
+      "explanation": "5 + 5 + 5 = 15.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "teka-teki-simbol-p03",
+      "prompt": "20 − ⭐ = 13. Berapa ⭐?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "20 dikurangi berapa supaya 13?"
+      ],
+      "explanation": "20 − 7 = 13.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "teka-teki-simbol-p04",
+      "prompt": "🐱 + 🐱 = 10 dan 🐱 + 🐶 = 12. Berapa 🐶?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Cari 🐱 dulu."
+      ],
+      "explanation": "🐱 = 5. Lalu 5 + 🐶 = 12, jadi 🐶 = 7.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "teka-teki-simbol-p05",
+      "prompt": "🍎 + 🍌 = 9 dan 🍎 − 🍌 = 1. Berapa 🍎?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Coba pasangan yang jumlahnya 9."
+      ],
+      "explanation": "5 + 4 = 9 dan 5 − 4 = 1. Jadi 🍎 = 5.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "teka-teki-simbol-p06",
+      "prompt": "🔵 + 🔵 + 🔴 = 14. Jika 🔵 = 4, berapa 🔴?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "4 + 4 + 🔴 = 14."
+      ],
+      "explanation": "4 + 4 = 8. 8 + 🔴 = 14, jadi 🔴 = 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "teka-teki-simbol-p07",
+      "prompt": "🍩 + 🍩 = 🍪 dan 🍪 + 🍩 = 12. Berapa 🍩?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Ganti 🍪 dengan 🍩 + 🍩.",
+        "Tiga 🍩 = 12."
+      ],
+      "explanation": "🍪 + 🍩 = 🍩 + 🍩 + 🍩 = 12. Jadi 🍩 = 4.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "teka-teki-simbol-p08",
+      "prompt": "Umur kakak dan adik jumlahnya 14 tahun. Kakak 4 tahun lebih tua. Berapa umur adik?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5,
+        "unit": "tahun"
+      },
+      "hints": [
+        "Jika kakak tidak lebih tua, umur mereka sama.",
+        "Kurangi 4 dulu: 14 − 4 = 10."
+      ],
+      "explanation": "14 − 4 = 10, dibagi dua: 5. Adik 5 tahun, kakak 9 tahun.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "teka-teki-simbol-p09",
+      "prompt": "□ + □ + △ = 10 dan □ + △ = 7. Berapa □?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Bandingkan kedua kalimat."
+      ],
+      "explanation": "Kalimat pertama punya satu □ lebih banyak dan hasilnya 3 lebih banyak. Jadi □ = 3.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

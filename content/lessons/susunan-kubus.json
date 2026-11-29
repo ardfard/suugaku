@@ -1,0 +1,282 @@
+{
+  "id": "susunan-kubus",
+  "unit": "geometri-l2-simetri-persegi",
+  "title": "Susunan Kubus",
+  "summary": "Menghitung kubus dalam tumpukan dan balok.",
+  "skills": [
+    "bangun-ruang",
+    "kubus"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Kubus kecil bisa disusun menjadi bangun yang lebih besar. Kita hitung lapis demi lapis.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Denah ini menunjukkan tinggi tumpukan kubus di setiap petak. Berapa kubus semuanya?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "1"
+          ]
+        ]
+      },
+      "solution": [
+        "Angka di petak = banyak kubus di tumpukan itu.",
+        "2 + 1 + 3 + 1 = 7.",
+        "Ada 7 kubus."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Kubus besar 2 × 2 × 2 punya 2 lapis. Setiap lapis 2 × 2 = 4 kubus. Jadi 4 + 4 = 8 kubus.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "susunan-kubus-c1",
+        "prompt": "Denah tumpukan kubus. Berapa kubus semuanya?",
+        "visual": {
+          "kind": "table",
+          "header": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              "1",
+              "2",
+              "1"
+            ]
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 4
+        },
+        "hints": [
+          "Jumlahkan angkanya."
+        ],
+        "explanation": "1 + 2 + 1 = 4.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "susunan-kubus-p01",
+      "prompt": "Denah tumpukan kubus. Berapa kubus semuanya?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Setiap petak berisi 1 kubus."
+      ],
+      "explanation": "1 + 1 + 1 + 1 = 4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "susunan-kubus-p02",
+      "prompt": "Denah tumpukan kubus. Berapa kubus semuanya?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "3",
+            "2"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Jumlahkan angkanya."
+      ],
+      "explanation": "3 + 2 = 5.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "susunan-kubus-p03",
+      "prompt": "Menara 5 kubus ditambah 3 kubus lagi. Berapa kubus menara itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "5 + 3."
+      ],
+      "explanation": "5 + 3 = 8 kubus.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "susunan-kubus-p04",
+      "prompt": "Denah tumpukan kubus. Berapa kubus semuanya?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "2",
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "3",
+            "2"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 11
+      },
+      "hints": [
+        "Jumlahkan per baris."
+      ],
+      "explanation": "Baris 1: 2 + 2 + 1 = 5. Baris 2: 1 + 3 + 2 = 6. Jumlahnya 11.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "susunan-kubus-p05",
+      "prompt": "Berapa kubus kecil untuk membuat kubus besar 2 × 2 × 2?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Ada 2 lapis."
+      ],
+      "explanation": "Satu lapis 4 kubus. Dua lapis: 8 kubus.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "susunan-kubus-p06",
+      "prompt": "Balok satu lapis, panjangnya 3 kubus dan lebarnya 2 kubus. Berapa kubus?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "2 baris berisi 3."
+      ],
+      "explanation": "2 × 3 = 6 kubus.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "susunan-kubus-p07",
+      "prompt": "Balok panjang 3, lebar 2, dan tinggi 2 kubus. Berapa kubus?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "Satu lapis: 3 × 2 = 6.",
+        "Ada 2 lapis."
+      ],
+      "explanation": "6 + 6 = 12 kubus.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "susunan-kubus-p08",
+      "prompt": "Kubus besar 3 × 3 × 3 tersusun dari kubus kecil. Berapa kubus kecil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 27
+      },
+      "hints": [
+        "Satu lapis: 3 × 3 = 9.",
+        "Ada 3 lapis."
+      ],
+      "explanation": "9 + 9 + 9 = 27.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "susunan-kubus-p09",
+      "prompt": "Denah tumpukan kubus. Paling sedikit berapa kubus ditambah supaya semua tumpukan setinggi 3?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Hitung kekurangan setiap tumpukan."
+      ],
+      "explanation": "Kekurangan: 2 + 0 + 1 + 1 = 4 kubus.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

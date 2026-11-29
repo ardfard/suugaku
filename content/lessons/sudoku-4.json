@@ -1,0 +1,242 @@
+{
+  "id": "sudoku-4",
+  "unit": "logika-l2-teka-teki",
+  "title": "Sudoku 4 × 4",
+  "summary": "Mengisi petak dengan 1 sampai 4.",
+  "skills": [
+    "sudoku",
+    "penalaran"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Setiap baris, kolom, dan kotak 2 × 2 (bergaris tebal) berisi 1, 2, 3, 4 tepat satu kali.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"150\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"30\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"70\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"110\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"150\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"30\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"70\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"110\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"150\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"30\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"70\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"110\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"150\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"150\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
+      "solution": [
+        "Baris atas sudah punya 1, 2, 3.",
+        "Yang belum ada: 4.",
+        "Jadi ? = 4."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "sudoku-4-c1",
+        "prompt": "Berapa angka di tanda tanya?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"30\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"30\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"30\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 4
+        },
+        "hints": [
+          "Lihat kolom paling kiri."
+        ],
+        "explanation": "Kolom kiri sudah punya 1, 3, 2. Jadi 4.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "sudoku-4-c2",
+        "prompt": "Berapa angka di tanda tanya?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"30\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"70\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 3
+        },
+        "hints": [
+          "Lihat kotak 2 × 2 kiri atas."
+        ],
+        "explanation": "Kotak kiri atas sudah punya 1, 2, 4. Jadi 3.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "sudoku-4-p01",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"150\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"110\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"30\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"70\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Lihat baris atas."
+      ],
+      "explanation": "Baris atas sudah punya 1, 2, 4. Jadi 3.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sudoku-4-p02",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"150\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"110\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"150\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Lihat kotak kanan atas."
+      ],
+      "explanation": "Kotak kanan atas sudah punya 3, 4, 2. Jadi 1.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sudoku-4-p03",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"110\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"30\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"70\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"110\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"150\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"150\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Lihat baris ketiga."
+      ],
+      "explanation": "Baris ketiga sudah punya 2, 1, 3. Jadi 4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sudoku-4-p04",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"150\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"30\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"70\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"150\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"70\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Lihat kotak kiri atas.",
+        "Ada 1, 2, 3 di kotak itu."
+      ],
+      "explanation": "Kotak kiri atas berisi 1, 2, 3. Jadi ? = 4.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "sudoku-4-p05",
+      "prompt": "Sudoku 4 × 4 terisi penuh. Berapa jumlah semua angkanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 40
+      },
+      "hints": [
+        "Satu baris: 1 + 2 + 3 + 4.",
+        "Ada 4 baris."
+      ],
+      "explanation": "Satu baris berjumlah 10. Empat baris: 40.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "sudoku-4-p06",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"150\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"110\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"30\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"150\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "? hanya bisa 2 atau 3.",
+        "Lihat petak di sebelah kanan ?."
+      ],
+      "explanation": "Baris atas butuh 2 dan 3. Petak di kanan ? tidak boleh 2 karena kolomnya sudah punya 2. Jadi petak itu 3, dan ? = 2.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "sudoku-4-p07",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"110\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"150\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"110\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"150\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Isi pojok kanan atas dulu.",
+        "Baris atas sudah punya 2 dan 3; kolom kanan sudah punya 1."
+      ],
+      "explanation": "Pojok kanan atas = 4. Kotak kanan atas berisi 3, 4, 1. Maka ? = 2.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "sudoku-4-p08",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"150\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"70\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"110\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"110\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"150\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Isi petak di atas ? dulu.",
+        "Petak itu bukan 1, 4 (baris) dan bukan 2 (kolom)."
+      ],
+      "explanation": "Petak di atas ? = 3. Kotak kanan bawah berisi 4, 3, 2. Maka ? = 1.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "sudoku-4-p09",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"110\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"30\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"150\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"70\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"110\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"30\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Lihat petak kosong di baris kedua, kolom ketiga.",
+        "Petak itu bukan 2, 3, 4."
+      ],
+      "explanation": "Petak baris 2 kolom 3 harus 1 (bukan 2 dari baris, bukan 3 dan 4 dari kolom). Baris kedua butuh 3 dan 4. Kolom kiri sudah punya 4, jadi ? = 3.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

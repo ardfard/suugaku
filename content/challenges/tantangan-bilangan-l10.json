@@ -1,0 +1,170 @@
+{
+  "id": "tantangan-bilangan-l10",
+  "unit": "bilangan-l10-modular",
+  "level": 10,
+  "title": "Tantangan Modular (gaya OSN SMA isian)",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-bilangan-l10-p01",
+      "prompt": "Tentukan sisa pembagian $2027$ oleh 11.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "$11 \\cdot 184 = 2024$."
+      ],
+      "explanation": "$2027 - 2024 = 3$.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p02",
+      "prompt": "Tentukan digit terakhir $9^{2027}$.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "$9^2 = 81 \\equiv 1 \\pmod{10}$."
+      ],
+      "explanation": "Pangkat ganjil dari 9 berakhir dengan 9, jadi $9^{2027}$ berakhir dengan 9.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p03",
+      "prompt": "Tentukan sisa pembagian $4^{100}$ oleh 3.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "$4 \\equiv 1 \\pmod 3$."
+      ],
+      "explanation": "$4^{100} \\equiv 1^{100} = 1 \\pmod 3$.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p04",
+      "prompt": "Tentukan sisa pembagian $7^{100}$ oleh 100.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Hitung $7^4$."
+      ],
+      "explanation": "$7^4 = 2401 \\equiv 1 \\pmod{100}$, jadi $7^{100} = (7^4)^{25} \\equiv 1$.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p05",
+      "prompt": "Tentukan sisa pembagian $2^{2026} + 3^{2026}$ oleh 5.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "$2^4 \\equiv 3^4 \\equiv 1 \\pmod 5$.",
+        "$2026 \\equiv 2 \\pmod 4$."
+      ],
+      "explanation": "$2^{2026} + 3^{2026} \\equiv 2^2 + 3^2 = 13 \\equiv 3 \\pmod 5$.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p06",
+      "prompt": "Tentukan bilangan bulat terkecil $n > 1$ yang bersisa 1 jika dibagi 2, 3, 4, 5, maupun 6.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 61
+      },
+      "hints": [
+        "$n - 1$ habis dibagi $\\mathrm{KPK}(2, 3, 4, 5, 6)$."
+      ],
+      "explanation": "$\\mathrm{KPK}(2,3,4,5,6) = 60$, jadi $n = 61$.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p07",
+      "prompt": "Tentukan sisa pembagian $3^{2027}$ oleh 13.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "$3^3 = 27 \\equiv 1 \\pmod{13}$."
+      ],
+      "explanation": "$2027 = 3 \\cdot 675 + 2$, jadi $3^{2027} \\equiv 3^2 = 9 \\pmod{13}$.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p08",
+      "prompt": "Ada berapa bilangan bulat $n$ dengan $1 \\le n \\le 100$ sehingga $n^2 + 1$ habis dibagi 5?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 40
+      },
+      "hints": [
+        "Periksa $n \\bmod 5$."
+      ],
+      "explanation": "$n^2 \\equiv -1 \\equiv 4 \\pmod 5$ tepat ketika $n \\equiv 2$ atau $3 \\pmod 5$. Setiap blok 5 bilangan memuat 2, jadi $20 \\cdot 2 = 40$.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p09",
+      "prompt": "Tentukan sisa pembagian $1! + 2! + 3! + \\dots + 100!$ oleh 12.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Untuk $k \\ge 4$, $k!$ habis dibagi 12."
+      ],
+      "explanation": "Semua suku mulai $4! = 24$ habis dibagi 12. Sisa $= 1 + 2 + 6 = 9$.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l10-p10",
+      "prompt": "Ada berapa bilangan bulat positif $n \\le 2026$ sehingga $2^n - 1$ habis dibagi 7?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 675
+      },
+      "hints": [
+        "Ordo 2 modulo 7 adalah 3."
+      ],
+      "explanation": "$7 \\mid 2^n - 1 \\iff 3 \\mid n$. Banyak kelipatan 3 sampai 2026 adalah $\\lfloor 2026/3 \\rfloor = 675$.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "id": "membilang-sampai-20",
+  "unit": "bilangan-l1-membilang",
+  "title": "Membilang sampai 20",
+  "summary": "Menghitung benda satu per satu sampai 20.",
+  "skills": [
+    "membilang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Kita hitung satu per satu. Tunjuk setiap benda satu kali saja.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍊",
+          "🍊",
+          "🍊",
+          "🍊",
+          "🍊"
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Kotak sepuluh ini penuh. Penuh artinya ada 10.",
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 10,
+        "total": 10
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Ada berapa titik?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          10,
+          3
+        ]
+      },
+      "solution": [
+        "Kelompok pertama ada 10 titik.",
+        "Lanjutkan dari 10: 11, 12, 13.",
+        "Jadi ada 13 titik."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "membilang-sampai-20-c1",
+        "prompt": "Berapa kotak yang terisi?",
+        "visual": {
+          "kind": "ten_frame",
+          "filled": 7,
+          "total": 10
+        },
+        "answer": {
+          "type": "number",
+          "value": 7
+        },
+        "hints": [
+          "Satu baris penuh berisi 5.",
+          "Tambahkan isi baris kedua."
+        ],
+        "explanation": "Baris atas ada 5. Baris bawah ada 2. Jadi ada 7.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "membilang-sampai-20-c2",
+        "prompt": "Bilangan sesudah 15 adalah ...",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "14",
+            "16",
+            "17"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Bilang 15, lalu bilangan berikutnya."
+        ],
+        "explanation": "Setelah 15 kita bilang 16.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "membilang-sampai-20-p01",
+      "prompt": "Ada berapa ikan?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🐟",
+          "🐟",
+          "🐟",
+          "🐟",
+          "🐟",
+          "🐟"
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Tunjuk ikan satu per satu."
+      ],
+      "explanation": "Ada 6 ikan: 1, 2, 3, 4, 5, 6.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membilang-sampai-20-p02",
+      "prompt": "Bilangan sebelum 12 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "11",
+          "13"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Bilang mundur dari 12."
+      ],
+      "explanation": "Sebelum 12 ada 11.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membilang-sampai-20-p03",
+      "prompt": "Ada berapa stroberi?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🍓",
+            "🍓",
+            "🍓",
+            "🍓"
+          ],
+          [
+            "🍓",
+            "🍓",
+            "🍓",
+            "🍓"
+          ],
+          [
+            "🍓",
+            "🍓",
+            "🍓",
+            "🍓"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "Hitung per baris.",
+        "Satu baris ada 4."
+      ],
+      "explanation": "Ada 3 baris, tiap baris 4: 4, 8, 12. Jadi 12.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membilang-sampai-20-p04",
+      "prompt": "Berapa titik semuanya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          5,
+          5,
+          4
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 14
+      },
+      "hints": [
+        "Dua kelompok pertama berisi 5 dan 5.",
+        "5 dan 5 jadi 10."
+      ],
+      "explanation": "5 + 5 = 10, lalu 10 + 4 = 14.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membilang-sampai-20-p05",
+      "prompt": "Berapa lagi supaya kotak penuh?",
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 6,
+        "total": 10
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Kotak penuh berisi 10.",
+        "Hitung kotak yang kosong."
+      ],
+      "explanation": "Sudah terisi 6. Yang kosong 4. 6 + 4 = 10.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membilang-sampai-20-p06",
+      "prompt": "Budi punya 10 kelereng. Rina punya 2 lebih banyak. Berapa kelereng Rina?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "Mulai dari 10, maju 2 langkah."
+      ],
+      "explanation": "Dari 10 maju 2: 11, 12. Kelereng Rina 12.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membilang-sampai-20-p07",
+      "prompt": "Berapa ekor kucing di gambar?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🐱",
+            "🐶",
+            "🐱",
+            "🐱"
+          ],
+          [
+            "🐶",
+            "🐱",
+            "🐶",
+            "🐱"
+          ],
+          [
+            "🐱",
+            "🐱",
+            "🐶",
+            "🐶"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Hitung kucing saja, bukan anjing.",
+        "Hitung baris demi baris."
+      ],
+      "explanation": "Baris 1 ada 3 kucing, baris 2 ada 2, baris 3 ada 2. Jadi 3 + 2 + 2 = 7.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membilang-sampai-20-p08",
+      "prompt": "Siti membilang dari 3 sampai 9. Berapa bilangan yang ia sebut?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Tulis semuanya: 3, 4, 5, ...",
+        "3 dan 9 ikut dihitung."
+      ],
+      "explanation": "Ia menyebut 3, 4, 5, 6, 7, 8, 9. Ada 7 bilangan.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "membilang-sampai-20-p09",
+      "prompt": "Ada berapa bilangan di antara 5 dan 11?",
+      "visual": {
+        "kind": "number_line",
+        "from": 4,
+        "to": 12,
+        "marks": [
+          5,
+          11
+        ],
+        "jumps": []
+      },
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Di antara artinya 5 dan 11 tidak dihitung.",
+        "Mulai dari 6."
+      ],
+      "explanation": "Bilangannya 6, 7, 8, 9, 10. Ada 5 bilangan.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

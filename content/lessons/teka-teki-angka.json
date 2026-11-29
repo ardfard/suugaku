@@ -1,0 +1,213 @@
+{
+  "id": "teka-teki-angka",
+  "unit": "bilangan-l2-ratusan",
+  "title": "Teka-teki Angka",
+  "summary": "Menyusun angka dan menjumlahkan angka.",
+  "skills": [
+    "angka",
+    "menyusun-bilangan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Angka adalah lambang 0 sampai 9. Bilangan 352 terdiri dari angka 3, 5, dan 2.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Kartu 4, 1, 7 disusun. Berapa bilangan tiga angka terbesar?",
+      "visual": null,
+      "solution": [
+        "Angka terbesar di ratusan: 7.",
+        "Lalu 4 di puluhan, 1 di satuan.",
+        "Bilangannya 741."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "teka-teki-angka-c1",
+        "prompt": "Kartu 2, 9, 6 disusun. Berapa bilangan tiga angka terkecil?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 269
+        },
+        "hints": [
+          "Angka terkecil di depan."
+        ],
+        "explanation": "Urutkan dari kecil: 2, 6, 9. Bilangannya 269.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Ada berapa bilangan dua angka yang jumlah angkanya 4?",
+      "visual": null,
+      "solution": [
+        "Puluhan 1: 13. Puluhan 2: 22.",
+        "Puluhan 3: 31. Puluhan 4: 40.",
+        "Ada 4 bilangan."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "teka-teki-angka-c2",
+        "prompt": "Berapa jumlah angka dari 205?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 7
+        },
+        "hints": [
+          "Jumlahkan 2, 0, dan 5."
+        ],
+        "explanation": "2 + 0 + 5 = 7.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "teka-teki-angka-p01",
+      "prompt": "Kartu 3, 8, 5 disusun. Berapa bilangan tiga angka terbesar?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 853
+      },
+      "hints": [
+        "Angka terbesar di depan."
+      ],
+      "explanation": "Urutkan dari besar: 8, 5, 3. Bilangannya 853.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "teka-teki-angka-p02",
+      "prompt": "Berapa jumlah angka dari 444?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "4 + 4 + 4."
+      ],
+      "explanation": "4 + 4 + 4 = 12.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "teka-teki-angka-p03",
+      "prompt": "Aku bilangan dua angka. Angka puluhanku 6. Angka satuanku 0. Siapa aku?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 60
+      },
+      "hints": [
+        "Puluhan 6 = 60."
+      ],
+      "explanation": "Bilangannya 60.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "teka-teki-angka-p04",
+      "prompt": "Ada berapa bilangan dua angka yang kedua angkanya sama?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Contoh: 11, 22, ..."
+      ],
+      "explanation": "11, 22, 33, 44, 55, 66, 77, 88, 99. Ada 9.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "teka-teki-angka-p05",
+      "prompt": "Berapa bilangan tiga angka terbesar yang semua angkanya berbeda?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 987
+      },
+      "hints": [
+        "Pakai angka terbesar: 9, lalu 8, lalu 7."
+      ],
+      "explanation": "Bilangannya 987.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "teka-teki-angka-p06",
+      "prompt": "Kartu 1, 2, 3. Setiap kartu dipakai sekali. Berapa bilangan tiga angka yang bisa disusun?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Ratusan 1: 123, 132.",
+        "Lanjutkan untuk ratusan 2 dan 3."
+      ],
+      "explanation": "123, 132, 213, 231, 312, 321. Ada 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "teka-teki-angka-p07",
+      "prompt": "Bilangan dua angka. Jumlah angkanya 5. Angka puluhan 1 lebih besar dari angka satuan. Bilangan berapa itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 32
+      },
+      "hints": [
+        "Coba pasangan yang jumlahnya 5: 5 dan 0, 4 dan 1, 3 dan 2."
+      ],
+      "explanation": "3 + 2 = 5 dan 3 lebih besar 1 dari 2. Bilangannya 32.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "teka-teki-angka-p08",
+      "prompt": "Andi menulis bilangan 1 sampai 60. Berapa kali ia menulis angka 5?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 16
+      },
+      "hints": [
+        "Angka 5 di satuan: 5, 15, 25, ...",
+        "Angka 5 di puluhan: 50 sampai 59."
+      ],
+      "explanation": "Di satuan: 5, 15, 25, 35, 45, 55 (6 kali). Di puluhan: 50 sampai 59 (10 kali). Jumlahnya 16.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "teka-teki-angka-p09",
+      "prompt": "Berapa bilangan genap tiga angka terkecil yang angkanya berbeda semua?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 102
+      },
+      "hints": [
+        "Ratusan terkecil: 1.",
+        "Puluhan terkecil: 0."
+      ],
+      "explanation": "Ratusan 1, puluhan 0. Satuan harus genap dan berbeda: 2. Bilangannya 102.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

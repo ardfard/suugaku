@@ -1,0 +1,430 @@
+{
+  "id": "pola-gambar-berulang",
+  "unit": "pola-l1-pola-gambar",
+  "title": "Pola Berulang",
+  "summary": "Gambar yang muncul lagi dan lagi.",
+  "skills": [
+    "pola-berulang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Lihat! Gambarnya berulang: 🍎 lalu 🍌, 🍎 lalu 🍌.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍎",
+          "🍌",
+          "🍎",
+          "🍌"
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Apa berikutnya?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍎",
+          "🍌",
+          "🍎",
+          "🍌",
+          "🍎",
+          "❓"
+        ]
+      },
+      "solution": [
+        "Polanya 🍎 lalu 🍌.",
+        "Setelah 🍎 datang 🍌."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Bagian yang berulang disebut inti pola. Inti pola ini ⭐⭐🌙, ada 3 gambar.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "⭐",
+          "⭐",
+          "🌙",
+          "⭐",
+          "⭐",
+          "🌙"
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pola-gambar-berulang-c1",
+        "prompt": "Gambar apa yang berikutnya?",
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "🔴",
+            "🔵",
+            "🔵",
+            "🔴",
+            "🔵",
+            "🔵",
+            "🔴",
+            "❓"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "🔴",
+            "🔵",
+            "🟢"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Cari inti polanya dulu."
+        ],
+        "explanation": "Intinya 🔴🔵🔵. Setelah 🔴 datang 🔵.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pola-gambar-berulang-c2",
+        "prompt": "Mana inti pola ini? 🐱🐶🐶🐱🐶🐶",
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "🐱",
+            "🐶",
+            "🐶",
+            "🐱",
+            "🐶",
+            "🐶"
+          ]
+        },
+        "answer": {
+          "type": "choice_visual",
+          "options": [
+            {
+              "kind": "emoji_row",
+              "items": [
+                "🐱",
+                "🐶"
+              ]
+            },
+            {
+              "kind": "emoji_row",
+              "items": [
+                "🐱",
+                "🐶",
+                "🐶"
+              ]
+            },
+            {
+              "kind": "emoji_row",
+              "items": [
+                "🐶",
+                "🐶"
+              ]
+            }
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Bagian mana yang muncul lagi?"
+        ],
+        "explanation": "Bagian 🐱🐶🐶 muncul dua kali. Itulah intinya.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "pola-gambar-berulang-p01",
+      "prompt": "Gambar apa yang berikutnya?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🌞",
+          "🌧️",
+          "🌞",
+          "🌧️",
+          "🌞",
+          "❓"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🌞",
+          "🌧️",
+          "⛅"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Lihat dua gambar pertama."
+      ],
+      "explanation": "Polanya 🌞🌧️. Setelah 🌞 datang 🌧️.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p02",
+      "prompt": "Gambar apa yang berikutnya?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔺",
+          "🔺",
+          "🟦",
+          "🔺",
+          "🔺",
+          "🟦",
+          "🔺",
+          "❓"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🔺",
+          "🟦",
+          "🟢"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Intinya 🔺🔺🟦."
+      ],
+      "explanation": "Intinya 🔺🔺🟦. Gambar ke-7 adalah 🔺, jadi ke-8 juga 🔺.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p03",
+      "prompt": "Gambar apa yang hilang?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍎",
+          "🍐",
+          "❓",
+          "🍐",
+          "🍎",
+          "🍐"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🍎",
+          "🍐",
+          "🍇"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Polanya 🍎🍐."
+      ],
+      "explanation": "Polanya 🍎🍐 berulang. Yang hilang 🍎.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p04",
+      "prompt": "Gambar apa yang hilang?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "⭐",
+          "🌙",
+          "🌙",
+          "⭐",
+          "❓",
+          "🌙",
+          "⭐",
+          "🌙",
+          "🌙"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "⭐",
+          "🌙",
+          "☀️"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Intinya ⭐🌙🌙."
+      ],
+      "explanation": "Intinya ⭐🌙🌙. Setelah ⭐ ada dua 🌙.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p05",
+      "prompt": "Apa dua gambar berikutnya?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🐔",
+          "🐣",
+          "🐣",
+          "🐔",
+          "🐣",
+          "🐣",
+          "🐔",
+          "❓",
+          "❓"
+        ]
+      },
+      "answer": {
+        "type": "choice_visual",
+        "options": [
+          {
+            "kind": "emoji_row",
+            "items": [
+              "🐣",
+              "🐣"
+            ]
+          },
+          {
+            "kind": "emoji_row",
+            "items": [
+              "🐔",
+              "🐣"
+            ]
+          },
+          {
+            "kind": "emoji_row",
+            "items": [
+              "🐣",
+              "🐔"
+            ]
+          }
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Intinya 🐔🐣🐣."
+      ],
+      "explanation": "Setelah 🐔 selalu datang 🐣🐣.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p06",
+      "prompt": "Gambar apa yang berikutnya?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍎",
+          "🍌",
+          "🍇",
+          "🍎",
+          "🍌",
+          "🍇",
+          "🍎",
+          "❓"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🍎",
+          "🍌",
+          "🍇"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Intinya ada 3 gambar."
+      ],
+      "explanation": "Intinya 🍎🍌🍇. Setelah 🍎 datang 🍌.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p07",
+      "prompt": "Pola 🔴🟡🟢 terus berulang. Gambar ke-10 warnanya apa?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🟡",
+          "🟢",
+          "🔴",
+          "🟡",
+          "🟢",
+          "..."
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🔴",
+          "🟡",
+          "🟢"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Gambar ke-3, ke-6, ke-9 adalah 🟢.",
+        "Setelah 🟢 datang 🔴."
+      ],
+      "explanation": "Gambar ke-9 adalah 🟢, jadi ke-10 adalah 🔴.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p08",
+      "prompt": "Pola 🐟🐟🐠 terus berulang. Ada berapa 🐠 pada 9 gambar pertama?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Satu inti pola punya 3 gambar.",
+        "9 gambar = 3 kali inti."
+      ],
+      "explanation": "Ada 3 kali inti pola, tiap inti punya satu 🐠. Jadi 3.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p09",
+      "prompt": "Rina menari: tepuk, tepuk, hentak, lalu diulang. Ia bergerak 12 kali. Berapa kali ia menghentak?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "👏",
+          "👏",
+          "🦶",
+          "👏",
+          "👏",
+          "🦶",
+          "..."
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Satu putaran: 3 gerakan.",
+        "12 gerakan = berapa putaran?"
+      ],
+      "explanation": "12 gerakan = 4 putaran. Tiap putaran 1 hentakan. Jadi 4 kali.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

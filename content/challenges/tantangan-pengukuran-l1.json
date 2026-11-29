@@ -1,0 +1,255 @@
+{
+  "id": "tantangan-pengukuran-l1",
+  "unit": "pengukuran-l1-waktu-uang",
+  "level": 1,
+  "title": "Tantangan Waktu & Uang",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-pengukuran-l1-p01",
+      "prompt": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 5,
+        "minute": 0
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 12.05",
+          "Pukul 4.00",
+          "Pukul 5.00",
+          "Pukul 5.30",
+          "Pukul 6.00"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Lihat jarum pendek."
+      ],
+      "explanation": "Jarum pendek di 5, jarum panjang di 12.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p02",
+      "prompt": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          500,
+          200,
+          100
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rp600",
+          "Rp700",
+          "Rp800",
+          "Rp900",
+          "Rp1.000"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Mulai dari 500."
+      ],
+      "explanation": "500 + 200 + 100 = 800.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p03",
+      "prompt": "Setengah jam sama dengan berapa menit?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "15",
+          "20",
+          "25",
+          "30",
+          "45"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Satu jam = 60 menit."
+      ],
+      "explanation": "Setengah dari 60 menit adalah 30 menit.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p04",
+      "prompt": "Satuan apa yang cocok untuk panjang meja?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "kg",
+          "liter",
+          "cm",
+          "jam",
+          "rupiah"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Panjang diukur dengan penggaris."
+      ],
+      "explanation": "Panjang diukur dalam cm.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p05",
+      "prompt": "Jam menunjukkan waktu ini. 30 menit lagi pukul berapa?",
+      "visual": {
+        "kind": "clock",
+        "hour": 10,
+        "minute": 30
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 10.00",
+          "Pukul 10.30",
+          "Pukul 11.00",
+          "Pukul 11.30",
+          "Pukul 12.00"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Sekarang pukul 10.30."
+      ],
+      "explanation": "10.30 + 30 menit = 11.00.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p06",
+      "prompt": "Andi punya Rp1.000. Ia membeli permen Rp400 dan cokelat Rp500. Berapa sisa uangnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rp0",
+          "Rp100",
+          "Rp200",
+          "Rp500",
+          "Rp900"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Hitung belanjanya dulu."
+      ],
+      "explanation": "400 + 500 = 900. 1.000 − 900 = 100.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p07",
+      "prompt": "Pita 12 cm dipotong menjadi 2 bagian sama panjang. Berapa panjang satu bagian?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4 cm",
+          "5 cm",
+          "6 cm",
+          "8 cm",
+          "10 cm"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Bilangan sama yang jumlahnya 12."
+      ],
+      "explanation": "6 + 6 = 12. Satu bagian 6 cm.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p08",
+      "prompt": "Sekolah mulai pukul 7.00 dan selesai pukul 10.30. Berapa lama?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2 jam 30 menit",
+          "3 jam",
+          "3 jam 30 menit",
+          "4 jam",
+          "10 jam 30 menit"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Dari 7.00 ke 10.00 dulu."
+      ],
+      "explanation": "7.00 ke 10.00 = 3 jam. Lalu 30 menit lagi. Jadi 3 jam 30 menit.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p09",
+      "prompt": "Ada berapa cara membayar tepat Rp400 dengan uang logam Rp100 dan Rp200?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Coba dua keping Rp200, satu keping, lalu tanpa Rp200."
+      ],
+      "explanation": "Cara: 200 + 200; 200 + 100 + 100; 100 + 100 + 100 + 100. Ada 3 cara.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pengukuran-l1-p10",
+      "prompt": "Tongkat A panjangnya 2 kali tongkat B. Tongkat B 3 klip. Kedua tongkat disambung. Berapa klip panjangnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "8",
+          "9",
+          "10",
+          "12"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Tongkat A = 3 + 3.",
+        "Lalu tambah tongkat B."
+      ],
+      "explanation": "Tongkat A = 6 klip. Disambung: 6 + 3 = 9 klip.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

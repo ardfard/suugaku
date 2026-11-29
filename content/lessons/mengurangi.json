@@ -1,0 +1,255 @@
+{
+  "id": "mengurangi",
+  "unit": "aljabar-l1-jumlah-kurang",
+  "title": "Mengurangi",
+  "summary": "Mengambil, mundur di garis bilangan, dan mengecek.",
+  "skills": [
+    "pengurangan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Mengurangi artinya mengambil. Ada 5 apel. Dimakan 2. Sisa 3 apel.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍎",
+          "🍎",
+          "🍎",
+          "🍎",
+          "🍎"
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Hitung 12 − 4 dengan garis bilangan.",
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 14,
+        "marks": [
+          12,
+          8
+        ],
+        "jumps": [
+          [
+            12,
+            8
+          ]
+        ]
+      },
+      "solution": [
+        "Mulai dari 12.",
+        "Mundur 4 langkah: 11, 10, 9, 8.",
+        "Jadi 12 − 4 = 8."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Cek pengurangan dengan penjumlahan. 12 − 4 = 8 benar, karena 8 + 4 = 12.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "mengurangi-c1",
+        "prompt": "10 − 3 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 7
+        },
+        "hints": [
+          "Mundur 3 langkah dari 10."
+        ],
+        "explanation": "10 − 3 = 7. Cek: 7 + 3 = 10.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "mengurangi-c2",
+        "prompt": "15 − 5 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 10
+        },
+        "hints": [
+          "Ambil semua satuannya."
+        ],
+        "explanation": "15 − 5 = 10. Cek: 10 + 5 = 15.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "mengurangi-p01",
+      "prompt": "Ada 6 balon. 2 balon pecah. Sisa berapa balon?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🎈",
+          "🎈",
+          "🎈",
+          "🎈",
+          "🎈",
+          "🎈"
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Tutup 2 balon dengan jari."
+      ],
+      "explanation": "6 − 2 = 4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mengurangi-p02",
+      "prompt": "9 − 4 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Cek dengan menjumlah: ... + 4 = 9."
+      ],
+      "explanation": "9 − 4 = 5, karena 5 + 4 = 9.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mengurangi-p03",
+      "prompt": "Lompatan mundur dari 9 ke 6. Berapa langkah?",
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 10,
+        "marks": [
+          9,
+          6
+        ],
+        "jumps": [
+          [
+            9,
+            6
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Hitung: 8, 7, 6."
+      ],
+      "explanation": "Dari 9 ke 6 ada 3 langkah. 9 − 3 = 6.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mengurangi-p04",
+      "prompt": "13 − 5 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "13 − 3 = 10.",
+        "Lalu kurangi 2 lagi."
+      ],
+      "explanation": "13 − 3 = 10, lalu 10 − 2 = 8.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mengurangi-p05",
+      "prompt": "Budi punya 15 kelereng. Ia memberi Andi 7. Berapa sisa kelereng Budi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "15 − 5 = 10.",
+        "Lalu kurangi 2 lagi."
+      ],
+      "explanation": "15 − 7 = 8. Cek: 8 + 7 = 15.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mengurangi-p06",
+      "prompt": "Rina 8 tahun. Adiknya 3 tahun. Berapa tahun selisih umur mereka?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Selisih artinya dikurangi."
+      ],
+      "explanation": "8 − 3 = 5 tahun.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mengurangi-p07",
+      "prompt": "20 − 9 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 11
+      },
+      "hints": [
+        "20 − 10 = 10.",
+        "Kita mengurangi 1 terlalu banyak."
+      ],
+      "explanation": "20 − 10 = 10, lalu tambah 1 karena hanya 9: 11.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "mengurangi-p08",
+      "prompt": "Rina 8 tahun. Adiknya 3 tahun. Lima tahun lagi, berapa selisih umur mereka?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Keduanya bertambah tua bersama.",
+        "Coba hitung: 13 dan 8."
+      ],
+      "explanation": "Lima tahun lagi Rina 13 dan adiknya 8. Selisihnya tetap 5.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "mengurangi-p09",
+      "prompt": "Aku memikirkan sebuah bilangan. Jika ditambah 6, hasilnya 14. Berapa bilangan itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Pikir mundur: 14 − 6."
+      ],
+      "explanation": "14 − 6 = 8. Cek: 8 + 6 = 14.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

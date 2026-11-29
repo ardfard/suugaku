@@ -1,0 +1,351 @@
+{
+  "id": "pola-gambar-tumbuh",
+  "unit": "pola-l1-pola-gambar",
+  "title": "Pola Tumbuh",
+  "summary": "Pola yang bertambah setiap langkah.",
+  "skills": [
+    "pola-tumbuh"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Ada pola yang tumbuh. Setiap baris bertambah satu kotak.",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🟦"
+          ],
+          [
+            "🟦",
+            "🟦"
+          ],
+          [
+            "🟦",
+            "🟦",
+            "🟦"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Tips: tulis banyaknya di setiap langkah. Lalu cari berapa tambahnya.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Berapa kotak pada baris ke-4?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🟦"
+          ],
+          [
+            "🟦",
+            "🟦"
+          ],
+          [
+            "🟦",
+            "🟦",
+            "🟦"
+          ]
+        ]
+      },
+      "solution": [
+        "Baris 1: 1 kotak. Baris 2: 2. Baris 3: 3.",
+        "Setiap baris bertambah 1.",
+        "Baris 4: 4 kotak."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pola-gambar-tumbuh-c1",
+        "prompt": "Titiknya bertambah 2 setiap kali. Berapa titik di kelompok berikutnya?",
+        "visual": {
+          "kind": "dots",
+          "groups": [
+            1,
+            3,
+            5
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 7
+        },
+        "hints": [
+          "5 + 2."
+        ],
+        "explanation": "1, 3, 5, lalu 5 + 2 = 7.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "pola-gambar-tumbuh-p01",
+      "prompt": "Berapa titik di kelompok berikutnya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          1,
+          2,
+          3
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Bertambah berapa?"
+      ],
+      "explanation": "1, 2, 3, bertambah 1. Berikutnya 4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-tumbuh-p02",
+      "prompt": "Berapa titik di kelompok berikutnya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          2,
+          4,
+          6
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Bertambah 2."
+      ],
+      "explanation": "2, 4, 6, bertambah 2. Berikutnya 8.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-tumbuh-p03",
+      "prompt": "Baris berikutnya seperti apa?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "⭐"
+          ],
+          [
+            "⭐",
+            "⭐"
+          ],
+          [
+            "⭐",
+            "⭐",
+            "⭐"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice_visual",
+        "options": [
+          {
+            "kind": "emoji_row",
+            "items": [
+              "⭐",
+              "⭐",
+              "⭐"
+            ]
+          },
+          {
+            "kind": "emoji_row",
+            "items": [
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐"
+            ]
+          },
+          {
+            "kind": "emoji_row",
+            "items": [
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐",
+              "⭐"
+            ]
+          }
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Setiap baris bertambah 1 bintang."
+      ],
+      "explanation": "Baris berisi 1, 2, 3 bintang. Berikutnya 4 bintang.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-tumbuh-p04",
+      "prompt": "Berapa titik di kelompok berikutnya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          1,
+          4,
+          7
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Bertambah 3."
+      ],
+      "explanation": "1, 4, 7, bertambah 3. Berikutnya 10.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-tumbuh-p05",
+      "prompt": "Titiknya berkurang. Berapa titik di kelompok berikutnya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          10,
+          8,
+          6
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Berkurang 2."
+      ],
+      "explanation": "10, 8, 6, berkurang 2. Berikutnya 4.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-tumbuh-p06",
+      "prompt": "Andi membaca 2 halaman di hari 1, 4 di hari 2, 6 di hari 3. Berapa halaman di hari 5?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Bertambah 2 setiap hari.",
+        "Hari 4: 8 halaman."
+      ],
+      "explanation": "Hari 4: 8, hari 5: 10 halaman.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-tumbuh-p07",
+      "prompt": "Titiknya menjadi dua kali lipat. Berapa titik di kelompok berikutnya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          1,
+          2,
+          4
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Dua kali lipat 4 adalah 4 + 4."
+      ],
+      "explanation": "1, 2, 4, lalu 4 + 4 = 8.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-tumbuh-p08",
+      "prompt": "Baris 1 ada 1 kotak, baris 2 ada 3, baris 3 ada 5. Berapa kotak semuanya dari baris 1 sampai 4?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🟨"
+          ],
+          [
+            "🟨",
+            "🟨",
+            "🟨"
+          ],
+          [
+            "🟨",
+            "🟨",
+            "🟨",
+            "🟨",
+            "🟨"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 16
+      },
+      "hints": [
+        "Baris 4 berisi 7 kotak.",
+        "Jumlahkan: 1 + 3 + 5 + 7."
+      ],
+      "explanation": "Baris 4 berisi 7. Jumlahnya 1 + 3 + 5 + 7 = 16.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-tumbuh-p09",
+      "prompt": "Segitiga dibuat dari batang korek dan dijejer. Berapa batang untuk 4 segitiga?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Segitiga",
+          "Batang"
+        ],
+        "rows": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "7"
+          ],
+          [
+            "4",
+            "?"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Setiap tambah 1 segitiga, perlu berapa batang lagi?",
+        "Bertambah 2."
+      ],
+      "explanation": "Banyak batang: 3, 5, 7, bertambah 2. Untuk 4 segitiga: 9 batang.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

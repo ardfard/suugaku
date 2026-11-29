@@ -1,0 +1,19 @@
+{
+  "id": "kombinatorika-l1-membilang-cermat",
+  "domain": "kombinatorika",
+  "level": 1,
+  "title": "Membilang Cermat",
+  "description": "Membilang dengan teliti, memasangkan, dan mengenal kemungkinan.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr"
+  ],
+  "lessons": [
+    "membilang-teliti",
+    "memasangkan",
+    "pasti-mungkin"
+  ],
+  "challenges": [
+    "tantangan-kombinatorika-l1"
+  ]
+}

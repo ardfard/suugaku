@@ -1,0 +1,251 @@
+{
+  "id": "membandingkan-bilangan",
+  "unit": "bilangan-l2-ratusan",
+  "title": "Membandingkan & Mengurutkan",
+  "summary": "Memakai nilai tempat untuk membandingkan bilangan.",
+  "skills": [
+    "membandingkan-bilangan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Untuk membandingkan, lihat angka ratusan dulu. Jika sama, lihat puluhan. Jika masih sama, lihat satuan.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Mana yang lebih besar: 452 atau 425?",
+      "visual": null,
+      "solution": [
+        "Ratusan sama-sama 4.",
+        "Puluhan: 5 dan 2. 5 lebih besar.",
+        "Jadi 452 lebih besar dari 425."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Tanda > artinya lebih besar. Tanda < artinya lebih kecil. Contoh: 7 > 3 dan 3 < 7.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "membandingkan-bilangan-c1",
+        "prompt": "Mana yang lebih besar?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "389",
+            "398"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Ratusan sama. Lihat puluhan."
+        ],
+        "explanation": "Puluhan 9 lebih besar dari 8. Jadi 398 lebih besar.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "membandingkan-bilangan-c2",
+        "prompt": "Pilih tanda yang benar: 506 ... 560",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            ">",
+            "<",
+            "="
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Bandingkan angka puluhan."
+        ],
+        "explanation": "Puluhan 0 lebih kecil dari 6. Jadi 506 < 560.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "membandingkan-bilangan-p01",
+      "prompt": "Mana yang terkecil?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "210",
+          "201",
+          "120"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Lihat angka ratusan."
+      ],
+      "explanation": "Ratusan 1 paling kecil. 120 terkecil.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membandingkan-bilangan-p02",
+      "prompt": "Mana yang terbesar?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "99",
+          "109",
+          "190"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "99 hanya dua angka."
+      ],
+      "explanation": "190 dan 109 punya ratusan 1. Puluhan 9 lebih besar, jadi 190 terbesar.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membandingkan-bilangan-p03",
+      "prompt": "Pilih tanda yang benar: 75 ... 57",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          ">",
+          "<",
+          "="
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Bandingkan puluhan."
+      ],
+      "explanation": "7 puluhan lebih dari 5 puluhan. 75 > 57.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membandingkan-bilangan-p04",
+      "prompt": "312, 132, dan 231 diurutkan dari yang terkecil. Mana yang di tengah?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "312",
+          "132",
+          "231"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Urutkan dengan melihat ratusan."
+      ],
+      "explanation": "Urutan: 132, 231, 312. Di tengah 231.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membandingkan-bilangan-p05",
+      "prompt": "Bilangan berapa tepat di tengah 400 dan 500?",
+      "visual": {
+        "kind": "number_line",
+        "from": 400,
+        "to": 500,
+        "marks": [
+          400,
+          450,
+          500
+        ],
+        "jumps": []
+      },
+      "answer": {
+        "type": "number",
+        "value": 450
+      },
+      "hints": [
+        "Setengah dari 100 adalah 50."
+      ],
+      "explanation": "400 + 50 = 450, dan 450 + 50 = 500.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membandingkan-bilangan-p06",
+      "prompt": "Mana yang paling dekat dengan 300?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "289",
+          "315",
+          "296"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Hitung jaraknya ke 300."
+      ],
+      "explanation": "289 berjarak 11, 315 berjarak 15, 296 berjarak 4. Paling dekat 296.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membandingkan-bilangan-p07",
+      "prompt": "Ada berapa bilangan di antara 195 dan 205?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "195 dan 205 tidak dihitung.",
+        "Mulai dari 196."
+      ],
+      "explanation": "Bilangannya 196 sampai 204. Ada 9 bilangan.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "membandingkan-bilangan-p08",
+      "prompt": "4□7 > 489. Angka berapa yang bisa mengisi □?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Ratusan sama-sama 4.",
+        "Puluhan □ harus lebih dari 8, atau sama dengan 8."
+      ],
+      "explanation": "Jika □ = 8: 487 < 489, salah. Jika □ = 9: 497 > 489, benar. Jadi □ = 9.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "membandingkan-bilangan-p09",
+      "prompt": "Kartu 5, 0, 3 disusun menjadi bilangan tiga angka. Berapa bilangan terkecil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 305
+      },
+      "hints": [
+        "0 tidak boleh di depan.",
+        "Taruh angka terkecil yang bukan 0 di depan."
+      ],
+      "explanation": "Ratusan: 3 (bukan 0). Lalu 0, lalu 5. Bilangannya 305.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "id": "siapa-paling",
+  "unit": "logika-l1-urutan-timbangan",
+  "title": "Siapa Paling ...?",
+  "summary": "Mengurutkan dari petunjuk \"lebih\".",
+  "skills": [
+    "urutan",
+    "perbandingan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Kata \"lebih tinggi\" membantu kita mengurutkan. Tulis nama dari yang paling tinggi.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Budi lebih tinggi dari Andi. Andi lebih tinggi dari Siti. Siapa paling pendek?",
+      "visual": null,
+      "solution": [
+        "Urutkan dari yang tinggi: Budi, Andi, Siti.",
+        "Paling pendek di ujung: Siti."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Tips: gambar garis, lalu taruh nama satu per satu.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "siapa-paling-c1",
+        "prompt": "Rina lebih tua dari Dewi. Siapa yang lebih muda?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Rina",
+            "Dewi"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Jika Rina lebih tua, Dewi ..."
+        ],
+        "explanation": "Rina lebih tua, jadi Dewi lebih muda.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "siapa-paling-p01",
+      "prompt": "Kucing lebih berat dari tikus. Gajah lebih berat dari kucing. Siapa paling berat?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Tikus",
+          "Kucing",
+          "Gajah"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Urutkan dari yang ringan."
+      ],
+      "explanation": "Urutan: tikus, kucing, gajah. Paling berat gajah.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "siapa-paling-p02",
+      "prompt": "Siapa urutan ke-3 dari kiri?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🐶",
+          "🐱",
+          "🐰",
+          "🐻"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🐶",
+          "🐱",
+          "🐰",
+          "🐻"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Hitung dari kiri: 1, 2, 3."
+      ],
+      "explanation": "Dari kiri: 🐶, 🐱, 🐰. Ke-3 adalah 🐰.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "siapa-paling-p03",
+      "prompt": "Siapa yang berada di antara 🐱 dan 🐻?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🐶",
+          "🐱",
+          "🐰",
+          "🐻"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🐶",
+          "🐱",
+          "🐰",
+          "🐻"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Cari 🐱 lalu 🐻."
+      ],
+      "explanation": "🐰 ada di antara 🐱 dan 🐻.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "siapa-paling-p04",
+      "prompt": "Andi lebih cepat dari Budi. Siti lebih cepat dari Andi. Siapa juara 1?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Siti"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Urutkan dari yang paling cepat."
+      ],
+      "explanation": "Urutan: Siti, Andi, Budi. Juara 1 Siti.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "siapa-paling-p05",
+      "prompt": "Dewi lebih tinggi dari Rina. Rina lebih tinggi dari Siti. Siapa yang di tengah?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Dewi",
+          "Rina",
+          "Siti"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Urutkan ketiganya."
+      ],
+      "explanation": "Urutan: Dewi, Rina, Siti. Di tengah Rina.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "siapa-paling-p06",
+      "prompt": "Di antrean, Budi di belakang Andi. Siti di depan Andi. Siapa paling depan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Siti"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Taruh Andi dulu, lalu Budi dan Siti."
+      ],
+      "explanation": "Urutan dari depan: Siti, Andi, Budi. Paling depan Siti.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "siapa-paling-p07",
+      "prompt": "Lima anak lomba lari. Rina finis tepat di tengah. Rina juara ke berapa?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Gambar 5 kotak. Mana yang di tengah?"
+      ],
+      "explanation": "Dari 5 anak, yang di tengah adalah urutan ke-3. Ada 2 di depan dan 2 di belakangnya.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "siapa-paling-p08",
+      "prompt": "Andi lebih tua dari Budi. Citra lebih muda dari Budi. Dewi lebih tua dari Andi. Siapa paling muda?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra",
+          "Dewi"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Mulai dari Andi dan Budi.",
+        "Taruh Citra dan Dewi."
+      ],
+      "explanation": "Urutan dari yang tua: Dewi, Andi, Budi, Citra. Paling muda Citra.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "siapa-paling-p09",
+      "prompt": "Empat buku ditumpuk. Merah di atas biru. Hijau paling bawah. Kuning paling atas. Buku apa yang kedua dari atas?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Merah",
+          "Biru",
+          "Hijau",
+          "Kuning"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Taruh kuning dan hijau dulu.",
+        "Merah dan biru di tengah."
+      ],
+      "explanation": "Dari atas: kuning, merah, biru, hijau. Kedua dari atas: merah.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

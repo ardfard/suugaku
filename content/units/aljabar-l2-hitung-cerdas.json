@@ -1,0 +1,20 @@
+{
+  "id": "aljabar-l2-hitung-cerdas",
+  "domain": "aljabar",
+  "level": 2,
+  "title": "Hitung Cerdas",
+  "description": "Penjumlahan cerdas, perkalian pertama, dan teka-teki simbol.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "jumlah-cerdas",
+    "perkalian-awal",
+    "teka-teki-simbol"
+  ],
+  "challenges": [
+    "tantangan-aljabar-l2"
+  ]
+}

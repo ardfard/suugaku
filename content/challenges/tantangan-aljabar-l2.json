@@ -1,0 +1,248 @@
+{
+  "id": "tantangan-aljabar-l2",
+  "unit": "aljabar-l2-hitung-cerdas",
+  "level": 2,
+  "title": "Tantangan Hitung Cerdas",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-aljabar-l2-p01",
+      "prompt": "38 + 9 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "47",
+          "48",
+          "49",
+          "50",
+          "51"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "38 + 10 − 1."
+      ],
+      "explanation": "38 + 10 = 48, lalu 48 − 1 = 47.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l2-p02",
+      "prompt": "4 × 5 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "9",
+          "10",
+          "15",
+          "20"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "5 + 5 + 5 + 5."
+      ],
+      "explanation": "4 × 5 = 20.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l2-p03",
+      "prompt": "🍎 + 🍎 = 14. Berapa 🍎?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Bilangan sama yang jumlahnya 14."
+      ],
+      "explanation": "7 + 7 = 14.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l2-p04",
+      "prompt": "Berapa titik semuanya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          6,
+          6,
+          6
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "12",
+          "15",
+          "18",
+          "21",
+          "24"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "3 kelompok berisi 6."
+      ],
+      "explanation": "3 × 6 = 6 + 6 + 6 = 18.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l2-p05",
+      "prompt": "25 + 48 + 75 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "133",
+          "138",
+          "143",
+          "148",
+          "153"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "25 + 75 = 100."
+      ],
+      "explanation": "25 + 75 = 100, lalu 100 + 48 = 148.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l2-p06",
+      "prompt": "🐱 + 🐱 + 🐶 = 13 dan 🐱 + 🐶 = 9. Berapa 🐱?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Kalimat pertama punya satu 🐱 lebih banyak."
+      ],
+      "explanation": "Selisih kedua kalimat adalah satu 🐱: 13 − 9 = 4.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l2-p07",
+      "prompt": "Andi punya 3 kotak pensil. Setiap kotak berisi 10 pensil. Ia memberi 7 pensil. Berapa sisanya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "13",
+          "17",
+          "20",
+          "23",
+          "27"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "3 × 10 = 30."
+      ],
+      "explanation": "30 − 7 = 23.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l2-p08",
+      "prompt": "2 + 4 + 6 + 8 + 10 + 12 + 14 + 16 + 18 + 20 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "108",
+          "110",
+          "112",
+          "120",
+          "220"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Pasangkan 2 dengan 20, 4 dengan 18, ...",
+        "Setiap pasang berjumlah 22."
+      ],
+      "explanation": "Ada 5 pasang yang masing-masing 22. 22 × 5 = 110.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l2-p09",
+      "prompt": "Di parkiran ada 5 mobil dan beberapa motor. Jumlah rodanya 30. Berapa motor?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "10",
+          "15"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Roda mobil: 5 × 4.",
+        "Sisa roda untuk motor."
+      ],
+      "explanation": "Roda mobil 20. Sisa 10 roda untuk motor. Setiap motor 2 roda, jadi 5 motor.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l2-p10",
+      "prompt": "Ayah 30 tahun lebih tua dari Andi. Jumlah umur mereka 40 tahun. Berapa umur Andi?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "5",
+          "10",
+          "15",
+          "20"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "40 − 30 = 10, lalu bagi dua."
+      ],
+      "explanation": "Andi 5 tahun, ayah 35 tahun. 5 + 35 = 40 dan 35 − 5 = 30.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

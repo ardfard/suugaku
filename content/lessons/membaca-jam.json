@@ -1,0 +1,299 @@
+{
+  "id": "membaca-jam",
+  "unit": "pengukuran-l1-waktu-uang",
+  "title": "Membaca Jam",
+  "summary": "Jam tepat dan setengah jam.",
+  "skills": [
+    "membaca-jam"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Jarum pendek menunjuk jam. Jarum panjang menunjuk menit.",
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 0
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Jika jarum panjang di angka 12, itu jam tepat. Ini pukul 3.00.",
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 0
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 7,
+        "minute": 30
+      },
+      "solution": [
+        "Jarum panjang di angka 6: lewat 30 menit.",
+        "Jarum pendek di antara 7 dan 8.",
+        "Jadi pukul 7.30, atau setengah delapan."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "membaca-jam-c1",
+        "prompt": "Pukul berapa ini?",
+        "visual": {
+          "kind": "clock",
+          "hour": 9,
+          "minute": 0
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Pukul 9.00",
+            "Pukul 12.00",
+            "Pukul 9.30"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Jarum panjang di angka 12."
+        ],
+        "explanation": "Jarum pendek di 9, jarum panjang di 12. Pukul 9.00.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "membaca-jam-c2",
+        "prompt": "Pukul berapa ini?",
+        "visual": {
+          "kind": "clock",
+          "hour": 4,
+          "minute": 30
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Pukul 6.20",
+            "Pukul 4.30",
+            "Pukul 5.30"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Jarum panjang di angka 6 berarti 30 menit."
+        ],
+        "explanation": "Jarum pendek di antara 4 dan 5. Jarum panjang di 6. Pukul 4.30.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "membaca-jam-p01",
+      "prompt": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 2,
+        "minute": 0
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 2.00",
+          "Pukul 12.10",
+          "Pukul 2.30"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Lihat jarum pendek."
+      ],
+      "explanation": "Jarum pendek di 2, jarum panjang di 12. Pukul 2.00.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membaca-jam-p02",
+      "prompt": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 11,
+        "minute": 0
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 10.00",
+          "Pukul 11.00",
+          "Pukul 12.00"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Jarum pendek menunjuk angka berapa?"
+      ],
+      "explanation": "Pukul 11.00.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membaca-jam-p03",
+      "prompt": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 6,
+        "minute": 30
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 6.00",
+          "Pukul 6.30",
+          "Pukul 7.30"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Jarum panjang di 6."
+      ],
+      "explanation": "Jarum pendek di antara 6 dan 7, jarum panjang di 6. Pukul 6.30.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membaca-jam-p04",
+      "prompt": "Sekarang pukul 3.00. Satu jam lagi pukul berapa?",
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 0
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 2.00",
+          "Pukul 3.30",
+          "Pukul 4.00"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Jarum pendek maju satu angka."
+      ],
+      "explanation": "Satu jam setelah pukul 3.00 adalah pukul 4.00.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membaca-jam-p05",
+      "prompt": "Siti mulai mengaji pukul 4.00. Ia selesai 30 menit kemudian. Pukul berapa ia selesai?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 4.00",
+          "Pukul 4.30",
+          "Pukul 5.00"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "30 menit = setengah jam."
+      ],
+      "explanation": "Pukul 4.00 ditambah 30 menit menjadi pukul 4.30.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membaca-jam-p06",
+      "prompt": "Jam mana yang menunjukkan pukul 8.30?",
+      "visual": null,
+      "answer": {
+        "type": "choice_visual",
+        "options": [
+          {
+            "kind": "clock",
+            "hour": 9,
+            "minute": 30
+          },
+          {
+            "kind": "clock",
+            "hour": 8,
+            "minute": 30
+          },
+          {
+            "kind": "clock",
+            "hour": 6,
+            "minute": 40
+          }
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Jarum panjang di angka 6, jarum pendek di antara 8 dan 9."
+      ],
+      "explanation": "Pukul 8.30: jarum pendek di antara 8 dan 9, jarum panjang di 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membaca-jam-p07",
+      "prompt": "Budi tidur pukul 8 malam. Ia bangun pukul 5 pagi. Berapa jam ia tidur?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9,
+        "unit": "jam"
+      },
+      "hints": [
+        "Dari 8 malam ke 12 malam: 4 jam.",
+        "Dari 12 malam ke 5 pagi: 5 jam."
+      ],
+      "explanation": "4 jam + 5 jam = 9 jam.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "membaca-jam-p08",
+      "prompt": "Film mulai pukul 1.30. Film berlangsung 2 jam. Pukul berapa film selesai?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 2.30",
+          "Pukul 3.00",
+          "Pukul 3.30"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Tambah 1 jam, lalu 1 jam lagi."
+      ],
+      "explanation": "1.30 → 2.30 → 3.30. Film selesai pukul 3.30.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "membaca-jam-p09",
+      "prompt": "Dalam satu hari (24 jam), berapa kali jarum pendek berputar penuh?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Satu putaran jarum pendek = 12 jam."
+      ],
+      "explanation": "Satu putaran = 12 jam. 24 jam = 12 + 12 = 2 putaran.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

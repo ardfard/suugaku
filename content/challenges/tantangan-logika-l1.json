@@ -1,0 +1,335 @@
+{
+  "id": "tantangan-logika-l1",
+  "unit": "logika-l1-urutan-timbangan",
+  "level": 1,
+  "title": "Tantangan Logika",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-logika-l1-p01",
+      "prompt": "Lima anak berbaris dari kiri: Ani, Budi, Cici, Dodi, Eka. Siapa di tengah?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Ani",
+          "Budi",
+          "Cici",
+          "Dodi",
+          "Eka"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Ada 2 anak di kiri dan 2 di kanannya."
+      ],
+      "explanation": "Cici ada di urutan ke-3, tepat di tengah.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l1-p02",
+      "prompt": "Satu 🍍 sama berat dengan berapa 🍎?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍍"
+        ],
+        "right": [
+          "🍎",
+          "🍎",
+          "🍎"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Timbangannya lurus."
+      ],
+      "explanation": "Seimbang, jadi 1 🍍 = 3 🍎.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l1-p03",
+      "prompt": "Setiap baris dan kolom berisi 1, 2, 3. Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "2",
+            "1",
+            "❓"
+          ],
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Lihat baris atas."
+      ],
+      "explanation": "Baris atas sudah punya 2 dan 1. Jadi 3.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l1-p04",
+      "prompt": "🐱 lebih berat dari 🐭. 🐶 lebih berat dari 🐱. Mana yang paling ringan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🐭",
+          "🐱",
+          "🐶",
+          "🐱 dan 🐭 sama",
+          "Tidak bisa ditentukan"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Urutkan dari yang berat."
+      ],
+      "explanation": "Urutan: 🐶, 🐱, 🐭. Paling ringan 🐭.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l1-p05",
+      "prompt": "Siti di depan Rina. Rina di depan Dewi. Dewi di depan Ani. Siapa kedua dari belakang?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Siti",
+          "Rina",
+          "Dewi",
+          "Ani",
+          "Budi"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Urutkan dari depan."
+      ],
+      "explanation": "Dari depan: Siti, Rina, Dewi, Ani. Kedua dari belakang: Dewi.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l1-p06",
+      "prompt": "1 🍉 sama berat dengan 2 🍍. 1 🍍 sama berat dengan 2 🍎. 1 🍉 sama berat dengan berapa 🍎?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Ganti setiap 🍍 dengan 2 🍎."
+      ],
+      "explanation": "1 🍉 = 2 🍍 = 2 🍎 + 2 🍎 = 4 🍎.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l1-p07",
+      "prompt": "Setiap baris dan kolom berisi 1, 2, 3. Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "",
+            "",
+            "1"
+          ],
+          [
+            "2",
+            "",
+            ""
+          ],
+          [
+            "",
+            "❓",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Isi kanan tengah dulu.",
+        "Lalu kiri atas."
+      ],
+      "explanation": "Kanan tengah: bukan 2, bukan 1, jadi 3; tengah = 1. Kiri atas: bukan 1, bukan 2, jadi 3; tengah atas = 2. Kolom B: 2, 1, ❓. Jadi 3.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l1-p08",
+      "prompt": "Timbangan seimbang. Berapa kilogram 3 kotak 📦?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "📦",
+          "📦"
+        ],
+        "right": [
+          "6 kg"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "12"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Dua kotak = 6 kg.",
+        "Satu kotak = 3 kg."
+      ],
+      "explanation": "Dua kotak 6 kg, jadi satu kotak 3 kg. Tiga kotak: 3 + 3 + 3 = 9 kg.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-logika-l1-p09",
+      "prompt": "Andi lebih tua dari Budi tetapi lebih muda dari Citra. Dewi paling muda. Siapa paling tua?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra",
+          "Dewi",
+          "Tidak bisa ditentukan"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Taruh Andi di tengah Budi dan Citra."
+      ],
+      "explanation": "Urutan dari yang tua: Citra, Andi, Budi, Dewi. Paling tua Citra.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-logika-l1-p10",
+      "prompt": "Setiap baris dan kolom berisi 1, 2, 3. Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "",
+            "2",
+            ""
+          ],
+          [
+            "3",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "❓"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Kotak tengah: bukan 3, bukan 2.",
+        "Lalu kiri atas."
+      ],
+      "explanation": "Tengah = 1, jadi baris tengah 3, 1, 2. Kiri atas: bukan 2, bukan 3, jadi 1; kanan atas = 3. Kolom C: 3, 2, ❓. Jadi 1.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

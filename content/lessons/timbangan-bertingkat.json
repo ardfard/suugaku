@@ -1,0 +1,308 @@
+{
+  "id": "timbangan-bertingkat",
+  "unit": "logika-l2-teka-teki",
+  "title": "Timbangan Bertingkat",
+  "summary": "Mengambil benda yang sama dan mengganti benda.",
+  "skills": [
+    "timbangan",
+    "substitusi"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Jika timbangan seimbang, kita boleh mengambil benda yang sama dari kedua sisi. Timbangan tetap seimbang.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "1 🍎 sama berat dengan berapa 🍌?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍎",
+          "🍎",
+          "🍌"
+        ],
+        "right": [
+          "🍎",
+          "🍌",
+          "🍌",
+          "🍌"
+        ],
+        "tilt": "even"
+      },
+      "solution": [
+        "Ambil 1 🍎 dan 1 🍌 dari kedua sisi.",
+        "Tersisa 🍎 di kiri dan 🍌🍌 di kanan.",
+        "Jadi 1 🍎 = 2 🍌."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "timbangan-bertingkat-c1",
+        "prompt": "1 🍆 sama berat dengan berapa 🥕?",
+        "visual": {
+          "kind": "balance",
+          "left": [
+            "🥕",
+            "🥕",
+            "🥕"
+          ],
+          "right": [
+            "🍆",
+            "🥕"
+          ],
+          "tilt": "even"
+        },
+        "answer": {
+          "type": "number",
+          "value": 2
+        },
+        "hints": [
+          "Ambil 1 🥕 dari kedua sisi."
+        ],
+        "explanation": "Setelah 1 🥕 diambil dari kedua sisi: 🥕🥕 = 🍆.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "🔺 = 🔵🔵 dan 🔵 = ⬛⬛⬛. 🔺 sama dengan berapa ⬛?",
+      "visual": null,
+      "solution": [
+        "Ganti setiap 🔵 dengan ⬛⬛⬛.",
+        "🔺 = 3 ⬛ + 3 ⬛ = 6 ⬛."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "timbangan-bertingkat-c2",
+        "prompt": "1 🍉 = 3 🍍 dan 1 🍍 = 2 🍊. Dua 🍉 sama berat dengan berapa 🍊?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 12
+        },
+        "hints": [
+          "1 🍉 = 3 × 2 🍊.",
+          "Lalu kali 2."
+        ],
+        "explanation": "1 🍉 = 6 🍊. Dua 🍉 = 12 🍊.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "timbangan-bertingkat-p01",
+      "prompt": "1 ⚽ sama berat dengan berapa 🎾?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "⚽"
+        ],
+        "right": [
+          "🎾",
+          "🎾",
+          "🎾",
+          "🎾"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Timbangan lurus."
+      ],
+      "explanation": "1 ⚽ = 4 🎾.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "timbangan-bertingkat-p02",
+      "prompt": "Berapa kilogram kotak 📦?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "📦",
+          "1 kg",
+          "1 kg"
+        ],
+        "right": [
+          "5 kg"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 3,
+        "unit": "kg"
+      },
+      "hints": [
+        "Kotak + 2 kg = 5 kg."
+      ],
+      "explanation": "📦 + 1 + 1 = 5, jadi 📦 = 3 kg.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "timbangan-bertingkat-p03",
+      "prompt": "1 🍐 sama berat dengan berapa 🍒?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍐",
+          "🍐",
+          "🍒"
+        ],
+        "right": [
+          "🍐",
+          "🍒",
+          "🍒",
+          "🍒"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Ambil 1 🍐 dan 1 🍒 dari kedua sisi."
+      ],
+      "explanation": "Tersisa 🍐 di kiri dan 🍒🍒 di kanan. 1 🍐 = 2 🍒.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "timbangan-bertingkat-p04",
+      "prompt": "1 🐔 = 2 🐤 dan 1 🐐 = 3 🐔. 1 🐐 sama berat dengan berapa 🐤?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Ganti setiap 🐔 dengan 🐤🐤."
+      ],
+      "explanation": "1 🐐 = 3 🐔 = 3 × 2 🐤 = 6 🐤.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "timbangan-bertingkat-p05",
+      "prompt": "Semua 📦 sama berat. Berapa kilogram satu 📦?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "📦",
+          "📦",
+          "2 kg"
+        ],
+        "right": [
+          "📦",
+          "6 kg"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "kg"
+      },
+      "hints": [
+        "Ambil 1 📦 dari kedua sisi."
+      ],
+      "explanation": "Tersisa 📦 + 2 kg = 6 kg. Jadi 📦 = 4 kg.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "timbangan-bertingkat-p06",
+      "prompt": "Kotak A lebih berat dari B. Kotak C lebih ringan dari B. Kotak mana yang paling berat?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Urutkan ketiganya."
+      ],
+      "explanation": "Urutan: A, B, C. Paling berat A.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "timbangan-bertingkat-p07",
+      "prompt": "⭐⭐ sama berat dengan 🌙🌙🌙. Satu 🌙 beratnya 2 kg. Berapa kilogram satu ⭐?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3,
+        "unit": "kg"
+      },
+      "hints": [
+        "Berat 🌙🌙🌙 = 6 kg.",
+        "Dua ⭐ = 6 kg."
+      ],
+      "explanation": "🌙🌙🌙 = 6 kg. Jadi ⭐⭐ = 6 kg, dan satu ⭐ = 3 kg.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "timbangan-bertingkat-p08",
+      "prompt": "3 🍎 sama berat dengan 2 🍌. Satu 🍌 beratnya 3 ons. Berapa ons satu 🍎?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍎",
+          "🍎",
+          "🍎"
+        ],
+        "right": [
+          "🍌",
+          "🍌"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 2,
+        "unit": "ons"
+      },
+      "hints": [
+        "2 🍌 = 6 ons."
+      ],
+      "explanation": "2 🍌 = 6 ons, jadi 3 🍎 = 6 ons. Satu 🍎 = 2 ons.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "timbangan-bertingkat-p09",
+      "prompt": "Ada 9 kelereng. Satu lebih berat, sisanya sama. Paling sedikit berapa kali menimbang supaya pasti ketemu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Bagi menjadi 3 kelompok berisi 3.",
+        "Timbang dua kelompok."
+      ],
+      "explanation": "Timbang 3 lawan 3. Jika miring, yang berat di sisi turun. Jika lurus, ada di 3 sisanya. Lalu timbang 1 lawan 1 dari 3 kelereng itu. Jadi 2 kali.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

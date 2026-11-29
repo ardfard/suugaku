@@ -1,0 +1,209 @@
+{
+  "id": "menghitung-persegi",
+  "unit": "geometri-l2-simetri-persegi",
+  "title": "Menghitung Persegi",
+  "summary": "Menghitung persegi dan persegi panjang di petak.",
+  "skills": [
+    "menghitung-bangun"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Petak 2 × 2 punya 4 persegi kecil dan 1 persegi besar. Jumlahnya 5.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"80\" height=\"80\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\"/><line x1=\"10\" y1=\"50\" x2=\"90\" y2=\"50\"/></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa persegi di petak 3 × 3?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"120\" height=\"120\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"130\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"130\"/><line x1=\"10\" y1=\"50\" x2=\"130\" y2=\"50\"/><line x1=\"10\" y1=\"90\" x2=\"130\" y2=\"90\"/></svg>"
+      },
+      "solution": [
+        "Persegi 1 × 1: 9.",
+        "Persegi 2 × 2: 4.",
+        "Persegi 3 × 3: 1.",
+        "Jumlahnya 9 + 4 + 1 = 14."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Baris 3 kotak punya 6 persegi panjang. Dari satu kotak: 3. Dari dua kotak: 2. Dari tiga kotak: 1. Persegi juga dihitung.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"120\" height=\"40\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"50\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"50\"/></svg>"
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "menghitung-persegi-c1",
+        "prompt": "Berapa persegi panjang dalam baris 2 kotak? Persegi juga dihitung.",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"80\" height=\"40\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"50\"/></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 3
+        },
+        "hints": [
+          "Satu kotak: 2. Dua kotak: 1."
+        ],
+        "explanation": "2 + 1 = 3.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "menghitung-persegi-p01",
+      "prompt": "Berapa persegi kecil?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"120\" height=\"80\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"90\"/><line x1=\"10\" y1=\"50\" x2=\"130\" y2=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "2 baris, tiap baris 3."
+      ],
+      "explanation": "2 × 3 = 6.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "menghitung-persegi-p02",
+      "prompt": "Berapa persegi kecil?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"160\" height=\"40\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"50\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"50\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Hitung kotaknya."
+      ],
+      "explanation": "Ada 4 kotak.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "menghitung-persegi-p03",
+      "prompt": "Berapa persegi panjang semuanya? Persegi juga dihitung.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"160\" height=\"40\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"50\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"50\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Satu kotak: 4. Dua kotak: 3.",
+        "Tiga kotak: 2. Empat kotak: 1."
+      ],
+      "explanation": "4 + 3 + 2 + 1 = 10.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "menghitung-persegi-p04",
+      "prompt": "Berapa persegi semuanya, kecil dan besar?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"120\" height=\"80\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"90\"/><line x1=\"10\" y1=\"50\" x2=\"130\" y2=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Persegi kecil: 6.",
+        "Persegi 2 × 2: geser ke kanan."
+      ],
+      "explanation": "Persegi 1 × 1: 6. Persegi 2 × 2: 2. Jumlahnya 8.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "menghitung-persegi-p05",
+      "prompt": "Petak 4 × 4 punya berapa persegi kecil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 16
+      },
+      "hints": [
+        "4 baris, tiap baris 4."
+      ],
+      "explanation": "4 × 4 = 16.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "menghitung-persegi-p06",
+      "prompt": "Berapa persegi 2 × 2 di petak ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"120\" height=\"120\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"130\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"130\"/><line x1=\"10\" y1=\"50\" x2=\"130\" y2=\"50\"/><line x1=\"10\" y1=\"90\" x2=\"130\" y2=\"90\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Persegi 2 × 2 bisa di kiri atas, kanan atas, ..."
+      ],
+      "explanation": "Kiri atas, kanan atas, kiri bawah, kanan bawah. Ada 4.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "menghitung-persegi-p07",
+      "prompt": "Berapa persegi panjang semuanya? Persegi juga dihitung.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"80\" height=\"80\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\"/><line x1=\"10\" y1=\"50\" x2=\"90\" y2=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Persegi kecil: 4. Persegi besar: 1.",
+        "Persegi panjang 1 × 2: mendatar 2, tegak 2."
+      ],
+      "explanation": "Kecil 4, mendatar 1 × 2 ada 2, tegak 2 × 1 ada 2, besar 1. Jumlahnya 9.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "menghitung-persegi-p08",
+      "prompt": "Berapa persegi semuanya di petak 4 × 4?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"160\" height=\"160\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 30
+      },
+      "hints": [
+        "1 × 1: 16. 2 × 2: 9.",
+        "3 × 3: 4. 4 × 4: 1."
+      ],
+      "explanation": "16 + 9 + 4 + 1 = 30.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

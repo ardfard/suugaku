@@ -1,0 +1,212 @@
+{
+  "id": "kongruensi-modulo",
+  "unit": "bilangan-l10-modular",
+  "title": "Kongruensi Modulo",
+  "summary": "Aritmetika sisa bagi, pangkat besar, dan digit terakhir.",
+  "skills": [
+    "kongruensi",
+    "sisa-pangkat"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Notasi $a \\equiv b \\pmod{m}$ berarti $m \\mid a - b$, yaitu $a$ dan $b$ bersisa sama jika dibagi $m$. Contoh: $17 \\equiv 2 \\pmod 5$ dan $-1 \\equiv 6 \\pmod 7$.",
+      "visual": null
+    },
+    {
+      "type": "explain",
+      "text": "Kongruensi menghormati operasi: jika $a \\equiv b$ dan $c \\equiv d \\pmod m$, maka $a + c \\equiv b + d$, $ac \\equiv bd$, dan $a^k \\equiv b^k \\pmod m$ untuk setiap bilangan asli $k$.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Tentukan sisa pembagian $2^{100}$ oleh 7.",
+      "visual": null,
+      "solution": [
+        "Cari pangkat kecil yang kongruen 1: $2^3 = 8 \\equiv 1 \\pmod 7$.",
+        "Tulis $100 = 3 \\cdot 33 + 1$.",
+        "$2^{100} = (2^3)^{33} \\cdot 2 \\equiv 1^{33} \\cdot 2 = 2 \\pmod 7$.",
+        "Sisanya 2."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kongruensi-modulo-c1",
+        "prompt": "Tentukan sisa pembagian $3^{20}$ oleh 8.",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 1
+        },
+        "hints": [
+          "Hitung $3^2 \\bmod 8$."
+        ],
+        "explanation": "$3^2 = 9 \\equiv 1 \\pmod 8$, jadi $3^{20} = (3^2)^{10} \\equiv 1$.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Tentukan digit terakhir $7^{2026}$.",
+      "visual": null,
+      "solution": [
+        "Digit terakhir sama dengan sisa modulo 10.",
+        "$7^1, 7^2, 7^3, 7^4 \\equiv 7, 9, 3, 1 \\pmod{10}$: berulang dengan periode 4.",
+        "$2026 = 4 \\cdot 506 + 2$, sehingga $7^{2026} \\equiv 7^2 \\equiv 9 \\pmod{10}$.",
+        "Digit terakhirnya 9."
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "kongruensi-modulo-p01",
+      "prompt": "Tentukan sisa pembagian $2026$ oleh 9.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Sisa modulo 9 sama dengan sisa jumlah digitnya."
+      ],
+      "explanation": "$2 + 0 + 2 + 6 = 10 \\equiv 1 \\pmod 9$.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kongruensi-modulo-p02",
+      "prompt": "Tentukan sisa pembagian $13 \\cdot 17 \\cdot 19$ oleh 5.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Ganti setiap faktor dengan sisanya modulo 5."
+      ],
+      "explanation": "$13 \\cdot 17 \\cdot 19 \\equiv 3 \\cdot 2 \\cdot 4 = 24 \\equiv 4 \\pmod 5$.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kongruensi-modulo-p03",
+      "prompt": "Tentukan digit terakhir $3^{2026}$.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Digit terakhir $3^k$ berulang: 3, 9, 7, 1."
+      ],
+      "explanation": "$2026 \\equiv 2 \\pmod 4$, jadi digit terakhirnya sama dengan $3^2 = 9$.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kongruensi-modulo-p04",
+      "prompt": "Tentukan sisa pembagian $5^{2026}$ oleh 13.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "$5^2 = 25 \\equiv -1 \\pmod{13}$."
+      ],
+      "explanation": "$5^{2026} = (5^2)^{1013} \\equiv (-1)^{1013} = -1 \\equiv 12 \\pmod{13}$.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kongruensi-modulo-p05",
+      "prompt": "Tentukan sisa pembagian $1 + 2 + 2^2 + \\dots + 2^9$ oleh 7.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Jumlah deret geometri: $2^{10} - 1$.",
+        "$2^3 \\equiv 1 \\pmod 7$."
+      ],
+      "explanation": "Jumlahnya $2^{10} - 1$. Karena $2^{10} = (2^3)^3 \\cdot 2 \\equiv 2$, jumlahnya $\\equiv 2 - 1 = 1 \\pmod 7$.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kongruensi-modulo-p06",
+      "prompt": "Sisa apa saja yang mungkin dari $n^2$ jika dibagi 4, untuk $n$ bilangan bulat? Tulis dari kecil ke besar, dipisah koma.",
+      "visual": null,
+      "answer": {
+        "type": "text",
+        "accept": [
+          "0,1",
+          "0 dan 1"
+        ]
+      },
+      "hints": [
+        "Periksa $n$ genap dan $n$ ganjil."
+      ],
+      "explanation": "Jika $n = 2k$, $n^2 = 4k^2 \\equiv 0$. Jika $n = 2k + 1$, $n^2 = 4k^2 + 4k + 1 \\equiv 1$. Jadi sisanya hanya 0 atau 1.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kongruensi-modulo-p07",
+      "prompt": "Tentukan bilangan bulat positif terkecil $n$ dengan $n \\equiv 2 \\pmod 3$, $n \\equiv 3 \\pmod 5$, dan $n \\equiv 2 \\pmod 7$.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 23
+      },
+      "hints": [
+        "Gabungkan syarat modulo 3 dan 7 dulu.",
+        "$n \\equiv 2 \\pmod{21}$."
+      ],
+      "explanation": "Dari syarat modulo 3 dan 7: $n \\equiv 2 \\pmod{21}$, yaitu 2, 23, 44, .... Yang pertama bersisa 3 modulo 5 adalah 23.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kongruensi-modulo-p08",
+      "prompt": "Buktikan bahwa $n^3 - n$ habis dibagi 6 untuk setiap bilangan bulat $n$.",
+      "visual": null,
+      "answer": {
+        "type": "proof",
+        "solution": [
+          "Faktorkan: $n^3 - n = (n - 1)\\,n\\,(n + 1)$, hasil kali tiga bilangan bulat berurutan.",
+          "Di antara dua bilangan berurutan selalu ada bilangan genap, jadi $2 \\mid (n-1)n(n+1)$.",
+          "Di antara tiga bilangan berurutan, tepat satu habis dibagi 3 (sisanya modulo 3 adalah 0, 1, 2 dalam suatu urutan), jadi $3 \\mid (n-1)n(n+1)$.",
+          "Karena $\\mathrm{FPB}(2, 3) = 1$, maka $6 \\mid n^3 - n$. $\\blacksquare$"
+        ],
+        "rubric": [
+          {
+            "points": 2,
+            "criterion": "Memfaktorkan menjadi $(n-1)n(n+1)$ atau memakai pembagian kasus modulo 6."
+          },
+          {
+            "points": 2,
+            "criterion": "Membuktikan habis dibagi 2 dengan alasan yang jelas."
+          },
+          {
+            "points": 2,
+            "criterion": "Membuktikan habis dibagi 3 dengan alasan yang jelas."
+          },
+          {
+            "points": 1,
+            "criterion": "Menyimpulkan habis dibagi 6 dengan menyebut 2 dan 3 saling prima."
+          }
+        ]
+      },
+      "hints": [
+        "Faktorkan $n^3 - n$.",
+        "Hasil kali tiga bilangan berurutan habis dibagi berapa saja?"
+      ],
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "id": "tantangan-logika-l2",
+  "unit": "logika-l2-teka-teki",
+  "level": 2,
+  "title": "Tantangan Teka-teki",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-logika-l2-p01",
+      "prompt": "1 🍌 sama berat dengan 2 🍓. Tiga 🍌 sama berat dengan berapa 🍓?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍌"
+        ],
+        "right": [
+          "🍓",
+          "🍓"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "9"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Setiap 🍌 diganti 🍓🍓."
+      ],
+      "explanation": "3 × 2 = 6 🍓.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l2-p02",
+      "prompt": "Semua anak kelas 2 memakai topi. Dodi anak kelas 2. Maka ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Dodi memakai topi",
+          "Dodi tidak memakai topi",
+          "Dodi kelas 3",
+          "Semua yang memakai topi kelas 2",
+          "Tidak bisa ditentukan"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Dodi termasuk semua anak kelas 2."
+      ],
+      "explanation": "Semua anak kelas 2 memakai topi, jadi Dodi memakai topi.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l2-p03",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"150\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"30\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"70\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"110\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"150\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Lihat baris paling bawah."
+      ],
+      "explanation": "Baris bawah sudah punya 3, 2, 1. Jadi 4.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l2-p04",
+      "prompt": "Bola ada di salah satu dari kotak 1 sampai 5. Tidak di kotak 1, 2, 4, atau 5. Di kotak mana?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Coret yang disebut."
+      ],
+      "explanation": "Tersisa kotak 3.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l2-p05",
+      "prompt": "Semua 📦 sama berat. Berapa kilogram satu 📦?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "📦",
+          "📦",
+          "3 kg"
+        ],
+        "right": [
+          "📦",
+          "8 kg"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3 kg",
+          "4 kg",
+          "5 kg",
+          "8 kg",
+          "11 kg"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Ambil 1 📦 dari kedua sisi."
+      ],
+      "explanation": "📦 + 3 kg = 8 kg. Jadi 📦 = 5 kg.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l2-p06",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"70\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"70\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"30\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"70\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"110\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"30\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"150\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Lihat kotak kiri bawah.",
+        "Lalu kolom kedua."
+      ],
+      "explanation": "Kotak kiri bawah berisi 2, 1, 4, jadi petak kosongnya 3. Kolom kedua: ?, 4, 1, 3. Maka ? = 2.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l2-p07",
+      "prompt": "Rina, Siti, Dewi memakai baju merah, biru, hijau. Rina tidak memakai merah atau biru. Siti tidak memakai merah. Siapa memakai biru?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rina",
+          "Siti",
+          "Dewi",
+          "Tidak ada",
+          "Tidak bisa ditentukan"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Rina pasti hijau."
+      ],
+      "explanation": "Rina hijau. Siti bukan merah, jadi biru. Dewi merah.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l2-p08",
+      "prompt": "Ada 9 kelereng. Satu lebih ringan, sisanya sama. Paling sedikit berapa kali menimbang supaya pasti ketemu?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Bagi menjadi 3 kelompok."
+      ],
+      "explanation": "Timbang 3 lawan 3, lalu 1 lawan 1 dari kelompok yang ringan. Dua kali cukup. Sekali tidak cukup karena 9 kemungkinan terlalu banyak.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-logika-l2-p09",
+      "prompt": "Hadiah ada di salah satu kotak. A: \"Hadiah tidak di sini.\" B: \"Hadiah tidak di sini.\" C: \"Hadiah di B.\" Hanya satu tulisan benar. Di mana hadiah?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Kotak A",
+          "Kotak B",
+          "Kotak C",
+          "Di A atau B",
+          "Tidak bisa ditentukan"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Coba setiap kotak dan hitung tulisan yang benar."
+      ],
+      "explanation": "Di A: hanya B benar (1). Di B: A dan C benar (2). Di C: A dan B benar (2). Jadi kotak A.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-logika-l2-p10",
+      "prompt": "Berapa angka di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"10\" x2=\"170\" y2=\"10\" stroke-width=\"4\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"50\" x2=\"170\" y2=\"50\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"90\" x2=\"170\" y2=\"90\" stroke-width=\"4\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"170\" stroke-width=\"1.5\"/><line x1=\"10\" y1=\"130\" x2=\"170\" y2=\"130\" stroke-width=\"1.5\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><line x1=\"10\" y1=\"170\" x2=\"170\" y2=\"170\" stroke-width=\"4\"/><text x=\"30\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"150\" y=\"40\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"70\" y=\"80\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"110\" y=\"120\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"30\" y=\"160\" font-size=\"24\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Kolom kiri: 2, ., ., 3.",
+        "Lanjutkan ke kotak kiri atas."
+      ],
+      "explanation": "Kolom kiri butuh 1 dan 4; baris kedua sudah punya 4, jadi petak kiri baris kedua = 1. Kotak kiri atas: 2, 3, 1, 4. Baris atas: 2, 3, ., ?. Kolom ketiga punya 1, jadi petak itu 4 dan ? = 1.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

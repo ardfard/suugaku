@@ -1,0 +1,263 @@
+{
+  "id": "pola-dan-posisi",
+  "unit": "pola-l2-barisan-bilangan",
+  "title": "Pola dan Posisi",
+  "summary": "Mencari gambar ke-20 tanpa menggambar semuanya.",
+  "skills": [
+    "pola-berulang",
+    "posisi-ke-n"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Pada pola berulang, kita bisa tahu gambar ke-20 tanpa menggambar semuanya.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔵",
+          "🟢",
+          "🔴",
+          "🔵",
+          "🟢"
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Pola 🔴🔵🟢 berulang. Apa gambar ke-20?",
+      "visual": null,
+      "solution": [
+        "Intinya 3 gambar. Gambar ke-3, 6, 9, ..., 18 adalah 🟢.",
+        "Ke-19 adalah 🔴.",
+        "Ke-20 adalah 🔵."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pola-dan-posisi-c1",
+        "prompt": "Pola 🍎🍌 berulang. Apa gambar ke-15?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "🍎",
+            "🍌"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "🍌 ada di urutan genap."
+        ],
+        "explanation": "🍎 di urutan ganjil. 15 ganjil, jadi 🍎.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Huruf S U U G A K U terus berulang. Huruf ke-16 apa?",
+      "visual": null,
+      "solution": [
+        "Satu putaran ada 7 huruf.",
+        "14 huruf = 2 putaran penuh.",
+        "Huruf ke-15 S, ke-16 U."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pola-dan-posisi-c2",
+        "prompt": "Hari ini Senin. 7 hari lagi hari apa?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Senin",
+            "Selasa",
+            "Minggu"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Satu minggu ada 7 hari."
+        ],
+        "explanation": "7 hari = 1 minggu. Harinya kembali Senin.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "pola-dan-posisi-p01",
+      "prompt": "Pola ⭐🌙 berulang. Apa gambar ke-10?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "⭐",
+          "🌙"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "🌙 di urutan genap."
+      ],
+      "explanation": "10 genap, jadi 🌙.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-dan-posisi-p02",
+      "prompt": "Pola 🐱🐶🐭 berulang. Apa gambar ke-6?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🐱",
+          "🐶",
+          "🐭"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "🐭 di urutan 3, 6, 9, ..."
+      ],
+      "explanation": "Gambar ke-3 dan ke-6 adalah 🐭.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-dan-posisi-p03",
+      "prompt": "Pola 🔺🔺🟦 berulang. Apa gambar ke-11?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🔺",
+          "🟦"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Gambar ke-9 adalah 🟦."
+      ],
+      "explanation": "Ke-9 🟦, ke-10 🔺, ke-11 🔺.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-dan-posisi-p04",
+      "prompt": "1, 2, 3, 4, 1, 2, 3, 4, ... Berapa bilangan ke-25?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Bilangan ke-4, 8, ..., 24 adalah 4."
+      ],
+      "explanation": "Ke-24 adalah 4, jadi ke-25 adalah 1.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-dan-posisi-p05",
+      "prompt": "Pola 🍎🍌🍇 berulang. Ada berapa 🍇 dalam 20 gambar pertama?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "18 gambar = 6 putaran.",
+        "Gambar ke-19 dan ke-20?"
+      ],
+      "explanation": "18 gambar punya 6 🍇. Gambar ke-19 🍎 dan ke-20 🍌. Jadi 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-dan-posisi-p06",
+      "prompt": "Hari ini Rabu. 10 hari lagi hari apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Kamis",
+          "Jumat",
+          "Sabtu",
+          "Minggu"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "7 hari lagi hari Rabu lagi.",
+        "Lalu maju 3 hari."
+      ],
+      "explanation": "7 hari lagi Rabu. 3 hari setelahnya: Kamis, Jumat, Sabtu.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-dan-posisi-p07",
+      "prompt": "Lampu menyala: merah, kuning, hijau, kuning, lalu berulang. Lampu ke-15 warna apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Merah",
+          "Kuning",
+          "Hijau"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Satu putaran ada 4 lampu.",
+        "Lampu ke-12 adalah akhir putaran."
+      ],
+      "explanation": "Lampu ke-12 kuning (akhir putaran). Ke-13 merah, ke-14 kuning, ke-15 hijau.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-dan-posisi-p08",
+      "prompt": "1, 2, 3, 1, 2, 3, ... Berapa jumlah 12 bilangan pertama?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 24
+      },
+      "hints": [
+        "12 bilangan = 4 putaran.",
+        "Satu putaran berjumlah 6."
+      ],
+      "explanation": "4 putaran × 6 = 24.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-dan-posisi-p09",
+      "prompt": "Huruf A B B C C C berulang. Huruf ke-20 apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "A",
+          "B",
+          "C"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Satu putaran 6 huruf.",
+        "18 huruf = 3 putaran."
+      ],
+      "explanation": "18 huruf = 3 putaran. Ke-19 A, ke-20 B.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

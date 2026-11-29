@@ -1,0 +1,231 @@
+{
+  "id": "jumlah-cerdas",
+  "unit": "aljabar-l2-hitung-cerdas",
+  "title": "Menjumlah dengan Cerdas",
+  "summary": "Trik menambah 9, memecah bilangan, dan memasangkan.",
+  "skills": [
+    "penjumlahan-cerdas"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Menambah 9 sama dengan menambah 10, lalu mengurangi 1.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Hitung 46 + 9.",
+      "visual": {
+        "kind": "number_line",
+        "from": 44,
+        "to": 58,
+        "marks": [
+          46,
+          55,
+          56
+        ],
+        "jumps": [
+          [
+            46,
+            56
+          ],
+          [
+            56,
+            55
+          ]
+        ]
+      },
+      "solution": [
+        "46 + 10 = 56.",
+        "56 − 1 = 55.",
+        "Jadi 46 + 9 = 55."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Pecah menjadi puluhan dan satuan. 34 + 25: 30 + 20 = 50, 4 + 5 = 9, jadi 59.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jumlah-cerdas-c1",
+        "prompt": "27 + 9 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 36
+        },
+        "hints": [
+          "27 + 10, lalu kurangi 1."
+        ],
+        "explanation": "27 + 10 = 37, lalu 37 − 1 = 36.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jumlah-cerdas-c2",
+        "prompt": "43 + 35 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 78
+        },
+        "hints": [
+          "Puluhan dengan puluhan, satuan dengan satuan."
+        ],
+        "explanation": "40 + 30 = 70, 3 + 5 = 8. Jadi 78.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jumlah-cerdas-p01",
+      "prompt": "52 + 10 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 62
+      },
+      "hints": [
+        "Tambah 1 puluhan."
+      ],
+      "explanation": "52 + 10 = 62.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-cerdas-p02",
+      "prompt": "23 + 14 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 37
+      },
+      "hints": [
+        "20 + 10 dan 3 + 4."
+      ],
+      "explanation": "30 + 7 = 37.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-cerdas-p03",
+      "prompt": "35 + 9 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 44
+      },
+      "hints": [
+        "Tambah 10, lalu kurangi 1."
+      ],
+      "explanation": "35 + 10 = 45, lalu 45 − 1 = 44.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-cerdas-p04",
+      "prompt": "48 + 27 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 75
+      },
+      "hints": [
+        "48 butuh 2 supaya menjadi 50.",
+        "Pecah 27 menjadi 2 dan 25."
+      ],
+      "explanation": "48 + 2 = 50, lalu 50 + 25 = 75.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-cerdas-p05",
+      "prompt": "99 + 36 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 135
+      },
+      "hints": [
+        "99 hampir 100."
+      ],
+      "explanation": "100 + 36 = 136, lalu kurangi 1: 135.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-cerdas-p06",
+      "prompt": "25 + 37 + 75 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 137
+      },
+      "hints": [
+        "Cari pasangan yang jumlahnya 100."
+      ],
+      "explanation": "25 + 75 = 100, lalu 100 + 37 = 137.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-cerdas-p07",
+      "prompt": "Mana yang hasilnya sama dengan 38 + 47?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "40 + 45",
+          "30 + 57",
+          "48 + 27"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Pindahkan 2 dari 47 ke 38."
+      ],
+      "explanation": "38 + 47 = 85. Pindahkan 2: 40 + 45 = 85. Yang lain: 87 dan 75.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jumlah-cerdas-p08",
+      "prompt": "1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 55
+      },
+      "hints": [
+        "Pasangkan 1 dengan 10, 2 dengan 9, ...",
+        "Setiap pasang berjumlah 11."
+      ],
+      "explanation": "Ada 5 pasang yang masing-masing berjumlah 11. 11 + 11 + 11 + 11 + 11 = 55.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jumlah-cerdas-p09",
+      "prompt": "10 + 20 + 30 + 40 + 50 + 60 + 70 + 80 + 90 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 450
+      },
+      "hints": [
+        "Pasangkan 10 dengan 90, 20 dengan 80, ...",
+        "Sisa 50 tanpa pasangan."
+      ],
+      "explanation": "Empat pasang berjumlah 100 = 400. Ditambah 50 menjadi 450.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "id": "perkalian-awal",
+  "unit": "aljabar-l2-hitung-cerdas",
+  "title": "Perkalian Pertama",
+  "summary": "Perkalian sebagai penjumlahan berulang.",
+  "skills": [
+    "perkalian"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Ada 3 kelompok, tiap kelompok 4. Kita tulis 3 × 4 = 4 + 4 + 4 = 12.",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Susunan 2 baris dan 5 kolom: 2 × 5 = 10.",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🍪",
+            "🍪",
+            "🍪",
+            "🍪",
+            "🍪"
+          ],
+          [
+            "🍪",
+            "🍪",
+            "🍪",
+            "🍪",
+            "🍪"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Ada 4 piring. Tiap piring berisi 3 kue. Berapa kue semuanya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "solution": [
+        "Ada 4 kelompok berisi 3.",
+        "3 + 3 + 3 + 3 = 12.",
+        "Jadi 4 × 3 = 12."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "perkalian-awal-c1",
+        "prompt": "Ada 3 kelompok berisi 5. Berapa 3 × 5?",
+        "visual": {
+          "kind": "dots",
+          "groups": [
+            5,
+            5,
+            5
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 15
+        },
+        "hints": [
+          "5 + 5 + 5."
+        ],
+        "explanation": "3 × 5 = 5 + 5 + 5 = 15.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "perkalian-awal-c2",
+        "prompt": "2 × 6 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 12
+        },
+        "hints": [
+          "6 + 6."
+        ],
+        "explanation": "2 × 6 = 6 + 6 = 12.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "perkalian-awal-p01",
+      "prompt": "Berapa titik semuanya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "4 kelompok berisi 2."
+      ],
+      "explanation": "2 + 2 + 2 + 2 = 8, atau 4 × 2 = 8.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perkalian-awal-p02",
+      "prompt": "5 + 5 + 5 + 5 sama dengan berapa kali 5?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Hitung banyak angka 5."
+      ],
+      "explanation": "Ada empat angka 5. Jadi 4 × 5.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perkalian-awal-p03",
+      "prompt": "Berapa bintang?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "⭐",
+            "⭐",
+            "⭐",
+            "⭐"
+          ],
+          [
+            "⭐",
+            "⭐",
+            "⭐",
+            "⭐"
+          ],
+          [
+            "⭐",
+            "⭐",
+            "⭐",
+            "⭐"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "3 baris, tiap baris 4."
+      ],
+      "explanation": "3 × 4 = 4 + 4 + 4 = 12.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perkalian-awal-p04",
+      "prompt": "Apakah 3 × 4 sama dengan 4 × 3?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "⭐",
+            "⭐",
+            "⭐",
+            "⭐"
+          ],
+          [
+            "⭐",
+            "⭐",
+            "⭐",
+            "⭐"
+          ],
+          [
+            "⭐",
+            "⭐",
+            "⭐",
+            "⭐"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Ya",
+          "Tidak"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Putar susunan bintang di atas."
+      ],
+      "explanation": "3 × 4 = 12 dan 4 × 3 = 12. Urutan perkalian boleh ditukar.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perkalian-awal-p05",
+      "prompt": "Satu tangan punya 5 jari. Berapa jari pada 6 tangan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "jari"
+      },
+      "hints": [
+        "Lompat 5 sebanyak 6 kali."
+      ],
+      "explanation": "5, 10, 15, 20, 25, 30. Jadi 6 × 5 = 30.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perkalian-awal-p06",
+      "prompt": "10 × 7 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 70
+      },
+      "hints": [
+        "7 puluhan."
+      ],
+      "explanation": "10 × 7 = 7 × 10 = 70.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perkalian-awal-p07",
+      "prompt": "Ada 4 meja. Setiap meja punya 4 kursi. 3 kursi kosong. Berapa orang yang duduk?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 13
+      },
+      "hints": [
+        "Hitung semua kursi dulu.",
+        "4 × 4 = 16."
+      ],
+      "explanation": "Ada 4 × 4 = 16 kursi. 16 − 3 = 13 orang.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "perkalian-awal-p08",
+      "prompt": "Budi membeli 3 bungkus permen. Tiap bungkus berisi 6 permen. Ia makan 4. Berapa sisa permennya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 14
+      },
+      "hints": [
+        "3 × 6 = 18."
+      ],
+      "explanation": "3 × 6 = 18 permen. 18 − 4 = 14.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "perkalian-awal-p09",
+      "prompt": "Laba-laba berkaki 8. Semut berkaki 6. Ada 2 laba-laba dan 3 semut. Berapa kaki semuanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 34
+      },
+      "hints": [
+        "Laba-laba: 2 × 8.",
+        "Semut: 3 × 6."
+      ],
+      "explanation": "Laba-laba: 16 kaki. Semut: 18 kaki. 16 + 18 = 34.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

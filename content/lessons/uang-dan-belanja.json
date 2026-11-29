@@ -1,0 +1,241 @@
+{
+  "id": "uang-dan-belanja",
+  "unit": "pengukuran-l2-waktu-kalender",
+  "title": "Uang & Belanja",
+  "summary": "Menghitung harga, kembalian, dan menabung.",
+  "skills": [
+    "uang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Uang kertas rupiah: Rp1.000, Rp2.000, Rp5.000, Rp10.000, Rp20.000.",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          1000,
+          2000,
+          5000,
+          10000,
+          20000
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Ibu membeli sayur Rp7.500 dengan uang Rp10.000. Berapa kembaliannya?",
+      "visual": null,
+      "solution": [
+        "Hitung naik dari 7.500 ke 10.000.",
+        "7.500 + 500 = 8.000. Lalu 8.000 + 2.000 = 10.000.",
+        "Kembaliannya 500 + 2.000 = Rp2.500."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "uang-dan-belanja-c1",
+        "prompt": "Berapa jumlah uang ini?",
+        "visual": {
+          "kind": "coins",
+          "items": [
+            5000,
+            2000,
+            2000,
+            500
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 9500,
+          "unit": "rupiah"
+        },
+        "hints": [
+          "Mulai dari 5.000."
+        ],
+        "explanation": "5.000 + 2.000 + 2.000 + 500 = 9.500.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "uang-dan-belanja-c2",
+        "prompt": "Harga satu pensil Rp2.000. Berapa harga 3 pensil?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 6000,
+          "unit": "rupiah"
+        },
+        "hints": [
+          "2.000 + 2.000 + 2.000."
+        ],
+        "explanation": "3 × 2.000 = 6.000.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "uang-dan-belanja-p01",
+      "prompt": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          2000,
+          2000,
+          1000
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 5000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "2.000 + 2.000 + 1.000."
+      ],
+      "explanation": "Jumlahnya Rp5.000.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "uang-dan-belanja-p02",
+      "prompt": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          10000,
+          5000
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 15000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "10.000 + 5.000."
+      ],
+      "explanation": "Jumlahnya Rp15.000.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "uang-dan-belanja-p03",
+      "prompt": "Harga roti Rp4.000. Rina membayar Rp5.000. Berapa kembaliannya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "5.000 − 4.000."
+      ],
+      "explanation": "Kembaliannya Rp1.000.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "uang-dan-belanja-p04",
+      "prompt": "Budi membeli 2 buku. Harga satu buku Rp3.500. Berapa yang harus dibayar?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "3.500 + 3.500."
+      ],
+      "explanation": "3.500 + 3.500 = 7.000.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "uang-dan-belanja-p05",
+      "prompt": "Siti punya Rp20.000. Ia membeli tas Rp12.500. Berapa sisa uangnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7500,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "12.500 + 500 = 13.000.",
+        "Dari 13.000 ke 20.000 ada 7.000."
+      ],
+      "explanation": "500 + 7.000 = 7.500. Sisa Rp7.500.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "uang-dan-belanja-p06",
+      "prompt": "Kamu punya banyak uang Rp1.000, Rp2.000, dan Rp5.000. Paling sedikit berapa lembar untuk membayar tepat Rp8.000?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Pakai uang terbesar dulu."
+      ],
+      "explanation": "5.000 + 2.000 + 1.000 = 8.000. Cukup 3 lembar.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "uang-dan-belanja-p07",
+      "prompt": "Harga satu jeruk Rp1.500. Uang Andi Rp10.000. Paling banyak berapa jeruk yang bisa dibeli?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Hitung: 1.500, 3.000, 4.500, ...",
+        "Jangan lebih dari 10.000."
+      ],
+      "explanation": "6 jeruk = 9.000, masih cukup. 7 jeruk = 10.500, tidak cukup. Jadi 6.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "uang-dan-belanja-p08",
+      "prompt": "Dewi menabung Rp2.000 setiap hari. Paling sedikit berapa hari supaya tabungannya Rp15.000 atau lebih?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "hari"
+      },
+      "hints": [
+        "7 hari = 14.000. Cukupkah?"
+      ],
+      "explanation": "7 hari baru Rp14.000, belum cukup. 8 hari = Rp16.000. Jadi 8 hari.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "uang-dan-belanja-p09",
+      "prompt": "Andi dan Budi patungan membeli bola Rp18.000. Andi membayar Rp4.000 lebih banyak dari Budi. Berapa yang dibayar Budi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Kurangi dulu kelebihan Andi: 18.000 − 4.000.",
+        "Sisanya dibagi dua sama rata."
+      ],
+      "explanation": "18.000 − 4.000 = 14.000. Dibagi dua: 7.000. Budi Rp7.000, Andi Rp11.000.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "id": "bangun-ruang",
+  "unit": "geometri-l1-bangun",
+  "title": "Bangun Ruang",
+  "summary": "Bola, kubus, balok, dan tabung di sekitar kita.",
+  "skills": [
+    "bangun-ruang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Bangun ruang bisa dipegang. Contohnya bola, kubus, tabung, dan balok.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "⚽",
+          "🎲",
+          "🥫",
+          "📦"
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Kubus punya 6 sisi berbentuk persegi. Dadu adalah kubus.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🎲"
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Bola bisa menggelinding, kubus tidak. Mengapa?",
+      "visual": null,
+      "solution": [
+        "Bola melengkung dan tidak punya sudut.",
+        "Kubus punya sisi datar dan sudut.",
+        "Jadi bola menggelinding, kubus diam."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "bangun-ruang-c1",
+        "prompt": "Kaleng susu berbentuk ...",
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "🥫"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Bola",
+            "Tabung",
+            "Kubus"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Kaleng punya tutup bulat di atas dan bawah."
+        ],
+        "explanation": "Kaleng susu berbentuk tabung.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "bangun-ruang-p01",
+      "prompt": "Mana yang berbentuk bola?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "⚽",
+          "📦",
+          "🥫"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Cari yang bulat ke segala arah."
+      ],
+      "explanation": "Bola sepak berbentuk bola.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "bangun-ruang-p02",
+      "prompt": "Kotak sepatu berbentuk ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Balok",
+          "Bola",
+          "Tabung"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Kotak punya sisi persegi panjang."
+      ],
+      "explanation": "Kotak sepatu berbentuk balok.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "bangun-ruang-p03",
+      "prompt": "Berapa sisi kubus?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🎲"
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Dadu punya angka 1 sampai 6, satu di tiap sisi."
+      ],
+      "explanation": "Kubus punya 6 sisi.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "bangun-ruang-p04",
+      "prompt": "Mana yang bisa menggelinding dan juga bisa berdiri tegak?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Bola",
+          "Tabung",
+          "Kubus"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Bangun ini punya sisi melengkung dan sisi datar."
+      ],
+      "explanation": "Tabung bisa digelindingkan dan bisa berdiri di sisi datarnya.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "bangun-ruang-p05",
+      "prompt": "Pada dadu, jumlah angka di dua sisi yang berhadapan selalu 7. Angka di seberang 2 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "2 + ... = 7."
+      ],
+      "explanation": "2 + 5 = 7. Jadi angka 5.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "bangun-ruang-p06",
+      "prompt": "Berapa pojok sebuah kubus?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "4 pojok di atas, berapa di bawah?"
+      ],
+      "explanation": "Atas 4 pojok, bawah 4 pojok. Jadi 8.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "bangun-ruang-p07",
+      "prompt": "Budi menumpuk kubus seperti gambar. Berapa kubus semuanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"40\" y=\"110\" width=\"40\" height=\"40\"/><rect x=\"80\" y=\"110\" width=\"40\" height=\"40\"/><rect x=\"120\" y=\"110\" width=\"40\" height=\"40\"/><rect x=\"60\" y=\"70\" width=\"40\" height=\"40\"/><rect x=\"100\" y=\"70\" width=\"40\" height=\"40\"/><rect x=\"80\" y=\"30\" width=\"40\" height=\"40\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Hitung per baris."
+      ],
+      "explanation": "Bawah 3, tengah 2, atas 1. Jumlahnya 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "bangun-ruang-p08",
+      "prompt": "Pada dadu, angka berhadapan: 1 dan 6, 2 dan 5, 3 dan 4. Andi melihat sisi 1, 2, 3. Berapa jumlah angka di tiga sisi yang tidak terlihat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "Cari angka di seberang 1, 2, dan 3.",
+        "6 + 5 + 4."
+      ],
+      "explanation": "Seberang 1, 2, 3 adalah 6, 5, 4. Jumlahnya 15.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "bangun-ruang-p09",
+      "prompt": "Dua kubus ditempel menjadi satu. Berapa sisi persegi yang masih terlihat dari luar?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Dua kubus punya 12 sisi.",
+        "Sisi yang menempel tidak terlihat."
+      ],
+      "explanation": "Ada 12 sisi. Dua sisi saling menempel dan tertutup. 12 − 2 = 10.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

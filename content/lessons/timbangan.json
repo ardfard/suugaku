@@ -1,0 +1,318 @@
+{
+  "id": "timbangan",
+  "unit": "logika-l1-urutan-timbangan",
+  "title": "Timbangan",
+  "summary": "Membandingkan berat dengan timbangan.",
+  "skills": [
+    "timbangan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Timbangan turun ke sisi yang lebih berat.",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍉"
+        ],
+        "right": [
+          "🍎"
+        ],
+        "tilt": "left"
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Jika lurus, kedua sisi sama berat. Satu 🍐 sama berat dengan dua 🍎.",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍎",
+          "🍎"
+        ],
+        "right": [
+          "🍐"
+        ],
+        "tilt": "even"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Satu 🍐 sama berat dengan 2 🍎. Dua 🍐 sama berat dengan berapa 🍎?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍎",
+          "🍎"
+        ],
+        "right": [
+          "🍐"
+        ],
+        "tilt": "even"
+      },
+      "solution": [
+        "1 🍐 = 2 🍎.",
+        "2 🍐 = 2 🍎 + 2 🍎 = 4 🍎."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "timbangan-c1",
+        "prompt": "Mana yang lebih berat?",
+        "visual": {
+          "kind": "balance",
+          "left": [
+            "🐘"
+          ],
+          "right": [
+            "🐭"
+          ],
+          "tilt": "left"
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "🐘",
+            "🐭"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Lihat sisi yang turun."
+        ],
+        "explanation": "Timbangan turun ke kiri, sisi 🐘. Jadi 🐘 lebih berat.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "timbangan-p01",
+      "prompt": "Mana yang lebih berat?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "⚽"
+        ],
+        "right": [
+          "🏀"
+        ],
+        "tilt": "right"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "⚽",
+          "🏀"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Sisi yang turun lebih berat."
+      ],
+      "explanation": "Timbangan turun ke kanan. 🏀 lebih berat.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "timbangan-p02",
+      "prompt": "Mana yang lebih ringan?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🧱"
+        ],
+        "right": [
+          "🎈"
+        ],
+        "tilt": "left"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🧱",
+          "🎈"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Sisi yang naik lebih ringan."
+      ],
+      "explanation": "Sisi 🎈 naik, jadi 🎈 lebih ringan.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "timbangan-p03",
+      "prompt": "Satu 🍌 sama berat dengan berapa 🍓?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍌"
+        ],
+        "right": [
+          "🍓",
+          "🍓",
+          "🍓"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Timbangannya lurus."
+      ],
+      "explanation": "Seimbang: 1 🍌 = 3 🍓.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "timbangan-p04",
+      "prompt": "1 🍊 sama berat dengan 2 🍋. Tiga 🍊 sama berat dengan berapa 🍋?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍊"
+        ],
+        "right": [
+          "🍋",
+          "🍋"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Setiap 🍊 diganti 2 🍋."
+      ],
+      "explanation": "2 + 2 + 2 = 6 🍋.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "timbangan-p05",
+      "prompt": "🐶 lebih berat dari 🐱. 🐱 lebih berat dari 🐭. Mana yang paling berat?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🐶"
+        ],
+        "right": [
+          "🐱"
+        ],
+        "tilt": "left"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🐶",
+          "🐱",
+          "🐭"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Urutkan dari yang berat."
+      ],
+      "explanation": "Urutan: 🐶, 🐱, 🐭. Paling berat 🐶.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "timbangan-p06",
+      "prompt": "Timbangan seimbang. Satu 🧀 sama berat dengan berapa 🍎?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍎",
+          "🍎",
+          "🍎"
+        ],
+        "right": [
+          "🍎",
+          "🧀"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Ambil satu 🍎 dari kedua sisi.",
+        "Masih seimbang."
+      ],
+      "explanation": "Ambil 1 🍎 dari setiap sisi. Tersisa 🍎🍎 di kiri dan 🧀 di kanan. Jadi 🧀 = 2 🍎.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "timbangan-p07",
+      "prompt": "1 🍉 sama berat dengan 2 🍍. 1 🍍 sama berat dengan 3 🍎. 1 🍉 sama berat dengan berapa 🍎?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Ganti setiap 🍍 dengan 3 🍎."
+      ],
+      "explanation": "1 🍉 = 2 🍍 = 3 🍎 + 3 🍎 = 6 🍎.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "timbangan-p08",
+      "prompt": "Timbangan seimbang. Berapa kilogram kotak 📦?",
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "📦",
+          "2 kg"
+        ],
+        "right": [
+          "5 kg"
+        ],
+        "tilt": "even"
+      },
+      "answer": {
+        "type": "number",
+        "value": 3,
+        "unit": "kg"
+      },
+      "hints": [
+        "Kiri: kotak dan 2 kg.",
+        "Kotak + 2 = 5."
+      ],
+      "explanation": "Kotak + 2 kg = 5 kg. Jadi kotak 3 kg.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "timbangan-p09",
+      "prompt": "Ada 3 kelereng. Dua sama berat, satu lebih berat. Bisakah kamu menemukan yang berat dengan menimbang satu kali saja?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Bisa",
+          "Tidak bisa"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Taruh satu kelereng di setiap sisi.",
+        "Bagaimana jika timbangan lurus?"
+      ],
+      "explanation": "Timbang 2 kelereng. Jika miring, yang turun adalah yang berat. Jika lurus, kelereng ketiga yang berat.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

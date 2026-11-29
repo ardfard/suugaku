@@ -1,0 +1,249 @@
+{
+  "id": "tantangan-aljabar-l1",
+  "unit": "aljabar-l1-jumlah-kurang",
+  "level": 1,
+  "title": "Tantangan Berhitung",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-aljabar-l1-p01",
+      "prompt": "6 + 4 + 3 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "6 + 4 = 10."
+      ],
+      "explanation": "6 + 4 = 10, lalu 10 + 3 = 13.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l1-p02",
+      "prompt": "14 − 6 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "14 − 4 = 10."
+      ],
+      "explanation": "14 − 4 = 10, lalu 10 − 2 = 8.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l1-p03",
+      "prompt": "□ + 5 = 12. Berapa isi □?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Pikir mundur: 12 − 5."
+      ],
+      "explanation": "12 − 5 = 7.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l1-p04",
+      "prompt": "Ada 3 kucing. Tiap kucing punya 4 kaki. Berapa kaki semuanya?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🐈",
+          "🐈",
+          "🐈"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "10",
+          "12",
+          "13",
+          "16"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Tambahkan 4 tiga kali."
+      ],
+      "explanation": "4 + 4 + 4 = 12 kaki.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l1-p05",
+      "prompt": "9 + 8 + 1 + 2 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "18",
+          "19",
+          "20",
+          "21",
+          "22"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Pasangkan 9 dengan 1, 8 dengan 2."
+      ],
+      "explanation": "9 + 1 = 10, 8 + 2 = 10. Jadi 20.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l1-p06",
+      "prompt": "Siti punya 10 permen. Ia memberi Rina 3. Lalu Rina memberi kembali 1. Berapa permen Siti sekarang?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9",
+          "13"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Hitung langkah demi langkah."
+      ],
+      "explanation": "10 − 3 = 7, lalu 7 + 1 = 8.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l1-p07",
+      "prompt": "🍎 + 🍎 = 10 dan 🍎 + 🍐 = 8. Berapa nilai 🍐?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "13"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Cari 🍎 dulu."
+      ],
+      "explanation": "🍎 = 5 karena 5 + 5 = 10. Lalu 5 + 🍐 = 8, jadi 🍐 = 3.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l1-p08",
+      "prompt": "Budi 3 tahun lebih tua dari Andi. Andi 2 tahun lebih tua dari Dewi. Dewi 5 tahun. Berapa umur Budi?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Mulai dari Dewi.",
+        "Andi = 5 + 2."
+      ],
+      "explanation": "Andi = 5 + 2 = 7. Budi = 7 + 3 = 10 tahun.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l1-p09",
+      "prompt": "1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "44",
+          "45",
+          "46",
+          "47",
+          "50"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Pasangkan 1 + 9, 2 + 8, 3 + 7, 4 + 6.",
+        "Sisa 5."
+      ],
+      "explanation": "Empat pasang bernilai 10 menjadi 40, ditambah 5 menjadi 45.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l1-p10",
+      "prompt": "Jumlah dua bilangan adalah 10. Selisihnya 4. Berapa bilangan yang lebih besar?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "14"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Coba pasangan yang jumlahnya 10.",
+        "Mana yang selisihnya 4?"
+      ],
+      "explanation": "7 + 3 = 10 dan 7 − 3 = 4. Bilangan yang besar 7.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "id": "ratusan-puluhan-satuan",
+  "unit": "bilangan-l2-ratusan",
+  "title": "Ratusan, Puluhan, Satuan",
+  "summary": "Bilangan tiga angka dan nilai tempatnya.",
+  "skills": [
+    "nilai-tempat"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Sepuluh puluhan menjadi 1 ratusan. Jadi 100 = 10 puluhan.",
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 1,
+        "tens": 0,
+        "ones": 0
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Bilangan 254 terdiri dari 2 ratusan, 5 puluhan, dan 4 satuan.",
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 2,
+        "tens": 5,
+        "ones": 4
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Bilangan berapa ini?",
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 3,
+        "tens": 0,
+        "ones": 7
+      },
+      "solution": [
+        "3 ratusan = 300.",
+        "Tidak ada puluhan, jadi angka puluhannya 0.",
+        "Ada 7 satuan. Bilangannya 307."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "ratusan-puluhan-satuan-c1",
+        "prompt": "Bilangan berapa ini?",
+        "visual": {
+          "kind": "base_ten",
+          "hundreds": 1,
+          "tens": 4,
+          "ones": 2
+        },
+        "answer": {
+          "type": "number",
+          "value": 142
+        },
+        "hints": [
+          "Hitung ratusan, puluhan, lalu satuan."
+        ],
+        "explanation": "1 ratusan, 4 puluhan, 2 satuan: 142.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "ratusan-puluhan-satuan-c2",
+        "prompt": "Nilai angka 6 pada bilangan 462 adalah ...",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "6",
+            "60",
+            "600"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Angka 6 ada di tempat puluhan."
+        ],
+        "explanation": "Angka 6 di tempat puluhan, nilainya 60.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "ratusan-puluhan-satuan-p01",
+      "prompt": "Bilangan berapa ini?",
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 2,
+        "tens": 3,
+        "ones": 5
+      },
+      "answer": {
+        "type": "number",
+        "value": 235
+      },
+      "hints": [
+        "2 ratusan = 200."
+      ],
+      "explanation": "200 + 30 + 5 = 235.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "ratusan-puluhan-satuan-p02",
+      "prompt": "Angka ratusan dari 718 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Angka paling kiri."
+      ],
+      "explanation": "718: ratusan 7, puluhan 1, satuan 8.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "ratusan-puluhan-satuan-p03",
+      "prompt": "500 + 30 + 2 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 532
+      },
+      "hints": [
+        "5 ratusan, 3 puluhan, 2 satuan."
+      ],
+      "explanation": "500 + 30 + 2 = 532.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "ratusan-puluhan-satuan-p04",
+      "prompt": "Nilai angka 8 pada bilangan 849 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "80",
+          "800"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Angka 8 di tempat ratusan."
+      ],
+      "explanation": "Angka 8 di tempat ratusan, nilainya 800.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "ratusan-puluhan-satuan-p05",
+      "prompt": "Bilangan berapa ini? Hati-hati, ada 12 batang puluhan.",
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 1,
+        "tens": 12,
+        "ones": 3
+      },
+      "answer": {
+        "type": "number",
+        "value": 223
+      },
+      "hints": [
+        "10 puluhan = 1 ratusan.",
+        "Jadi ada 2 ratusan dan 2 puluhan."
+      ],
+      "explanation": "1 ratusan = 100. 12 puluhan = 120. 3 satuan = 3. 100 + 120 + 3 = 223.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "ratusan-puluhan-satuan-p06",
+      "prompt": "Bilangan apa yang 100 lebih besar dari 365?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 465
+      },
+      "hints": [
+        "Tambah satu ratusan."
+      ],
+      "explanation": "Angka ratusan naik dari 3 menjadi 4: 465.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "ratusan-puluhan-satuan-p07",
+      "prompt": "Bilangan tiga angka terkecil adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 100
+      },
+      "hints": [
+        "Angka pertama tidak boleh 0."
+      ],
+      "explanation": "Bilangan tiga angka dimulai dari 100.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "ratusan-puluhan-satuan-p08",
+      "prompt": "Ada berapa puluhan dalam 340?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 34
+      },
+      "hints": [
+        "300 = 30 puluhan.",
+        "40 = 4 puluhan."
+      ],
+      "explanation": "300 berisi 30 puluhan, 40 berisi 4 puluhan. Jumlahnya 34 puluhan.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "ratusan-puluhan-satuan-p09",
+      "prompt": "Angka ratusan 4. Angka puluhan 2 kali angka ratusan. Angka satuan 1 kurang dari angka ratusan. Bilangan berapa itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 483
+      },
+      "hints": [
+        "Puluhan: 4 + 4.",
+        "Satuan: 4 − 1."
+      ],
+      "explanation": "Ratusan 4, puluhan 8, satuan 3. Bilangannya 483.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

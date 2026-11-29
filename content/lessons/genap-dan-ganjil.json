@@ -1,0 +1,267 @@
+{
+  "id": "genap-dan-ganjil",
+  "unit": "bilangan-l1-membilang",
+  "title": "Genap dan Ganjil",
+  "summary": "Memasangkan benda untuk tahu genap atau ganjil.",
+  "skills": [
+    "genap-ganjil"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Jika semua benda bisa dipasangkan tanpa sisa, banyaknya genap.",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Jika ada satu yang tidak punya pasangan, banyaknya ganjil.",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          2,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Apakah 9 genap atau ganjil?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          2,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      "solution": [
+        "Pasangkan dua-dua: 2, 4, 6, 8.",
+        "Tersisa 1 tanpa pasangan.",
+        "Jadi 9 ganjil."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Cara cepat: lihat angka satuan. Genap: 0, 2, 4, 6, 8. Ganjil: 1, 3, 5, 7, 9.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "genap-dan-ganjil-c1",
+        "prompt": "Mana yang genap?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "13",
+            "16",
+            "19"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Lihat angka satuannya."
+        ],
+        "explanation": "Angka satuan 16 adalah 6. Jadi 16 genap.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "genap-dan-ganjil-p01",
+      "prompt": "Banyak titik ini genap atau ganjil?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Genap",
+          "Ganjil"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Apakah semua titik punya pasangan?"
+      ],
+      "explanation": "Ada 8 titik, semuanya berpasangan. Jadi genap.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "genap-dan-ganjil-p02",
+      "prompt": "Banyak kaus kaki ini genap atau ganjil?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🧦",
+          "🧦",
+          "🧦",
+          "🧦",
+          "🧦",
+          "🧦",
+          "🧦"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Genap",
+          "Ganjil"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Pasangkan kaus kakinya."
+      ],
+      "explanation": "Ada 7 kaus kaki. Satu tidak punya pasangan. Jadi ganjil.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "genap-dan-ganjil-p03",
+      "prompt": "Mana yang ganjil?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "14",
+          "15",
+          "18"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Lihat angka satuannya."
+      ],
+      "explanation": "Angka satuan 15 adalah 5, jadi ganjil.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "genap-dan-ganjil-p04",
+      "prompt": "Bilangan genap sesudah 17 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 18
+      },
+      "hints": [
+        "17 ganjil. Bilangan sesudahnya?"
+      ],
+      "explanation": "Sesudah 17 ada 18, dan 18 genap.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "genap-dan-ganjil-p05",
+      "prompt": "Ada berapa bilangan genap dari 1 sampai 10?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Tulis: 2, 4, ..."
+      ],
+      "explanation": "Bilangan genapnya 2, 4, 6, 8, 10. Ada 5.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "genap-dan-ganjil-p06",
+      "prompt": "Genap ditambah genap, hasilnya ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Genap",
+          "Ganjil"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Coba 2 + 4 dan 6 + 8."
+      ],
+      "explanation": "2 + 4 = 6 dan 6 + 8 = 14. Hasilnya selalu genap.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "genap-dan-ganjil-p07",
+      "prompt": "Ganjil ditambah ganjil, hasilnya ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Genap",
+          "Ganjil"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Coba 1 + 3 dan 5 + 7.",
+        "Dua benda sisa bisa dipasangkan."
+      ],
+      "explanation": "1 + 3 = 4 dan 5 + 7 = 12. Sisa satu dan sisa satu menjadi sepasang. Hasilnya genap.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "genap-dan-ganjil-p08",
+      "prompt": "Andi punya 11 permen. Ia ingin membaginya sama rata dengan adiknya. Paling sedikit berapa permen harus ditambah?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Dibagi sama rata berdua berarti harus genap.",
+        "Bilangan genap terdekat setelah 11?"
+      ],
+      "explanation": "11 ganjil. Tambah 1 menjadi 12, dan 12 bisa dibagi berdua: 6 dan 6.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "genap-dan-ganjil-p09",
+      "prompt": "Rina menjumlahkan tiga bilangan ganjil. Hasilnya genap atau ganjil?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Genap",
+          "Ganjil"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Coba 1 + 3 + 5.",
+        "Dua ganjil pertama menjadi genap."
+      ],
+      "explanation": "Dua ganjil pertama menjadi genap. Genap ditambah ganjil menjadi ganjil. Contoh: 1 + 3 + 5 = 9.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

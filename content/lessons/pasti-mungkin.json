@@ -1,0 +1,307 @@
+{
+  "id": "pasti-mungkin",
+  "unit": "kombinatorika-l1-membilang-cermat",
+  "title": "Pasti, Mungkin, Tidak Mungkin",
+  "summary": "Menebak apa yang bisa terjadi.",
+  "skills": [
+    "kemungkinan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Kantong berisi 3 bola merah. Ambil satu bola. Pasti merah.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴"
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Kantong berisi bola merah dan biru. Ambil satu. Mungkin merah, mungkin biru.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔵",
+          "🔴"
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Kantong berisi 🔴🔴🔵. Bisakah terambil bola hijau?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔵"
+        ]
+      },
+      "solution": [
+        "Tidak ada bola hijau di kantong.",
+        "Jadi tidak mungkin terambil hijau."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pasti-mungkin-c1",
+        "prompt": "Kantong berisi 4 bola kuning. Ambil satu. Bola kuning ... terambil.",
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "🟡",
+            "🟡",
+            "🟡",
+            "🟡"
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Pasti",
+            "Mungkin",
+            "Tidak mungkin"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Semua bolanya kuning."
+        ],
+        "explanation": "Semua bola kuning, jadi pasti kuning.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Jika bola merah lebih banyak, merah lebih mudah terambil.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔵"
+        ]
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "pasti-mungkin-p01",
+      "prompt": "Ambil satu bola. Bola biru ... terambil.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔵",
+          "🔴",
+          "🔵"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pasti",
+          "Mungkin",
+          "Tidak mungkin"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Ada bola biru, ada juga yang merah."
+      ],
+      "explanation": "Ada merah dan biru, jadi biru mungkin terambil.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pasti-mungkin-p02",
+      "prompt": "Ambil satu bola. Bola hitam ... terambil.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "⚪",
+          "⚪",
+          "⚪"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pasti",
+          "Mungkin",
+          "Tidak mungkin"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Adakah bola hitam?"
+      ],
+      "explanation": "Tidak ada bola hitam, jadi tidak mungkin.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pasti-mungkin-p03",
+      "prompt": "Hari Senin, besoknya hari Selasa. Ini ... terjadi.",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pasti",
+          "Mungkin",
+          "Tidak mungkin"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Ingat urutan hari."
+      ],
+      "explanation": "Setelah Senin selalu Selasa. Jadi pasti.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pasti-mungkin-p04",
+      "prompt": "Warna apa yang lebih mudah terambil?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔵"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Merah",
+          "Biru",
+          "Sama mudahnya"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Hitung tiap warna."
+      ],
+      "explanation": "Merah ada 4, biru 1. Merah lebih mudah terambil.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pasti-mungkin-p05",
+      "prompt": "Mana yang lebih mudah terambil: 🍬 atau 🍫?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍬",
+          "🍫",
+          "🍬",
+          "🍫"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🍬",
+          "🍫",
+          "Sama mudahnya"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Hitung keduanya."
+      ],
+      "explanation": "Ada 2 🍬 dan 2 🍫. Sama mudahnya.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pasti-mungkin-p06",
+      "prompt": "Sebuah dadu dilempar. Angka 7 ... muncul.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🎲"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pasti",
+          "Mungkin",
+          "Tidak mungkin"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Dadu punya angka 1 sampai 6."
+      ],
+      "explanation": "Tidak ada angka 7 di dadu.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pasti-mungkin-p07",
+      "prompt": "Dadu dilempar. Mana yang lebih mudah muncul?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Angka genap",
+          "Angka 6",
+          "Sama mudahnya"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Angka genap di dadu: 2, 4, 6."
+      ],
+      "explanation": "Angka genap ada 3 (2, 4, 6). Angka 6 hanya 1. Angka genap lebih mudah muncul.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pasti-mungkin-p08",
+      "prompt": "Kantong berisi 2 bola merah dan 2 bola biru. Paling sedikit berapa bola diambil supaya pasti ada 2 bola sewarna?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Dua bola pertama bisa berbeda warna.",
+        "Bola ketiga pasti sama dengan salah satunya."
+      ],
+      "explanation": "Jika sial, 2 bola pertama merah dan biru. Bola ketiga pasti sewarna dengan salah satunya. Jadi 3.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pasti-mungkin-p09",
+      "prompt": "Laci berisi 3 kaus kaki merah dan 3 putih. Lampu mati. Paling sedikit berapa diambil supaya pasti dapat 1 merah?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Bayangkan kamu sangat sial.",
+        "Semua putih bisa terambil dulu."
+      ],
+      "explanation": "Paling sial: 3 putih terambil dulu. Yang ke-4 pasti merah. Jadi 4.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

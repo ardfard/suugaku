@@ -1,0 +1,20 @@
+{
+  "id": "pengukuran-l2-waktu-kalender",
+  "domain": "pengukuran",
+  "level": 2,
+  "title": "Jam, Uang & Kalender",
+  "description": "Membaca menit, menghitung lama waktu, belanja, dan kalender.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "jam-dan-durasi",
+    "uang-dan-belanja",
+    "kalender"
+  ],
+  "challenges": [
+    "tantangan-pengukuran-l2"
+  ]
+}

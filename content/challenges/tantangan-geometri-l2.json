@@ -1,0 +1,271 @@
+{
+  "id": "tantangan-geometri-l2",
+  "unit": "geometri-l2-simetri-persegi",
+  "level": 2,
+  "title": "Tantangan Geometri",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-geometri-l2-p01",
+      "prompt": "Berapa sumbu simetri persegi panjang?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Diagonal bukan sumbu simetri."
+      ],
+      "explanation": "Hanya tegak dan mendatar: 2.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l2-p02",
+      "prompt": "Huruf mana yang punya sumbu simetri tegak?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "F",
+          "J",
+          "T",
+          "R",
+          "G"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Lipat kiri-kanan."
+      ],
+      "explanation": "Sisi kiri dan kanan huruf T sama.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l2-p03",
+      "prompt": "Berapa persegi kecil?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"120\" height=\"80\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"90\"/><line x1=\"10\" y1=\"50\" x2=\"130\" y2=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "2 baris, tiap baris 3."
+      ],
+      "explanation": "2 × 3 = 6.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l2-p04",
+      "prompt": "Denah tumpukan kubus. Berapa kubus semuanya?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Jumlahkan angkanya."
+      ],
+      "explanation": "2 + 1 + 1 + 2 = 6.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l2-p05",
+      "prompt": "Berapa persegi semuanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"120\" height=\"120\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"130\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"130\"/><line x1=\"10\" y1=\"50\" x2=\"130\" y2=\"50\"/><line x1=\"10\" y1=\"90\" x2=\"130\" y2=\"90\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "13",
+          "14",
+          "15",
+          "16"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Hitung 1 × 1, 2 × 2, dan 3 × 3."
+      ],
+      "explanation": "9 + 4 + 1 = 14.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l2-p06",
+      "prompt": "Berapa sumbu simetri segitiga sama sisi?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,20 165,132 35,133\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "6"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Satu sumbu dari setiap pojok."
+      ],
+      "explanation": "Ada 3 sumbu simetri.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l2-p07",
+      "prompt": "Berapa kubus kecil untuk membuat kubus besar 2 × 2 × 2?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "8",
+          "10",
+          "12",
+          "16"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "2 lapis, setiap lapis 4."
+      ],
+      "explanation": "4 + 4 = 8.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l2-p08",
+      "prompt": "Berapa persegi panjang semuanya? Persegi juga dihitung.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"160\" height=\"40\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"50\"/><line x1=\"90\" y1=\"10\" x2=\"90\" y2=\"50\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Hitung yang terdiri dari 1, 2, 3, dan 4 kotak."
+      ],
+      "explanation": "4 + 3 + 2 + 1 = 10.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-geometri-l2-p09",
+      "prompt": "Kubus besar 3 × 3 × 3. Lapisan paling atas diambil. Berapa kubus kecil yang tersisa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "9",
+          "12",
+          "15",
+          "18"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Satu lapis berisi 9 kubus."
+      ],
+      "explanation": "27 − 9 = 18 kubus.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-geometri-l2-p10",
+      "prompt": "Berapa persegi panjang semuanya? Persegi juga dihitung.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"80\" height=\"80\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"90\"/><line x1=\"10\" y1=\"50\" x2=\"90\" y2=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Kecil 4, besar 1.",
+        "Jangan lupa yang terdiri dari 2 kotak."
+      ],
+      "explanation": "Kecil 4, dua kotak mendatar 2, dua kotak tegak 2, besar 1. Jumlahnya 9.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

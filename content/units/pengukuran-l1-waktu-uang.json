@@ -1,0 +1,19 @@
+{
+  "id": "pengukuran-l1-waktu-uang",
+  "domain": "pengukuran",
+  "level": 1,
+  "title": "Waktu, Uang & Panjang",
+  "description": "Membaca jam, menghitung uang rupiah, serta membandingkan panjang dan berat.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr"
+  ],
+  "lessons": [
+    "membaca-jam",
+    "uang-rupiah",
+    "panjang-berat"
+  ],
+  "challenges": [
+    "tantangan-pengukuran-l1"
+  ]
+}

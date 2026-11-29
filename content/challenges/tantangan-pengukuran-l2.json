@@ -1,0 +1,251 @@
+{
+  "id": "tantangan-pengukuran-l2",
+  "unit": "pengukuran-l2-waktu-kalender",
+  "level": 2,
+  "title": "Tantangan Waktu & Uang",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-pengukuran-l2-p01",
+      "prompt": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 7,
+        "minute": 15
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 3.07",
+          "Pukul 7.03",
+          "Pukul 7.15",
+          "Pukul 7.30",
+          "Pukul 8.15"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Jarum panjang di 3 = 15 menit."
+      ],
+      "explanation": "Pukul 7.15.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p02",
+      "prompt": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          5000,
+          2000,
+          1000
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rp6.000",
+          "Rp7.000",
+          "Rp8.000",
+          "Rp9.000",
+          "Rp10.000"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Mulai dari 5.000."
+      ],
+      "explanation": "5.000 + 2.000 + 1.000 = 8.000.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p03",
+      "prompt": "Hari ini Minggu. Besok hari apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Sabtu",
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Jumat"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Minggu adalah hari terakhir dalam daftar."
+      ],
+      "explanation": "Setelah Minggu datang Senin.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p04",
+      "prompt": "Seperempat jam sama dengan berapa menit?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "4",
+          "5",
+          "10",
+          "15"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "60 menit dibagi 4."
+      ],
+      "explanation": "15 + 15 + 15 + 15 = 60. Jadi 15 menit.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p05",
+      "prompt": "Bus berangkat pukul 9.50. Perjalanan 25 menit. Pukul berapa bus tiba?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 10.05",
+          "Pukul 10.15",
+          "Pukul 10.25",
+          "Pukul 10.75",
+          "Pukul 11.15"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "9.50 + 10 menit = 10.00."
+      ],
+      "explanation": "9.50 + 10 menit = 10.00, lalu + 15 menit = 10.15.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p06",
+      "prompt": "Rina membeli 3 buku. Harga satu buku Rp4.000. Ia membayar Rp20.000. Berapa kembaliannya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rp6.000",
+          "Rp8.000",
+          "Rp12.000",
+          "Rp16.000",
+          "Rp24.000"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Harga 3 buku: 3 × 4.000."
+      ],
+      "explanation": "3 × 4.000 = 12.000. 20.000 − 12.000 = 8.000.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p07",
+      "prompt": "Tanggal 2 hari Selasa. Tanggal 23 hari apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Senin",
+          "Selasa",
+          "Rabu",
+          "Kamis",
+          "Jumat"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "23 − 2 = 21."
+      ],
+      "explanation": "21 hari = 3 minggu tepat. Jadi tetap Selasa.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p08",
+      "prompt": "Ada banyak uang Rp1.000, Rp2.000, dan Rp5.000. Paling sedikit berapa lembar untuk membayar tepat Rp9.000?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Pakai Rp5.000 dulu."
+      ],
+      "explanation": "5.000 + 2.000 + 2.000 = 9.000. Tiga lembar. Dua lembar paling banyak 10.000 tetapi tidak bisa tepat 9.000.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p09",
+      "prompt": "Tanggal 1 Januari hari Rabu. Tanggal 1 Februari hari apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rabu",
+          "Kamis",
+          "Jumat",
+          "Sabtu",
+          "Minggu"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Januari punya 31 hari.",
+        "31 hari = 4 minggu + 3 hari."
+      ],
+      "explanation": "Dari 1 Januari ke 1 Februari ada 31 hari = 4 minggu + 3 hari. Rabu + 3 hari = Sabtu.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pengukuran-l2-p10",
+      "prompt": "Jam berdentang sesuai jamnya: pukul 1 sekali, pukul 2 dua kali, dan seterusnya. Berapa dentang dari pukul 1 sampai pukul 6?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "15",
+          "20",
+          "21",
+          "36"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "1 + 2 + 3 + 4 + 5 + 6."
+      ],
+      "explanation": "1 + 2 + 3 + 4 + 5 + 6 = 21 dentang.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

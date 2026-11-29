@@ -1,0 +1,242 @@
+{
+  "id": "memasangkan",
+  "unit": "kombinatorika-l1-membilang-cermat",
+  "title": "Memasangkan",
+  "summary": "Menghitung banyak cara memilih pasangan.",
+  "skills": [
+    "aturan-perkalian-awal"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Siti punya 2 baju dan 3 rok. Tabel ini menunjukkan semua pasangannya.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Rok A",
+          "Rok B",
+          "Rok C"
+        ],
+        "rows": [
+          [
+            "Baju merah",
+            "✓",
+            "✓",
+            "✓"
+          ],
+          [
+            "Baju biru",
+            "✓",
+            "✓",
+            "✓"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa cara Siti memilih 1 baju dan 1 rok?",
+      "visual": null,
+      "solution": [
+        "Baju merah bisa dengan 3 rok: 3 cara.",
+        "Baju biru juga 3 cara.",
+        "3 + 3 = 6 cara."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Tips: untuk setiap pilihan pertama, hitung pilihan kedua. Lalu jumlahkan.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "memasangkan-c1",
+        "prompt": "Ada 2 jenis roti dan 2 jenis selai. Berapa pasangan roti dan selai?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 4
+        },
+        "hints": [
+          "Roti pertama bisa dengan 2 selai."
+        ],
+        "explanation": "Roti pertama: 2 cara. Roti kedua: 2 cara. 2 + 2 = 4.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "memasangkan-p01",
+      "prompt": "Budi punya 3 topi dan 1 kaus. Berapa cara memilih 1 topi dan 1 kaus?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Kausnya hanya satu."
+      ],
+      "explanation": "Kausnya satu, topinya 3 pilihan. Jadi 3 cara.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "memasangkan-p02",
+      "prompt": "Es krim rasa cokelat atau vanila. Wadahnya cone atau cup. Berapa pilihan es krim?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Cone",
+          "Cup"
+        ],
+        "rows": [
+          [
+            "Cokelat",
+            "?",
+            "?"
+          ],
+          [
+            "Vanila",
+            "?",
+            "?"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Buat tabel 2 × 2."
+      ],
+      "explanation": "Cokelat-cone, cokelat-cup, vanila-cone, vanila-cup. Ada 4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "memasangkan-p03",
+      "prompt": "Ada 3 baju dan 2 celana. Berapa cara memakai 1 baju dan 1 celana?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Setiap baju bisa dengan 2 celana."
+      ],
+      "explanation": "2 + 2 + 2 = 6 cara.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "memasangkan-p04",
+      "prompt": "Pilih 1 buah dan 1 minuman. Berapa pilihan?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Buah",
+          "Minuman"
+        ],
+        "rows": [
+          [
+            "🍎 🍌",
+            "🥛 🧃 🍵"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Apel bisa dengan 3 minuman."
+      ],
+      "explanation": "Apel: 3 pilihan. Pisang: 3 pilihan. 3 + 3 = 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "memasangkan-p05",
+      "prompt": "Kartu 1 dan 2 dipakai untuk membuat bilangan dua angka. Angkanya boleh sama. Berapa bilangan yang bisa dibuat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Tulis semua: 11, 12, ..."
+      ],
+      "explanation": "Bilangannya 11, 12, 21, 22. Ada 4.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "memasangkan-p06",
+      "prompt": "Kartu 1, 2, 3. Pilih 2 kartu untuk membuat bilangan dua angka. Berapa bilangan yang bisa dibuat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Puluhan 1: 12, 13.",
+        "Lanjutkan untuk puluhan 2 dan 3."
+      ],
+      "explanation": "Bilangannya 12, 13, 21, 23, 31, 32. Ada 6.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "memasangkan-p07",
+      "prompt": "Andi, Budi, dan Siti berfoto berjajar. Berapa cara mereka berdiri?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Jika Andi di kiri, ada 2 cara untuk sisanya.",
+        "Siapa saja bisa di kiri."
+      ],
+      "explanation": "Yang di kiri ada 3 pilihan, sisanya 2 cara. 2 + 2 + 2 = 6.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "memasangkan-p08",
+      "prompt": "Dewi bisa pergi ke sekolah naik sepeda, jalan kaki, atau angkot. Pulangnya juga bisa memilih 3 cara itu. Berapa cara pergi dan pulang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Untuk setiap cara pergi, ada 3 cara pulang."
+      ],
+      "explanation": "Pergi 3 cara, masing-masing 3 cara pulang. 3 + 3 + 3 = 9.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "memasangkan-p09",
+      "prompt": "Ada 3 anak. Setiap dua anak bersalaman satu kali. Berapa kali salaman?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Tulis pasangannya: A-B, ...",
+        "A-B sama dengan B-A."
+      ],
+      "explanation": "Pasangannya A-B, A-C, B-C. Ada 3 salaman.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

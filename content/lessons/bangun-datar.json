@@ -1,0 +1,253 @@
+{
+  "id": "bangun-datar",
+  "unit": "geometri-l1-bangun",
+  "title": "Mengenal Bangun Datar",
+  "summary": "Segitiga, persegi, persegi panjang, dan lingkaran.",
+  "skills": [
+    "bangun-datar"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Ini segitiga. Segitiga punya 3 sisi dan 3 sudut.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,10 10,150 190,150\"/></svg>"
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Persegi punya 4 sisi yang sama panjang dan 4 sudut.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"40\" y=\"20\" width=\"120\" height=\"120\"/></svg>"
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Lingkaran itu bulat. Lingkaran tidak punya sudut.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"100\" cy=\"80\" r=\"65\"/></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa sisi bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,17 162,62 138,135 62,135 38,62\"/></svg>"
+      },
+      "solution": [
+        "Hitung sisinya satu per satu.",
+        "Ada 5 sisi.",
+        "Namanya segi lima. Sudutnya juga 5."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "bangun-datar-c1",
+        "prompt": "Bangun apa yang punya 3 sisi?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Segitiga",
+            "Persegi",
+            "Lingkaran"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Ingat namanya: segi-TIGA."
+        ],
+        "explanation": "Segitiga punya 3 sisi.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "bangun-datar-p01",
+      "prompt": "Berapa sudut persegi?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"40\" y=\"20\" width=\"120\" height=\"120\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Hitung pojoknya."
+      ],
+      "explanation": "Persegi punya 4 sudut.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "bangun-datar-p02",
+      "prompt": "Mana yang lingkaran?",
+      "visual": null,
+      "answer": {
+        "type": "choice_visual",
+        "options": [
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,10 10,150 190,150\"/></svg>"
+          },
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"100\" cy=\"80\" r=\"65\"/></svg>"
+          },
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"40\" y=\"20\" width=\"120\" height=\"120\"/></svg>"
+          }
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Cari yang bulat."
+      ],
+      "explanation": "Lingkaran bulat dan tidak punya sudut.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "bangun-datar-p03",
+      "prompt": "Ada berapa segitiga?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔺",
+          "🟦",
+          "🔺",
+          "⚪",
+          "🔺",
+          "🟦"
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Cari 🔺 saja."
+      ],
+      "explanation": "Ada 3 segitiga 🔺.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "bangun-datar-p04",
+      "prompt": "Benda mana yang permukaannya berbentuk lingkaran?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Uang logam",
+          "Buku",
+          "Pintu"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Cari yang bulat."
+      ],
+      "explanation": "Uang logam bulat seperti lingkaran. Buku dan pintu berbentuk persegi panjang.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "bangun-datar-p05",
+      "prompt": "Dua segitiga punya berapa sisi semuanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Satu segitiga punya 3 sisi."
+      ],
+      "explanation": "3 + 3 = 6 sisi.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "bangun-datar-p06",
+      "prompt": "Berapa sisi bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"100,17 156,49 156,114 100,147 44,115 44,49\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Tandai sisi pertama supaya tidak terhitung dua kali."
+      ],
+      "explanation": "Bangun ini segi enam. Sisinya 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "bangun-datar-p07",
+      "prompt": "Budi punya 4 lidi sama panjang. Semua lidi dipakai. Bangun apa yang bisa ia buat?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Segitiga",
+          "Persegi",
+          "Lingkaran"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Berapa sisi bangun itu?"
+      ],
+      "explanation": "Persegi punya 4 sisi sama panjang. Cocok dengan 4 lidi.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "bangun-datar-p08",
+      "prompt": "Satu pojok persegi dipotong lurus. Berapa sudut bangun yang baru?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"40,20 130,20 160,50 160,140 40,140\"/><polyline points=\"130,20 160,20 160,50\" stroke-dasharray=\"6 6\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Satu sudut hilang.",
+        "Tapi potongannya membuat 2 sudut baru."
+      ],
+      "explanation": "Persegi punya 4 sudut. Satu hilang, dua baru muncul: 4 − 1 + 2 = 5.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "bangun-datar-p09",
+      "prompt": "Ada 3 segitiga dan 2 persegi. Berapa sisi semuanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 17
+      },
+      "hints": [
+        "3 segitiga: 3 + 3 + 3.",
+        "2 persegi: 4 + 4."
+      ],
+      "explanation": "Segitiga: 9 sisi. Persegi: 8 sisi. 9 + 8 = 17.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

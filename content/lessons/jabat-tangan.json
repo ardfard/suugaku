@@ -1,0 +1,216 @@
+{
+  "id": "jabat-tangan",
+  "unit": "kombinatorika-l2-membilang-sistematis",
+  "title": "Jabat Tangan & Pertandingan",
+  "summary": "Menghitung pasangan tanpa menghitung dua kali.",
+  "skills": [
+    "pasangan",
+    "kombinasi-awal"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Setiap dua anak bersalaman satu kali. A-B sama dengan B-A, jadi jangan dihitung dua kali.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Empat anak saling bersalaman. Berapa salaman?",
+      "visual": null,
+      "solution": [
+        "A bersalaman dengan B, C, D: 3.",
+        "B dengan C dan D: 2 (dengan A sudah).",
+        "C dengan D: 1.",
+        "3 + 2 + 1 = 6 salaman."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Polanya: setiap tambah satu anak, salaman bertambah sebanyak anak sebelumnya.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak",
+          "Salaman"
+        ],
+        "rows": [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "6"
+          ],
+          [
+            "5",
+            "10"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jabat-tangan-c1",
+        "prompt": "Lima tim bertanding. Setiap dua tim bertemu satu kali. Berapa pertandingan?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 10
+        },
+        "hints": [
+          "4 + 3 + 2 + 1."
+        ],
+        "explanation": "4 + 3 + 2 + 1 = 10 pertandingan.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jabat-tangan-p01",
+      "prompt": "Dua anak bersalaman satu kali. Berapa salaman?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Hanya ada satu pasangan."
+      ],
+      "explanation": "A-B saja. 1 salaman.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jabat-tangan-p02",
+      "prompt": "Tiga anak saling bersalaman. Berapa salaman?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "A-B, A-C, ..."
+      ],
+      "explanation": "A-B, A-C, B-C. Ada 3.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jabat-tangan-p03",
+      "prompt": "Ada 5 anak. Dewi bersalaman dengan semua anak lain. Berapa kali Dewi bersalaman?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Dewi tidak bersalaman dengan dirinya sendiri."
+      ],
+      "explanation": "Ada 4 anak lain. Jadi 4 kali.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jabat-tangan-p04",
+      "prompt": "Andi, Budi, Citra, dan Dewi. Dua anak dipilih untuk piket. Berapa pasangan yang mungkin?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Sama seperti salaman 4 anak."
+      ],
+      "explanation": "AB, AC, AD, BC, BD, CD. Ada 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jabat-tangan-p05",
+      "prompt": "Ada 4 titik. Setiap dua titik dihubungkan dengan garis lurus. Berapa garis?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"40\" cy=\"40\" r=\"6\" fill=\"currentColor\"/><circle cx=\"160\" cy=\"40\" r=\"6\" fill=\"currentColor\"/><circle cx=\"40\" cy=\"130\" r=\"6\" fill=\"currentColor\"/><circle cx=\"160\" cy=\"130\" r=\"6\" fill=\"currentColor\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Setiap garis = satu pasangan titik."
+      ],
+      "explanation": "3 + 2 + 1 = 6 garis.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jabat-tangan-p06",
+      "prompt": "Enam anak saling bersalaman. Berapa salaman?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "5 + 4 + 3 + 2 + 1."
+      ],
+      "explanation": "5 + 4 + 3 + 2 + 1 = 15.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jabat-tangan-p07",
+      "prompt": "Empat tim. Setiap dua tim bertanding dua kali (kandang dan tandang). Berapa pertandingan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "Jika sekali: 6 pertandingan.",
+        "Setiap pasangan main dua kali."
+      ],
+      "explanation": "Ada 6 pasangan tim, masing-masing main 2 kali. 6 + 6 = 12.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jabat-tangan-p08",
+      "prompt": "Sepuluh anak saling bersalaman. Berapa salaman?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 45
+      },
+      "hints": [
+        "9 + 8 + 7 + ... + 1."
+      ],
+      "explanation": "9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jabat-tangan-p09",
+      "prompt": "Beberapa anak saling bersalaman. Ada 10 salaman. Berapa anak?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Lihat tabel pola tadi."
+      ],
+      "explanation": "4 + 3 + 2 + 1 = 10. Itu salaman 5 anak.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

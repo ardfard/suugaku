@@ -1,0 +1,258 @@
+{
+  "id": "tantangan-bilangan-l1",
+  "unit": "bilangan-l1-membilang",
+  "level": 1,
+  "title": "Tantangan Bilangan",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-bilangan-l1-p01",
+      "prompt": "Ada berapa bintang?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "⭐",
+          "⭐",
+          "⭐",
+          "⭐",
+          "⭐",
+          "⭐",
+          "⭐",
+          "⭐"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Tunjuk satu per satu."
+      ],
+      "explanation": "Ada 8 bintang.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l1-p02",
+      "prompt": "Bilangan berapa ini?",
+      "visual": {
+        "kind": "base_ten",
+        "tens": 5,
+        "ones": 3
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "35",
+          "50",
+          "53",
+          "503"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Satu batang = 10."
+      ],
+      "explanation": "5 batang = 50, 3 kubus = 3. Jadi 53.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l1-p03",
+      "prompt": "Bilangan mana yang ganjil?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "12",
+          "20",
+          "24",
+          "27",
+          "30"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Lihat angka satuan."
+      ],
+      "explanation": "Angka satuan 27 adalah 7, jadi ganjil.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l1-p04",
+      "prompt": "Bilangan di antara 18 dan 20 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "16",
+          "17",
+          "18",
+          "19",
+          "21"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Bilang dari 18 ke 20."
+      ],
+      "explanation": "18, 19, 20. Di antaranya 19.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l1-p05",
+      "prompt": "Ada berapa bilangan genap dari 11 sampai 19?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "8"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Tulis bilangan genapnya."
+      ],
+      "explanation": "Bilangan genapnya 12, 14, 16, 18. Ada 4.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l1-p06",
+      "prompt": "Siti antre. Ada 4 orang di depannya dan 5 orang di belakangnya. Berapa orang di antrean?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Gambar antreannya.",
+        "Jangan lupa Siti sendiri."
+      ],
+      "explanation": "4 di depan + Siti + 5 di belakang = 10 orang.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l1-p07",
+      "prompt": "Kartu 3 dan 8 disusun menjadi bilangan dua angka. Berapa bilangan terbesar?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "38",
+          "48",
+          "80",
+          "83",
+          "93"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Angka yang besar taruh di depan."
+      ],
+      "explanation": "Angka 8 di puluhan, 3 di satuan: 83.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l1-p08",
+      "prompt": "Budi menulis bilangan 1 sampai 20. Berapa kali ia menulis angka 1?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "20"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Ingat 11 punya dua angka 1.",
+        "Hitung 1, 10, 11, 12, ..., 19."
+      ],
+      "explanation": "Angka 1 ada di 1, di 10 sampai 19 (10 bilangan, dan 11 punya dua), total 1 + 10 + 1 = 12.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-bilangan-l1-p09",
+      "prompt": "Aku bilangan ganjil. Aku lebih dari 10 dan kurang dari 15. Aku bukan 13. Siapa aku?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Tulis bilangan dari 11 sampai 14."
+      ],
+      "explanation": "Bilangan ganjil di antara 10 dan 15: 11 dan 13. Bukan 13, jadi 11.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-bilangan-l1-p10",
+      "prompt": "Ada berapa bilangan dua angka yang jumlah angkanya 3?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Angka puluhan tidak boleh 0.",
+        "Coba puluhan 1, 2, lalu 3."
+      ],
+      "explanation": "Bilangannya 12, 21, dan 30. Ada 3.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

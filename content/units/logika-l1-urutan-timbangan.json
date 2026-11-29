@@ -1,0 +1,19 @@
+{
+  "id": "logika-l1-urutan-timbangan",
+  "domain": "logika",
+  "level": 1,
+  "title": "Urutan & Timbangan",
+  "description": "Mengurutkan, membandingkan berat, dan sudoku mini.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr"
+  ],
+  "lessons": [
+    "siapa-paling",
+    "timbangan",
+    "sudoku-mini"
+  ],
+  "challenges": [
+    "tantangan-logika-l1"
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "id": "mendaftar-teratur",
+  "unit": "kombinatorika-l2-membilang-sistematis",
+  "title": "Mendaftar dengan Teratur",
+  "summary": "Menuliskan semua kemungkinan tanpa terlewat.",
+  "skills": [
+    "membilang-sistematis"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Supaya tidak ada yang terlewat, buat daftar dengan urutan. Mulai dari yang terkecil.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Angka 1, 2, 3 boleh dipakai berulang. Berapa bilangan dua angka yang bisa dibuat?",
+      "visual": null,
+      "solution": [
+        "Puluhan 1: 11, 12, 13.",
+        "Puluhan 2: 21, 22, 23. Puluhan 3: 31, 32, 33.",
+        "3 + 3 + 3 = 9 bilangan."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "mendaftar-teratur-c1",
+        "prompt": "Angka 4 dan 5 boleh dipakai berulang. Berapa bilangan dua angka yang bisa dibuat?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 4
+        },
+        "hints": [
+          "Puluhan 4: 44, 45."
+        ],
+        "explanation": "44, 45, 54, 55. Ada 4.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa cara menulis 5 sebagai jumlah dua bilangan (paling kecil 1)? Urutan tidak penting.",
+      "visual": null,
+      "solution": [
+        "1 + 4.",
+        "2 + 3.",
+        "Ada 2 cara. 3 + 2 sama dengan 2 + 3."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "mendaftar-teratur-c2",
+        "prompt": "Berapa cara menulis 6 sebagai jumlah dua bilangan (paling kecil 1)? Urutan tidak penting.",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 3
+        },
+        "hints": [
+          "Mulai dari 1 + 5."
+        ],
+        "explanation": "1 + 5, 2 + 4, 3 + 3. Ada 3 cara.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "mendaftar-teratur-p01",
+      "prompt": "Angka 7 dan 8 boleh dipakai berulang. Berapa bilangan dua angka yang bisa dibuat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Tulis semuanya."
+      ],
+      "explanation": "77, 78, 87, 88. Ada 4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mendaftar-teratur-p02",
+      "prompt": "Andi memilih 1 buah dan 1 kue. Berapa pilihan?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Buah",
+          "Kue"
+        ],
+        "rows": [
+          [
+            "🍎 🍌 🍇",
+            "🍩 🍪"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Setiap buah bisa dengan 2 kue."
+      ],
+      "explanation": "3 buah × 2 kue = 6 pilihan.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mendaftar-teratur-p03",
+      "prompt": "Berapa cara menulis 4 sebagai jumlah dua bilangan (paling kecil 1)? Urutan tidak penting.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Mulai dari 1 + 3."
+      ],
+      "explanation": "1 + 3 dan 2 + 2. Ada 2 cara.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mendaftar-teratur-p04",
+      "prompt": "Angka 1, 2, 3. Angka tidak boleh berulang. Berapa bilangan dua angka yang bisa dibuat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Puluhan 1: 12, 13."
+      ],
+      "explanation": "12, 13, 21, 23, 31, 32. Ada 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mendaftar-teratur-p05",
+      "prompt": "Berapa bilangan dua angka yang jumlah angkanya 6?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Mulai dari puluhan 1.",
+        "Jangan lupa 60."
+      ],
+      "explanation": "15, 24, 33, 42, 51, 60. Ada 6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mendaftar-teratur-p06",
+      "prompt": "Berapa cara membayar tepat Rp500 dengan uang logam Rp100 dan Rp200?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Berapa keping Rp200 yang dipakai: 0, 1, atau 2?"
+      ],
+      "explanation": "Tanpa Rp200: 5 × 100. Satu Rp200: 200 + 3 × 100. Dua Rp200: 200 + 200 + 100. Ada 3 cara.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mendaftar-teratur-p07",
+      "prompt": "Angka 1 dan 2 boleh dipakai berulang. Berapa bilangan tiga angka yang bisa dibuat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Ratusan 1: 111, 112, 121, 122.",
+        "Ratusan 2 juga 4."
+      ],
+      "explanation": "111, 112, 121, 122, 211, 212, 221, 222. Ada 8.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "mendaftar-teratur-p08",
+      "prompt": "Berapa cara menulis 10 sebagai jumlah dua bilangan ganjil? Urutan tidak penting.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Bilangan ganjil: 1, 3, 5, 7, 9."
+      ],
+      "explanation": "1 + 9, 3 + 7, 5 + 5. Ada 3 cara.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "mendaftar-teratur-p09",
+      "prompt": "Pakai angka 1, 2, 3, 4. Berapa bilangan dua angka yang angka puluhannya lebih besar dari angka satuannya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Puluhan 2: 21.",
+        "Puluhan 3: 31, 32."
+      ],
+      "explanation": "21, 31, 32, 41, 42, 43. Ada 6.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

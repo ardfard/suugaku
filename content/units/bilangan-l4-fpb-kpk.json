@@ -1,0 +1,20 @@
+{
+  "id": "bilangan-l4-fpb-kpk",
+  "domain": "bilangan",
+  "level": 4,
+  "title": "FPB dan KPK",
+  "description": "Faktor, kelipatan, FPB, dan KPK beserta soal ceritanya ala OSN SD.",
+  "competitions": [
+    "osn-sd",
+    "kmnr",
+    "imso",
+    "kangaroo-ecolier"
+  ],
+  "lessons": [
+    "faktor-dan-fpb",
+    "kelipatan-dan-kpk"
+  ],
+  "challenges": [
+    "tantangan-bilangan-l4"
+  ]
+}

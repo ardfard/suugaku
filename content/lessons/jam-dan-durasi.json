@@ -1,0 +1,266 @@
+{
+  "id": "jam-dan-durasi",
+  "unit": "pengukuran-l2-waktu-kalender",
+  "title": "Jam & Lama Waktu",
+  "summary": "Membaca menit dan menghitung lama waktu.",
+  "skills": [
+    "membaca-jam",
+    "durasi"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Jarum panjang di angka 1 artinya 5 menit. Setiap angka bertambah 5 menit. Ini pukul 4.15.",
+      "visual": {
+        "kind": "clock",
+        "hour": 4,
+        "minute": 15
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Seperempat jam = 15 menit. Setengah jam = 30 menit. Satu jam = 60 menit.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 8,
+        "minute": 45
+      },
+      "solution": [
+        "Jarum panjang di angka 9: 9 × 5 = 45 menit.",
+        "Jarum pendek hampir di 9, jadi masih jam 8.",
+        "Pukul 8.45, atau jam 9 kurang seperempat."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jam-dan-durasi-c1",
+        "prompt": "Pukul berapa ini?",
+        "visual": {
+          "kind": "clock",
+          "hour": 3,
+          "minute": 15
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Pukul 3.03",
+            "Pukul 3.15",
+            "Pukul 4.15"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Jarum panjang di angka 3: 3 × 5 menit."
+        ],
+        "explanation": "Jarum pendek lewat sedikit dari 3. Jarum panjang di 3 = 15 menit. Pukul 3.15.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jam-dan-durasi-c2",
+        "prompt": "Berapa menit dari pukul 9.10 sampai pukul 9.40?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 30,
+          "unit": "menit"
+        },
+        "hints": [
+          "Jamnya sama, kurangi menitnya."
+        ],
+        "explanation": "40 − 10 = 30 menit.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jam-dan-durasi-p01",
+      "prompt": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 6,
+        "minute": 15
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 6.15",
+          "Pukul 6.03",
+          "Pukul 3.30"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Jarum panjang di 3 = 15 menit."
+      ],
+      "explanation": "Pukul 6.15.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jam-dan-durasi-p02",
+      "prompt": "Pukul berapa ini?",
+      "visual": {
+        "kind": "clock",
+        "hour": 10,
+        "minute": 50
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 10.10",
+          "Pukul 10.50",
+          "Pukul 11.50"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Jarum panjang di 10: 10 × 5 menit."
+      ],
+      "explanation": "Jarum panjang di 10 = 50 menit. Jarum pendek hampir di 11, jadi masih jam 10. Pukul 10.50.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jam-dan-durasi-p03",
+      "prompt": "Satu jam sama dengan berapa menit?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 60,
+        "unit": "menit"
+      },
+      "hints": [
+        "Jarum panjang berputar satu kali."
+      ],
+      "explanation": "Satu jam = 60 menit.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jam-dan-durasi-p04",
+      "prompt": "Andi belajar dari pukul 15.00 sampai pukul 15.45. Berapa menit?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 45,
+        "unit": "menit"
+      },
+      "hints": [
+        "Jamnya sama."
+      ],
+      "explanation": "45 − 0 = 45 menit.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jam-dan-durasi-p05",
+      "prompt": "Kereta berangkat pukul 7.40. Perjalanan 35 menit. Pukul berapa kereta tiba?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 8.05",
+          "Pukul 8.15",
+          "Pukul 8.25"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "7.40 + 20 menit = 8.00.",
+        "Sisa 15 menit."
+      ],
+      "explanation": "7.40 + 20 menit = 8.00. Lalu + 15 menit = 8.15.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jam-dan-durasi-p06",
+      "prompt": "Mana yang lebih lama?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1 jam",
+          "70 menit",
+          "Sama lama"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "1 jam = 60 menit."
+      ],
+      "explanation": "70 menit lebih lama dari 60 menit.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jam-dan-durasi-p07",
+      "prompt": "Film mulai pukul 13.30 dan selesai pukul 15.10. Berapa menit lamanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 100,
+        "unit": "menit"
+      },
+      "hints": [
+        "13.30 ke 15.00 = 1 jam 30 menit.",
+        "Lalu tambah 10 menit."
+      ],
+      "explanation": "13.30 ke 15.00 = 90 menit. 15.00 ke 15.10 = 10 menit. Jumlahnya 100 menit.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jam-dan-durasi-p08",
+      "prompt": "Jam dinding terlambat 10 menit. Jam itu menunjukkan pukul 9.55. Pukul berapa sebenarnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 9.45",
+          "Pukul 10.05",
+          "Pukul 10.15"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Terlambat berarti waktu sebenarnya lebih dari yang ditunjukkan."
+      ],
+      "explanation": "Waktu sebenarnya 10 menit lebih: 9.55 + 10 menit = 10.05.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jam-dan-durasi-p09",
+      "prompt": "Siti mulai menggambar pukul 10.25. Ia selesai 1 jam 15 menit kemudian. Pukul berapa ia selesai?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Pukul 11.30",
+          "Pukul 11.40",
+          "Pukul 12.40"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Tambah 1 jam dulu, lalu 15 menit."
+      ],
+      "explanation": "10.25 + 1 jam = 11.25. Lalu + 15 menit = 11.40.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

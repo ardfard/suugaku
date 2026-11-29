@@ -1,0 +1,20 @@
+{
+  "id": "geometri-l2-simetri-persegi",
+  "domain": "geometri",
+  "level": 2,
+  "title": "Simetri & Menghitung Persegi",
+  "description": "Sumbu simetri, menghitung persegi di petak, dan susunan kubus.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "simetri-lipat",
+    "menghitung-persegi",
+    "susunan-kubus"
+  ],
+  "challenges": [
+    "tantangan-geometri-l2"
+  ]
+}

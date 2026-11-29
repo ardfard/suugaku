@@ -1,0 +1,20 @@
+{
+  "id": "bilangan-l2-ratusan",
+  "domain": "bilangan",
+  "level": 2,
+  "title": "Ratusan & Teka-teki Angka",
+  "description": "Bilangan tiga angka, membandingkan, dan teka-teki angka.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "ratusan-puluhan-satuan",
+    "membandingkan-bilangan",
+    "teka-teki-angka"
+  ],
+  "challenges": [
+    "tantangan-bilangan-l2"
+  ]
+}

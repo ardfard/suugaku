@@ -1,0 +1,300 @@
+{
+  "id": "tantangan-pola-l1",
+  "unit": "pola-l1-pola-gambar",
+  "level": 1,
+  "title": "Tantangan Pola",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-pola-l1-p01",
+      "prompt": "Gambar apa yang berikutnya?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍎",
+          "🍌",
+          "🍎",
+          "🍌",
+          "🍎",
+          "❓"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🍎",
+          "🍌",
+          "🍇",
+          "🍊",
+          "🍓"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Lihat dua gambar pertama."
+      ],
+      "explanation": "Polanya 🍎🍌. Setelah 🍎 datang 🍌.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l1-p02",
+      "prompt": "3, 6, 9, 12, ... Berikutnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Lompat 3."
+      ],
+      "explanation": "12 + 3 = 15.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l1-p03",
+      "prompt": "Berapa titik di kelompok berikutnya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Bertambah 1."
+      ],
+      "explanation": "2, 3, 4, 5, lalu 6.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l1-p04",
+      "prompt": "Gambar apa yang berikutnya?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔵",
+          "🔴",
+          "🔴",
+          "🔵",
+          "🔴",
+          "🔴",
+          "🔵",
+          "❓"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🔵",
+          "🔴",
+          "🟢",
+          "🟡",
+          "🟣"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Intinya 🔵🔴🔴."
+      ],
+      "explanation": "Setelah 🔵 datang 🔴.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l1-p05",
+      "prompt": "Pola 🌸🌼🌻 terus berulang. Gambar ke-8 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🌸",
+          "🌼",
+          "🌻",
+          "🌷",
+          "🌹"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Gambar ke-6 adalah 🌻."
+      ],
+      "explanation": "Ke-6 🌻, ke-7 🌸, ke-8 🌼.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pola-l1-p06",
+      "prompt": "40, 35, 30, ..., 20. Bilangan yang hilang?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "15",
+          "22",
+          "24",
+          "25",
+          "26"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Mundur 5."
+      ],
+      "explanation": "30 − 5 = 25, lalu 25 − 5 = 20.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pola-l1-p07",
+      "prompt": "Rina menyusun manik: 1 merah, 2 biru, lalu diulang. Ada 12 manik. Berapa yang biru?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔵",
+          "🔵",
+          "🔴",
+          "🔵",
+          "🔵",
+          "..."
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Satu putaran ada 3 manik.",
+        "12 manik = 4 putaran."
+      ],
+      "explanation": "4 putaran, tiap putaran 2 biru. Jadi 8 manik biru.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pola-l1-p08",
+      "prompt": "1, 2, 4, 7, 11, ... Berikutnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "13",
+          "14",
+          "15",
+          "16",
+          "17"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Lihat tambahnya: +1, +2, +3, +4.",
+        "Berikutnya +5."
+      ],
+      "explanation": "Tambahnya naik satu-satu: +1, +2, +3, +4, lalu +5. 11 + 5 = 16.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pola-l1-p09",
+      "prompt": "Tangga 3 tingkat butuh 6 kotak. Berapa kotak untuk tangga 4 tingkat?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🟦"
+          ],
+          [
+            "🟦",
+            "🟦"
+          ],
+          [
+            "🟦",
+            "🟦",
+            "🟦"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "12"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Tingkat baru ada di bawah.",
+        "Tingkat ke-4 berisi 4 kotak."
+      ],
+      "explanation": "1 + 2 + 3 + 4 = 10 kotak.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pola-l1-p10",
+      "prompt": "Huruf A B C A B C ... terus berulang. Ada berapa huruf A dalam 20 huruf pertama?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "18 huruf = 6 kali ABC.",
+        "Huruf ke-19 dan ke-20?"
+      ],
+      "explanation": "18 huruf pertama punya 6 A. Huruf ke-19 adalah A, ke-20 B. Jadi 7.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

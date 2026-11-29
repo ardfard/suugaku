@@ -1,0 +1,279 @@
+{
+  "id": "uang-rupiah",
+  "unit": "pengukuran-l1-waktu-uang",
+  "title": "Uang Rupiah",
+  "summary": "Menghitung uang logam dan kembalian.",
+  "skills": [
+    "uang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Ini uang logam rupiah: Rp100, Rp200, Rp500, dan Rp1.000.",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          100,
+          200,
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          500,
+          200,
+          200,
+          100
+        ]
+      },
+      "solution": [
+        "Mulai dari yang terbesar: 500.",
+        "500 + 200 = 700. Lalu 700 + 200 = 900.",
+        "900 + 100 = 1.000. Jadi Rp1.000."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "uang-rupiah-c1",
+        "prompt": "Berapa jumlah uang ini?",
+        "visual": {
+          "kind": "coins",
+          "items": [
+            200,
+            200,
+            100
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 500,
+          "unit": "rupiah"
+        },
+        "hints": [
+          "200 + 200 = 400."
+        ],
+        "explanation": "200 + 200 + 100 = 500. Jadi Rp500.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "uang-rupiah-c2",
+        "prompt": "Mana yang lebih banyak uangnya?",
+        "visual": null,
+        "answer": {
+          "type": "choice_visual",
+          "options": [
+            {
+              "kind": "coins",
+              "items": [
+                500
+              ]
+            },
+            {
+              "kind": "coins",
+              "items": [
+                100,
+                100,
+                100
+              ]
+            }
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Hitung jumlah setiap kelompok."
+        ],
+        "explanation": "Satu keping Rp500 lebih banyak dari tiga keping Rp100 (Rp300).",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "uang-rupiah-p01",
+      "prompt": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          100,
+          100,
+          100
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 300,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Lompat 100."
+      ],
+      "explanation": "100 + 100 + 100 = 300.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "uang-rupiah-p02",
+      "prompt": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          500,
+          500
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 1000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "500 + 500."
+      ],
+      "explanation": "500 + 500 = 1.000.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "uang-rupiah-p03",
+      "prompt": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          200,
+          100,
+          100
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 400,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Mulai dari 200."
+      ],
+      "explanation": "200 + 100 + 100 = 400.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "uang-rupiah-p04",
+      "prompt": "Harga permen Rp500. Siti punya dua keping Rp200. Berapa kekurangannya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 100,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Uang Siti 200 + 200."
+      ],
+      "explanation": "Uang Siti Rp400. 500 − 400 = 100. Kurang Rp100.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "uang-rupiah-p05",
+      "prompt": "Berapa jumlah uang ini?",
+      "visual": {
+        "kind": "coins",
+        "items": [
+          1000,
+          500,
+          200,
+          100
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 1800,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Mulai dari 1.000."
+      ],
+      "explanation": "1.000 + 500 = 1.500. 1.500 + 200 = 1.700. 1.700 + 100 = 1.800.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "uang-rupiah-p06",
+      "prompt": "Andi membeli kerupuk Rp700. Ia membayar Rp1.000. Berapa kembaliannya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 300,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Dari 700, berapa lagi sampai 1.000?"
+      ],
+      "explanation": "700 + 300 = 1.000. Kembaliannya Rp300.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "uang-rupiah-p07",
+      "prompt": "Hanya ada uang logam Rp200. Berapa keping untuk membayar Rp1.000?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Lompat 200: 200, 400, ..."
+      ],
+      "explanation": "200, 400, 600, 800, 1.000. Butuh 5 keping.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "uang-rupiah-p08",
+      "prompt": "Dewi punya 3 keping uang logam. Jumlahnya Rp700. Keping apa saja?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rp500, Rp100, Rp100",
+          "Rp200, Rp200, Rp200",
+          "Rp500 dan Rp200"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Harus tepat 3 keping.",
+        "Hitung jumlah setiap pilihan."
+      ],
+      "explanation": "500 + 100 + 100 = 700 dengan 3 keping. 200 + 200 + 200 = 600. Rp500 dan Rp200 hanya 2 keping.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "uang-rupiah-p09",
+      "prompt": "Ada berapa cara membayar tepat Rp300 dengan uang logam Rp100 dan Rp200?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Coba pakai Rp200, lalu coba tanpa Rp200."
+      ],
+      "explanation": "Cara 1: 100 + 100 + 100. Cara 2: 200 + 100. Jadi ada 2 cara.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

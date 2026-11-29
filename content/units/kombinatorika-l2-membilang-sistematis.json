@@ -1,0 +1,20 @@
+{
+  "id": "kombinatorika-l2-membilang-sistematis",
+  "domain": "kombinatorika",
+  "level": 2,
+  "title": "Membilang Sistematis",
+  "description": "Mendaftar dengan teratur, jabat tangan, dan menghitung rute.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "mendaftar-teratur",
+    "jabat-tangan",
+    "jalan-dan-rute"
+  ],
+  "challenges": [
+    "tantangan-kombinatorika-l2"
+  ]
+}

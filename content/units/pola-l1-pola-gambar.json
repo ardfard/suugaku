@@ -1,0 +1,19 @@
+{
+  "id": "pola-l1-pola-gambar",
+  "domain": "pola",
+  "level": 1,
+  "title": "Pola Gambar",
+  "description": "Menemukan gambar berikutnya dalam pola berulang dan pola tumbuh.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr"
+  ],
+  "lessons": [
+    "pola-gambar-berulang",
+    "pola-gambar-tumbuh",
+    "pola-bilangan-lompat"
+  ],
+  "challenges": [
+    "tantangan-pola-l1"
+  ]
+}

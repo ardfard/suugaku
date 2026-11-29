@@ -1,0 +1,242 @@
+{
+  "id": "menjumlah-cerdas",
+  "unit": "aljabar-l1-jumlah-kurang",
+  "title": "Menjumlah Cerdas",
+  "summary": "Membuat 10 supaya penjumlahan mudah.",
+  "skills": [
+    "penjumlahan",
+    "membuat-sepuluh"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Pasangan yang jumlahnya 10: 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. Hafalkan, ya!",
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 10,
+        "total": 10
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Hitung 7 + 5.",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          7,
+          5
+        ]
+      },
+      "solution": [
+        "Pecah 5 menjadi 3 dan 2.",
+        "7 + 3 = 10.",
+        "10 + 2 = 12. Jadi 7 + 5 = 12."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "menjumlah-cerdas-c1",
+        "prompt": "8 + ... = 10",
+        "visual": {
+          "kind": "ten_frame",
+          "filled": 8,
+          "total": 10
+        },
+        "answer": {
+          "type": "number",
+          "value": 2
+        },
+        "hints": [
+          "Hitung kotak yang kosong."
+        ],
+        "explanation": "8 + 2 = 10.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Hitung 4 + 7 + 6.",
+      "visual": null,
+      "solution": [
+        "Cari pasangan 10 dulu: 4 + 6 = 10.",
+        "Lalu 10 + 7 = 17."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "menjumlah-cerdas-c2",
+        "prompt": "9 + 6 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 15
+        },
+        "hints": [
+          "9 butuh 1 supaya jadi 10.",
+          "Pecah 6 menjadi 1 dan 5."
+        ],
+        "explanation": "9 + 1 = 10, lalu 10 + 5 = 15.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "menjumlah-cerdas-p01",
+      "prompt": "3 + 4 = ...",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          3,
+          4
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Hitung semua titik."
+      ],
+      "explanation": "3 + 4 = 7.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "menjumlah-cerdas-p02",
+      "prompt": "6 + ... = 10",
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 6,
+        "total": 10
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Hitung kotak kosong."
+      ],
+      "explanation": "6 + 4 = 10.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "menjumlah-cerdas-p03",
+      "prompt": "5 + 5 + 2 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "5 + 5 = 10."
+      ],
+      "explanation": "5 + 5 = 10, lalu 10 + 2 = 12.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "menjumlah-cerdas-p04",
+      "prompt": "8 + 7 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "8 butuh 2 supaya jadi 10.",
+        "Pecah 7 menjadi 2 dan 5."
+      ],
+      "explanation": "8 + 2 = 10, lalu 10 + 5 = 15.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "menjumlah-cerdas-p05",
+      "prompt": "3 + 8 + 7 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 18
+      },
+      "hints": [
+        "Cari dua bilangan yang jumlahnya 10."
+      ],
+      "explanation": "3 + 7 = 10, lalu 10 + 8 = 18.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "menjumlah-cerdas-p06",
+      "prompt": "Siti punya 9 jeruk. Ibu memberi 4 lagi. Berapa jeruk Siti sekarang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 13
+      },
+      "hints": [
+        "9 + 1 = 10."
+      ],
+      "explanation": "9 + 4: 9 + 1 = 10, lalu 10 + 3 = 13.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "menjumlah-cerdas-p07",
+      "prompt": "Mana yang hasilnya paling besar?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6 + 7",
+          "5 + 9",
+          "8 + 4"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Hitung ketiganya."
+      ],
+      "explanation": "6 + 7 = 13, 5 + 9 = 14, 8 + 4 = 12. Yang terbesar 5 + 9.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "menjumlah-cerdas-p08",
+      "prompt": "1 + 2 + 3 + 7 + 8 + 9 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30
+      },
+      "hints": [
+        "Pasangkan 1 dengan 9.",
+        "Lalu 2 dengan 8, 3 dengan 7."
+      ],
+      "explanation": "1 + 9 = 10, 2 + 8 = 10, 3 + 7 = 10. Tiga kali 10 adalah 30.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "menjumlah-cerdas-p09",
+      "prompt": "□ + □ = 14. Kedua kotak berisi bilangan yang sama. Berapa isi □?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Coba 5 + 5, 6 + 6, ...",
+        "Bilangan sama yang jumlahnya 14."
+      ],
+      "explanation": "7 + 7 = 14. Jadi □ = 7.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

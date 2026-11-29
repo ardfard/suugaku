@@ -1,0 +1,255 @@
+{
+  "id": "puluhan-dan-satuan",
+  "unit": "bilangan-l1-membilang",
+  "title": "Puluhan dan Satuan",
+  "summary": "Bilangan dua angka dari puluhan dan satuan.",
+  "skills": [
+    "nilai-tempat"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Sepuluh satuan bisa diikat menjadi 1 puluhan.",
+      "visual": {
+        "kind": "base_ten",
+        "tens": 1,
+        "ones": 0
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Bilangan 23 artinya 2 puluhan dan 3 satuan.",
+      "visual": {
+        "kind": "base_ten",
+        "tens": 2,
+        "ones": 3
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Bilangan berapa ini?",
+      "visual": {
+        "kind": "base_ten",
+        "tens": 3,
+        "ones": 5
+      },
+      "solution": [
+        "Ada 3 batang puluhan. Itu 30.",
+        "Ada 5 kubus satuan. Itu 5.",
+        "30 dan 5 menjadi 35."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "puluhan-dan-satuan-c1",
+        "prompt": "Bilangan berapa ini?",
+        "visual": {
+          "kind": "base_ten",
+          "tens": 4,
+          "ones": 1
+        },
+        "answer": {
+          "type": "number",
+          "value": 41
+        },
+        "hints": [
+          "Hitung batang dulu. Satu batang = 10.",
+          "Lalu tambah kubus kecil."
+        ],
+        "explanation": "4 batang = 40. 1 kubus = 1. Jadi 41.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "puluhan-dan-satuan-c2",
+        "prompt": "Angka 7 pada bilangan 72 bernilai ...",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "7",
+            "70",
+            "72"
+          ],
+          "correct": 1
+        },
+        "hints": [
+          "Angka 7 ada di tempat puluhan."
+        ],
+        "explanation": "Pada 72, angka 7 di tempat puluhan. Nilainya 70.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "puluhan-dan-satuan-p01",
+      "prompt": "Bilangan berapa ini?",
+      "visual": {
+        "kind": "base_ten",
+        "tens": 1,
+        "ones": 6
+      },
+      "answer": {
+        "type": "number",
+        "value": 16
+      },
+      "hints": [
+        "Satu batang bernilai 10."
+      ],
+      "explanation": "1 puluhan dan 6 satuan adalah 16.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "puluhan-dan-satuan-p02",
+      "prompt": "47 terdiri dari ... puluhan dan 7 satuan.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Lihat angka di depan."
+      ],
+      "explanation": "47 = 4 puluhan dan 7 satuan.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "puluhan-dan-satuan-p03",
+      "prompt": "Gambar mana yang menunjukkan 25?",
+      "visual": null,
+      "answer": {
+        "type": "choice_visual",
+        "options": [
+          {
+            "kind": "base_ten",
+            "tens": 5,
+            "ones": 2
+          },
+          {
+            "kind": "base_ten",
+            "tens": 2,
+            "ones": 5
+          },
+          {
+            "kind": "base_ten",
+            "tens": 2,
+            "ones": 0
+          }
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "25 punya 2 puluhan."
+      ],
+      "explanation": "25 = 2 batang puluhan dan 5 kubus satuan.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "puluhan-dan-satuan-p04",
+      "prompt": "Bilangan apa yang 10 lebih besar dari 38?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 48
+      },
+      "hints": [
+        "Tambah satu puluhan."
+      ],
+      "explanation": "Tambah 1 puluhan: 3 puluhan jadi 4 puluhan. 38 menjadi 48.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "puluhan-dan-satuan-p05",
+      "prompt": "Dewi punya 6 ikat lidi. Satu ikat isi 10 lidi. Ada juga 4 lidi lepas. Berapa lidi Dewi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 64
+      },
+      "hints": [
+        "6 ikat berarti 6 puluhan.",
+        "4 lidi lepas adalah satuan."
+      ],
+      "explanation": "6 puluhan = 60, ditambah 4 menjadi 64.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "puluhan-dan-satuan-p06",
+      "prompt": "Bilangan berapa ini? Lihat baik-baik kubus kecilnya.",
+      "visual": {
+        "kind": "base_ten",
+        "tens": 2,
+        "ones": 12
+      },
+      "answer": {
+        "type": "number",
+        "value": 32
+      },
+      "hints": [
+        "Ada 12 kubus kecil. 10 kubus kecil = 1 batang.",
+        "Jadi ada 3 batang dan 2 kubus."
+      ],
+      "explanation": "2 batang = 20. 12 kubus = 12. 20 + 12 = 32.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "puluhan-dan-satuan-p07",
+      "prompt": "Angka puluhannya 5. Angka satuannya 2 lebih besar. Bilangan berapa itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 57
+      },
+      "hints": [
+        "Angka satuan = 5 + 2."
+      ],
+      "explanation": "Puluhan 5, satuan 7. Bilangannya 57.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "puluhan-dan-satuan-p08",
+      "prompt": "Bilangan dua angka. Kedua angkanya sama. Jumlah kedua angkanya 8. Bilangan berapa itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 44
+      },
+      "hints": [
+        "Angka yang sama ditambah menjadi 8.",
+        "4 + 4 = 8."
+      ],
+      "explanation": "Angka yang sama dan jumlahnya 8 adalah 4 dan 4. Bilangannya 44.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "puluhan-dan-satuan-p09",
+      "prompt": "Ada berapa bilangan dua angka yang angka puluhannya 9?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Mulai dari 90.",
+        "Terus sampai 99."
+      ],
+      "explanation": "Bilangannya 90, 91, ..., 99. Ada 10 bilangan.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

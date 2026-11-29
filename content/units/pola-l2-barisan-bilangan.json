@@ -1,0 +1,20 @@
+{
+  "id": "pola-l2-barisan-bilangan",
+  "domain": "pola",
+  "level": 2,
+  "title": "Barisan Bilangan",
+  "description": "Barisan tambah tetap, pola yang berubah, dan posisi dalam pola berulang.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "barisan-tambah-tetap",
+    "pola-bilangan-lain",
+    "pola-dan-posisi"
+  ],
+  "challenges": [
+    "tantangan-pola-l2"
+  ]
+}

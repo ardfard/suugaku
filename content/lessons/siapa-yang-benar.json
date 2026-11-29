@@ -1,0 +1,256 @@
+{
+  "id": "siapa-yang-benar",
+  "unit": "logika-l2-teka-teki",
+  "title": "Siapa yang Benar?",
+  "summary": "Memakai petunjuk satu per satu dan mencoret yang tidak mungkin.",
+  "skills": [
+    "deduksi",
+    "benar-bohong"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Pakai petunjuk satu per satu. Coret yang tidak mungkin. Yang tersisa adalah jawabannya.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Andi, Budi, Citra masing-masing punya kucing, anjing, atau ikan. Andi tidak punya kucing atau anjing. Budi tidak punya kucing. Siapa punya kucing?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Kucing",
+          "Anjing",
+          "Ikan"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "✗",
+            "✗",
+            "✓"
+          ],
+          [
+            "Budi",
+            "✗",
+            "✓",
+            "✗"
+          ],
+          [
+            "Citra",
+            "✓",
+            "✗",
+            "✗"
+          ]
+        ]
+      },
+      "solution": [
+        "Andi bukan kucing dan bukan anjing, jadi Andi punya ikan.",
+        "Budi bukan kucing, jadi Budi punya anjing.",
+        "Citra punya kucing."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "siapa-yang-benar-c1",
+        "prompt": "Rina, Siti, Dewi memakai baju merah, biru, hijau. Rina tidak memakai merah. Siti memakai biru. Siapa memakai merah?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Rina",
+            "Siti",
+            "Dewi"
+          ],
+          "correct": 2
+        },
+        "hints": [
+          "Siti sudah biru. Rina bukan merah."
+        ],
+        "explanation": "Siti biru. Rina bukan merah, jadi hijau. Dewi memakai merah.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Teka-teki benar-bohong: coba satu kemungkinan. Jika hasilnya bertentangan dengan petunjuk, coret kemungkinan itu.",
+      "visual": null
+    }
+  ],
+  "practice": [
+    {
+      "id": "siapa-yang-benar-p01",
+      "prompt": "Pensil ada di salah satu dari 3 kotak. Tidak di kotak 1. Tidak di kotak 3. Di kotak mana?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Coret kotak 1 dan 3."
+      ],
+      "explanation": "Tersisa kotak 2.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "siapa-yang-benar-p02",
+      "prompt": "Semua kucing punya ekor. Mimi seekor kucing. Apakah Mimi punya ekor?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Ya",
+          "Tidak",
+          "Tidak tahu"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Mimi termasuk semua kucing."
+      ],
+      "explanation": "Semua kucing punya ekor, dan Mimi kucing. Jadi Mimi punya ekor.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "siapa-yang-benar-p03",
+      "prompt": "Semua burung punya sayap. Kupu-kupu punya sayap. Apakah kupu-kupu pasti burung?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Ya",
+          "Tidak"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Apakah hanya burung yang punya sayap?"
+      ],
+      "explanation": "Yang punya sayap tidak selalu burung. Kupu-kupu serangga.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "siapa-yang-benar-p04",
+      "prompt": "Sepeda Dodi, Eka, Fani berwarna merah, biru, kuning. Sepeda Dodi bukan merah. Sepeda Eka kuning. Sepeda Fani warna apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Merah",
+          "Biru",
+          "Kuning"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Eka kuning. Dodi bukan merah."
+      ],
+      "explanation": "Eka kuning. Dodi bukan merah, jadi biru. Fani merah.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "siapa-yang-benar-p05",
+      "prompt": "Siti, Rina, Dewi duduk berjajar. Siti tidak di ujung. Rina di kiri Siti. Siapa yang paling kanan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Siti",
+          "Rina",
+          "Dewi"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Siti di tengah."
+      ],
+      "explanation": "Siti di tengah, Rina di kiri, jadi Dewi paling kanan.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "siapa-yang-benar-p06",
+      "prompt": "Budi selalu berbohong. Budi berkata, \"Hari ini hujan.\" Apakah hari ini hujan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Ya",
+          "Tidak"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Kata-kata Budi selalu salah."
+      ],
+      "explanation": "Budi selalu bohong, jadi \"hari ini hujan\" salah. Hari ini tidak hujan.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "siapa-yang-benar-p07",
+      "prompt": "Andi, Budi, Citra masing-masing suka apel, jeruk, atau mangga. Andi tidak suka apel. Budi tidak suka apel dan jeruk. Siapa suka jeruk?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Budi suka buah apa?",
+        "Siapa yang suka apel?"
+      ],
+      "explanation": "Budi suka mangga. Andi bukan apel, jadi Andi jeruk. Citra apel.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "siapa-yang-benar-p08",
+      "prompt": "Empat anak lomba lari. Rina bukan juara 1. Siti finis tepat di belakang Rina. Dewi juara 4. Ani juara berapa?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Rina dan Siti berurutan.",
+        "Juara 4 sudah Dewi."
+      ],
+      "explanation": "Rina-Siti harus 2-3 (tidak bisa 3-4 karena Dewi juara 4, dan Rina bukan juara 1). Jadi Ani juara 1.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "siapa-yang-benar-p09",
+      "prompt": "Permen ada di salah satu kotak. Kotak A: \"Permen di sini.\" Kotak B: \"Permen tidak di sini.\" Kotak C: \"Permen tidak di A.\" Hanya satu tulisan yang benar. Di mana permen?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Kotak A",
+          "Kotak B",
+          "Kotak C"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Coba anggap permen di A. Berapa tulisan yang benar?",
+        "Lalu coba di B dan di C."
+      ],
+      "explanation": "Jika di A: tulisan A dan B benar (2). Jika di C: tulisan B dan C benar (2). Jika di B: hanya tulisan C benar (1). Jadi permen di kotak B.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

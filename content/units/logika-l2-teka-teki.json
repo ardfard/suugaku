@@ -1,0 +1,20 @@
+{
+  "id": "logika-l2-teka-teki",
+  "domain": "logika",
+  "level": 2,
+  "title": "Teka-teki Logika",
+  "description": "Timbangan bertingkat, sudoku 4 × 4, dan teka-teki benar-bohong.",
+  "competitions": [
+    "kangaroo-pre-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "timbangan-bertingkat",
+    "sudoku-4",
+    "siapa-yang-benar"
+  ],
+  "challenges": [
+    "tantangan-logika-l2"
+  ]
+}

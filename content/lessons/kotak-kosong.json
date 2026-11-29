@@ -1,0 +1,218 @@
+{
+  "id": "kotak-kosong",
+  "unit": "aljabar-l1-jumlah-kurang",
+  "title": "Kotak Kosong & Soal Cerita",
+  "summary": "Mencari bilangan yang disembunyikan.",
+  "skills": [
+    "bilangan-hilang",
+    "soal-cerita"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Kotak □ menyembunyikan sebuah bilangan. Tugas kita mencari isinya.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "□ + 3 = 8. Berapa isi □?",
+      "visual": null,
+      "solution": [
+        "Bilangan berapa ditambah 3 menjadi 8?",
+        "Pikir mundur: 8 − 3 = 5.",
+        "Cek: 5 + 3 = 8. Jadi □ = 5."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kotak-kosong-c1",
+        "prompt": "□ + 4 = 10. Berapa isi □?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 6
+        },
+        "hints": [
+          "Pikir mundur: 10 − 4."
+        ],
+        "explanation": "10 − 4 = 6. Cek: 6 + 4 = 10.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Di bus ada 7 orang. Di halte ada yang naik. Sekarang ada 12 orang. Berapa yang naik?",
+      "visual": null,
+      "solution": [
+        "Tulis: 7 + □ = 12.",
+        "Pikir mundur: 12 − 7 = 5.",
+        "Jadi 5 orang naik."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kotak-kosong-c2",
+        "prompt": "10 − □ = 6. Berapa isi □?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 4
+        },
+        "hints": [
+          "Dari 10 diambil berapa supaya sisa 6?"
+        ],
+        "explanation": "10 − 4 = 6. Jadi □ = 4.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "kotak-kosong-p01",
+      "prompt": "□ + 2 = 5. Berapa isi □?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "5 − 2."
+      ],
+      "explanation": "5 − 2 = 3. Cek: 3 + 2 = 5.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kotak-kosong-p02",
+      "prompt": "6 + □ = 10. Berapa isi □?",
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 6,
+        "total": 10
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Pasangan 10 untuk 6."
+      ],
+      "explanation": "6 + 4 = 10.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kotak-kosong-p03",
+      "prompt": "□ − 1 = 7. Berapa isi □?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Pikir mundur: tambahkan lagi 1."
+      ],
+      "explanation": "8 − 1 = 7. Jadi □ = 8.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kotak-kosong-p04",
+      "prompt": "Dewi punya beberapa kue. Ia makan 3. Sisa 9. Berapa kue Dewi tadi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "Kembalikan kue yang dimakan."
+      ],
+      "explanation": "9 + 3 = 12 kue.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kotak-kosong-p05",
+      "prompt": "🍎 + 🍎 = 8. Berapa nilai 🍎?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Dua bilangan sama yang jumlahnya 8."
+      ],
+      "explanation": "4 + 4 = 8. Jadi 🍎 = 4.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kotak-kosong-p06",
+      "prompt": "5 + 4 = □ + 6. Berapa isi □?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Hitung sisi kiri dulu.",
+        "□ + 6 = 9."
+      ],
+      "explanation": "5 + 4 = 9. Lalu □ + 6 = 9, jadi □ = 3.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kotak-kosong-p07",
+      "prompt": "Andi punya 8 kelereng. Budi punya 3 lebih sedikit. Berapa kelereng mereka berdua?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 13
+      },
+      "hints": [
+        "Hitung kelereng Budi dulu.",
+        "Budi: 8 − 3."
+      ],
+      "explanation": "Budi punya 8 − 3 = 5. Berdua: 8 + 5 = 13.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kotak-kosong-p08",
+      "prompt": "🍌 + 🍌 + 🍌 = 9. Berapa 🍌 + 5?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Cari nilai 🍌 dulu.",
+        "Tiga bilangan sama yang jumlahnya 9."
+      ],
+      "explanation": "3 + 3 + 3 = 9, jadi 🍌 = 3. Maka 🍌 + 5 = 8.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kotak-kosong-p09",
+      "prompt": "Ibu membeli rambutan di pasar. Ia memberi 5 kepada Nenek dan 4 kepada Siti. Sisa 6. Berapa rambutan yang dibeli?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "Kembalikan semua yang diberikan.",
+        "6 + 5 + 4."
+      ],
+      "explanation": "Pikir mundur: 6 + 4 + 5 = 15 rambutan.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "domains": [
+    {
+      "id": "bilangan",
+      "title": "Bilangan",
+      "color": "sky",
+      "icon": "🔢",
+      "description": "Mengenal sifat bilangan, dari membilang sampai teori bilangan."
+    },
+    {
+      "id": "aljabar",
+      "title": "Berhitung & Aljabar",
+      "color": "coral",
+      "icon": "➕",
+      "description": "Berhitung cerdas, soal cerita, lalu persamaan dan aljabar."
+    },
+    {
+      "id": "pola",
+      "title": "Pola & Barisan",
+      "color": "violet",
+      "icon": "🔷",
+      "description": "Temukan aturan tersembunyi."
+    },
+    {
+      "id": "geometri",
+      "title": "Geometri",
+      "color": "teal",
+      "icon": "📐",
+      "description": "Bangun datar, bangun ruang, sudut, dan luas."
+    },
+    {
+      "id": "kombinatorika",
+      "title": "Kombinatorika",
+      "color": "amber",
+      "icon": "🎲",
+      "description": "Membilang dengan cermat dan peluang."
+    },
+    {
+      "id": "logika",
+      "title": "Logika & Teka-teki",
+      "color": "pink",
+      "icon": "🧩",
+      "description": "Berpikir runtut, timbangan, dan teka-teki."
+    },
+    {
+      "id": "pengukuran",
+      "title": "Pengukuran",
+      "color": "lime",
+      "icon": "📏",
+      "description": "Waktu, uang, panjang, dan berat."
+    }
+  ],
+  "units": [
+    "bilangan-l1-membilang",
+    "aljabar-l1-jumlah-kurang",
+    "pola-l1-pola-gambar",
+    "geometri-l1-bangun",
+    "kombinatorika-l1-membilang-cermat",
+    "logika-l1-urutan-timbangan",
+    "pengukuran-l1-waktu-uang",
+    "bilangan-l2-ratusan",
+    "aljabar-l2-hitung-cerdas",
+    "pola-l2-barisan-bilangan",
+    "geometri-l2-simetri-persegi",
+    "kombinatorika-l2-membilang-sistematis",
+    "logika-l2-teka-teki",
+    "pengukuran-l2-waktu-kalender",
+    "bilangan-l4-fpb-kpk",
+    "aljabar-l7-persamaan-linear",
+    "bilangan-l10-modular"
+  ]
+}

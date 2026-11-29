@@ -1,0 +1,523 @@
+{
+  "id": "sudoku-mini",
+  "unit": "logika-l1-urutan-timbangan",
+  "title": "Sudoku Mini",
+  "summary": "Mengisi kotak 3 × 3 dengan 1, 2, 3.",
+  "skills": [
+    "sudoku",
+    "penalaran"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Aturan: setiap baris dan setiap kolom berisi 1, 2, 3 tepat satu kali.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1",
+            "2"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Baris atas berisi 1, 2, dan ❓. Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "1",
+            "2",
+            "❓"
+          ],
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "solution": [
+        "Baris atas sudah punya 1 dan 2.",
+        "Yang belum ada: 3.",
+        "Jadi ❓ = 3."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "sudoku-mini-c1",
+        "prompt": "Berapa ❓?",
+        "visual": {
+          "kind": "table",
+          "header": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              "1",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "",
+              ""
+            ],
+            [
+              "❓",
+              "",
+              ""
+            ]
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 3
+        },
+        "hints": [
+          "Lihat kolom A."
+        ],
+        "explanation": "Kolom A sudah punya 1 dan 2. Jadi ❓ = 3.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "sudoku-mini-c2",
+        "prompt": "Berapa ❓?",
+        "visual": {
+          "kind": "table",
+          "header": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              "3",
+              "❓",
+              "1"
+            ],
+            [
+              "",
+              "",
+              ""
+            ],
+            [
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 2
+        },
+        "hints": [
+          "Lihat baris atas."
+        ],
+        "explanation": "Baris atas sudah punya 3 dan 1. Jadi ❓ = 2.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "sudoku-mini-p01",
+      "prompt": "Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "2",
+            "1",
+            "❓"
+          ],
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Angka apa yang belum ada di baris atas?"
+      ],
+      "explanation": "Baris atas sudah punya 2 dan 1. Jadi ❓ = 3.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sudoku-mini-p02",
+      "prompt": "Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "",
+            "2",
+            ""
+          ],
+          [
+            "",
+            "3",
+            ""
+          ],
+          [
+            "",
+            "❓",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Lihat kolom B."
+      ],
+      "explanation": "Kolom B sudah punya 2 dan 3. Jadi ❓ = 1.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sudoku-mini-p03",
+      "prompt": "Setiap baris berisi 🍎, 🍌, 🍇. Buah apa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "🍎",
+            "🍌",
+            "❓"
+          ],
+          [
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "🍎",
+          "🍌",
+          "🍇"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Buah apa yang belum ada di baris itu?"
+      ],
+      "explanation": "Baris atas sudah punya 🍎 dan 🍌. Jadi ❓ = 🍇.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sudoku-mini-p04",
+      "prompt": "Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "2",
+            "",
+            ""
+          ],
+          [
+            "",
+            "❓",
+            "1"
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Lihat kotak kiri di baris tengah.",
+        "Kotak itu tidak boleh 1 dan tidak boleh 2."
+      ],
+      "explanation": "Kotak kiri baris tengah tidak boleh 1 (sudah di baris) dan tidak boleh 2 (sudah di kolom A). Jadi 3. Baris tengah: 3, ❓, 1. Maka ❓ = 2.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "sudoku-mini-p05",
+      "prompt": "Sudoku mini 3 × 3 sudah terisi penuh. Berapa jumlah semua angkanya?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "2",
+            "3",
+            "1"
+          ],
+          [
+            "3",
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 18
+      },
+      "hints": [
+        "Satu baris: 1 + 2 + 3.",
+        "Ada 3 baris."
+      ],
+      "explanation": "Setiap baris berjumlah 1 + 2 + 3 = 6. Tiga baris: 6 + 6 + 6 = 18.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "sudoku-mini-p06",
+      "prompt": "Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "",
+            "3",
+            ""
+          ],
+          [
+            "1",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            "❓"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Kotak tengah tidak boleh 1 atau 3.",
+        "Lalu isi baris tengah."
+      ],
+      "explanation": "Kotak tengah: bukan 1 (baris) dan bukan 3 (kolom B), jadi 2. Baris tengah: 1, 2, 3. Kotak kiri atas: bukan 3 dan bukan 1, jadi 2, maka kanan atas 1. Kolom C: 1, 3, ❓. Jadi ❓ = 2.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "sudoku-mini-p07",
+      "prompt": "Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "1",
+            "",
+            "2"
+          ],
+          [
+            "",
+            "",
+            "❓"
+          ],
+          [
+            "3",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Isi baris atas dulu.",
+        "Kolom A: 1, ..., 3."
+      ],
+      "explanation": "Baris atas: 1, 3, 2. Kolom A: 1, 2, 3, jadi kiri tengah 2. Kotak tengah bukan 2 dan bukan 3 (kolom B), jadi 1. Baris tengah: 2, 1, ❓. Maka ❓ = 3.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "sudoku-mini-p08",
+      "prompt": "Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "1",
+            "",
+            ""
+          ],
+          [
+            "",
+            "❓",
+            ""
+          ],
+          [
+            "",
+            "",
+            "3"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Isi kanan atas dulu: bukan 1, bukan 3.",
+        "Lalu kiri bawah: bukan 3, bukan 1."
+      ],
+      "explanation": "Kanan atas = 2, jadi baris atas 1, 3, 2. Kiri bawah = 2, jadi baris bawah 2, 1, 3. Kolom B: 3, ❓, 1. Maka ❓ = 2.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "sudoku-mini-p09",
+      "prompt": "Berapa ❓?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "",
+            "1",
+            ""
+          ],
+          [
+            "",
+            "",
+            "❓"
+          ],
+          [
+            "2",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Kotak tengah bawah tidak boleh 2 atau 1.",
+        "Lalu cari kiri atas."
+      ],
+      "explanation": "Tengah bawah = 3, jadi baris bawah 2, 3, 1. Kiri atas: bukan 1, bukan 2, jadi 3, maka kanan atas 2. Kolom C: 2, ❓, 1. Maka ❓ = 3.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

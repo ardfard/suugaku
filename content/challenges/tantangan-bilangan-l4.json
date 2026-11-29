@@ -1,0 +1,173 @@
+{
+  "id": "tantangan-bilangan-l4",
+  "unit": "bilangan-l4-fpb-kpk",
+  "level": 4,
+  "title": "Tantangan FPB & KPK (gaya OSN SD)",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-bilangan-l4-p01",
+      "prompt": "Berapa FPB dari 48 dan 72?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 24
+      },
+      "hints": [
+        "48 = 2⁴ × 3 dan 72 = 2³ × 3²."
+      ],
+      "explanation": "FPB = 2³ × 3 = 24.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p02",
+      "prompt": "Berapa KPK dari 12 dan 18?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 36
+      },
+      "hints": [
+        "12 = 2² × 3 dan 18 = 2 × 3²."
+      ],
+      "explanation": "KPK = 2² × 3² = 36.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p03",
+      "prompt": "Berapa banyak faktor dari 48?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Cari berpasangan: 1 × 48, 2 × 24, ..."
+      ],
+      "explanation": "Pasangan: 1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8. Ada 10 faktor.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p04",
+      "prompt": "Pak Budi punya 60 buku dan 84 pensil. Semuanya dibagikan sama rata kepada beberapa siswa tanpa sisa. Paling banyak berapa siswa?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "siswa"
+      },
+      "hints": [
+        "Banyak siswa membagi 60 dan 84."
+      ],
+      "explanation": "FPB(60, 84) = 12. Setiap siswa mendapat 5 buku dan 7 pensil.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p05",
+      "prompt": "Bus A berangkat setiap 15 menit dan bus B setiap 20 menit. Keduanya berangkat bersama pukul 06.00. Berapa kali mereka berangkat bersama dari pukul 06.00 sampai 12.00 (termasuk keduanya)?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "KPK(15, 20) = 60 menit.",
+        "Hitung 06.00, 07.00, ..., 12.00."
+      ],
+      "explanation": "Mereka bersama setiap 60 menit: pukul 06.00, 07.00, 08.00, 09.00, 10.00, 11.00, 12.00. Ada 7 kali.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p06",
+      "prompt": "Berapa bilangan dua angka terbesar yang habis dibagi 4 dan juga habis dibagi 6?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 96
+      },
+      "hints": [
+        "Bilangan itu kelipatan KPK(4, 6) = 12."
+      ],
+      "explanation": "Kelipatan 12 dua angka terbesar: 12 × 8 = 96.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p07",
+      "prompt": "Berapa jumlah semua faktor dari 28?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 56
+      },
+      "hints": [
+        "Faktor 28: 1, 2, 4, 7, 14, 28."
+      ],
+      "explanation": "1 + 2 + 4 + 7 + 14 + 28 = 56.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p08",
+      "prompt": "Berapa bilangan asli terkecil yang lebih dari 2 dan jika dibagi 3, 4, atau 5 selalu bersisa 2?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 62
+      },
+      "hints": [
+        "Bilangan − 2 habis dibagi 3, 4, dan 5."
+      ],
+      "explanation": "Bilangan − 2 adalah kelipatan KPK(3, 4, 5) = 60. Yang terkecil: 60 + 2 = 62.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p09",
+      "prompt": "Bilangan asli a dan b dengan a ≤ b memenuhi FPB(a, b) = 6 dan KPK(a, b) = 72. Ada berapa pasangan (a, b)?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Tulis a = 6x dan b = 6y dengan FPB(x, y) = 1.",
+        "Maka KPK = 6xy = 72, jadi xy = 12."
+      ],
+      "explanation": "xy = 12 dengan x ≤ y dan FPB(x, y) = 1: (1, 12) dan (3, 4). Pasangan (2, 6) gagal karena FPB(2, 6) = 2. Jadi (6, 72) dan (18, 24): 2 pasangan.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-bilangan-l4-p10",
+      "prompt": "Berapa banyak bilangan asli n dari 1 sampai 100 sehingga FPB(n, 12) = 1?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 33
+      },
+      "hints": [
+        "FPB(n, 12) = 1 berarti n tidak habis dibagi 2 dan tidak habis dibagi 3.",
+        "Hitung yang habis dibagi 2 atau 3, lalu kurangkan dari 100."
+      ],
+      "explanation": "Habis dibagi 2: 50. Habis dibagi 3: 33. Habis dibagi 6: 16 (terhitung dua kali). Habis dibagi 2 atau 3: 50 + 33 − 16 = 67. Jadi 100 − 67 = 33.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    }
+  ]
+}

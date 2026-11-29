@@ -1,0 +1,267 @@
+{
+  "id": "tantangan-kombinatorika-l1",
+  "unit": "kombinatorika-l1-membilang-cermat",
+  "level": 1,
+  "title": "Tantangan Membilang",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-kombinatorika-l1-p01",
+      "prompt": "Ada berapa kepik 🐞?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🐞",
+            "🐜",
+            "🐞"
+          ],
+          [
+            "🐜",
+            "🐞",
+            "🐞"
+          ],
+          [
+            "🐞",
+            "🐜",
+            "🐜"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Hitung baris demi baris."
+      ],
+      "explanation": "Baris 1: 2, baris 2: 2, baris 3: 1. Jumlahnya 5.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p02",
+      "prompt": "Ada 2 sepeda dan 1 becak. Becak punya 3 roda. Berapa roda semuanya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Sepeda 2 roda."
+      ],
+      "explanation": "2 + 2 + 3 = 7.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p03",
+      "prompt": "Ada 2 baju dan 2 celana. Berapa cara memakai 1 baju dan 1 celana?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Setiap baju bisa dengan 2 celana."
+      ],
+      "explanation": "2 + 2 = 4.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p04",
+      "prompt": "Kantong berisi 🔴🔴🔴. Ambil satu bola. Warnanya pasti ...",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴"
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "merah",
+          "biru",
+          "hijau",
+          "kuning",
+          "putih"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Lihat isi kantong."
+      ],
+      "explanation": "Semua bola merah.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p05",
+      "prompt": "Dewi urutan ke-5 dari depan dan ke-5 dari belakang. Berapa anak di barisan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Dewi jangan dihitung dua kali."
+      ],
+      "explanation": "4 di depan + Dewi + 4 di belakang = 9.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p06",
+      "prompt": "Kartu 1, 5, 7. Pilih 2 kartu untuk membuat bilangan dua angka. Berapa bilangan yang bisa dibuat?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Tulis semuanya dengan teratur."
+      ],
+      "explanation": "15, 17, 51, 57, 71, 75. Ada 6.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p07",
+      "prompt": "Tali dipotong menjadi 6 bagian. Berapa kali tali dipotong?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "12"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Satu potongan membuat 2 bagian."
+      ],
+      "explanation": "Bagian selalu satu lebih banyak dari potongan. 6 − 1 = 5.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p08",
+      "prompt": "Ada 4 anak. Setiap dua anak bersalaman satu kali. Berapa kali salaman?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "4",
+          "6",
+          "8",
+          "12"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Anak A bersalaman dengan 3 anak.",
+        "Jangan hitung dua kali."
+      ],
+      "explanation": "A-B, A-C, A-D, B-C, B-D, C-D. Ada 6.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p09",
+      "prompt": "Laci gelap berisi 3 kaus kaki merah dan 3 biru. Paling sedikit ambil berapa agar pasti dapat 2 yang sewarna?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Dua yang pertama bisa berbeda."
+      ],
+      "explanation": "Paling sial: merah dan biru dulu. Yang ke-3 pasti sewarna dengan salah satunya.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-kombinatorika-l1-p10",
+      "prompt": "Di halaman ada ayam dan kucing. Ada 4 kepala dan 12 kaki. Berapa kucing?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Misalkan semua ayam: 8 kaki.",
+        "Setiap kucing menambah 2 kaki."
+      ],
+      "explanation": "Jika semua ayam, ada 8 kaki. Kurang 4. Jadi ada 2 kucing (dan 2 ayam: 8 + 4 = 12).",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

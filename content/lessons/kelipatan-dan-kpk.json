@@ -1,0 +1,207 @@
+{
+  "id": "kelipatan-dan-kpk",
+  "unit": "bilangan-l4-fpb-kpk",
+  "title": "Kelipatan dan KPK",
+  "summary": "Kelipatan bersama dan soal \"kapan bersamaan lagi\".",
+  "skills": [
+    "kelipatan",
+    "kpk"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Kelipatan 4: 4, 8, 12, 16, 20, ... KPK (Kelipatan Persekutuan Terkecil) adalah kelipatan bersama yang paling kecil.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Tentukan KPK dari 6 dan 8.",
+      "visual": null,
+      "solution": [
+        "Kelipatan 6: 6, 12, 18, 24, 30, ...",
+        "Kelipatan 8: 8, 16, 24, 32, ...",
+        "Kelipatan bersama pertama: 24.",
+        "Jadi KPK(6, 8) = 24."
+      ]
+    },
+    {
+      "type": "example",
+      "problem": "Lampu merah berkedip setiap 4 detik, lampu biru setiap 6 detik. Keduanya berkedip bersama sekarang. Berapa detik lagi mereka berkedip bersama?",
+      "visual": null,
+      "solution": [
+        "Soal \"bersama lagi\" adalah soal KPK.",
+        "Kelipatan 4: 4, 8, 12. Kelipatan 6: 6, 12.",
+        "Bersama lagi 12 detik kemudian."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Untuk dua bilangan a dan b berlaku FPB × KPK = a × b. Contoh: FPB(6, 8) = 2 dan KPK(6, 8) = 24, lalu 2 × 24 = 48 = 6 × 8.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kelipatan-dan-kpk-c1",
+        "prompt": "Berapa KPK dari 4 dan 10?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 20
+        },
+        "hints": [
+          "Tulis kelipatan 10: 10, 20, ..."
+        ],
+        "explanation": "10 bukan kelipatan 4, tetapi 20 kelipatan 4. KPK = 20.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "kelipatan-dan-kpk-p01",
+      "prompt": "Berapa kelipatan 7 yang ketiga?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 21
+      },
+      "hints": [
+        "7, 14, ..."
+      ],
+      "explanation": "7, 14, 21. Kelipatan ketiga adalah 21.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kelipatan-dan-kpk-p02",
+      "prompt": "Berapa KPK dari 3 dan 5?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "Kelipatan 5: 5, 10, 15."
+      ],
+      "explanation": "15 adalah kelipatan bersama pertama.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kelipatan-dan-kpk-p03",
+      "prompt": "Berapa KPK dari 6 dan 9?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 18
+      },
+      "hints": [
+        "Kelipatan 9: 9, 18, ..."
+      ],
+      "explanation": "9 bukan kelipatan 6, tetapi 18 kelipatan 6. KPK = 18.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kelipatan-dan-kpk-p04",
+      "prompt": "Andi berenang setiap 3 hari. Budi setiap 4 hari. Hari ini mereka berenang bersama. Berapa hari lagi mereka berenang bersama?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "hari"
+      },
+      "hints": [
+        "Cari KPK(3, 4)."
+      ],
+      "explanation": "KPK(3, 4) = 12. Mereka bersama lagi 12 hari kemudian.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kelipatan-dan-kpk-p05",
+      "prompt": "Berapa KPK dari 4, 6, dan 10?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 60
+      },
+      "hints": [
+        "4 = 2 × 2, 6 = 2 × 3, 10 = 2 × 5.",
+        "Ambil setiap faktor prima dengan pangkat terbesar."
+      ],
+      "explanation": "KPK = 2 × 2 × 3 × 5 = 60.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kelipatan-dan-kpk-p06",
+      "prompt": "FPB dua bilangan adalah 4 dan KPK-nya 24. Salah satu bilangan 8. Berapa bilangan yang lain?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "FPB × KPK = hasil kali kedua bilangan."
+      ],
+      "explanation": "4 × 24 = 96 = 8 × bilangan lain. Bilangan lain = 96 : 8 = 12. Cek: FPB(8, 12) = 4, KPK = 24.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kelipatan-dan-kpk-p07",
+      "prompt": "Berapa bilangan terkecil yang lebih dari 1 dan jika dibagi 2, 3, atau 4 selalu bersisa 1?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 13
+      },
+      "hints": [
+        "Kurangi 1: bilangan itu habis dibagi 2, 3, dan 4.",
+        "KPK(2, 3, 4) = 12."
+      ],
+      "explanation": "Bilangan − 1 adalah kelipatan 12. Yang terkecil (selain 1): 12 + 1 = 13.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kelipatan-dan-kpk-p08",
+      "prompt": "Berapa banyak bilangan dari 1 sampai 100 yang habis dibagi 6 dan juga habis dibagi 8?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Habis dibagi 6 dan 8 berarti habis dibagi KPK(6, 8)."
+      ],
+      "explanation": "KPK(6, 8) = 24. Kelipatannya sampai 100: 24, 48, 72, 96. Ada 4.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kelipatan-dan-kpk-p09",
+      "prompt": "Tiga lonceng berbunyi setiap 10, 12, dan 15 menit. Ketiganya berbunyi bersama pukul 08.00. Kapan mereka berbunyi bersama lagi?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "08.30",
+          "09.00",
+          "09.30",
+          "10.00"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Cari KPK(10, 12, 15)."
+      ],
+      "explanation": "KPK(10, 12, 15) = 60 menit. Bersama lagi pukul 09.00.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

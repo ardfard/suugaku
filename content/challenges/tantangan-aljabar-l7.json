@@ -1,0 +1,240 @@
+{
+  "id": "tantangan-aljabar-l7",
+  "unit": "aljabar-l7-persamaan-linear",
+  "level": 7,
+  "title": "Tantangan Persamaan Linear (gaya AMC 8)",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-aljabar-l7-p01",
+      "prompt": "Jika $2x + 3 = 11$, berapakah $4x + 6$?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "19",
+          "22",
+          "24",
+          "26",
+          "28"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "$4x + 6 = 2(2x + 3)$."
+      ],
+      "explanation": "$4x + 6 = 2(2x + 3) = 2 \\cdot 11 = 22$.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l7-p02",
+      "prompt": "Jika $\\frac{x}{4} - 1 = 2$, berapakah $x$?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "9",
+          "12",
+          "13",
+          "16"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "$\\frac{x}{4} = 3$."
+      ],
+      "explanation": "$\\frac{x}{4} = 3$, jadi $x = 12$.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l7-p03",
+      "prompt": "Jumlah dua bilangan 30 dan selisihnya 8. Berapa bilangan yang lebih kecil?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "8",
+          "11",
+          "15",
+          "19"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Kurangi 8, lalu bagi dua."
+      ],
+      "explanation": "$(30 - 8) : 2 = 11$. Bilangannya 11 dan 19.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l7-p04",
+      "prompt": "Jika $3(x + 2) = 2(x + 5)$, berapakah $x$?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Jabarkan kedua ruas."
+      ],
+      "explanation": "$3x + 6 = 2x + 10$, jadi $x = 4$.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l7-p05",
+      "prompt": "Jika $x + y = 7$ dan $x - y = 3$, berapakah $x^2 - y^2$?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "21",
+          "24",
+          "27",
+          "40",
+          "49"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "$x^2 - y^2 = (x + y)(x - y)$."
+      ],
+      "explanation": "$x^2 - y^2 = 7 \\cdot 3 = 21$.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l7-p06",
+      "prompt": "Rata-rata 5 bilangan adalah 12. Satu bilangan dihapus dan rata-rata 4 bilangan sisanya 10. Berapa bilangan yang dihapus?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "16",
+          "20",
+          "22",
+          "24",
+          "26"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Hitung jumlah sebelum dan sesudah."
+      ],
+      "explanation": "Jumlah awal $5 \\cdot 12 = 60$, jumlah akhir $4 \\cdot 10 = 40$. Bilangan yang dihapus $60 - 40 = 20$.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l7-p07",
+      "prompt": "Tiket dewasa Rp15.000 dan tiket anak Rp10.000. Terjual 30 tiket seharga Rp390.000. Berapa tiket anak yang terjual?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "12",
+          "14",
+          "15",
+          "18",
+          "20"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Andaikan semua tiket tiket anak."
+      ],
+      "explanation": "Jika semua tiket anak: Rp300.000. Kelebihan Rp90.000; setiap tiket dewasa menambah Rp5.000, jadi ada 18 tiket dewasa dan $30 - 18 = 12$ tiket anak.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l7-p08",
+      "prompt": "Jika $a + b = 5$, $b + c = 7$, dan $c + a = 8$, berapakah $a + b + c$?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13",
+          "20"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Jumlahkan ketiga persamaan."
+      ],
+      "explanation": "$2(a + b + c) = 20$, jadi $a + b + c = 10$.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l7-p09",
+      "prompt": "Andi mengecat pagar sendirian dalam 6 jam, Budi sendirian dalam 3 jam. Berapa lama jika mereka bekerja bersama?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1 jam",
+          "1,5 jam",
+          "2 jam",
+          "3 jam",
+          "4,5 jam"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Dalam 1 jam Andi mengecat $\\frac{1}{6}$ pagar."
+      ],
+      "explanation": "Bersama per jam: $\\frac{1}{6} + \\frac{1}{3} = \\frac{1}{2}$ pagar. Jadi 2 jam.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l7-p10",
+      "prompt": "Ada berapa banyak bilangan bulat positif $n$ sehingga penyelesaian $x$ dari $nx + 2x = 24$ adalah bilangan bulat?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "$x = \\frac{24}{n + 2}$.",
+        "$n + 2$ harus faktor 24 dan paling kecil 3."
+      ],
+      "explanation": "$n + 2 \\in \\{3, 4, 6, 8, 12, 24\\}$, jadi ada 6 nilai $n$.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

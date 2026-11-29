@@ -1,0 +1,246 @@
+{
+  "id": "tantangan-bilangan-l2",
+  "unit": "bilangan-l2-ratusan",
+  "level": 2,
+  "title": "Tantangan Bilangan",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-bilangan-l2-p01",
+      "prompt": "Bilangan berapa ini?",
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 3,
+        "tens": 2,
+        "ones": 6
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "11",
+          "236",
+          "326",
+          "362",
+          "623"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Hitung ratusan dulu."
+      ],
+      "explanation": "3 ratusan, 2 puluhan, 6 satuan: 326.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l2-p02",
+      "prompt": "Nilai angka 4 pada 947 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "40",
+          "47",
+          "400",
+          "900"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Angka 4 di tempat puluhan."
+      ],
+      "explanation": "Angka 4 di puluhan, nilainya 40.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l2-p03",
+      "prompt": "Mana yang terbesar?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "589",
+          "598",
+          "859",
+          "895",
+          "958"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Lihat angka ratusan."
+      ],
+      "explanation": "Ratusan 9 paling besar: 958.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l2-p04",
+      "prompt": "700 + 6 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "76",
+          "706",
+          "713",
+          "760",
+          "7006"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Tidak ada puluhan."
+      ],
+      "explanation": "7 ratusan, 0 puluhan, 6 satuan: 706.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l2-p05",
+      "prompt": "Kartu 0, 4, 9 disusun menjadi bilangan tiga angka. Berapa yang terkecil?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "049",
+          "094",
+          "409",
+          "490",
+          "904"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "0 tidak boleh di depan."
+      ],
+      "explanation": "Ratusan 4, lalu 0, lalu 9: 409.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l2-p06",
+      "prompt": "Ada berapa bilangan genap di antara 21 dan 31?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "9",
+          "10"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Tulis semuanya."
+      ],
+      "explanation": "22, 24, 26, 28, 30. Ada 5.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l2-p07",
+      "prompt": "Berapa jumlah angka dari bilangan tiga angka terbesar?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "9",
+          "18",
+          "27",
+          "99"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Bilangan tiga angka terbesar adalah 999."
+      ],
+      "explanation": "9 + 9 + 9 = 27.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l2-p08",
+      "prompt": "Kartu 1, 2, 3 disusun menjadi bilangan tiga angka. Ada berapa yang genap?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Bilangan genap berakhir dengan angka genap."
+      ],
+      "explanation": "Satuannya harus 2: 132 dan 312. Ada 2.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-bilangan-l2-p09",
+      "prompt": "Andi menulis bilangan 1 sampai 30. Berapa angka yang ia tulis?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "39",
+          "50",
+          "51",
+          "52",
+          "60"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "1 sampai 9: 9 angka.",
+        "10 sampai 30: 21 bilangan, masing-masing 2 angka."
+      ],
+      "explanation": "9 + 21 × 2 = 9 + 42 = 51 angka.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-bilangan-l2-p10",
+      "prompt": "Bilangan dua angka. Jika angkanya dibalik, bilangannya bertambah 9. Jumlah angkanya 7. Bilangan berapa itu?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "25",
+          "34",
+          "43",
+          "52",
+          "61"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Coba balik setiap pilihan.",
+        "34 dibalik menjadi 43."
+      ],
+      "explanation": "Jumlah angkanya 7: 3 + 4. Dibalik: 43 = 34 + 9. Jadi 34.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}
