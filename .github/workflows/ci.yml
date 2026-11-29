@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  content:
+    name: Content validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate content (Python validator)
+        run: python3 scripts/validate_content.py
+
+  frontend:
+    name: Frontend test & build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4'
+      - run: bun install --frozen-lockfile
+      - run: bun test
+      - run: bun run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+          if-no-files-found: error
+          retention-days: 1
+
+  rust:
+    name: Rust clippy, tests & smoke
+    needs: frontend
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: suugaku
+          POSTGRES_PASSWORD: suugaku_ci
+          POSTGRES_DB: suugaku_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://suugaku:suugaku_ci@127.0.0.1:5432/suugaku_test
+      TEST_DATABASE_URL: postgres://suugaku:suugaku_ci@127.0.0.1:5432/suugaku_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo fmt
+        run: cargo fmt --check
+      - name: cargo clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: cargo test
+        run: cargo test --locked
+      - name: Validate embedded content (Rust validator)
+        run: cargo run --locked -q -- validate-content content
+
+      - name: Smoke test the release binary
+        run: |
+          set -euo pipefail
+          cargo build --release --locked
+          createdb_url=postgres://suugaku:suugaku_ci@127.0.0.1:5432/postgres
+          psql "$createdb_url" -c "CREATE DATABASE suugaku_smoke"
+          DATABASE_URL=postgres://suugaku:suugaku_ci@127.0.0.1:5432/suugaku_smoke PORT=8090 ./target/release/suugaku &
+          pid=$!; trap 'kill $pid 2>/dev/null || true' EXIT
+          for _ in $(seq 1 30); do curl -fs http://127.0.0.1:8090/readyz >/dev/null && break; sleep 1; done
+          B=http://127.0.0.1:8090; H='Content-Type: application/json'
+          curl -fs $B/ | grep -q '<div id="root"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' $B/api/profiles)" = 401
+          curl -fs -c jar -H "$H" -d '{"email":"ci@example.com","password":"ci-password-123"}' $B/api/auth/register >/dev/null
+          curl -fs -b jar $B/api/auth/me | grep -q ci@example.com
+          curl -fs -b jar -c jar -H "$H" -d '{"name":"CI","avatar":"🦊","grade":2}' $B/api/profiles >/dev/null
+          curl -fs -b jar $B/api/curriculum | grep -q '"units"'
+          echo "smoke OK"

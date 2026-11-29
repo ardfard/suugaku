@@ -1,0 +1,158 @@
+name: Deploy
+
+# Continuous deployment to the dalang VM (tailnet node "dalang").
+#
+# Runs after CI succeeds on main, so nothing untested ships. The release binary
+# is built on ubuntu-24.04 to match the VM's glibc (2.39). The runner joins the
+# tailnet as tag:ci and reaches the VM over Tailscale SSH, so no SSH key is
+# stored in GitHub.
+#
+# Prerequisites (one-time, see README "Deploy"):
+#   - ./deploy/bootstrap-server.sh has been run against dalang
+#   - repo secret TS_OAUTH_SECRET (Tailscale OAuth client allowed to tag:ci)
+#   - Cloudflare DNS: CNAME suugaku -> <tunnel-id>.cfargotunnel.com (proxied)
+# Without TS_OAUTH_SECRET the job is skipped with a notice instead of failing.
+#
+# Rollback: run this workflow manually with `rollback_to` = a release SHA that
+# is still in /opt/suugaku/releases on the server.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback_to:
+        description: "Release SHA to re-activate (blank = build & deploy the selected ref)"
+        required: false
+        type: string
+
+concurrency:
+  group: deploy-suugaku-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  PUBLIC_URL: https://suugaku.ngublag.com
+
+jobs:
+  deploy:
+    name: Build & deploy to dalang
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    environment:
+      name: production
+      url: https://suugaku.ngublag.com
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check deploy prerequisites
+        id: pre
+        env:
+          TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
+        run: |
+          if [ -z "$TS_OAUTH_SECRET" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Deploy skipped: repo secret TS_OAUTH_SECRET is not set (see README \"Deploy\")."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Resolve what to deploy
+        id: target
+        if: steps.pre.outputs.ready == 'true'
+        run: |
+          if [ -n "${{ inputs.rollback_to }}" ]; then
+            echo "sha=${{ inputs.rollback_to }}" >> "$GITHUB_OUTPUT"
+            echo "rollback=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Rolling back to ${{ inputs.rollback_to }}"
+          else
+            sha="${{ github.event.workflow_run.head_sha || github.sha }}"
+            echo "sha=$sha" >> "$GITHUB_OUTPUT"
+            echo "rollback=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Deploying $sha"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.pre.outputs.ready == 'true'
+        with:
+          ref: ${{ steps.target.outputs.rollback == 'true' && github.sha || steps.target.outputs.sha }}
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.pre.outputs.ready == 'true' && steps.target.outputs.rollback == 'false'
+        with:
+          bun-version: '1.4'
+
+      - name: Build frontend
+        if: steps.pre.outputs.ready == 'true' && steps.target.outputs.rollback == 'false'
+        working-directory: frontend
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.pre.outputs.ready == 'true' && steps.target.outputs.rollback == 'false'
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.pre.outputs.ready == 'true' && steps.target.outputs.rollback == 'false'
+        with:
+          shared-key: deploy-release
+
+      - name: Build release binary
+        if: steps.pre.outputs.ready == 'true' && steps.target.outputs.rollback == 'false'
+        run: |
+          cargo build --release --locked
+          file target/release/suugaku | grep -q 'ELF 64-bit LSB.*x86-64'
+          ./target/release/suugaku validate-content content
+
+      - name: Join the tailnet
+        if: steps.pre.outputs.ready == 'true'
+        uses: tailscale/github-action@v4
+        with:
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Deploy
+        if: steps.pre.outputs.ready == 'true'
+        env:
+          HOST: ardfard@dalang.tail2a8683.ts.net
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.target.outputs.rollback }}" = "true" ]; then
+            ./deploy/deploy.sh --rollback "${{ steps.target.outputs.sha }}" "$HOST"
+          else
+            ./deploy/deploy.sh target/release/suugaku "${{ steps.target.outputs.sha }}" "$HOST"
+          fi
+
+      - name: Public smoke test
+        if: steps.pre.outputs.ready == 'true'
+        run: |
+          for i in $(seq 1 10); do
+            if curl -fsS -o /dev/null "$PUBLIC_URL/readyz"; then
+              echo "public URL OK"; exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::$PUBLIC_URL not reachable"; exit 1
+
+      - name: Summary
+        if: always() && steps.pre.outputs.ready == 'true'
+        run: |
+          {
+            echo "### Deploy ${{ job.status }}"
+            echo ""
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Release | \`${{ steps.target.outputs.sha }}\` |"
+            echo "| Mode | ${{ steps.target.outputs.rollback == 'true' && 'rollback (symlink flip)' || 'build + deploy' }} |"
+            echo "| URL | $PUBLIC_URL |"
+          } >> "$GITHUB_STEP_SUMMARY"
