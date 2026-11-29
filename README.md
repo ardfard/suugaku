@@ -1,6 +1,6 @@
 # Suugaku
 
-Indonesian math olympiad practice for children, grades 1–12. One account per family (the parent, email + password) holds several child profiles. It ships as a single Rust binary (Axum + Postgres) with the React frontend and the content JSON embedded.
+Indonesian math olympiad practice for elementary school children (SD, grades 1–6). One account per family (the parent, email + password) holds several child profiles. It ships as a single Rust binary (Axum + Postgres) with the React frontend and the content JSON embedded.
 
 - Design: [docs/DESIGN.md](docs/DESIGN.md)
 - API: [docs/API.md](docs/API.md)
@@ -91,3 +91,7 @@ Same pattern as bunamateur: `/opt/suugaku/releases/<sha>`, with `current` symlin
 4. **Create the family account** at https://suugaku.ngublag.com, then on dalang set `REGISTRATION=closed` in `/opt/suugaku/.env` and `sudo systemctl restart suugaku`.
 5. **Rollback**: run the Deploy workflow manually with `rollback_to=<sha>`, or `./deploy/deploy.sh --rollback <sha>`.
 
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).

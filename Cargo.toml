@@ -2,7 +2,9 @@
 name = "suugaku"
 version = "0.1.0"
 edition = "2024"
-description = "Suugaku — Indonesian math olympiad practice (grades 1–12), compiled to a single Rust binary."
+description = "Suugaku — Indonesian math olympiad practice for elementary school (SD grades 1–6), compiled to a single Rust binary."
+license = "Apache-2.0"
+repository = "https://github.com/ardfard/suugaku"
 
 [dependencies]
 axum = { version = "0.8", features = ["macros"] }
