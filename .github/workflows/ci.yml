@@ -96,10 +96,13 @@ jobs:
           pid=$!; trap 'kill $pid 2>/dev/null || true' EXIT
           for _ in $(seq 1 30); do curl -fs http://127.0.0.1:8090/readyz >/dev/null && break; sleep 1; done
           B=http://127.0.0.1:8090; H='Content-Type: application/json'
-          curl -fs $B/ | grep -q '<div id="root"'
+          has() { grep -q -- "$2" <<<"$1" || { echo "expected '$2' in: $1"; exit 1; }; }
+          has "$(curl -fs $B/)" '<div id="root"'
           test "$(curl -s -o /dev/null -w '%{http_code}' $B/api/profiles)" = 401
           curl -fs -c jar -H "$H" -d '{"email":"ci@example.com","password":"ci-password-123"}' $B/api/auth/register >/dev/null
-          curl -fs -b jar $B/api/auth/me | grep -q ci@example.com
-          curl -fs -b jar -c jar -H "$H" -d '{"name":"CI","avatar":"🦊","grade":2}' $B/api/profiles >/dev/null
-          curl -fs -b jar $B/api/curriculum | grep -q '"units"'
+          has "$(curl -fs -b jar $B/api/auth/me)" ci@example.com
+          pid_json=$(curl -fs -b jar -c jar -H "$H" -d '{"name":"CI","avatar":"🦊","grade":2}' $B/api/profiles)
+          profile_id=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])' <<<"$pid_json")
+          curl -fs -b jar -c jar -H "$H" -d "{\"profile_id\":\"$profile_id\"}" $B/api/session >/dev/null
+          has "$(curl -fs -b jar $B/api/curriculum)" '"units"'
           echo "smoke OK"
