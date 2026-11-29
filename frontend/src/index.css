@@ -151,6 +151,11 @@ body {
   outline-offset: 2px;
 }
 
+/* account form inputs: the surrounding field box shows focus instead */
+.field-input:focus-visible {
+  outline: none;
+}
+
 button {
   cursor: pointer;
 }

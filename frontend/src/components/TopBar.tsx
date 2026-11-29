@@ -25,7 +25,7 @@ export function TopBar({ me }: { me: Me }) {
 
   const switchProfile = async () => {
     try {
-      await api.logout()
+      await api.leaveProfile()
     } finally {
       navigate('/profil')
     }

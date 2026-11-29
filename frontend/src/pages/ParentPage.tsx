@@ -12,6 +12,7 @@ import { SetPin, UnlockPin } from '../components/PinGate'
 import { PinPad } from '../components/PinPad'
 import { ProfileForm } from '../components/ProfileForm'
 import { MathText } from '../components/MathText'
+import { AccountSettings } from '../components/AccountSettings'
 
 export function ParentPage() {
   const navigate = useNavigate()
@@ -62,7 +63,7 @@ function GateCard({ title, text, children }: { title: string; text: string; chil
   )
 }
 
-type Tab = 'laporan' | 'profil' | 'pengaturan'
+type Tab = 'laporan' | 'profil' | 'pengaturan' | 'akun'
 
 function Dashboard({ pinSet, onLocked, onBack }: { pinSet: boolean; onLocked: () => void; onBack: () => void }) {
   const [settingPin, setSettingPin] = useState(false)
@@ -112,12 +113,13 @@ function Dashboard({ pinSet, onLocked, onBack }: { pinSet: boolean; onLocked: ()
         )}
       </header>
 
-      <nav role="tablist" aria-label="Bagian" className="flex gap-1 px-4 pt-5 sm:px-8">
+      <nav role="tablist" aria-label="Bagian" className="flex gap-1 overflow-x-auto px-4 pt-5 sm:px-8">
         {(
           [
             ['laporan', 'Laporan'],
             ['profil', 'Kelola profil'],
             ['pengaturan', 'Pengaturan'],
+            ['akun', 'Akun'],
           ] as [Tab, string][]
         ).map(([t, label]) => (
           <button
@@ -126,7 +128,7 @@ function Dashboard({ pinSet, onLocked, onBack }: { pinSet: boolean; onLocked: ()
             type="button"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={`min-h-11 rounded-full px-4 text-sm font-semibold transition ${tab === t ? 'bg-ink text-white' : 'bg-transparent text-ink-2 hover:bg-surface-2'}`}
+            className={`min-h-11 shrink-0 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition ${tab === t ? 'bg-ink text-white' : 'bg-transparent text-ink-2 hover:bg-surface-2'}`}
           >
             {label}
           </button>
@@ -162,6 +164,8 @@ function Dashboard({ pinSet, onLocked, onBack }: { pinSet: boolean; onLocked: ()
           <ManageProfiles profiles={list} reload={profiles.reload} onLocked={onLocked} />
         ) : tab === 'pengaturan' ? (
           <Settings pinSet={pinSet} />
+        ) : tab === 'akun' ? (
+          <AccountSettings />
         ) : current ? (
           <ReportView key={current.id} profile={current} onLocked={onLocked} />
         ) : (

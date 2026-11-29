@@ -1,6 +1,8 @@
 import { lazy, Suspense, type ReactElement } from 'react'
 import { BrowserRouter, Link, Route, Routes } from 'react-router'
 import { RequireProfile } from './lib/session'
+import { AuthProvider, GuestOnly, RequireAuth } from './lib/account'
+import { LoginPage, RegisterPage } from './pages/AuthPages'
 import { ProfilePicker } from './pages/ProfilePicker'
 import { Home } from './pages/Home'
 import { CurriculumMap } from './pages/CurriculumMap'
@@ -12,8 +14,16 @@ import { EmptyState, ThemeScope } from './components/ui'
 
 const DevGallery = import.meta.env.DEV ? lazy(() => import('./pages/DevGallery')) : null
 
+function account(el: ReactElement) {
+  return <RequireAuth>{el}</RequireAuth>
+}
+
 function student(el: ReactElement) {
-  return <RequireProfile>{el}</RequireProfile>
+  return account(<RequireProfile>{el}</RequireProfile>)
+}
+
+function guest(el: ReactElement) {
+  return <GuestOnly>{el}</GuestOnly>
 }
 
 function NotFound() {
@@ -38,27 +48,31 @@ function NotFound() {
 export function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/profil" element={<ProfilePicker />} />
-        <Route path="/orang-tua" element={<ParentPage />} />
-        <Route path="/" element={student(<Home />)} />
-        <Route path="/peta" element={student(<CurriculumMap />)} />
-        <Route path="/unit/:id" element={student(<UnitPage />)} />
-        <Route path="/pelajaran/:id" element={student(<LessonPlayer />)} />
-        <Route path="/latihan-harian" element={student(<DailyPage />)} />
-        <Route path="/tantangan/:id" element={student(<ChallengePage />)} />
-        {DevGallery && (
-          <Route
-            path="/dev"
-            element={
-              <Suspense fallback={null}>
-                <DevGallery />
-              </Suspense>
-            }
-          />
-        )}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path="/masuk" element={guest(<LoginPage />)} />
+          <Route path="/daftar" element={guest(<RegisterPage />)} />
+          <Route path="/profil" element={account(<ProfilePicker />)} />
+          <Route path="/orang-tua" element={account(<ParentPage />)} />
+          <Route path="/" element={student(<Home />)} />
+          <Route path="/peta" element={student(<CurriculumMap />)} />
+          <Route path="/unit/:id" element={student(<UnitPage />)} />
+          <Route path="/pelajaran/:id" element={student(<LessonPlayer />)} />
+          <Route path="/latihan-harian" element={student(<DailyPage />)} />
+          <Route path="/tantangan/:id" element={student(<ChallengePage />)} />
+          {DevGallery && (
+            <Route
+              path="/dev"
+              element={
+                <Suspense fallback={null}>
+                  <DevGallery />
+                </Suspense>
+              }
+            />
+          )}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </AuthProvider>
     </BrowserRouter>
   )
 }

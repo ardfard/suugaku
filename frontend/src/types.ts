@@ -290,3 +290,18 @@ export interface Report {
   lessons: ReportLesson[]
   challenges?: unknown[]
 }
+
+// ---- Account (DESIGN.md §6b) ----
+export interface User {
+  id: string
+  email: string
+}
+
+export interface AuthMe {
+  user: User
+  registration_open: boolean
+}
+
+export interface AuthConfig {
+  registration_open: boolean
+}

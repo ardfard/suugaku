@@ -72,8 +72,8 @@ export function ProfilePicker() {
           </>
         ) : list.length === 0 ? (
           <section className="flex w-full max-w-[560px] flex-col gap-6 text-center">
-            <h1 className="m-0 font-display text-[32px] font-semibold text-ink sm:text-[40px]">Selamat datang!</h1>
-            <p className="m-0 font-body text-xl text-ink-2">Buat profil pertama untuk mulai berpetualang dengan matematika.</p>
+            <h1 className="m-0 font-display text-[32px] font-semibold text-ink sm:text-[40px]">Tambahkan profil anak pertama</h1>
+            <p className="m-0 font-body text-xl text-ink-2">Akun keluarga sudah siap. Setiap anak punya profil sendiri untuk menyimpan bintang dan kemajuannya.</p>
             <div className="rounded-card-lg bg-surface p-6 ring-line sm:p-8">
               {pinSet && !status.data?.unlocked ? (
                 <UnlockPin onUnlocked={status.reload} />

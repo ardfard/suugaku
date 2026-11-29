@@ -1,6 +1,9 @@
 // Every call to the Suugaku API lives here (DESIGN.md §6 / docs/API.md).
+import { AUTH_PATHS, loginPath } from './lib/auth'
 import type {
   AttemptBody,
+  AuthConfig,
+  AuthMe,
   Challenge,
   CompleteResult,
   Curriculum,
@@ -11,6 +14,7 @@ import type {
   Profile,
   Report,
   UnitDetail,
+  User,
 } from './types'
 
 export class ApiError extends Error {
@@ -23,7 +27,33 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+/** Account-session expiry (401 `unauthenticated`) is handled in one place. */
+type UnauthenticatedHandler = () => void
+let onUnauthenticated: UnauthenticatedHandler = () => {
+  // Fallback before the router has registered its handler.
+  if (typeof window === 'undefined') return
+  const { pathname, search, hash } = window.location
+  if (AUTH_PATHS.includes(pathname)) return
+  window.location.assign(loginPath(pathname + search + hash))
+}
+
+/** Registered by AuthProvider so redirects go through the router. Returns an unregister fn. */
+export function setUnauthenticatedHandler(h: UnauthenticatedHandler): () => void {
+  const prev = onUnauthenticated
+  onUnauthenticated = h
+  return () => {
+    onUnauthenticated = prev
+  }
+}
+
+export const isUnauthenticated = (e: unknown) => e instanceof ApiError && e.status === 401 && e.code === 'unauthenticated'
+
+interface RequestOpts {
+  /** Don't trigger the global /masuk redirect on 401 unauthenticated (auth calls handle it). */
+  noAuthRedirect?: boolean
+}
+
+async function request<T>(method: string, path: string, body?: unknown, opts: RequestOpts = {}): Promise<T> {
   let res: Response
   try {
     res = await fetch(path, {
@@ -47,12 +77,14 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   }
   if (!res.ok) {
     const obj = (data ?? {}) as { error?: string; code?: string }
-    throw new ApiError(res.status, obj.error || `Terjadi kesalahan (${res.status}).`, obj.code ?? null)
+    const err = new ApiError(res.status, obj.error || `Terjadi kesalahan (${res.status}).`, obj.code ?? null)
+    if (!opts.noAuthRedirect && isUnauthenticated(err)) onUnauthenticated()
+    throw err
   }
   return data as T
 }
 
-export const isNoProfile = (e: unknown) => e instanceof ApiError && e.status === 401
+export const isNoProfile = (e: unknown) => e instanceof ApiError && e.status === 401 && e.code !== 'unauthenticated'
 export const isParentLocked = (e: unknown) =>
   e instanceof ApiError && e.status === 403 && (e.code === 'parent_locked' || e.code === null)
 
@@ -66,7 +98,21 @@ export const api = {
     request<Profile>('PATCH', `/api/profiles/${encodeURIComponent(id)}`, p),
   deleteProfile: (id: string) => request<void>('DELETE', `/api/profiles/${encodeURIComponent(id)}`),
   selectProfile: (profile_id: string) => request<Profile>('POST', '/api/session', { profile_id }),
-  logout: () => request<void>('DELETE', '/api/session'),
+  /** Forget the selected child profile (back to the picker). Not the account logout. */
+  leaveProfile: () => request<void>('DELETE', '/api/session'),
+
+  // Account (DESIGN.md §6b)
+  auth: {
+    register: (email: string, password: string) =>
+      request<{ user: User }>('POST', '/api/auth/register', { email, password }, { noAuthRedirect: true }),
+    login: (email: string, password: string) =>
+      request<{ user: User }>('POST', '/api/auth/login', { email, password }, { noAuthRedirect: true }),
+    logout: () => request<void>('POST', '/api/auth/logout', undefined, { noAuthRedirect: true }),
+    me: () => request<AuthMe>('GET', '/api/auth/me', undefined, { noAuthRedirect: true }),
+    password: (current_password: string, new_password: string) =>
+      request<void>('POST', '/api/auth/password', { current_password, new_password }),
+    config: () => request<AuthConfig>('GET', '/api/auth/config', undefined, { noAuthRedirect: true }),
+  },
 
   // Student
   me: () => request<Me>('GET', '/api/me'),
