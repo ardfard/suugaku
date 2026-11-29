@@ -1,0 +1,2 @@
+const m = {k2TZPs:"00-komponen",unkIn:"01-pilih-profil",BZJAH:"02-beranda-sd",M6yKsy:"03-peta-kurikulum",m1ak5r:"04-unit-sd",Kb5eC:"05-pelajaran-sd",Slc9I:"06-soal-sd-dipilih",pjTLf:"07-soal-sd-benar",wQ2ef:"08-hasil-sesi-sd",aRfLg:"09-soal-sma-isian",Inu5b:"10-soal-sma-bukti",OevfW:"11-orang-tua"}
+for (const [id,n] of Object.entries(m)) { Export([id],"html-tailwind","./reference/"+n+".html"); Export([id],"png","./screens/"+n,{scale:1}) }

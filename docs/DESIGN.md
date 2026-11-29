@@ -109,6 +109,14 @@ Tema mengikuti **level unit yang sedang dibuka**. Anak 7 tahun yang mencoba unit
 | **Navigasi dangkal** | Beranda → Unit → Pelajaran/Latihan; maksimal 2 ketukan ke latihan. |
 | **`prefers-reduced-motion` dihormati** | Aksesibilitas. |
 
+### Token desain (dari `design/suugaku.pen`)
+- Netral: `bg #FBF7F0`, `surface #FFFFFF`, `surface-2 #F4EEE3`, `line #E8DFD0`, `ink #1E2742`, `ink-2 #5A6378`, `ink-3 #8C93A3`. Aksi utama = `ink` (navy), teks putih.
+- Status: `success #1F9D55 / tint #E3F6EA`, `warn #D9731A / tint #FFF0E0`, `star #F5B301`.
+- Bidang (warna / tint): coral `#E8604F/#FDE9E5`, amber `#E39B12/#FDF1D9`, lime `#5FA82E/#EAF5DF`, teal `#12948F/#DDF3F1`, sky `#2F86D8/#E1EFFC`, violet `#7A5BE0/#EEE9FC`, pink `#D9518F/#FBE6F0`.
+- Tema `stage`: `sd` (Fredoka/Andika, soal 30px, tombol jawaban 96px, radius 20) dan `remaja` (Inter, soal 20px, tombol 56px, radius 12). Notasi matematika: KaTeX (desain memakai STIX Two sebagai pengganti).
+- Layar: `design/screens/*.png`; referensi HTML+Tailwind hasil ekspor: `design/reference/*.html`.
+- Latar belakang tidak putih murni dan warna aksi utama tidak mencolok: anak fokus pada soal, warna dipakai untuk bidang dan umpan balik.
+
 ### Layar MVP
 1. **Pilih Profil**: avatar + nama + kelas.
 2. **Beranda**: sapaan, kartu "Latihan Harian", *streak*, "Untukmu" (unit rekomendasi sesuai kelas), lanjutkan pelajaran terakhir.

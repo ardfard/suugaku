@@ -1,0 +1,5 @@
+const ids = Get((n,c)=>{ if(c.depth===0){ c.skipChildren(); return n.name==="Area Orang Tua"?n.id:undefined } })
+Print("found", ids.length)
+for (const id of ids.slice(1)) Delete(id)
+Export([ids[0]],"png","./exports")
+Get((n,c)=>{ if(c.depth===0){ c.skipChildren(); Print(n.id, n.name) } })
