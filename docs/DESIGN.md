@@ -1,111 +1,109 @@
 # Suugaku — Dokumen Keputusan Desain
 
-> Situs latihan olimpiade matematika berbahasa Indonesia untuk satu anak, dari **kelas 1 SD sampai kelas 12 SMA**.
-> Saat ini anak berusia 7 tahun (kelas 1–2), jadi konten awal paling lengkap di tahap itu, tetapi struktur, UX, dan data dirancang untuk 12 tingkat kelas.
+> Situs latihan olimpiade matematika berbahasa Indonesia untuk anak **SD (kelas 1–6)**.
+> Saat ini anak berusia 7 tahun (kelas 1–2), jadi konten awal paling lengkap di tahap itu, tetapi struktur, UX, dan data dirancang untuk 6 tingkat kelas SD. SMP dan SMA akan dibuat sebagai situs terpisah.
 > Istilah teknis tetap dalam bahasa Inggris.
 
-Status: v0.2 (MVP), 29 November 2026.
+Status: v0.4, 29 November 2026.
 
 ---
 
 ## 1. Tujuan & Pengguna
 
-**Pengguna utama:** siswa. Kebutuhannya berubah drastis selama 12 tahun:
+**Pengguna utama:** siswa SD. Kebutuhannya berubah cukup besar antara kelas 1 dan kelas 6:
 
 | Tahap | Kelas | Usia | Karakter | Kompetisi acuan |
 |---|---|---|---|---|
 | **SD Awal** | 1–3 | 6–9 | Membaca masih pelan, belum lancar mengetik, fokus 10–15 menit | Kangaroo (Pre-Ecolier/Ecolier), KMNR, SASMO, HKIMO |
-| **SD Akhir** | 4–6 | 9–12 | Membaca lancar, mulai berpikir abstrak | **OSN SD**, KMNR, IMSO, SASMO, Kangaroo (Ecolier/Benjamin) |
-| **SMP** | 7–9 | 12–15 | Aljabar, mulai pembuktian sederhana | **OSN SMP**, AMC 8, Kangaroo (Benjamin/Cadet), SEAMO |
-| **SMA** | 10–12 | 15–18 | Pembuktian penuh, sesi panjang | **OSN SMA**, AMC 10/12, AIME, seleksi IMO (TST) |
+| **SD Akhir** | 4–6 | 9–12 | Membaca lancar, mulai berpikir abstrak, sesi lebih panjang | **OSN SD**, KMNR, IMSO, SASMO, Kangaroo (Ecolier/Benjamin) |
 
-**Pengguna kedua:** orang tua. Mendampingi di awal, memantau kemajuan, dan mengatur profil. Peran orang tua mengecil seiring anak tumbuh.
+**Pengguna kedua:** orang tua. Mendampingi di awal, memantau kemajuan, dan mengatur profil.
+
+**Di luar cakupan:** SMP dan SMA (OSN SMP/SMA, AMC, pembuktian). Kebutuhannya (notasi penuh, pembuktian, sesi panjang, tampilan remaja) cukup berbeda sehingga lebih baik menjadi situs terpisah daripada satu aplikasi dengan dua kepribadian.
 
 **Ukuran keberhasilan:**
 1. Siswa mau kembali besok (sesi teratur lebih penting daripada sesi panjang).
 2. Penguasaan per topik naik dan terlihat di peta keterampilan.
 3. Orang tua tahu topik yang lemah dalam waktu kurang dari 1 menit.
-4. Struktur tetap bisa dipakai 10 tahun lagi: konten bertambah tanpa desain ulang.
+4. Struktur bisa dipakai sampai kelas 6: konten bertambah tanpa desain ulang.
 
 ## 2. Prinsip Pedagogi
 
 | Keputusan | Alasan |
 |---|---|
-| **Konkret → Gambar → Abstrak (CPA)** di tahap SD | Anak kecil belajar dari benda/gambar dulu. Di SMP/SMA, visual tetap dipakai untuk geometri dan intuisi. |
-| **Pelajaran pendek + latihan** di semua tahap | Pelajaran berisi 3–8 langkah. Panjang latihan menyesuaikan tahap (SD Awal 8–10 soal, SMA 5–8 soal yang lebih dalam). |
-| **Contoh berpandu sebelum latihan** | Efek *worked example*: paling efektif untuk pemula di topik apa pun, berapa pun usianya. |
+| **Konkret → Gambar → Abstrak (CPA)** | Anak SD belajar dari benda/gambar dulu. Di SD Akhir, visual tetap dipakai untuk pecahan, geometri, dan intuisi. |
+| **Pelajaran pendek + latihan** | Pelajaran berisi 3–8 langkah, latihan 8–10 soal. |
+| **Contoh berpandu sebelum latihan** | Efek *worked example*: paling efektif untuk pemula. |
 | **Cek pemahaman di dalam pelajaran** | Latihan mengingat kembali (*retrieval practice*). |
 | **Petunjuk bertingkat (maks. 3)** | Siswa tidak buntu. Pemakaian petunjuk tercatat dan memengaruhi bintang. |
 | **Penjelasan setelah salah** | Satu kesempatan mencoba lagi, lalu muncul penjelasan. |
 | **Ulangan berjarak (kotak Leitner)** | Soal yang salah muncul lagi 1, 3, 7, lalu 14 hari kemudian di "Latihan Harian". |
-| **Timer opsional, hanya di mode Tantangan/Simulasi** | Timer memicu kecemasan pada anak kecil. Siswa SMP/SMA butuh latihan manajemen waktu untuk lomba. |
+| **Timer opsional, hanya di mode Tantangan/Simulasi** | Timer memicu kecemasan pada anak kecil. Siswa SD Akhir yang ikut OSN SD nantinya perlu latihan waktu. |
 | **Bintang per pelajaran (0–3), tanpa papan peringkat** | Motivasi tanpa perbandingan sosial. |
 | **Pujian untuk usaha** | Pola pikir bertumbuh. |
 | **Tingkat kesulitan 1–3 di setiap pelajaran** | Setara poin Kangaroo 3/4/5. Kesulitan absolut ditentukan oleh **level** pelajaran (lihat §3). |
-| **Pembuktian dengan penilaian mandiri (SMP/SMA)** | Server tidak bisa menilai bukti tulisan. Siswa menulis di kertas, lalu membandingkan dengan solusi model dan rubrik poin (gaya OSN uraian). |
 | **Boleh maju melampaui kelas** | Anak olimpiade sering belajar di atas kelasnya. Kelas di profil hanya untuk **rekomendasi**, bukan kunci. |
 
 ## 3. Struktur Kurikulum: Bidang × Level
 
 Kurikulum berbentuk **matriks dua sumbu**, bukan daftar per kelas:
 
-- **Bidang (domain)**: tetap sepanjang 12 tahun. Olimpiade memakai 4 bidang besar: Aljabar, Geometri, Teori Bilangan, Kombinatorika. Di SD Awal, bidang ini muncul dalam bentuk awalnya.
-- **Level**: 1–12, setara kelas. Level menyatakan kesulitan absolut materi.
+- **Bidang (domain)**: tetap dari kelas 1 sampai 6. Ini bentuk awal dari 4 bidang besar olimpiade (Aljabar, Geometri, Teori Bilangan, Kombinatorika), ditambah Logika dan Pengukuran yang khas soal SD.
+- **Level**: 1–6, setara kelas. Level menyatakan kesulitan absolut materi.
 
-| Bidang (id, warna) | SD Awal (L1–3) | SD Akhir (L4–6) | SMP (L7–9) | SMA (L10–12) |
-|---|---|---|---|---|
-| **Bilangan** (`bilangan`, sky) → Teori Bilangan | Membilang, nilai tempat, genap/ganjil | Faktor, kelipatan, KPK/FPB, bilangan prima, pecahan | Keterbagian, sisa bagi, digit | Modular, Diophantine, FPB/Euclid, ordo |
-| **Berhitung & Aljabar** (`aljabar`, coral) | Jumlah/kurang cerdas, soal cerita | Operasi campuran, pecahan, desimal, persamaan sederhana | Persamaan & SPL, eksponen, pemfaktoran, fungsi | Polinomial, ketaksamaan (AM-GM), barisan, persamaan fungsi |
-| **Pola & Barisan** (`pola`, violet) | Pola gambar & bilangan | Barisan aritmetika, pola bangun | Barisan & deret, rekursi sederhana | Deret, rekursi, induksi |
-| **Geometri** (`geometri`, teal) | Bangun datar/ruang, simetri, menghitung bangun | Keliling, luas, sudut, kubus | Pythagoras, kesebangunan, lingkaran, luas lanjut | Geometri Euclid (titik istimewa, kuasa titik), trigonometri, koordinat |
-| **Kombinatorika** (`kombinatorika`, amber) | Membilang cermat, kemungkinan kecil | Aturan perkalian, membilang sistematis | Permutasi, kombinasi, peluang | Prinsip sarang merpati, inklusi-eksklusi, rekursi, invarian, graf |
-| **Logika & Teka-teki** (`logika`, pink) | Urutan, timbangan, sudoku mini | Logika, benar–bohong, teka-teki kisi | Logika & strategi permainan | Invarian, monovarian, strategi (melebur ke Kombinatorika) |
-| **Pengukuran** (`pengukuran`, lime) | Waktu, uang, panjang/berat | Satuan, kecepatan, jarak, waktu | (melebur ke Aljabar/Geometri) | — |
+| Bidang (id, warna) | SD Awal (L1–3) | SD Akhir (L4–6) |
+|---|---|---|
+| **Bilangan** (`bilangan`, sky) | Membilang, nilai tempat, genap/ganjil | Faktor, kelipatan, KPK/FPB, bilangan prima, pecahan, sisa bagi, digit |
+| **Berhitung & Aljabar** (`aljabar`, coral) | Jumlah/kurang cerdas, soal cerita | Operasi campuran, pecahan, desimal, persamaan sederhana, perbandingan |
+| **Pola & Barisan** (`pola`, violet) | Pola gambar & bilangan | Barisan aritmetika, pola bangun, suku ke-n |
+| **Geometri** (`geometri`, teal) | Bangun datar/ruang, simetri, menghitung bangun | Keliling, luas, sudut, volume kubus/balok, jaring-jaring |
+| **Kombinatorika** (`kombinatorika`, amber) | Membilang cermat, kemungkinan kecil | Aturan perkalian, membilang sistematis, peluang sederhana |
+| **Logika & Teka-teki** (`logika`, pink) | Urutan, timbangan, sudoku mini | Logika, benar–bohong, teka-teki kisi, strategi permainan |
+| **Pengukuran** (`pengukuran`, lime) | Waktu, uang, panjang/berat | Satuan, kecepatan, jarak, waktu, debit |
 
-Hierarki konten: **Bidang → Unit (satu bidang, satu level) → Pelajaran → Langkah + Latihan**. Selain itu ada **Tantangan** (paket soal campuran gaya lomba, per unit atau per level) dan nantinya **Simulasi Lomba** (paket soal lomba asli/serupa dengan timer).
+Hierarki konten: **Bidang → Unit (satu bidang, satu level) → Pelajaran → Langkah + Latihan**. Selain itu ada **Tantangan** (paket soal campuran gaya lomba, per unit) dan nantinya **Simulasi Lomba** (paket soal mirip lomba dengan timer, terutama untuk OSN SD).
 
-**Tahap (stage)** diturunkan dari level: `sd-awal` (1–3), `sd-akhir` (4–6), `smp` (7–9), `sma` (10–12). Tahap menentukan tema UX (lihat §4).
+**Tahap (stage)** diturunkan dari level: `sd-awal` (1–3) dan `sd-akhir` (4–6). Tahap menentukan kepadatan tampilan (lihat §4).
 
-**Profil** menyimpan `grade` (kelas saat ini, 1–12). Beranda merekomendasikan unit dengan level = kelas (dan satu di atasnya), tetapi **Peta Kurikulum** menampilkan semua level, dan semua bisa dibuka.
+**Profil** menyimpan `grade` (kelas saat ini, 1–6). Beranda merekomendasikan unit dengan level = kelas (dan satu di atasnya), tetapi **Peta Kurikulum** menampilkan semua level, dan semua bisa dibuka.
 
-**Latihan Harian:** 10 soal (5 di SMA) = soal ulangan jatuh tempo + soal baru dari pelajaran yang sudah dimulai. Ini tombol utama di beranda.
+**Latihan Harian:** 10 soal = soal ulangan jatuh tempo + soal baru dari pelajaran yang sudah dimulai. Ini tombol utama di beranda.
 
 **Peta Keterampilan:** setiap pelajaran punya `skills`. Laporan menampilkan penguasaan per bidang per level (kisi bidang × level, berwarna menurut penguasaan).
 
-**Rencana konten:** v0.1 lengkap untuk **level 1–2** (karena anak berusia 7 tahun), ditambah contoh unit di level 4, 7, dan 10 untuk menguji bahwa format dan UX bekerja di tahap lanjut. Level lain menyusul bertahap mengikuti umur anak (perkiraan: satu level di depan kelas anak).
+**Rencana konten:** lengkap untuk **level 1–3** (anak sekarang kelas 2, jadi satu level di depan sudah tersedia), ditambah contoh unit di level 4 (OSN SD) untuk menguji tampilan SD Akhir. Level 4–6 menyusul mengikuti umur anak.
 
 ## 4. Keputusan UX
 
 **Desain dibuat di pen.dev:** `design/suugaku.pen` adalah acuan visual implementasi.
 
 ### Satu sistem desain, dua kepadatan
-Kebutuhan anak 7 tahun dan remaja 16 tahun bertentangan (besar & ramah vs padat & serius). Solusinya satu sistem desain dengan **token per tahap**, bukan dua aplikasi:
+Anak kelas 1 dan kelas 6 sama-sama anak SD, tetapi kelas 1 butuh tombol besar dan suara, sedangkan kelas 6 butuh lebih banyak teks dan notasi. Solusinya satu tema dengan **token per tahap**:
 
-| Token | SD Awal | SD Akhir | SMP / SMA |
-|---|---|---|---|
-| Ukuran teks soal | 28px | 22px | 18–20px |
-| Target sentuh tombol jawaban | ≥ 64px | ≥ 56px | ≥ 48px |
-| Font judul | Fredoka | Fredoka | Inter / Fredoka lebih tipis |
-| Font isi | Andika | Andika | Inter |
-| Tombol 🔊 bacakan | selalu tampil | tampil | disembunyikan (bisa diaktifkan di pengaturan) |
-| Jawaban angka | papan angka di layar | papan angka + keyboard | kolom isian (keyboard) |
-| Ilustrasi/emoji | banyak | sedang | minimal; visual matematis saja |
-| Notasi | teks + emoji | teks + simbol sederhana | **KaTeX** penuh |
+| Token | SD Awal (L1–3) | SD Akhir (L4–6) |
+|---|---|---|
+| Ukuran teks soal | 30px | 24px |
+| Target sentuh tombol jawaban | ≥ 96px tinggi | ≥ 72px tinggi |
+| Font judul / isi | Fredoka / Andika | Fredoka / Andika |
+| Tombol 🔊 bacakan | selalu tampil | tampil |
+| Jawaban angka | papan angka di layar | papan angka + keyboard |
+| Ilustrasi/emoji | banyak | sedang |
+| Notasi | teks + emoji | teks + KaTeX untuk pecahan, pangkat, dan simbol |
 
-Tema mengikuti **level unit yang sedang dibuka**. Anak 7 tahun yang mencoba unit level 4 akan mendapat tampilan SD Akhir. Halaman navigasi (Beranda, Peta) mengikuti tahap profil.
+Tema mengikuti **level unit yang sedang dibuka**. Anak 7 tahun yang mencoba unit level 4 mendapat tampilan SD Akhir. Halaman navigasi (Beranda, Peta) mengikuti tahap profil.
 
 ### Keputusan umum
 | Keputusan | Alasan |
 |---|---|
-| **Tablet dulu, responsif ke desktop & ponsel** | Anak kecil paling sering memakai tablet. Siswa SMA cenderung memakai laptop. |
-| **Satu soal per layar, satu aksi utama** | Mengurangi beban kognitif di semua usia. |
+| **Tablet dulu, responsif ke desktop & ponsel** | Anak SD paling sering memakai tablet. |
+| **Satu soal per layar, satu aksi utama** | Mengurangi beban kognitif. |
 | **Bacakan (Web Speech API `id-ID`)** | Untuk pembaca pemula. Disembunyikan jika suara tidak tersedia. |
-| **Matematika dengan KaTeX (`$...$` di teks konten)** | Standar notasi; ringan dan cepat. |
-| **Warna per bidang, konsisten 12 tahun** | Siswa mengenali bidang dari warnanya. Latar netral hangat; kontras WCAG AA. |
+| **Matematika dengan KaTeX (`$...$` di teks konten)** | Untuk pecahan dan simbol di SD Akhir; ringan dan cepat. |
+| **Warna per bidang, konsisten dari kelas 1 sampai 6** | Siswa mengenali bidang dari warnanya. Latar netral hangat; kontras WCAG AA. |
 | **Umpan balik: warna + ikon + teks** | Tidak bergantung pada warna saja. |
 | **Tanpa iklan, tautan keluar, atau chat** | Keamanan anak. |
 | **Area orang tua dikunci PIN 4 digit** | Gerbang orang tua, bukan keamanan tinggi. |
-| **Profil tanpa kata sandi (pilih avatar)** | Dipakai di rumah (self-hosted). |
+| **Profil anak tanpa kata sandi (pilih avatar)** | Akun orang tua sudah login di perangkat (§6b). |
 | **Navigasi dangkal** | Beranda → Unit → Pelajaran/Latihan; maksimal 2 ketukan ke latihan. |
 | **`prefers-reduced-motion` dihormati** | Aksesibilitas. |
 
@@ -113,20 +111,20 @@ Tema mengikuti **level unit yang sedang dibuka**. Anak 7 tahun yang mencoba unit
 - Netral: `bg #FBF7F0`, `surface #FFFFFF`, `surface-2 #F4EEE3`, `line #E8DFD0`, `ink #1E2742`, `ink-2 #5A6378`, `ink-3 #8C93A3`. Aksi utama = `ink` (navy), teks putih.
 - Status: `success #1F9D55 / tint #E3F6EA`, `warn #D9731A / tint #FFF0E0`, `star #F5B301`.
 - Bidang (warna / tint): coral `#E8604F/#FDE9E5`, amber `#E39B12/#FDF1D9`, lime `#5FA82E/#EAF5DF`, teal `#12948F/#DDF3F1`, sky `#2F86D8/#E1EFFC`, violet `#7A5BE0/#EEE9FC`, pink `#D9518F/#FBE6F0`.
-- Tema `stage`: `sd` (Fredoka/Andika, soal 30px, tombol jawaban 96px, radius 20) dan `remaja` (Inter, soal 20px, tombol 56px, radius 12). Notasi matematika: KaTeX (desain memakai STIX Two sebagai pengganti).
-- Layar: `design/screens/*.png`; referensi HTML+Tailwind hasil ekspor: `design/reference/*.html`.
+- Tema `stage`: `sd` dengan dua kepadatan, `sd-awal` (soal 30px, tombol jawaban 96px) dan `sd-akhir` (soal 24px, tombol 72px). Radius 20/12.
+- Layar: `design/screens/*.png`; referensi HTML+Tailwind hasil ekspor: `design/reference/*.html`. Layar SMA lama (09, 10) dihapus.
 - Latar belakang tidak putih murni dan warna aksi utama tidak mencolok: anak fokus pada soal, warna dipakai untuk bidang dan umpan balik.
 
 ### Layar MVP
-1. **Pilih Profil**: avatar + nama + kelas.
+1. **Pilih Profil**: avatar + nama + kelas (1–6).
 2. **Beranda**: sapaan, kartu "Latihan Harian", *streak*, "Untukmu" (unit rekomendasi sesuai kelas), lanjutkan pelajaran terakhir.
-3. **Peta Kurikulum**: kisi bidang × level (tahap sebagai kelompok kolom); sel = unit dengan progres. Di ponsel/tablet tegak tampil per tahap dengan tab.
+3. **Peta Kurikulum**: kisi bidang × level 1–6 (SD Awal dan SD Akhir sebagai kelompok kolom); sel = unit dengan progres. Di ponsel tampil per tahap dengan tab.
 4. **Unit**: jalur pelajaran berurutan dengan bintang, plus tombol Tantangan.
 5. **Pemutar Pelajaran**: langkah penjelasan/contoh/cek, bilah progres.
-6. **Soal**: pilihan ganda, isian angka/jawaban singkat, atau pembuktian (penilaian mandiri).
+6. **Soal**: pilihan ganda (bergambar atau teks), isian angka, pecahan, atau jawaban singkat.
 7. **Umpan Balik**: panel bawah hijau (benar) / oranye (coba lagi) + penjelasan.
 8. **Hasil Sesi**: bintang, jumlah benar, pujian usaha.
-9. **Area Orang Tua**: ringkasan per profil, peta keterampilan (bidang × level), soal yang sering salah, kelola profil (nama, avatar, kelas).
+9. **Area Orang Tua**: ringkasan per profil, peta keterampilan (bidang × level), soal yang sering salah, kelola profil (nama, avatar, kelas), akun.
 
 ## 5. Format Konten
 
@@ -165,7 +163,7 @@ content/
   "challenges": ["tantangan-pola-l1"]
 }
 ```
-Konvensi id unit: `<domain>-l<level>-<slug>`. Nilai `competitions` yang dikenal: `kangaroo-pre-ecolier, kangaroo-ecolier, kangaroo-benjamin, kangaroo-cadet, kangaroo-junior, kangaroo-student, kmnr, sasmo, hkimo, seamo, imso, osn-sd, osn-smp, osn-sma, amc8, amc10, amc12, aime, imo`.
+Konvensi id unit: `<domain>-l<level>-<slug>`. Nilai `competitions` yang dikenal: `kangaroo-pre-ecolier, kangaroo-ecolier, kangaroo-benjamin, kmnr, sasmo, hkimo, seamo, imso, osn-sd`.
 
 ### lessons/<id>.json
 ```json
@@ -207,7 +205,6 @@ Jenis jawaban (`answer.type`):
 - `number`: `value: number` (bilangan bulat atau desimal). Opsional: `unit: string` untuk ditampilkan, misal "cm".
 - `fraction`: `numerator`, `denominator` (diterima dalam bentuk ekuivalen; disederhanakan saat membandingkan)
 - `text`: `accept: [string]` (jawaban singkat; dibandingkan tanpa memperhatikan huruf besar/kecil dan spasi; untuk ekspresi seperti `2^{10}`, hindari bila bisa diganti `number`)
-- `proof`: `solution: [string]` (solusi model per langkah), `rubric: [{ "points": int, "criterion": string }]`. Siswa menilai sendiri ("Sudah", "Sebagian", "Belum"). Tidak dihitung salah/benar otomatis.
 
 Jenis visual (`visual.kind`), digambar oleh frontend:
 - `emoji_row`: `items: [string]`
@@ -222,7 +219,7 @@ Jenis visual (`visual.kind`), digambar oleh frontend:
 - `table`: `header: [string]`, `rows: [[string]]`
 - `svg`: `svg: string` (SVG inline, wajib `viewBox`, tanpa `<script>`/event handler; gunakan `currentColor` agar ikut tema)
 
-**Aturan bahasa:** bahasa Indonesia baku yang ramah. Level 1–3: kalimat ≤ 15 kata, nama lokal (Budi, Siti, Dewi, Andi, Rina), konteks lokal (rupiah, pasar, rambutan). Level 7+: istilah matematika baku sesuai buku OSN ("bilangan bulat positif", "buktikan bahwa"). Setiap soal wajib punya `explanation` (kecuali `proof`, yang memakai `solution`) dan minimal 1 `hints`.
+**Aturan bahasa:** bahasa Indonesia baku yang ramah. Level 1–3: kalimat ≤ 15 kata, nama lokal (Budi, Siti, Dewi, Andi, Rina), konteks lokal (rupiah, pasar, rambutan). Level 4–6: istilah matematika baku sesuai buku OSN SD ("bilangan asli", "faktor persekutuan"), kalimat boleh lebih panjang. Setiap soal wajib punya `explanation` dan minimal 1 `hints`.
 
 ## 6. Arsitektur Teknis
 
@@ -245,10 +242,10 @@ Mengikuti stack yang biasa dipakai: **satu biner Rust** dengan frontend ter-*emb
 
 ### Model data
 ```
-profiles(id uuid pk, name text, avatar text, grade int 1..12, created_at)
+profiles(id uuid pk, name text, avatar text, grade int 1..6, created_at)
 attempts(id bigserial, profile_id, problem_id text, lesson_id text null, unit_id text null,
          source text  -- 'lesson'|'practice'|'daily'|'challenge',
-         result text  -- 'correct'|'incorrect'|'self_full'|'self_partial'|'self_none',
+         result text  -- 'correct'|'incorrect',
          first_try bool, hints_used int, duration_ms int, created_at)
 lesson_progress(profile_id, lesson_id, unit_id, stars int, best_correct int, total int, completed_at, pk(profile_id, lesson_id))
 challenge_progress(profile_id, challenge_id, stars, best_score, max_score, completed_at, pk)
@@ -359,7 +356,8 @@ Mengikuti pola bunamateur:
 - Audio rekaman manusia (pakai TTS browser).
 - Editor konten di web.
 - Simulasi lomba dengan penilaian server; unggah foto jawaban pembuktian.
-- Konten level 3, 5–6, 8–9, 11–12 (menyusul mengikuti umur anak).
+- Konten level 4–6 yang lengkap (menyusul mengikuti umur anak).
+- SMP dan SMA (situs terpisah).
 
 ## 8. Pertanyaan untuk Umpan Balik
 - Apakah tingkat kesulitan level 1–2 pas?
@@ -378,8 +376,9 @@ Mengikuti pola bunamateur:
 | 2026-11-29 | **Cakupan diperluas ke kelas 1–12.** Kurikulum = matriks bidang × level; tema UX per tahap; jenis jawaban `fraction`, `text`, `proof`; KaTeX. |
 | 2026-11-29 | **Leitner:** hanya "benar di percobaan pertama" (atau bukti `self_full`) yang dihitung berhasil. Benar setelah mencoba ulang tetap masuk kotak 1, karena anak belum benar-benar menguasainya. Kotak hanya naik bila soal sudah jatuh tempo. |
 | 2026-11-29 | **Latihan Harian** punya isian "refresh" (soal lama yang paling lama tidak dikerjakan) agar kartu harian tidak kosong setelah beberapa hari. |
-| 2026-11-29 | **Penilaian bukti** memakai centang per butir rubrik (sesuai desain SMA), bukan tiga tombol Sudah/Sebagian/Belum: semua poin = `self_full`, nol = `self_none`, selain itu `self_partial`. |
 | 2026-11-29 | **Skor tantangan:** poin hanya didapat jika benar di percobaan pertama (seperti lomba). Bukti mendapat poin sebanding dengan rubrik yang dicentang. |
 | 2026-11-29 | **Level 4–6** memakai tema `sd` dengan ukuran tengah (`data-tier=sd-akhir`), sesuai tabel token §4. |
 | 2026-11-29 | **Area orang tua** terbuka sampai PIN dibuat (dengan spanduk "Buat PIN"). Lima kali salah PIN = jeda 60 detik. Zona waktu "hari ini" = WIB (`TZ_OFFSET_MINUTES`). |
 | 2026-11-29 | Kartu ringkasan orang tua memakai jendela 14 hari (bukan 30 hari seperti di desain) agar sama dengan data laporan. |
+| 2026-11-29 | **Cakupan dipersempit ke SD (kelas 1–6).** SMP/SMA akan menjadi situs terpisah. Level 1–6, `grade` 1–6, tema `remaja` dan jenis jawaban `proof` dihapus. Konten L7/L10 dihapus, level 3 ditambahkan. |
+| 2026-11-29 | Lisensi: Apache-2.0. Repo publik di GitHub dengan CI/CD ke dalang. |
