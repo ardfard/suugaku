@@ -1,0 +1,1302 @@
+//! HTTP API (DESIGN.md §6 "API"). See docs/API.md for response shapes.
+
+use crate::auth::{
+    self, CurrentProfile, PARENT_COOKIE, PIN_HASH_KEY, PROFILE_COOKIE, ParentAccess, Profile,
+    find_profile,
+};
+use crate::content::{Content, ProblemEntry, ProblemOrigin, stage_for_level};
+use crate::error::{ApiError, ApiJson, ApiResult};
+use crate::progress::{self, ReviewTransition};
+use crate::state::{AppState, set_setting};
+use axum::{
+    Json, Router,
+    extract::{Path, State},
+    http::StatusCode,
+    response::IntoResponse,
+    routing::{get, post},
+};
+use axum_extra::extract::CookieJar;
+use chrono::{DateTime, Duration, NaiveDate, Utc};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use sqlx::{FromRow, PgPool};
+use std::collections::{HashMap, HashSet};
+use uuid::Uuid;
+
+pub fn api_router() -> Router<AppState> {
+    Router::new()
+        .route("/profiles", get(list_profiles).post(create_profile))
+        .route(
+            "/profiles/{id}",
+            axum::routing::patch(update_profile).delete(delete_profile),
+        )
+        .route("/session", post(create_session).delete(delete_session))
+        .route("/me", get(me))
+        .route("/curriculum", get(curriculum))
+        .route("/units/{id}", get(unit_detail))
+        .route("/lessons/{id}", get(lesson_detail))
+        .route("/lessons/{id}/complete", post(complete_lesson))
+        .route("/challenges/{id}", get(challenge_detail))
+        .route("/challenges/{id}/complete", post(complete_challenge))
+        .route("/daily", get(daily))
+        .route("/attempts", post(create_attempt))
+        .route("/parent/status", get(parent_status))
+        .route("/parent/pin", post(set_pin))
+        .route("/parent/unlock", post(unlock))
+        .route("/parent/lock", post(lock))
+        .route("/parent/report/{profile_id}", get(report))
+        .fallback(api_not_found)
+        .method_not_allowed_fallback(api_method_not_allowed)
+}
+
+async fn api_not_found() -> ApiError {
+    ApiError::not_found("Endpoint tidak ditemukan.")
+}
+
+pub async fn healthz(State(state): State<AppState>) -> impl IntoResponse {
+    match sqlx::query("SELECT 1").execute(&state.pool).await {
+        Ok(_) => (StatusCode::OK, Json(json!({ "status": "ok" }))),
+        Err(e) => {
+            tracing::error!(error = %e, "healthz database check failed");
+            (
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(json!({ "status": "error" })),
+            )
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+fn parse_profile_id(s: &str) -> ApiResult<Uuid> {
+    Uuid::parse_str(s).map_err(|_| ApiError::not_found("Profil tidak ditemukan."))
+}
+
+fn local_date_sql(col: &str) -> String {
+    format!("(({col} AT TIME ZONE 'UTC') + make_interval(mins => $2))::date")
+}
+
+#[derive(Debug, Clone, FromRow)]
+struct LessonProgressRow {
+    lesson_id: String,
+    stars: i32,
+    best_correct: i32,
+    total: i32,
+    completed_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Clone, FromRow)]
+struct ChallengeProgressRow {
+    challenge_id: String,
+    stars: i32,
+    best_score: i32,
+    max_score: i32,
+    completed_at: DateTime<Utc>,
+}
+
+async fn lesson_progress_map(
+    pool: &PgPool,
+    profile_id: Uuid,
+) -> ApiResult<HashMap<String, LessonProgressRow>> {
+    let rows = sqlx::query_as::<_, LessonProgressRow>(
+        "SELECT lesson_id, stars, best_correct, total, completed_at
+         FROM lesson_progress WHERE profile_id = $1",
+    )
+    .bind(profile_id)
+    .fetch_all(pool)
+    .await?;
+    Ok(rows.into_iter().map(|r| (r.lesson_id.clone(), r)).collect())
+}
+
+async fn challenge_progress_map(
+    pool: &PgPool,
+    profile_id: Uuid,
+) -> ApiResult<HashMap<String, ChallengeProgressRow>> {
+    let rows = sqlx::query_as::<_, ChallengeProgressRow>(
+        "SELECT challenge_id, stars, best_score, max_score, completed_at
+         FROM challenge_progress WHERE profile_id = $1",
+    )
+    .bind(profile_id)
+    .fetch_all(pool)
+    .await?;
+    Ok(rows
+        .into_iter()
+        .map(|r| (r.challenge_id.clone(), r))
+        .collect())
+}
+
+fn lesson_stars(map: &HashMap<String, LessonProgressRow>, id: &str) -> i32 {
+    map.get(id).map(|r| r.stars).unwrap_or(0)
+}
+
+fn unit_stats(
+    content: &Content,
+    unit_id: &str,
+    lp: &HashMap<String, LessonProgressRow>,
+) -> (f64, i32, usize) {
+    let Some(unit) = content.units.get(unit_id) else {
+        return (0.0, 0, 0);
+    };
+    let stars: Vec<i32> = unit.lessons.iter().map(|l| lesson_stars(lp, l)).collect();
+    let completed = unit.lessons.iter().filter(|l| lp.contains_key(*l)).count();
+    (progress::mastery(&stars), stars.iter().sum(), completed)
+}
+
+async fn streak_for(state: &AppState, profile_id: Uuid) -> ApiResult<(i32, bool)> {
+    let days = sqlx::query_scalar::<_, NaiveDate>(
+        "SELECT day FROM activity_days WHERE profile_id = $1 ORDER BY day DESC LIMIT 1000",
+    )
+    .bind(profile_id)
+    .fetch_all(&state.pool)
+    .await?;
+    let today = state.today();
+    Ok((progress::streak(&days, today), days.first() == Some(&today)))
+}
+
+fn stars_total(
+    content: &Content,
+    lp: &HashMap<String, LessonProgressRow>,
+    cp: &HashMap<String, ChallengeProgressRow>,
+) -> i32 {
+    let l: i32 = lp
+        .values()
+        .filter(|r| content.lessons.contains_key(&r.lesson_id))
+        .map(|r| r.stars)
+        .sum();
+    let c: i32 = cp
+        .values()
+        .filter(|r| content.challenges.contains_key(&r.challenge_id))
+        .map(|r| r.stars)
+        .sum();
+    l + c
+}
+
+/// Lessons with any activity, most recent first.
+async fn started_lessons(state: &AppState, profile_id: Uuid) -> ApiResult<Vec<String>> {
+    let ids = sqlx::query_scalar::<_, String>(
+        "SELECT lesson_id FROM (
+             SELECT lesson_id, created_at AS ts FROM attempts
+              WHERE profile_id = $1 AND lesson_id IS NOT NULL
+             UNION ALL
+             SELECT lesson_id, completed_at AS ts FROM lesson_progress WHERE profile_id = $1
+         ) x GROUP BY lesson_id ORDER BY MAX(ts) DESC, lesson_id",
+    )
+    .bind(profile_id)
+    .fetch_all(&state.pool)
+    .await?;
+    Ok(ids
+        .into_iter()
+        .filter(|id| state.content.lessons.contains_key(id))
+        .collect())
+}
+
+async fn record_activity<'e, E: sqlx::PgExecutor<'e>>(
+    ex: E,
+    profile_id: Uuid,
+    day: NaiveDate,
+) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        "INSERT INTO activity_days (profile_id, day) VALUES ($1, $2) ON CONFLICT DO NOTHING",
+    )
+    .bind(profile_id)
+    .bind(day)
+    .execute(ex)
+    .await?;
+    Ok(())
+}
+
+fn with_fields(mut v: Value, extra: Value) -> Value {
+    if let (Value::Object(map), Value::Object(extra)) = (&mut v, extra) {
+        map.extend(extra);
+    }
+    v
+}
+
+fn lesson_ref(
+    content: &Content,
+    lesson_id: &str,
+    lp: &HashMap<String, LessonProgressRow>,
+) -> Value {
+    let lesson = &content.lessons[lesson_id];
+    let unit = content.units.get(&lesson.unit);
+    let level = unit.map(|u| u.level).unwrap_or(1);
+    json!({
+        "id": lesson.id,
+        "title": lesson.title,
+        "unit_id": lesson.unit,
+        "unit_title": unit.map(|u| u.title.clone()),
+        "domain": unit.map(|u| u.domain.clone()),
+        "level": level,
+        "stage": stage_for_level(level),
+        "stars": lesson_stars(lp, lesson_id),
+        "completed": lp.contains_key(lesson_id),
+    })
+}
+
+// ---------------------------------------------------------------------------
+// Profiles & session
+// ---------------------------------------------------------------------------
+
+async fn list_profiles(State(state): State<AppState>) -> ApiResult<Json<Vec<Profile>>> {
+    let rows = sqlx::query_as::<_, Profile>(
+        "SELECT id, name, avatar, grade FROM profiles ORDER BY created_at, name",
+    )
+    .fetch_all(&state.pool)
+    .await?;
+    Ok(Json(rows))
+}
+
+#[derive(Deserialize)]
+struct CreateProfile {
+    name: String,
+    avatar: String,
+    grade: i32,
+}
+
+#[derive(Deserialize)]
+struct UpdateProfile {
+    name: Option<String>,
+    avatar: Option<String>,
+    grade: Option<i32>,
+}
+
+fn clean_name(name: &str) -> ApiResult<String> {
+    let n = name.trim();
+    if n.is_empty() || n.chars().count() > 40 {
+        return Err(ApiError::bad_request("Nama harus 1–40 karakter."));
+    }
+    Ok(n.to_string())
+}
+
+fn clean_avatar(avatar: &str) -> ApiResult<String> {
+    let a = avatar.trim();
+    if a.is_empty() || a.chars().count() > 64 {
+        return Err(ApiError::bad_request("Avatar harus 1–64 karakter."));
+    }
+    Ok(a.to_string())
+}
+
+fn check_grade(grade: i32) -> ApiResult<i32> {
+    if !(1..=12).contains(&grade) {
+        return Err(ApiError::bad_request("Kelas harus 1–12."));
+    }
+    Ok(grade)
+}
+
+async fn create_profile(
+    State(state): State<AppState>,
+    _parent: ParentAccess,
+    ApiJson(body): ApiJson<CreateProfile>,
+) -> ApiResult<(StatusCode, Json<Profile>)> {
+    let name = clean_name(&body.name)?;
+    let avatar = clean_avatar(&body.avatar)?;
+    let grade = check_grade(body.grade)?;
+    let p = sqlx::query_as::<_, Profile>(
+        "INSERT INTO profiles (name, avatar, grade) VALUES ($1, $2, $3)
+         RETURNING id, name, avatar, grade",
+    )
+    .bind(name)
+    .bind(avatar)
+    .bind(grade)
+    .fetch_one(&state.pool)
+    .await?;
+    Ok((StatusCode::CREATED, Json(p)))
+}
+
+async fn update_profile(
+    State(state): State<AppState>,
+    _parent: ParentAccess,
+    Path(id): Path<String>,
+    ApiJson(body): ApiJson<UpdateProfile>,
+) -> ApiResult<Json<Profile>> {
+    let id = parse_profile_id(&id)?;
+    let current = find_profile(&state.pool, id)
+        .await?
+        .ok_or_else(|| ApiError::not_found("Profil tidak ditemukan."))?;
+    let name = match body.name {
+        Some(n) => clean_name(&n)?,
+        None => current.name,
+    };
+    let avatar = match body.avatar {
+        Some(a) => clean_avatar(&a)?,
+        None => current.avatar,
+    };
+    let grade = match body.grade {
+        Some(g) => check_grade(g)?,
+        None => current.grade,
+    };
+    let p = sqlx::query_as::<_, Profile>(
+        "UPDATE profiles SET name = $2, avatar = $3, grade = $4 WHERE id = $1
+         RETURNING id, name, avatar, grade",
+    )
+    .bind(id)
+    .bind(name)
+    .bind(avatar)
+    .bind(grade)
+    .fetch_one(&state.pool)
+    .await?;
+    Ok(Json(p))
+}
+
+async fn delete_profile(
+    State(state): State<AppState>,
+    _parent: ParentAccess,
+    Path(id): Path<String>,
+) -> ApiResult<StatusCode> {
+    let id = parse_profile_id(&id)?;
+    let res = sqlx::query("DELETE FROM profiles WHERE id = $1")
+        .bind(id)
+        .execute(&state.pool)
+        .await?;
+    if res.rows_affected() == 0 {
+        return Err(ApiError::not_found("Profil tidak ditemukan."));
+    }
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize)]
+struct SessionBody {
+    profile_id: Uuid,
+}
+
+async fn create_session(
+    State(state): State<AppState>,
+    jar: CookieJar,
+    ApiJson(body): ApiJson<SessionBody>,
+) -> ApiResult<(CookieJar, Json<Profile>)> {
+    let p = find_profile(&state.pool, body.profile_id)
+        .await?
+        .ok_or_else(|| ApiError::not_found("Profil tidak ditemukan."))?;
+    let jar = jar.add(auth::profile_cookie(&state, p.id));
+    Ok((jar, Json(p)))
+}
+
+async fn delete_session(jar: CookieJar) -> (CookieJar, StatusCode) {
+    (
+        jar.remove(auth::removal_cookie(PROFILE_COOKIE)),
+        StatusCode::NO_CONTENT,
+    )
+}
+
+// ---------------------------------------------------------------------------
+// Student endpoints
+// ---------------------------------------------------------------------------
+
+async fn me(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let lp = lesson_progress_map(&state.pool, profile.id).await?;
+    let cp = challenge_progress_map(&state.pool, profile.id).await?;
+    let (streak, active_today) = streak_for(&state, profile.id).await?;
+    let due = sqlx::query_scalar::<_, String>(
+        "SELECT problem_id FROM review_items WHERE profile_id = $1 AND due_on <= $2",
+    )
+    .bind(profile.id)
+    .bind(state.today())
+    .fetch_all(&state.pool)
+    .await?;
+    let due_reviews = due
+        .iter()
+        .filter(|p| content.problems.contains_key(*p))
+        .count();
+    let last_lesson = started_lessons(&state, profile.id)
+        .await?
+        .first()
+        .map(|id| lesson_ref(content, id, &lp));
+    Ok(Json(json!({
+        "stage": stage_for_level(profile.grade),
+        "profile": profile,
+        "streak": streak,
+        "active_today": active_today,
+        "stars_total": stars_total(content, &lp, &cp),
+        "due_reviews": due_reviews,
+        "last_lesson": last_lesson,
+    })))
+}
+
+async fn curriculum(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let lp = lesson_progress_map(&state.pool, profile.id).await?;
+    let units: Vec<Value> = content
+        .ordered_units()
+        .map(|u| {
+            let (mastery, stars, completed) = unit_stats(content, &u.id, &lp);
+            json!({
+                "id": u.id,
+                "domain": u.domain,
+                "level": u.level,
+                "stage": stage_for_level(u.level),
+                "title": u.title,
+                "description": u.description,
+                "competitions": u.competitions,
+                "lesson_count": u.lessons.len(),
+                "challenge_count": u.challenges.len(),
+                "lessons_completed": completed,
+                "mastery": mastery,
+                "stars": stars,
+                "max_stars": u.lessons.len() * 3,
+            })
+        })
+        .collect();
+    Ok(Json(json!({ "domains": content.domains, "units": units })))
+}
+
+async fn unit_detail(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+    Path(id): Path<String>,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let unit = content
+        .units
+        .get(&id)
+        .ok_or_else(|| ApiError::not_found("Unit tidak ditemukan."))?;
+    let lp = lesson_progress_map(&state.pool, profile.id).await?;
+    let cp = challenge_progress_map(&state.pool, profile.id).await?;
+    let (mastery, stars, completed) = unit_stats(content, &unit.id, &lp);
+    let domain = content.domains.iter().find(|d| d.id == unit.domain);
+    let lessons: Vec<Value> = unit
+        .lessons
+        .iter()
+        .filter_map(|lid| content.lessons.get(lid))
+        .map(|l| {
+            let row = lp.get(&l.id);
+            json!({
+                "id": l.id,
+                "title": l.title,
+                "summary": l.summary,
+                "skills": l.skills,
+                "step_count": l.steps.len(),
+                "practice_count": l.practice.len(),
+                "stars": row.map(|r| r.stars).unwrap_or(0),
+                "completed": row.is_some(),
+                "best_correct": row.map(|r| r.best_correct),
+                "total": row.map(|r| r.total),
+            })
+        })
+        .collect();
+    let challenges: Vec<Value> = unit
+        .challenges
+        .iter()
+        .filter_map(|cid| content.challenges.get(cid))
+        .map(|c| {
+            let row = cp.get(&c.id);
+            json!({
+                "id": c.id,
+                "title": c.title,
+                "level": c.level,
+                "time_limit_minutes": c.time_limit_minutes,
+                "problem_count": c.problems.len(),
+                "max_score": c.max_score(),
+                "stars": row.map(|r| r.stars).unwrap_or(0),
+                "completed": row.is_some(),
+                "best_score": row.map(|r| r.best_score),
+            })
+        })
+        .collect();
+    Ok(Json(json!({
+        "id": unit.id,
+        "domain": unit.domain,
+        "domain_title": domain.map(|d| d.title.clone()),
+        "color": domain.map(|d| d.color.clone()),
+        "level": unit.level,
+        "stage": stage_for_level(unit.level),
+        "title": unit.title,
+        "description": unit.description,
+        "competitions": unit.competitions,
+        "mastery": mastery,
+        "stars": stars,
+        "max_stars": unit.lessons.len() * 3,
+        "lessons_completed": completed,
+        "lessons": lessons,
+        "challenges": challenges,
+    })))
+}
+
+async fn lesson_detail(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+    Path(id): Path<String>,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let lesson = content
+        .lessons
+        .get(&id)
+        .ok_or_else(|| ApiError::not_found("Pelajaran tidak ditemukan."))?;
+    let unit = content.units.get(&lesson.unit);
+    let level = unit.map(|u| u.level).unwrap_or(1);
+    let row = sqlx::query_as::<_, LessonProgressRow>(
+        "SELECT lesson_id, stars, best_correct, total, completed_at
+         FROM lesson_progress WHERE profile_id = $1 AND lesson_id = $2",
+    )
+    .bind(profile.id)
+    .bind(&lesson.id)
+    .fetch_optional(&state.pool)
+    .await?;
+    let v = serde_json::to_value(lesson).map_err(anyhow::Error::from)?;
+    Ok(Json(with_fields(
+        v,
+        json!({
+            "level": level,
+            "stage": stage_for_level(level),
+            "domain": unit.map(|u| u.domain.clone()),
+            "unit_title": unit.map(|u| u.title.clone()),
+            "stars": row.as_ref().map(|r| r.stars).unwrap_or(0),
+            "completed": row.is_some(),
+        }),
+    )))
+}
+
+async fn challenge_detail(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+    Path(id): Path<String>,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let ch = content
+        .challenges
+        .get(&id)
+        .ok_or_else(|| ApiError::not_found("Tantangan tidak ditemukan."))?;
+    let unit = content.units.get(&ch.unit);
+    let row = sqlx::query_as::<_, ChallengeProgressRow>(
+        "SELECT challenge_id, stars, best_score, max_score, completed_at
+         FROM challenge_progress WHERE profile_id = $1 AND challenge_id = $2",
+    )
+    .bind(profile.id)
+    .bind(&ch.id)
+    .fetch_optional(&state.pool)
+    .await?;
+    let v = serde_json::to_value(ch).map_err(anyhow::Error::from)?;
+    Ok(Json(with_fields(
+        v,
+        json!({
+            "stage": stage_for_level(ch.level),
+            "domain": unit.map(|u| u.domain.clone()),
+            "unit_title": unit.map(|u| u.title.clone()),
+            "max_score": ch.max_score(),
+            "stars": row.as_ref().map(|r| r.stars).unwrap_or(0),
+            "completed": row.is_some(),
+            "best_score": row.as_ref().map(|r| r.best_score),
+        }),
+    )))
+}
+
+fn daily_item(entry: &ProblemEntry, reason: &str, review_box: Option<i32>) -> Value {
+    let v = serde_json::to_value(&entry.problem).unwrap_or(Value::Null);
+    with_fields(
+        v,
+        json!({
+            "lesson_id": entry.lesson_id,
+            "challenge_id": entry.challenge_id,
+            "unit_id": entry.unit_id,
+            "domain": entry.domain,
+            "level": entry.level,
+            "stage": stage_for_level(entry.level),
+            "reason": reason,
+            "box": review_box,
+        }),
+    )
+}
+
+pub fn daily_size(grade: i32) -> usize {
+    if stage_for_level(grade) == "sma" {
+        5
+    } else {
+        10
+    }
+}
+
+async fn daily(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let size = daily_size(profile.grade);
+    let today = state.today();
+
+    let reviews = sqlx::query_as::<_, (String, i32, NaiveDate)>(
+        "SELECT problem_id, box, due_on FROM review_items WHERE profile_id = $1",
+    )
+    .bind(profile.id)
+    .fetch_all(&state.pool)
+    .await?;
+    let in_review: HashSet<&str> = reviews.iter().map(|r| r.0.as_str()).collect();
+    let mut due: Vec<&(String, i32, NaiveDate)> = reviews
+        .iter()
+        .filter(|r| r.2 <= today && content.problems.contains_key(&r.0))
+        .collect();
+    due.sort_by(|a, b| (a.2, a.1, &a.0).cmp(&(b.2, b.1, &b.0)));
+
+    let mut chosen: HashSet<String> = HashSet::new();
+    let mut items: Vec<Value> = Vec::new();
+    for (pid, b, _) in due.into_iter().take(size) {
+        items.push(daily_item(&content.problems[pid], "review", Some(*b)));
+        chosen.insert(pid.clone());
+    }
+    let review_count = items.len();
+
+    // New problems: unattempted practice problems from started lessons,
+    // round-robin across lessons (most recently active first).
+    let mut new_count = 0;
+    let mut refresh_count = 0;
+    if items.len() < size {
+        let started = started_lessons(&state, profile.id).await?;
+        let last_attempt = sqlx::query_as::<_, (String, DateTime<Utc>)>(
+            "SELECT problem_id, MAX(created_at) FROM attempts WHERE profile_id = $1
+             GROUP BY problem_id ORDER BY MAX(created_at) ASC, problem_id",
+        )
+        .bind(profile.id)
+        .fetch_all(&state.pool)
+        .await?;
+        let attempted: HashSet<&str> = last_attempt.iter().map(|r| r.0.as_str()).collect();
+
+        let mut queues: Vec<std::collections::VecDeque<&str>> = started
+            .iter()
+            .map(|lid| {
+                content.lessons[lid]
+                    .practice
+                    .iter()
+                    .map(|p| p.id.as_str())
+                    .filter(|pid| !attempted.contains(pid) && !in_review.contains(pid))
+                    .collect()
+            })
+            .collect();
+        'outer: loop {
+            let mut progressed = false;
+            for q in queues.iter_mut() {
+                if items.len() >= size {
+                    break 'outer;
+                }
+                if let Some(pid) = q.pop_front() {
+                    items.push(daily_item(&content.problems[pid], "new", None));
+                    chosen.insert(pid.to_string());
+                    new_count += 1;
+                    progressed = true;
+                }
+            }
+            if !progressed {
+                break;
+            }
+        }
+
+        // Refresh: least-recently attempted practice problems from started
+        // lessons that are not scheduled in Leitner.
+        let started_set: HashSet<&str> = started.iter().map(|s| s.as_str()).collect();
+        for (pid, _) in &last_attempt {
+            if items.len() >= size {
+                break;
+            }
+            let Some(entry) = content.problems.get(pid) else {
+                continue;
+            };
+            let in_started = entry
+                .lesson_id
+                .as_deref()
+                .is_some_and(|l| started_set.contains(l));
+            if entry.origin == ProblemOrigin::Practice
+                && in_started
+                && !in_review.contains(pid.as_str())
+                && !chosen.contains(pid)
+            {
+                items.push(daily_item(entry, "refresh", None));
+                chosen.insert(pid.clone());
+                refresh_count += 1;
+            }
+        }
+    }
+
+    Ok(Json(json!({
+        "size": size,
+        "review_count": review_count,
+        "new_count": new_count,
+        "refresh_count": refresh_count,
+        "problems": items,
+    })))
+}
+
+#[derive(Deserialize)]
+struct AttemptBody {
+    problem_id: String,
+    #[serde(default)]
+    lesson_id: Option<String>,
+    #[serde(default)]
+    unit_id: Option<String>,
+    source: String,
+    result: String,
+    first_try: bool,
+    #[serde(default)]
+    hints_used: i32,
+    #[serde(default)]
+    duration_ms: i64,
+}
+
+async fn create_attempt(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+    ApiJson(body): ApiJson<AttemptBody>,
+) -> ApiResult<(StatusCode, Json<Value>)> {
+    let entry = state
+        .content
+        .problems
+        .get(&body.problem_id)
+        .ok_or_else(|| {
+            ApiError::bad_request(format!("Soal `{}` tidak dikenal.", body.problem_id))
+        })?;
+    if !progress::SOURCES.contains(&body.source.as_str()) {
+        return Err(ApiError::bad_request(format!(
+            "source harus salah satu dari: {}",
+            progress::SOURCES.join(", ")
+        )));
+    }
+    if !progress::RESULTS.contains(&body.result.as_str()) {
+        return Err(ApiError::bad_request(format!(
+            "result harus salah satu dari: {}",
+            progress::RESULTS.join(", ")
+        )));
+    }
+    if body.hints_used < 0 || body.duration_ms < 0 {
+        return Err(ApiError::bad_request(
+            "hints_used dan duration_ms tidak boleh negatif.",
+        ));
+    }
+    let hints_used = body.hints_used.min(10);
+    let duration_ms = body.duration_ms.min(i32::MAX as i64) as i32;
+    // Content is authoritative for where a problem lives; the client's values
+    // are only used when content has none (challenge problems have no lesson).
+    let lesson_id = entry.lesson_id.clone().or(body.lesson_id);
+    let unit_id = Some(entry.unit_id.clone()).or(body.unit_id);
+    let today = state.today();
+
+    let mut tx = state.pool.begin().await?;
+    let id = sqlx::query_scalar::<_, i64>(
+        "INSERT INTO attempts (profile_id, problem_id, lesson_id, unit_id, source, result,
+                               first_try, hints_used, duration_ms)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id",
+    )
+    .bind(profile.id)
+    .bind(&body.problem_id)
+    .bind(&lesson_id)
+    .bind(&unit_id)
+    .bind(&body.source)
+    .bind(&body.result)
+    .bind(body.first_try)
+    .bind(hints_used)
+    .bind(duration_ms)
+    .fetch_one(&mut *tx)
+    .await?;
+    record_activity(&mut *tx, profile.id, today).await?;
+
+    let current = sqlx::query_as::<_, (i32, NaiveDate)>(
+        "SELECT box, due_on FROM review_items WHERE profile_id = $1 AND problem_id = $2 FOR UPDATE",
+    )
+    .bind(profile.id)
+    .bind(&body.problem_id)
+    .fetch_optional(&mut *tx)
+    .await?;
+    let outcome = progress::outcome(&body.result, body.first_try);
+    let transition = progress::next_review(current, outcome, today);
+    let review = match transition {
+        ReviewTransition::Upsert { r#box, due_on } => {
+            sqlx::query(
+                "INSERT INTO review_items (profile_id, problem_id, lesson_id, box, due_on)
+                 VALUES ($1, $2, $3, $4, $5)
+                 ON CONFLICT (profile_id, problem_id)
+                 DO UPDATE SET box = EXCLUDED.box, due_on = EXCLUDED.due_on, lesson_id = EXCLUDED.lesson_id",
+            )
+            .bind(profile.id)
+            .bind(&body.problem_id)
+            .bind(&lesson_id)
+            .bind(r#box)
+            .bind(due_on)
+            .execute(&mut *tx)
+            .await?;
+            Some(json!({ "box": r#box, "due_on": due_on }))
+        }
+        ReviewTransition::Remove => {
+            sqlx::query("DELETE FROM review_items WHERE profile_id = $1 AND problem_id = $2")
+                .bind(profile.id)
+                .bind(&body.problem_id)
+                .execute(&mut *tx)
+                .await?;
+            None
+        }
+        ReviewTransition::Unchanged => current.map(|(b, d)| json!({ "box": b, "due_on": d })),
+    };
+    tx.commit().await?;
+
+    Ok((
+        StatusCode::CREATED,
+        Json(json!({
+            "id": id,
+            "outcome": match outcome { progress::Outcome::Success => "success", progress::Outcome::Failure => "failure" },
+            "review": review,
+            "graduated": transition == ReviewTransition::Remove,
+        })),
+    ))
+}
+
+#[derive(Deserialize)]
+struct CompleteLessonBody {
+    correct: i32,
+    total: i32,
+}
+
+async fn complete_lesson(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+    Path(id): Path<String>,
+    ApiJson(body): ApiJson<CompleteLessonBody>,
+) -> ApiResult<Json<Value>> {
+    let lesson = state
+        .content
+        .lessons
+        .get(&id)
+        .ok_or_else(|| ApiError::not_found("Pelajaran tidak ditemukan."))?;
+    if body.total < 0 || body.correct < 0 || body.correct > body.total {
+        return Err(ApiError::bad_request(
+            "correct dan total harus 0 ≤ correct ≤ total.",
+        ));
+    }
+    let stars = progress::stars_for(body.correct, body.total);
+    let mut tx = state.pool.begin().await?;
+    let previous = sqlx::query_scalar::<_, i32>(
+        "SELECT stars FROM lesson_progress WHERE profile_id = $1 AND lesson_id = $2 FOR UPDATE",
+    )
+    .bind(profile.id)
+    .bind(&lesson.id)
+    .fetch_optional(&mut *tx)
+    .await?;
+    let best = sqlx::query_scalar::<_, i32>(
+        "INSERT INTO lesson_progress (profile_id, lesson_id, unit_id, stars, best_correct, total, completed_at)
+         VALUES ($1, $2, $3, $4, $5, $6, now())
+         ON CONFLICT (profile_id, lesson_id) DO UPDATE SET
+             stars = GREATEST(lesson_progress.stars, EXCLUDED.stars),
+             best_correct = GREATEST(lesson_progress.best_correct, EXCLUDED.best_correct),
+             total = EXCLUDED.total,
+             unit_id = EXCLUDED.unit_id,
+             completed_at = now()
+         RETURNING stars",
+    )
+    .bind(profile.id)
+    .bind(&lesson.id)
+    .bind(&lesson.unit)
+    .bind(stars)
+    .bind(body.correct)
+    .bind(body.total)
+    .fetch_one(&mut *tx)
+    .await?;
+    record_activity(&mut *tx, profile.id, state.today()).await?;
+    tx.commit().await?;
+    Ok(Json(json!({
+        "stars": stars,
+        "best_stars": best,
+        "previous_stars": previous,
+        "new_best": previous.is_none_or(|p| stars > p),
+    })))
+}
+
+#[derive(Deserialize)]
+struct CompleteChallengeBody {
+    score: i32,
+    max_score: i32,
+}
+
+async fn complete_challenge(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+    Path(id): Path<String>,
+    ApiJson(body): ApiJson<CompleteChallengeBody>,
+) -> ApiResult<Json<Value>> {
+    let ch = state
+        .content
+        .challenges
+        .get(&id)
+        .ok_or_else(|| ApiError::not_found("Tantangan tidak ditemukan."))?;
+    if body.max_score <= 0 || body.score < 0 || body.score > body.max_score {
+        return Err(ApiError::bad_request(
+            "score dan max_score harus 0 ≤ score ≤ max_score, max_score > 0.",
+        ));
+    }
+    let stars = progress::stars_for(body.score, body.max_score);
+    let mut tx = state.pool.begin().await?;
+    let previous = sqlx::query_scalar::<_, i32>(
+        "SELECT stars FROM challenge_progress WHERE profile_id = $1 AND challenge_id = $2 FOR UPDATE",
+    )
+    .bind(profile.id)
+    .bind(&ch.id)
+    .fetch_optional(&mut *tx)
+    .await?;
+    let best = sqlx::query_scalar::<_, i32>(
+        "INSERT INTO challenge_progress (profile_id, challenge_id, stars, best_score, max_score, completed_at)
+         VALUES ($1, $2, $3, $4, $5, now())
+         ON CONFLICT (profile_id, challenge_id) DO UPDATE SET
+             stars = GREATEST(challenge_progress.stars, EXCLUDED.stars),
+             best_score = GREATEST(challenge_progress.best_score, EXCLUDED.best_score),
+             max_score = EXCLUDED.max_score,
+             completed_at = now()
+         RETURNING stars",
+    )
+    .bind(profile.id)
+    .bind(&ch.id)
+    .bind(stars)
+    .bind(body.score)
+    .bind(body.max_score)
+    .fetch_one(&mut *tx)
+    .await?;
+    record_activity(&mut *tx, profile.id, state.today()).await?;
+    tx.commit().await?;
+    Ok(Json(json!({
+        "stars": stars,
+        "best_stars": best,
+        "previous_stars": previous,
+        "new_best": previous.is_none_or(|p| stars > p),
+    })))
+}
+
+// ---------------------------------------------------------------------------
+// Parent area
+// ---------------------------------------------------------------------------
+
+async fn parent_status(State(state): State<AppState>, jar: CookieJar) -> ApiResult<Json<Value>> {
+    let s = auth::parent_status(&state, &jar).await?;
+    Ok(Json(
+        json!({ "pin_set": s.pin_hash.is_some(), "unlocked": s.unlocked }),
+    ))
+}
+
+#[derive(Deserialize)]
+struct PinBody {
+    pin: String,
+    #[serde(default)]
+    current_pin: Option<String>,
+}
+
+fn guard_locked(state: &AppState) -> ApiResult<()> {
+    let mut g = state.pin_guard.lock().expect("pin guard poisoned");
+    if g.is_locked() {
+        return Err(ApiError::new(
+            StatusCode::TOO_MANY_REQUESTS,
+            "rate_limited",
+            "Terlalu banyak percobaan PIN. Coba lagi sebentar lagi.",
+        ));
+    }
+    Ok(())
+}
+
+fn guard_record(state: &AppState, ok: bool) {
+    let mut g = state.pin_guard.lock().expect("pin guard poisoned");
+    if ok {
+        g.record_success();
+    } else {
+        g.record_failure();
+    }
+}
+
+async fn set_pin(
+    State(state): State<AppState>,
+    jar: CookieJar,
+    ApiJson(body): ApiJson<PinBody>,
+) -> ApiResult<(CookieJar, Json<Value>)> {
+    if !auth::valid_pin_format(&body.pin) {
+        return Err(ApiError::bad_request("PIN harus 4 digit angka."));
+    }
+    let status = auth::parent_status(&state, &jar).await?;
+    if let Some(hash) = &status.pin_hash {
+        guard_locked(&state)?;
+        let ok = body
+            .current_pin
+            .as_deref()
+            .is_some_and(|p| auth::verify_pin(p, hash));
+        guard_record(&state, ok);
+        if !ok {
+            return Err(ApiError::wrong_pin());
+        }
+    }
+    let hash = auth::hash_pin(&body.pin)?;
+    set_setting(&state.pool, PIN_HASH_KEY, &hash).await?;
+    let jar = jar.add(auth::parent_cookie(&state, &hash));
+    Ok((jar, Json(json!({ "pin_set": true, "unlocked": true }))))
+}
+
+#[derive(Deserialize)]
+struct UnlockBody {
+    pin: String,
+}
+
+async fn unlock(
+    State(state): State<AppState>,
+    jar: CookieJar,
+    ApiJson(body): ApiJson<UnlockBody>,
+) -> ApiResult<(CookieJar, Json<Value>)> {
+    let status = auth::parent_status(&state, &jar).await?;
+    let Some(hash) = status.pin_hash else {
+        return Err(ApiError::bad_request("PIN belum diatur."));
+    };
+    guard_locked(&state)?;
+    let ok = auth::verify_pin(&body.pin, &hash);
+    guard_record(&state, ok);
+    if !ok {
+        return Err(ApiError::wrong_pin());
+    }
+    let jar = jar.add(auth::parent_cookie(&state, &hash));
+    Ok((jar, Json(json!({ "pin_set": true, "unlocked": true }))))
+}
+
+async fn lock(
+    State(state): State<AppState>,
+    jar: CookieJar,
+) -> ApiResult<(CookieJar, Json<Value>)> {
+    let status = auth::parent_status(&state, &jar).await?;
+    let pin_set = status.pin_hash.is_some();
+    Ok((
+        jar.remove(auth::removal_cookie(PARENT_COOKIE)),
+        Json(json!({ "pin_set": pin_set, "unlocked": !pin_set })),
+    ))
+}
+
+#[derive(FromRow)]
+struct WeakRow {
+    problem_id: String,
+    attempts: i64,
+    misses: i64,
+    last_attempt_at: DateTime<Utc>,
+}
+
+#[derive(FromRow)]
+struct DayRow {
+    day: NaiveDate,
+    attempts: i64,
+    correct: i64,
+    duration_ms: i64,
+}
+
+const SUCCESS_SQL: &str = "(result = 'self_full' OR (result = 'correct' AND first_try))";
+pub const REPORT_DAYS: i64 = 14;
+
+async fn report(
+    State(state): State<AppState>,
+    _parent: ParentAccess,
+    Path(profile_id): Path<String>,
+) -> ApiResult<Json<Value>> {
+    let pid = parse_profile_id(&profile_id)?;
+    let profile = find_profile(&state.pool, pid)
+        .await?
+        .ok_or_else(|| ApiError::not_found("Profil tidak ditemukan."))?;
+    let content = &state.content;
+    let pool = &state.pool;
+    let lp = lesson_progress_map(pool, pid).await?;
+    let cp = challenge_progress_map(pool, pid).await?;
+    let (streak, _) = streak_for(&state, pid).await?;
+
+    // Skill map: one cell per (domain, level) that has units in content.
+    let per_unit = sqlx::query_as::<_, (String, i64, i64)>(&format!(
+        "SELECT unit_id, COUNT(*), COUNT(*) FILTER (WHERE {SUCCESS_SQL})
+         FROM attempts WHERE profile_id = $1 AND unit_id IS NOT NULL GROUP BY unit_id"
+    ))
+    .bind(pid)
+    .fetch_all(pool)
+    .await?;
+    let per_unit: HashMap<String, (i64, i64)> =
+        per_unit.into_iter().map(|(u, a, c)| (u, (a, c))).collect();
+    let mut cells: Vec<((usize, i32), Value)> = Vec::new();
+    let mut cell_keys: Vec<(String, i32)> = Vec::new();
+    for u in content.ordered_units() {
+        let key = (u.domain.clone(), u.level);
+        if !cell_keys.contains(&key) {
+            cell_keys.push(key);
+        }
+    }
+    for (domain, level) in &cell_keys {
+        let units: Vec<_> = content
+            .ordered_units()
+            .filter(|u| &u.domain == domain && u.level == *level)
+            .collect();
+        let lesson_ids: Vec<&String> = units.iter().flat_map(|u| u.lessons.iter()).collect();
+        let stars: Vec<i32> = lesson_ids.iter().map(|l| lesson_stars(&lp, l)).collect();
+        let (attempts, correct) = units
+            .iter()
+            .filter_map(|u| per_unit.get(&u.id))
+            .fold((0i64, 0i64), |acc, (a, c)| (acc.0 + a, acc.1 + c));
+        let domain_idx = content
+            .domains
+            .iter()
+            .position(|d| &d.id == domain)
+            .unwrap_or(usize::MAX);
+        cells.push((
+            (domain_idx, *level),
+            json!({
+                "domain": domain,
+                "level": level,
+                "stage": stage_for_level(*level),
+                "mastery": progress::mastery(&stars),
+                "attempts": attempts,
+                "correct": correct,
+                "accuracy": if attempts > 0 { Some(progress::round3(correct as f64 / attempts as f64)) } else { None },
+                "lesson_count": lesson_ids.len(),
+                "lessons_completed": lesson_ids.iter().filter(|l| lp.contains_key(**l)).count(),
+                "unit_ids": units.iter().map(|u| u.id.clone()).collect::<Vec<_>>(),
+            }),
+        ));
+    }
+    cells.sort_by_key(|a| a.0);
+    let skill_map: Vec<Value> = cells.into_iter().map(|(_, v)| v).collect();
+
+    // Weak problems: most misses first.
+    let weak_rows = sqlx::query_as::<_, WeakRow>(&format!(
+        "SELECT problem_id, COUNT(*) AS attempts,
+                COUNT(*) FILTER (WHERE NOT {SUCCESS_SQL}) AS misses,
+                MAX(created_at) AS last_attempt_at
+         FROM attempts WHERE profile_id = $1
+         GROUP BY problem_id
+         HAVING COUNT(*) FILTER (WHERE NOT {SUCCESS_SQL}) > 0
+         ORDER BY misses DESC, last_attempt_at DESC
+         LIMIT 100"
+    ))
+    .bind(pid)
+    .fetch_all(pool)
+    .await?;
+    let boxes: HashMap<String, i32> = sqlx::query_as::<_, (String, i32)>(
+        "SELECT problem_id, box FROM review_items WHERE profile_id = $1",
+    )
+    .bind(pid)
+    .fetch_all(pool)
+    .await?
+    .into_iter()
+    .collect();
+    let weak_problems: Vec<Value> = weak_rows
+        .iter()
+        .filter_map(|r| content.problems.get(&r.problem_id).map(|e| (r, e)))
+        .take(10)
+        .map(|(r, e)| {
+            json!({
+                "problem_id": r.problem_id,
+                "prompt": e.problem.prompt,
+                "lesson_id": e.lesson_id,
+                "lesson_title": e.lesson_id.as_ref().and_then(|l| content.lessons.get(l)).map(|l| l.title.clone()),
+                "challenge_id": e.challenge_id,
+                "unit_id": e.unit_id,
+                "domain": e.domain,
+                "level": e.level,
+                "attempts": r.attempts,
+                "misses": r.misses,
+                "last_attempt_at": r.last_attempt_at,
+                "box": boxes.get(&r.problem_id),
+            })
+        })
+        .collect();
+
+    // Recent days: last REPORT_DAYS calendar days, oldest first.
+    let today = state.today();
+    let start = today - Duration::days(REPORT_DAYS - 1);
+    let local_day = local_date_sql("created_at");
+    let day_rows = sqlx::query_as::<_, DayRow>(&format!(
+        "SELECT {local_day} AS day, COUNT(*) AS attempts,
+                COUNT(*) FILTER (WHERE {SUCCESS_SQL}) AS correct,
+                COALESCE(SUM(duration_ms), 0)::bigint AS duration_ms
+         FROM attempts
+         WHERE profile_id = $1 AND created_at >= now() - interval '{} days'
+         GROUP BY 1",
+        REPORT_DAYS + 1
+    ))
+    .bind(pid)
+    .bind(state.config.tz_offset_minutes)
+    .fetch_all(pool)
+    .await?;
+    let by_day: HashMap<NaiveDate, &DayRow> = day_rows.iter().map(|r| (r.day, r)).collect();
+    let active: HashSet<NaiveDate> = sqlx::query_scalar::<_, NaiveDate>(
+        "SELECT day FROM activity_days WHERE profile_id = $1 AND day >= $2",
+    )
+    .bind(pid)
+    .bind(start)
+    .fetch_all(pool)
+    .await?
+    .into_iter()
+    .collect();
+    let recent_days: Vec<Value> = (0..REPORT_DAYS)
+        .map(|i| {
+            let day = start + Duration::days(i);
+            let row = by_day.get(&day);
+            json!({
+                "day": day,
+                "active": active.contains(&day),
+                "attempts": row.map(|r| r.attempts).unwrap_or(0),
+                "correct": row.map(|r| r.correct).unwrap_or(0),
+                "duration_ms": row.map(|r| r.duration_ms).unwrap_or(0),
+            })
+        })
+        .collect();
+
+    let mut done: Vec<&LessonProgressRow> = lp
+        .values()
+        .filter(|r| content.lessons.contains_key(&r.lesson_id))
+        .collect();
+    done.sort_by_key(|a| std::cmp::Reverse(a.completed_at));
+    let lessons: Vec<Value> = done
+        .into_iter()
+        .map(|r| {
+            let l = &content.lessons[&r.lesson_id];
+            let unit = content.units.get(&l.unit);
+            json!({
+                "lesson_id": l.id,
+                "title": l.title,
+                "unit_id": l.unit,
+                "unit_title": unit.map(|u| u.title.clone()),
+                "domain": unit.map(|u| u.domain.clone()),
+                "level": unit.map(|u| u.level),
+                "stars": r.stars,
+                "best_correct": r.best_correct,
+                "total": r.total,
+                "completed_at": r.completed_at,
+            })
+        })
+        .collect();
+
+    let mut cdone: Vec<&ChallengeProgressRow> = cp
+        .values()
+        .filter(|r| content.challenges.contains_key(&r.challenge_id))
+        .collect();
+    cdone.sort_by_key(|a| std::cmp::Reverse(a.completed_at));
+    let challenges: Vec<Value> = cdone
+        .into_iter()
+        .map(|r| {
+            let c = &content.challenges[&r.challenge_id];
+            json!({
+                "challenge_id": c.id,
+                "title": c.title,
+                "unit_id": c.unit,
+                "level": c.level,
+                "stars": r.stars,
+                "best_score": r.best_score,
+                "max_score": r.max_score,
+                "completed_at": r.completed_at,
+            })
+        })
+        .collect();
+
+    Ok(Json(json!({
+        "profile": profile,
+        "stage": stage_for_level(profile.grade),
+        "streak": streak,
+        "stars_total": stars_total(content, &lp, &cp),
+        "skill_map": skill_map,
+        "weak_problems": weak_problems,
+        "recent_days": recent_days,
+        "lessons": lessons,
+        "challenges": challenges,
+    })))
+}
+
+async fn api_method_not_allowed() -> ApiError {
+    ApiError::new(
+        StatusCode::METHOD_NOT_ALLOWED,
+        "method_not_allowed",
+        "Metode tidak didukung.",
+    )
+}

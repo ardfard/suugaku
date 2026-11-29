@@ -1,0 +1,11 @@
+{
+  "domains": [
+    { "id": "bilangan", "title": "Bilangan", "color": "sky", "icon": "🔢",
+      "description": "Mengenal dan bermain dengan bilangan." },
+    { "id": "pola", "title": "Pola & Barisan", "color": "violet", "icon": "🔷",
+      "description": "Temukan aturan tersembunyi." },
+    { "id": "geometri", "title": "Geometri", "color": "teal", "icon": "📐",
+      "description": "Bangun, ukuran, dan ruang." }
+  ],
+  "units": ["pola-l1-pola-gambar", "bilangan-l1-membilang", "geometri-l7-pythagoras"]
+}

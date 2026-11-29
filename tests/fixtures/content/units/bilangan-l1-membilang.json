@@ -1,0 +1,10 @@
+{
+  "id": "bilangan-l1-membilang",
+  "domain": "bilangan",
+  "level": 1,
+  "title": "Membilang",
+  "description": "Menghitung benda sampai 20.",
+  "competitions": ["kmnr"],
+  "lessons": ["membilang-sampai-20"],
+  "challenges": []
+}

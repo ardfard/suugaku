@@ -1,0 +1,82 @@
+{
+  "id": "pola-gambar-berulang",
+  "unit": "pola-l1-pola-gambar",
+  "title": "Pola Berulang",
+  "summary": "Gambar yang muncul lagi dan lagi.",
+  "skills": ["pola-berulang"],
+  "steps": [
+    { "type": "explain", "text": "Lihat! Gambarnya berulang.", "visual": { "kind": "emoji_row", "items": ["🍎","🍌","🍎","🍌"] } },
+    { "type": "example", "problem": "Apa berikutnya? 🍎🍌🍎🍌🍎 ...", "visual": null,
+      "solution": ["Polanya 🍎 lalu 🍌.", "Setelah 🍎 datang 🍌."] },
+    { "type": "check", "problem": {
+      "id": "pola-gambar-berulang-c01",
+      "prompt": "Gambar apa yang berikutnya?",
+      "visual": { "kind": "emoji_row", "items": ["⭐","🌙","⭐","🌙","⭐","❓"] },
+      "answer": { "type": "choice", "options": ["⭐","🌙"], "correct": 1 },
+      "hints": ["Lihat dua gambar pertama."],
+      "explanation": "Polanya ⭐🌙 berulang.",
+      "difficulty": 1,
+      "source": null
+    } }
+  ],
+  "practice": [
+    {
+      "id": "pola-gambar-berulang-p01",
+      "prompt": "Gambar apa yang berikutnya?",
+      "visual": { "kind": "emoji_row", "items": ["🍎","🍌","🍎","🍌","🍎","❓"] },
+      "answer": { "type": "choice", "options": ["🍎","🍌","🍇","🍊"], "correct": 1 },
+      "hints": ["Lihat dua gambar pertama.", "Setelah 🍎 selalu ada ..."],
+      "explanation": "Polanya 🍎🍌 berulang. Setelah 🍎 datang 🍌.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p02",
+      "prompt": "Ada berapa 🍌 dalam 6 gambar pertama pola 🍎🍌?",
+      "visual": null,
+      "answer": { "type": "number", "value": 3 },
+      "hints": ["Tulis 6 gambar pertama."],
+      "explanation": "🍎🍌🍎🍌🍎🍌: ada 3 🍌.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-gambar-berulang-p03",
+      "prompt": "Pilih gambar yang melanjutkan pola.",
+      "visual": { "kind": "emoji_grid", "rows": [["🔴","🔵"],["🔴","❓"]] },
+      "answer": { "type": "choice_visual", "options": [
+        { "kind": "emoji_row", "items": ["🔴"] },
+        { "kind": "emoji_row", "items": ["🔵"] }
+      ], "correct": 1 },
+      "hints": ["Lihat baris pertama."],
+      "explanation": "Setiap baris berisi 🔴 lalu 🔵.",
+      "difficulty": 1
+    },
+    {
+      "id": "pola-gambar-berulang-p04",
+      "prompt": "Warna apa yang berikutnya? merah, biru, merah, biru, ...",
+      "answer": { "type": "text", "accept": ["merah"] },
+      "hints": ["Polanya dua warna."],
+      "explanation": "Setelah biru datang merah.",
+      "difficulty": 1
+    },
+    {
+      "id": "pola-gambar-berulang-p05",
+      "prompt": "Timbangan mana yang seimbang?",
+      "visual": { "kind": "balance", "left": ["🍎","🍎"], "right": ["🍎","🍎"], "tilt": "even" },
+      "answer": { "type": "choice", "options": ["Ya", "Tidak"], "correct": 0 },
+      "hints": ["Hitung buah di kiri dan kanan."],
+      "explanation": "Kiri 2, kanan 2. Seimbang.",
+      "difficulty": 1
+    },
+    {
+      "id": "pola-gambar-berulang-p06",
+      "prompt": "Jam berapa ini?",
+      "visual": { "kind": "clock", "hour": 3, "minute": 0 },
+      "answer": { "type": "number", "value": 3 },
+      "hints": ["Lihat jarum pendek."],
+      "explanation": "Jarum pendek di angka 3.",
+      "difficulty": 1
+    }
+  ]
+}

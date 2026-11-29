@@ -1,0 +1,40 @@
+{
+  "id": "membilang-sampai-20",
+  "unit": "bilangan-l1-membilang",
+  "title": "Membilang sampai 20",
+  "summary": "Menghitung benda dengan cermat.",
+  "skills": ["membilang", "nilai-tempat"],
+  "steps": [
+    { "type": "explain", "text": "Ada 7 kotak terisi.", "visual": { "kind": "ten_frame", "filled": 7, "total": 10 } },
+    { "type": "explain", "text": "1 puluhan dan 3 satuan = 13.", "visual": { "kind": "base_ten", "tens": 1, "ones": 3 } },
+    { "type": "check", "problem": {
+      "id": "membilang-sampai-20-c01",
+      "prompt": "Berapa kotak yang terisi?",
+      "visual": { "kind": "ten_frame", "filled": 12, "total": 20 },
+      "answer": { "type": "number", "value": 12 },
+      "hints": ["Satu baris ada 10 kotak."],
+      "explanation": "10 + 2 = 12.",
+      "difficulty": 1
+    } }
+  ],
+  "practice": [
+    {
+      "id": "membilang-sampai-20-p01",
+      "prompt": "Budi punya koin ini. Berapa rupiah semuanya?",
+      "visual": { "kind": "coins", "items": [500, 500, 1000] },
+      "answer": { "type": "number", "value": 2000, "unit": "rupiah" },
+      "hints": ["Jumlahkan 500 dan 500 dulu."],
+      "explanation": "500 + 500 + 1000 = 2000.",
+      "difficulty": 2
+    },
+    {
+      "id": "membilang-sampai-20-p02",
+      "prompt": "Berapa bilangan ini?",
+      "visual": { "kind": "base_ten", "hundreds": 1, "tens": 2, "ones": 5 },
+      "answer": { "type": "number", "value": 125 },
+      "hints": ["1 ratusan = 100."],
+      "explanation": "100 + 20 + 5 = 125.",
+      "difficulty": 3
+    }
+  ]
+}

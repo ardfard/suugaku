@@ -1,0 +1,51 @@
+{
+  "id": "pola-gambar-tumbuh",
+  "unit": "pola-l1-pola-gambar",
+  "title": "Pola Tumbuh",
+  "summary": "Pola yang bertambah setiap langkah.",
+  "skills": ["pola-tumbuh"],
+  "steps": [
+    { "type": "explain", "text": "Titiknya bertambah satu.", "visual": { "kind": "dots", "groups": [1, 2, 3] } },
+    { "type": "example", "problem": "Berapa titik berikutnya?", "visual": { "kind": "dots", "groups": [1, 2, 3] },
+      "solution": ["Setiap langkah tambah 1.", "Jadi 4."] },
+    { "type": "explain", "text": "Lompat dua-dua di garis bilangan.",
+      "visual": { "kind": "number_line", "from": 0, "to": 10, "marks": [0, 2, 4], "jumps": [[0, 2], [2, 4]] } }
+  ],
+  "practice": [
+    {
+      "id": "pola-gambar-tumbuh-p01",
+      "prompt": "Berapa titik berikutnya?",
+      "visual": { "kind": "dots", "groups": [2, 4, 6] },
+      "answer": { "type": "number", "value": 8 },
+      "hints": ["Tambah berapa setiap langkah?"],
+      "explanation": "Tambah 2: 2, 4, 6, 8.",
+      "difficulty": 1
+    },
+    {
+      "id": "pola-gambar-tumbuh-p02",
+      "prompt": "Lompat 2 dari 4. Sampai di mana?",
+      "visual": { "kind": "number_line", "from": 0, "to": 10, "marks": [4], "jumps": [] },
+      "answer": { "type": "number", "value": 6 },
+      "hints": ["Mulai dari 4."],
+      "explanation": "4 + 2 = 6.",
+      "difficulty": 1
+    },
+    {
+      "id": "pola-gambar-tumbuh-p03",
+      "prompt": "Berapa bintang di baris ke-4? ⭐, ⭐⭐, ⭐⭐⭐, ...",
+      "answer": { "type": "number", "value": 4 },
+      "hints": ["Baris ke-1 ada 1 bintang."],
+      "explanation": "Baris ke-n ada n bintang.",
+      "difficulty": 2
+    },
+    {
+      "id": "pola-gambar-tumbuh-p04",
+      "prompt": "Isi tabelnya. Langkah 3 ada berapa?",
+      "visual": { "kind": "table", "header": ["Langkah", "Titik"], "rows": [["1", "3"], ["2", "5"], ["3", "?"]] },
+      "answer": { "type": "number", "value": 7 },
+      "hints": ["Tambah 2 setiap langkah."],
+      "explanation": "3, 5, 7.",
+      "difficulty": 3
+    }
+  ]
+}

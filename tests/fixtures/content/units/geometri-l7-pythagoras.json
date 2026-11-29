@@ -1,0 +1,10 @@
+{
+  "id": "geometri-l7-pythagoras",
+  "domain": "geometri",
+  "level": 7,
+  "title": "Teorema Pythagoras",
+  "description": "Hubungan sisi-sisi segitiga siku-siku.",
+  "competitions": ["osn-smp", "amc8"],
+  "lessons": ["teorema-pythagoras"],
+  "challenges": []
+}

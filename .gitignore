@@ -3,3 +3,4 @@
 /frontend/dist
 .env
 *.db
+/design/exports
