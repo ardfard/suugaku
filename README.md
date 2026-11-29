@@ -1,9 +1,10 @@
 # Suugaku
 
-Indonesian math olympiad practice for one child, grades 1–12. It ships as a single Rust binary (Axum + Postgres) with the React frontend and the content JSON embedded.
+Indonesian math olympiad practice for children, grades 1–12. One account per family (the parent, email + password) holds several child profiles. It ships as a single Rust binary (Axum + Postgres) with the React frontend and the content JSON embedded.
 
 - Design: [docs/DESIGN.md](docs/DESIGN.md)
 - API: [docs/API.md](docs/API.md)
+- Deploy: [Deploy](#deploy-dalang--httpssuugakungublagcom)
 
 ## Requirements
 
@@ -23,7 +24,19 @@ make dev                        # API on http://127.0.0.1:8080, reads content/ f
 cd frontend && bun run dev      # Vite on :5173, proxies /api to :8080
 ```
 
-Migrations run automatically at startup.
+Migrations run automatically at startup. Open the app and register the parent account first; every `/api` route except register/login/config needs a session. The first account registered takes over any profiles and parent PIN from before accounts existed.
+
+## Accounts (CLI)
+
+There is no email-based password reset. On the server:
+
+```sh
+suugaku user list                           # accounts, profile and session counts
+suugaku user reset-password ibu@example.com # prompts twice, without echo
+SUUGAKU_NEW_PASSWORD='…' suugaku user reset-password ibu@example.com
+```
+
+`reset-password` signs the account out on every device. Both commands use `DATABASE_URL`; on dalang run them as `set -a; . /opt/suugaku/.env; set +a; /opt/suugaku/current/suugaku user list`.
 
 ## Content
 
@@ -58,5 +71,21 @@ make docker
 | `HOST` / `PORT` | `127.0.0.1` / `8080` | |
 | `CONTENT_DIR` | unset (use embedded) | read content from disk |
 | `TZ_OFFSET_MINUTES` | `420` (WIB) | decides what "today" is for streaks and reviews |
-| `COOKIE_SECURE` | `false` | set to `true` behind HTTPS |
+| `APP_ENV` | `development` | `production` enables the `Origin` check on non-GET `/api` requests |
+| `COOKIE_SECURE` | `true` if `APP_ENV=production`, else `false` | `Secure` flag on cookies |
+| `ALLOWED_ORIGINS` | empty | comma-separated, e.g. `https://suugaku.ngublag.com` (production) |
+| `TRUST_PROXY` | `false` | take the client IP from `CF-Connecting-IP` / `X-Forwarded-For` (login rate limits) |
+| `REGISTRATION` | `open` | `closed` disables `POST /api/auth/register` |
+| `SESSION_TTL_DAYS` | `30` | account session lifetime, extended while in use |
 | `RUST_LOG` | `suugaku=info,tower_http=info` | |
+
+## Deploy (dalang → https://suugaku.ngublag.com)
+
+Same pattern as bunamateur: `/opt/suugaku/releases/<sha>`, with `current` symlinked to the live release, run by `suugaku.service` on `127.0.0.1:8050`. The env file is `/opt/suugaku/.env`. Postgres role and database are both `suugaku`. The existing `cloudflared` tunnel `dalang` routes `suugaku.ngublag.com` to the service.
+
+1. **Bootstrap once** (idempotent, keeps existing secrets): `./deploy/bootstrap-server.sh`. It creates the directories, the DB role and database, `.env` (with `REGISTRATION=open`), the systemd unit and the cloudflared ingress rule. The hostname is the `hostname` variable at the top of the remote part of the script.
+2. **DNS**: in Cloudflare, create a proxied `CNAME` `suugaku` → `<tunnel-id>.cfargotunnel.com` in the `ngublag.com` zone (`cloudflared tunnel route dns dalang suugaku.ngublag.com` does the same). The script does not do this.
+3. **Deploy**: `make deploy`. It builds the binary inside the Dockerfile's Debian bookworm stage (`make release-dalang` → `target/suugaku-dalang`, glibc ≤ 2.36, so it runs on dalang's 2.39), then runs `./deploy/deploy.sh`. The script uploads the binary, flips `current`, restarts the service and waits for `/readyz` (DB reachable). If that fails it restores the previous release. Needs Docker locally and SSH access to `ardfard@dalang` (Tailscale SSH may ask you to approve a login check in the browser first).
+4. **Create the family account** at https://suugaku.ngublag.com, then on dalang set `REGISTRATION=closed` in `/opt/suugaku/.env` and `sudo systemctl restart suugaku`.
+5. **Rollback**: `./deploy/deploy.sh --rollback <sha>`.
+

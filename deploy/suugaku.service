@@ -1,0 +1,27 @@
+[Unit]
+Description=Suugaku — latihan olimpiade matematika
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=ardfard
+Group=ardfard
+
+# `current` is a symlink into releases/<sha>; rollback = flip symlink + restart.
+WorkingDirectory=/opt/suugaku/current
+ExecStart=/opt/suugaku/current/suugaku serve
+EnvironmentFile=/opt/suugaku/.env
+
+Restart=always
+RestartSec=10
+LimitNOFILE=65535
+MemoryMax=256M
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

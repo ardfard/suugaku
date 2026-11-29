@@ -162,8 +162,8 @@ async fn profiles_and_session() {
 #[tokio::test]
 async fn parent_pin_gate() {
     let app = TestApp::spawn().await;
-    let parent = TestApp::new_client();
-    let kid = TestApp::new_client();
+    let parent = app.logged_in_client().await;
+    let kid = app.logged_in_client().await;
 
     let r = app
         .req_with(&kid, Method::GET, "/api/parent/status", None)
@@ -277,13 +277,21 @@ async fn parent_pin_gate() {
     assert_eq!(r.status, StatusCode::OK);
 
     // Forged cookie is rejected
+    let session = app
+        .login(&TestApp::new_client(), common::EMAIL, common::PASSWORD)
+        .await
+        .cookie("suugaku_session")
+        .unwrap();
     let forged = reqwest::Client::new();
     let exp = chrono::Utc::now().timestamp() + 3600;
     let r = forged
         .get(format!("{}/api/parent/status", app.base))
         .header(
             "cookie",
-            format!("suugaku_parent={exp}.{}", "00".repeat(32)),
+            format!(
+                "suugaku_session={session}; suugaku_parent={exp}.{}",
+                "00".repeat(32)
+            ),
         )
         .send()
         .await
@@ -304,7 +312,7 @@ async fn parent_pin_gate() {
         .await;
     assert_eq!(r.status, StatusCode::FORBIDDEN);
     assert_eq!(r.body["code"], "wrong_pin");
-    let other = TestApp::new_client();
+    let other = app.logged_in_client().await;
     let r = app
         .req_with(
             &other,
@@ -408,7 +416,7 @@ async fn parent_pin_gate() {
 async fn pin_brute_force_lockout() {
     let app = TestApp::spawn().await;
     app.post("/api/parent/pin", json!({ "pin": "1234" })).await;
-    let c = TestApp::new_client();
+    let c = app.logged_in_client().await;
     for _ in 0..5 {
         let r = app
             .req_with(
@@ -847,7 +855,7 @@ async fn parent_report_skill_map() {
 
     // Lock the parent area; the report needs the PIN.
     app.post("/api/parent/pin", json!({ "pin": "4321" })).await;
-    let kid = TestApp::new_client();
+    let kid = app.logged_in_client().await;
     let r = app
         .req_with(&kid, Method::GET, &format!("/api/parent/report/{id}"), None)
         .await;

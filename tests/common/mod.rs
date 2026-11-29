@@ -13,6 +13,10 @@ use suugaku::{AppState, Config, build_app, content::ContentSource};
 
 pub const DEFAULT_TEST_DATABASE_URL: &str = "postgres://ardfard@127.0.0.1:5432/suugaku_test";
 
+/// The family account `TestApp::spawn` registers on the default client.
+pub const EMAIL: &str = "keluarga@example.com";
+pub const PASSWORD: &str = "rahasia-keluarga";
+
 pub fn test_database_url() -> String {
     std::env::var("TEST_DATABASE_URL").unwrap_or_else(|_| DEFAULT_TEST_DATABASE_URL.to_string())
 }
@@ -35,8 +39,34 @@ pub struct Resp {
     pub headers: reqwest::header::HeaderMap,
 }
 
+impl Resp {
+    /// Value of `name` from this response's Set-Cookie headers.
+    pub fn cookie(&self, name: &str) -> Option<String> {
+        self.headers
+            .get_all("set-cookie")
+            .iter()
+            .filter_map(|v| v.to_str().ok())
+            .find_map(|c| {
+                c.split(';')
+                    .next()?
+                    .strip_prefix(&format!("{name}="))
+                    .map(str::to_string)
+            })
+    }
+}
+
 impl TestApp {
+    /// Default config, with the family account registered and logged in on
+    /// `client`.
     pub async fn spawn() -> TestApp {
+        let app = Self::spawn_with(Config::default()).await;
+        let r = app.register(&app.client, EMAIL, PASSWORD).await;
+        assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+        app
+    }
+
+    /// No account registered yet.
+    pub async fn spawn_with(config: Config) -> TestApp {
         let url = test_database_url();
         let now = chrono::Utc::now().timestamp();
         let schema = format!(
@@ -87,14 +117,19 @@ impl TestApp {
         let content = ContentSource::Dir(fixture_dir())
             .load()
             .expect("fixture content is valid");
-        let state = AppState::new(pool.clone(), content, Config::default())
+        let state = AppState::new(pool.clone(), content, config)
             .await
             .expect("build state");
         let app = build_app(state.clone());
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let addr = listener.local_addr().unwrap();
         tokio::spawn(async move {
-            axum::serve(listener, app).await.unwrap();
+            axum::serve(
+                listener,
+                app.into_make_service_with_connect_info::<std::net::SocketAddr>(),
+            )
+            .await
+            .unwrap();
         });
 
         TestApp {
@@ -109,6 +144,34 @@ impl TestApp {
     /// A fresh "browser" with its own cookie jar.
     pub fn new_client() -> Client {
         Client::builder().cookie_store(true).build().unwrap()
+    }
+
+    pub async fn register(&self, client: &Client, email: &str, password: &str) -> Resp {
+        self.req_with(
+            client,
+            Method::POST,
+            "/api/auth/register",
+            Some(serde_json::json!({ "email": email, "password": password })),
+        )
+        .await
+    }
+
+    pub async fn login(&self, client: &Client, email: &str, password: &str) -> Resp {
+        self.req_with(
+            client,
+            Method::POST,
+            "/api/auth/login",
+            Some(serde_json::json!({ "email": email, "password": password })),
+        )
+        .await
+    }
+
+    /// Another "browser" logged in to the family account.
+    pub async fn logged_in_client(&self) -> Client {
+        let c = Self::new_client();
+        let r = self.login(&c, EMAIL, PASSWORD).await;
+        assert_eq!(r.status, StatusCode::OK, "{:?}", r.body);
+        c
     }
 
     pub async fn req_with(

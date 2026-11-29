@@ -1,6 +1,6 @@
 # Suugaku API
 
-JSON over HTTP. Everything is under `/api` except `/healthz`. Any other GET path serves the SPA (`frontend/dist/index.html`, or a placeholder page if the frontend has not been built).
+JSON over HTTP. Everything is under `/api` except `/healthz` and `/readyz`. Any other GET path serves the SPA (`frontend/dist/index.html`, or a placeholder page if the frontend has not been built).
 
 ## Conventions
 
@@ -9,18 +9,32 @@ JSON over HTTP. Everything is under `/api` except `/healthz`. Any other GET path
   | status | code | meaning |
   |---|---|---|
   | 400 | `bad_request` | validation failed |
-  | 401 | `no_profile` | student endpoint called without a selected profile |
+  | 400 | `invalid_email` | email is not `x@y.z`-shaped or longer than 254 characters |
+  | 400 | `weak_password` | password shorter than 8 or longer than 128 characters |
+  | 401 | `unauthenticated` | no valid account session (any `/api` route except register, login, config) |
+  | 401 | `invalid_credentials` | login: wrong email or password (one message for both) |
+  | 401 | `no_profile` | student endpoint called without a selected profile of this account |
+  | 403 | `invalid_credentials` | password change: `current_password` is wrong |
+  | 403 | `registration_closed` | `REGISTRATION=closed` |
+  | 403 | `bad_origin` | production only: non-GET request whose `Origin` is not in `ALLOWED_ORIGINS` |
   | 403 | `parent_locked` | parent endpoint called while a PIN is set and the parent session is not unlocked |
   | 403 | `wrong_pin` | wrong PIN on unlock or PIN change |
-  | 404 | `not_found` | unknown profile, unit, lesson, challenge, or endpoint |
+  | 404 | `not_found` | unknown profile (or one owned by another account), unit, lesson, challenge, or endpoint |
   | 405 | `method_not_allowed` | |
+  | 409 | `email_taken` | register: email already has an account |
+  | 415 | `bad_request` | body is not `Content-Type: application/json` |
   | 422 | `bad_request` | JSON body has missing or mistyped fields |
-  | 429 | `rate_limited` | 5 wrong PINs in a row; wait 60 s |
+  | 429 | `rate_limited` | 5 wrong PINs in a row (wait 60 s); >10 login/register attempts per minute per IP; 5 failed passwords per 15 minutes per email |
   | 500 | `internal` | |
-- **Cookies** (HttpOnly, SameSite=Lax, Path=/). The browser handles them, so the client never reads them.
-  - `suugaku_profile`: the selected profile id (1 year).
-  - `suugaku_parent`: HMAC-signed parent session (12 hours). It becomes invalid when the PIN changes.
-- **Student endpoints** need `suugaku_profile`: `/me`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/daily`, `/attempts`.
+
+  Gates are checked in this order: account session (`unauthenticated`) → profile (`no_profile`) → parent (`parent_locked`).
+- **Cookies** (HttpOnly, SameSite=Lax, Path=/, `Secure` when `COOKIE_SECURE`). The browser handles them, so the client never reads them.
+  - `suugaku_session`: random 32-byte account session token (30 days, `SESSION_TTL_DAYS`). The server stores only its SHA-256. The expiry slides forward when the session is used (written at most once per hour; the cookie is re-sent then).
+  - `suugaku_profile`: the selected profile id (1 year). Ignored unless the profile belongs to the logged-in account.
+  - `suugaku_parent`: HMAC-signed parent session (12 hours), bound to the account. It becomes invalid when the PIN changes.
+- **Accounts**: one account per family (the parent). Profiles, progress, reports and the parent PIN all belong to an account; nothing from another account is visible.
+- **CSRF**: SameSite=Lax cookies, JSON-only bodies, and in production (`APP_ENV=production`) non-GET requests with an `Origin` header outside `ALLOWED_ORIGINS` are rejected.
+- **Student endpoints** need a session and `suugaku_profile`: `/me`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/daily`, `/attempts`.
 - **Parent endpoints** (`POST/PATCH/DELETE /profiles`, `/parent/report/*`) are open while no PIN is set. Once a PIN is set, they need an unlocked parent session.
 - **Dates** are `"YYYY-MM-DD"` in local time (`TZ_OFFSET_MINUTES`, default WIB +07:00). Timestamps are RFC 3339 UTC.
 - `stage` is one of `"sd-awal" | "sd-akhir" | "smp" | "sma"` and is derived from level or grade (1–3, 4–6, 7–9, 10–12).
@@ -34,12 +48,43 @@ JSON over HTTP. Everything is under `/api` except `/healthz`. Any other GET path
 ## Ops
 
 ### `GET /healthz`
-`200 {"status": "ok"}`, or `503 {"status": "error"}` when the database is unreachable.
+Liveness: `200 {"status": "ok"}` while the process serves requests. Does not touch the database.
+
+### `GET /readyz`
+Readiness: `200 {"status": "ok"}`, or `503 {"status": "error"}` when the database is unreachable. `deploy/deploy.sh` gates on this.
+
+Every response carries `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` and a same-origin `Content-Security-Policy` (inline styles allowed for KaTeX and inline SVG).
+
+## Account (`/api/auth`)
+
+`User` = `{"id": uuid, "email": string}`. Emails are trimmed and lowercased.
+
+### `GET /api/auth/config` (public)
+`200 {"registration_open": bool}`.
+
+### `POST /api/auth/register` (public)
+Body `{"email": string, "password": string (8–128 chars)}` → `201 {"user": User}`, sets `suugaku_session` and clears `suugaku_profile` / `suugaku_parent`.
+Errors: `400 invalid_email`, `400 weak_password`, `403 registration_closed`, `409 email_taken`, `429 rate_limited`.
+The first account ever registered takes over profiles (with their progress) and the parent PIN that existed before accounts.
+
+### `POST /api/auth/login` (public)
+Body `{"email", "password"}` → `200 {"user": User}`, sets `suugaku_session` and clears `suugaku_profile` / `suugaku_parent`.
+Errors: `401 invalid_credentials` (same for unknown email and wrong password), `429 rate_limited`.
+
+### `POST /api/auth/logout`
+→ `204`. Deletes the session and clears `suugaku_session`, `suugaku_profile` and `suugaku_parent`.
+
+### `GET /api/auth/me`
+`200 {"user": User, "registration_open": bool}`, or `401 unauthenticated`.
+
+### `POST /api/auth/password`
+Body `{"current_password", "new_password"}` → `204`. All other sessions of the account are revoked; this one stays.
+Errors: `400 weak_password`, `403 invalid_credentials`, `429 rate_limited`.
 
 ## Profiles & session
 
 ### `GET /api/profiles`
-`200 [Profile, ...]`, oldest first. Public, used by the profile picker.
+`200 [Profile, ...]` of this account, oldest first. Used by the profile picker; no PIN needed.
 
 ### `POST /api/profiles` (parent)
 Body `{"name": string (1–40), "avatar": string (1–64), "grade": 1..12}` → `201 Profile`.
@@ -51,7 +96,7 @@ Body `{"name"?, "avatar"?, "grade"?}` → `200 Profile`.
 → `204`. Deletes all of the profile's progress.
 
 ### `POST /api/session`
-Body `{"profile_id": uuid}` → `200 Profile` and sets `suugaku_profile`. Returns `404` for an unknown profile.
+Body `{"profile_id": uuid}` → `200 Profile` and sets `suugaku_profile`. Returns `404` for an unknown profile or one of another account.
 
 ### `DELETE /api/session`
 → `204` and clears the cookie.
@@ -165,6 +210,8 @@ Body `{"correct": int, "total": int}`, where `correct` = practice problems right
 Body `{"score": int, "max_score": int}` → the same shape as lesson completion, with the same thresholds applied to score/max_score.
 
 ## Parent
+
+The PIN is per account (`users.parent_pin_hash`).
 
 ### `GET /api/parent/status`
 `{"pin_set": bool, "unlocked": bool}`. `unlocked` is always `true` while no PIN is set.

@@ -5,7 +5,7 @@ ifneq ($(KACHE),)
 export RUSTC_WRAPPER ?= kache
 endif
 
-.PHONY: dev frontend build release test clippy check validate-content run docker clean
+.PHONY: dev frontend build release deploy test clippy check validate-content run docker clean
 
 # Backend on :8080 reading content/ from disk. Run the Vite dev server
 # separately (cd frontend && bun run dev → :5173, proxies /api to :8080).
@@ -21,6 +21,17 @@ build: frontend
 release: frontend
 	cargo build --release
 	@echo "Single binary ready at: ./target/release/suugaku"
+
+# Build a binary that runs on dalang (Ubuntu 24.04, glibc 2.39). The host may
+# have a newer glibc, so build inside the Dockerfile's bookworm stage (glibc 2.36).
+release-dalang:
+	docker build --target backend-builder -t suugaku-build .
+	@id=$$(docker create suugaku-build) && docker cp $$id:/app/target/release/suugaku target/suugaku-dalang; docker container rm $$id >/dev/null
+	@objdump -T target/suugaku-dalang | grep -o 'GLIBC_[0-9.]*' | sort -V | tail -1 | xargs echo "max glibc symbol:"
+
+# Ship to dalang (health-gated, auto-rollback).
+deploy: release-dalang
+	./deploy/deploy.sh target/suugaku-dalang
 
 test:
 	cargo test

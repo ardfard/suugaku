@@ -1,13 +1,14 @@
 //! HTTP API (DESIGN.md §6 "API"). See docs/API.md for response shapes.
 
+use crate::accounts;
 use crate::auth::{
-    self, CurrentProfile, PARENT_COOKIE, PIN_HASH_KEY, PROFILE_COOKIE, ParentAccess, Profile,
+    self, CurrentProfile, CurrentUser, PARENT_COOKIE, PROFILE_COOKIE, ParentAccess, Profile,
     find_profile,
 };
 use crate::content::{Content, ProblemEntry, ProblemOrigin, stage_for_level};
 use crate::error::{ApiError, ApiJson, ApiResult};
 use crate::progress::{self, ReviewTransition};
-use crate::state::{AppState, set_setting};
+use crate::state::AppState;
 use axum::{
     Json, Router,
     extract::{Path, State},
@@ -23,8 +24,11 @@ use sqlx::{FromRow, PgPool};
 use std::collections::{HashMap, HashSet};
 use uuid::Uuid;
 
-pub fn api_router() -> Router<AppState> {
-    Router::new()
+/// `/api`: auth endpoints are public; everything else needs an account
+/// session (`auth::require_session`, 401 `unauthenticated`).
+pub fn api_router(state: AppState) -> Router<AppState> {
+    let protected = Router::new()
+        .merge(accounts::session_router())
         .route("/profiles", get(list_profiles).post(create_profile))
         .route(
             "/profiles/{id}",
@@ -45,19 +49,36 @@ pub fn api_router() -> Router<AppState> {
         .route("/parent/unlock", post(unlock))
         .route("/parent/lock", post(lock))
         .route("/parent/report/{profile_id}", get(report))
+        .route_layer(axum::middleware::from_fn_with_state(
+            state.clone(),
+            auth::require_session,
+        ));
+    Router::new()
+        .merge(accounts::public_router())
+        .merge(protected)
         .fallback(api_not_found)
         .method_not_allowed_fallback(api_method_not_allowed)
+        .layer(axum::middleware::from_fn_with_state(
+            state,
+            auth::check_origin,
+        ))
 }
 
 async fn api_not_found() -> ApiError {
     ApiError::not_found("Endpoint tidak ditemukan.")
 }
 
-pub async fn healthz(State(state): State<AppState>) -> impl IntoResponse {
+/// Liveness: the process is up and serving.
+pub async fn healthz() -> Json<Value> {
+    Json(json!({ "status": "ok" }))
+}
+
+/// Readiness: the database answers. Used by deploy/deploy.sh as health gate.
+pub async fn readyz(State(state): State<AppState>) -> impl IntoResponse {
     match sqlx::query("SELECT 1").execute(&state.pool).await {
         Ok(_) => (StatusCode::OK, Json(json!({ "status": "ok" }))),
         Err(e) => {
-            tracing::error!(error = %e, "healthz database check failed");
+            tracing::error!(error = %e, "readyz database check failed");
             (
                 StatusCode::SERVICE_UNAVAILABLE,
                 Json(json!({ "status": "error" })),
@@ -239,10 +260,15 @@ fn lesson_ref(
 // Profiles & session
 // ---------------------------------------------------------------------------
 
-async fn list_profiles(State(state): State<AppState>) -> ApiResult<Json<Vec<Profile>>> {
+async fn list_profiles(
+    State(state): State<AppState>,
+    current: CurrentUser,
+) -> ApiResult<Json<Vec<Profile>>> {
     let rows = sqlx::query_as::<_, Profile>(
-        "SELECT id, name, avatar, grade FROM profiles ORDER BY created_at, name",
+        "SELECT id, name, avatar, grade FROM profiles WHERE user_id = $1
+         ORDER BY created_at, name",
     )
+    .bind(current.user.id)
     .fetch_all(&state.pool)
     .await?;
     Ok(Json(rows))
@@ -287,6 +313,7 @@ fn check_grade(grade: i32) -> ApiResult<i32> {
 
 async fn create_profile(
     State(state): State<AppState>,
+    current: CurrentUser,
     _parent: ParentAccess,
     ApiJson(body): ApiJson<CreateProfile>,
 ) -> ApiResult<(StatusCode, Json<Profile>)> {
@@ -294,9 +321,10 @@ async fn create_profile(
     let avatar = clean_avatar(&body.avatar)?;
     let grade = check_grade(body.grade)?;
     let p = sqlx::query_as::<_, Profile>(
-        "INSERT INTO profiles (name, avatar, grade) VALUES ($1, $2, $3)
+        "INSERT INTO profiles (user_id, name, avatar, grade) VALUES ($1, $2, $3, $4)
          RETURNING id, name, avatar, grade",
     )
+    .bind(current.user.id)
     .bind(name)
     .bind(avatar)
     .bind(grade)
@@ -307,12 +335,13 @@ async fn create_profile(
 
 async fn update_profile(
     State(state): State<AppState>,
+    user: CurrentUser,
     _parent: ParentAccess,
     Path(id): Path<String>,
     ApiJson(body): ApiJson<UpdateProfile>,
 ) -> ApiResult<Json<Profile>> {
     let id = parse_profile_id(&id)?;
-    let current = find_profile(&state.pool, id)
+    let current = find_profile(&state.pool, user.user.id, id)
         .await?
         .ok_or_else(|| ApiError::not_found("Profil tidak ditemukan."))?;
     let name = match body.name {
@@ -328,13 +357,14 @@ async fn update_profile(
         None => current.grade,
     };
     let p = sqlx::query_as::<_, Profile>(
-        "UPDATE profiles SET name = $2, avatar = $3, grade = $4 WHERE id = $1
+        "UPDATE profiles SET name = $2, avatar = $3, grade = $4 WHERE id = $1 AND user_id = $5
          RETURNING id, name, avatar, grade",
     )
     .bind(id)
     .bind(name)
     .bind(avatar)
     .bind(grade)
+    .bind(user.user.id)
     .fetch_one(&state.pool)
     .await?;
     Ok(Json(p))
@@ -342,12 +372,14 @@ async fn update_profile(
 
 async fn delete_profile(
     State(state): State<AppState>,
+    current: CurrentUser,
     _parent: ParentAccess,
     Path(id): Path<String>,
 ) -> ApiResult<StatusCode> {
     let id = parse_profile_id(&id)?;
-    let res = sqlx::query("DELETE FROM profiles WHERE id = $1")
+    let res = sqlx::query("DELETE FROM profiles WHERE id = $1 AND user_id = $2")
         .bind(id)
+        .bind(current.user.id)
         .execute(&state.pool)
         .await?;
     if res.rows_affected() == 0 {
@@ -363,10 +395,11 @@ struct SessionBody {
 
 async fn create_session(
     State(state): State<AppState>,
+    current: CurrentUser,
     jar: CookieJar,
     ApiJson(body): ApiJson<SessionBody>,
 ) -> ApiResult<(CookieJar, Json<Profile>)> {
-    let p = find_profile(&state.pool, body.profile_id)
+    let p = find_profile(&state.pool, current.user.id, body.profile_id)
         .await?
         .ok_or_else(|| ApiError::not_found("Profil tidak ditemukan."))?;
     let jar = jar.add(auth::profile_cookie(&state, p.id));
@@ -964,8 +997,12 @@ async fn complete_challenge(
 // Parent area
 // ---------------------------------------------------------------------------
 
-async fn parent_status(State(state): State<AppState>, jar: CookieJar) -> ApiResult<Json<Value>> {
-    let s = auth::parent_status(&state, &jar).await?;
+async fn parent_status(
+    State(state): State<AppState>,
+    current: CurrentUser,
+    jar: CookieJar,
+) -> ApiResult<Json<Value>> {
+    let s = auth::parent_status(&state, current.user.id, &jar).await?;
     Ok(Json(
         json!({ "pin_set": s.pin_hash.is_some(), "unlocked": s.unlocked }),
     ))
@@ -978,20 +1015,19 @@ struct PinBody {
     current_pin: Option<String>,
 }
 
-fn guard_locked(state: &AppState) -> ApiResult<()> {
-    let mut g = state.pin_guard.lock().expect("pin guard poisoned");
-    if g.is_locked() {
-        return Err(ApiError::new(
-            StatusCode::TOO_MANY_REQUESTS,
-            "rate_limited",
+fn guard_locked(state: &AppState, user_id: Uuid) -> ApiResult<()> {
+    let mut guards = state.pin_guards.lock().expect("pin guard poisoned");
+    if guards.get_mut(&user_id).is_some_and(|g| g.is_locked()) {
+        return Err(ApiError::rate_limited(
             "Terlalu banyak percobaan PIN. Coba lagi sebentar lagi.",
         ));
     }
     Ok(())
 }
 
-fn guard_record(state: &AppState, ok: bool) {
-    let mut g = state.pin_guard.lock().expect("pin guard poisoned");
+fn guard_record(state: &AppState, user_id: Uuid, ok: bool) {
+    let mut guards = state.pin_guards.lock().expect("pin guard poisoned");
+    let g = guards.entry(user_id).or_default();
     if ok {
         g.record_success();
     } else {
@@ -1001,27 +1037,33 @@ fn guard_record(state: &AppState, ok: bool) {
 
 async fn set_pin(
     State(state): State<AppState>,
+    current: CurrentUser,
     jar: CookieJar,
     ApiJson(body): ApiJson<PinBody>,
 ) -> ApiResult<(CookieJar, Json<Value>)> {
     if !auth::valid_pin_format(&body.pin) {
         return Err(ApiError::bad_request("PIN harus 4 digit angka."));
     }
-    let status = auth::parent_status(&state, &jar).await?;
+    let uid = current.user.id;
+    let status = auth::parent_status(&state, uid, &jar).await?;
     if let Some(hash) = &status.pin_hash {
-        guard_locked(&state)?;
+        guard_locked(&state, uid)?;
         let ok = body
             .current_pin
             .as_deref()
             .is_some_and(|p| auth::verify_pin(p, hash));
-        guard_record(&state, ok);
+        guard_record(&state, uid, ok);
         if !ok {
             return Err(ApiError::wrong_pin());
         }
     }
     let hash = auth::hash_pin(&body.pin)?;
-    set_setting(&state.pool, PIN_HASH_KEY, &hash).await?;
-    let jar = jar.add(auth::parent_cookie(&state, &hash));
+    sqlx::query("UPDATE users SET parent_pin_hash = $2 WHERE id = $1")
+        .bind(uid)
+        .bind(&hash)
+        .execute(&state.pool)
+        .await?;
+    let jar = jar.add(auth::parent_cookie(&state, uid, &hash));
     Ok((jar, Json(json!({ "pin_set": true, "unlocked": true }))))
 }
 
@@ -1032,28 +1074,31 @@ struct UnlockBody {
 
 async fn unlock(
     State(state): State<AppState>,
+    current: CurrentUser,
     jar: CookieJar,
     ApiJson(body): ApiJson<UnlockBody>,
 ) -> ApiResult<(CookieJar, Json<Value>)> {
-    let status = auth::parent_status(&state, &jar).await?;
+    let uid = current.user.id;
+    let status = auth::parent_status(&state, uid, &jar).await?;
     let Some(hash) = status.pin_hash else {
         return Err(ApiError::bad_request("PIN belum diatur."));
     };
-    guard_locked(&state)?;
+    guard_locked(&state, uid)?;
     let ok = auth::verify_pin(&body.pin, &hash);
-    guard_record(&state, ok);
+    guard_record(&state, uid, ok);
     if !ok {
         return Err(ApiError::wrong_pin());
     }
-    let jar = jar.add(auth::parent_cookie(&state, &hash));
+    let jar = jar.add(auth::parent_cookie(&state, uid, &hash));
     Ok((jar, Json(json!({ "pin_set": true, "unlocked": true }))))
 }
 
 async fn lock(
     State(state): State<AppState>,
+    current: CurrentUser,
     jar: CookieJar,
 ) -> ApiResult<(CookieJar, Json<Value>)> {
-    let status = auth::parent_status(&state, &jar).await?;
+    let status = auth::parent_status(&state, current.user.id, &jar).await?;
     let pin_set = status.pin_hash.is_some();
     Ok((
         jar.remove(auth::removal_cookie(PARENT_COOKIE)),
@@ -1082,11 +1127,12 @@ pub const REPORT_DAYS: i64 = 14;
 
 async fn report(
     State(state): State<AppState>,
+    current: CurrentUser,
     _parent: ParentAccess,
     Path(profile_id): Path<String>,
 ) -> ApiResult<Json<Value>> {
     let pid = parse_profile_id(&profile_id)?;
-    let profile = find_profile(&state.pool, pid)
+    let profile = find_profile(&state.pool, current.user.id, pid)
         .await?
         .ok_or_else(|| ApiError::not_found("Profil tidak ditemukan."))?;
     let content = &state.content;

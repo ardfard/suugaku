@@ -53,6 +53,66 @@ impl ApiError {
         Self::new(StatusCode::FORBIDDEN, "wrong_pin", "PIN salah.")
     }
 
+    pub fn unauthenticated() -> Self {
+        Self::new(
+            StatusCode::UNAUTHORIZED,
+            "unauthenticated",
+            "Silakan masuk terlebih dahulu.",
+        )
+    }
+
+    pub fn invalid_credentials(status: StatusCode) -> Self {
+        Self::new(
+            status,
+            "invalid_credentials",
+            "Email atau kata sandi salah.",
+        )
+    }
+
+    pub fn email_taken() -> Self {
+        Self::new(
+            StatusCode::CONFLICT,
+            "email_taken",
+            "Email ini sudah terdaftar.",
+        )
+    }
+
+    pub fn registration_closed() -> Self {
+        Self::new(
+            StatusCode::FORBIDDEN,
+            "registration_closed",
+            "Pendaftaran akun sedang ditutup.",
+        )
+    }
+
+    pub fn weak_password() -> Self {
+        Self::new(
+            StatusCode::BAD_REQUEST,
+            "weak_password",
+            "Kata sandi harus 8–128 karakter.",
+        )
+    }
+
+    pub fn invalid_email() -> Self {
+        Self::new(
+            StatusCode::BAD_REQUEST,
+            "invalid_email",
+            "Alamat email tidak valid.",
+        )
+    }
+
+    pub fn rate_limited(message: impl Into<String>) -> Self {
+        Self::new(StatusCode::TOO_MANY_REQUESTS, "rate_limited", message)
+    }
+
+    pub fn bad_origin() -> Self {
+        Self::new(
+            StatusCode::FORBIDDEN,
+            "bad_origin",
+            "Permintaan dari asal (origin) yang tidak diizinkan.",
+        )
+    }
+
     pub fn internal() -> Self {
         Self::new(
             StatusCode::INTERNAL_SERVER_ERROR,

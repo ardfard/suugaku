@@ -3,12 +3,16 @@ use anyhow::{Context, Result};
 use chrono::{Duration, NaiveDate, Utc};
 use rand::RngCore;
 use sqlx::{PgPool, postgres::PgPoolOptions};
+use std::collections::{HashMap, VecDeque};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration as StdDuration, Instant};
+use uuid::Uuid;
 
 pub const DEFAULT_DATABASE_URL: &str = "postgres://ardfard@127.0.0.1:5432/suugaku_dev";
 /// WIB (UTC+7).
 pub const DEFAULT_TZ_OFFSET_MINUTES: i32 = 7 * 60;
+
+pub const DEFAULT_SESSION_TTL_DAYS: i64 = 30;
 
 #[derive(Debug, Clone)]
 pub struct Config {
@@ -16,6 +20,15 @@ pub struct Config {
     pub cookie_secure: bool,
     /// Offset from UTC used to decide what "today" is (streaks, due dates).
     pub tz_offset_minutes: i32,
+    /// `APP_ENV=production`: enables the Origin check (CSRF).
+    pub production: bool,
+    /// `REGISTRATION=open|closed`.
+    pub registration_open: bool,
+    /// Take the client IP from `CF-Connecting-IP` / `X-Forwarded-For`.
+    pub trust_proxy: bool,
+    /// Origins accepted on non-GET `/api` requests in production.
+    pub allowed_origins: Vec<String>,
+    pub session_ttl_days: i64,
 }
 
 impl Default for Config {
@@ -23,22 +36,139 @@ impl Default for Config {
         Self {
             cookie_secure: false,
             tz_offset_minutes: DEFAULT_TZ_OFFSET_MINUTES,
+            production: false,
+            registration_open: true,
+            trust_proxy: false,
+            allowed_origins: Vec::new(),
+            session_ttl_days: DEFAULT_SESSION_TTL_DAYS,
         }
     }
 }
 
+fn env_bool(key: &str) -> Option<bool> {
+    std::env::var(key)
+        .ok()
+        .map(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "true" | "yes"))
+}
+
 impl Config {
     pub fn from_env() -> Self {
-        let cookie_secure = std::env::var("COOKIE_SECURE")
-            .map(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "1" | "true" | "yes"))
+        let production = std::env::var("APP_ENV")
+            .map(|v| v.trim().eq_ignore_ascii_case("production"))
             .unwrap_or(false);
+        let cookie_secure = env_bool("COOKIE_SECURE").unwrap_or(production);
         let tz_offset_minutes = std::env::var("TZ_OFFSET_MINUTES")
             .ok()
             .and_then(|v| v.trim().parse().ok())
             .unwrap_or(DEFAULT_TZ_OFFSET_MINUTES);
+        let registration_open = std::env::var("REGISTRATION")
+            .map(|v| !v.trim().eq_ignore_ascii_case("closed"))
+            .unwrap_or(true);
+        let allowed_origins = std::env::var("ALLOWED_ORIGINS")
+            .unwrap_or_default()
+            .split(',')
+            .map(|o| o.trim().trim_end_matches('/').to_string())
+            .filter(|o| !o.is_empty())
+            .collect();
+        let session_ttl_days = std::env::var("SESSION_TTL_DAYS")
+            .ok()
+            .and_then(|v| v.trim().parse().ok())
+            .filter(|d: &i64| *d > 0)
+            .unwrap_or(DEFAULT_SESSION_TTL_DAYS);
         Self {
             cookie_secure,
             tz_offset_minutes,
+            production,
+            registration_open,
+            trust_proxy: env_bool("TRUST_PROXY").unwrap_or(false),
+            allowed_origins,
+            session_ttl_days,
+        }
+    }
+}
+
+/// In-memory sliding-window limiter: at most `max` hits per `window` per key.
+#[derive(Debug)]
+pub struct RateLimiter {
+    max: usize,
+    window: StdDuration,
+    hits: Mutex<HashMap<String, VecDeque<Instant>>>,
+}
+
+impl RateLimiter {
+    pub fn new(max: usize, window: StdDuration) -> Self {
+        Self {
+            max,
+            window,
+            hits: Mutex::new(HashMap::new()),
+        }
+    }
+
+    fn prune(&self, map: &mut HashMap<String, VecDeque<Instant>>, key: &str, now: Instant) {
+        if let Some(q) = map.get_mut(key) {
+            while q
+                .front()
+                .is_some_and(|t| now.duration_since(*t) >= self.window)
+            {
+                q.pop_front();
+            }
+        }
+        // Bound memory: drop idle keys once the map gets large.
+        if map.len() > 10_000 {
+            map.retain(|_, q| {
+                q.back()
+                    .is_some_and(|t| now.duration_since(*t) < self.window)
+            });
+        }
+    }
+
+    /// True when `key` is already at the limit (does not record a hit).
+    pub fn is_limited(&self, key: &str) -> bool {
+        let now = Instant::now();
+        let mut map = self.hits.lock().expect("rate limiter poisoned");
+        self.prune(&mut map, key, now);
+        map.get(key).is_some_and(|q| q.len() >= self.max)
+    }
+
+    pub fn record(&self, key: &str) {
+        let now = Instant::now();
+        let mut map = self.hits.lock().expect("rate limiter poisoned");
+        self.prune(&mut map, key, now);
+        map.entry(key.to_string()).or_default().push_back(now);
+    }
+
+    /// Record a hit; false (and nothing recorded) when the limit is reached.
+    pub fn check_and_record(&self, key: &str) -> bool {
+        let now = Instant::now();
+        let mut map = self.hits.lock().expect("rate limiter poisoned");
+        self.prune(&mut map, key, now);
+        let q = map.entry(key.to_string()).or_default();
+        if q.len() >= self.max {
+            return false;
+        }
+        q.push_back(now);
+        true
+    }
+
+    pub fn clear(&self, key: &str) {
+        self.hits.lock().expect("rate limiter poisoned").remove(key);
+    }
+}
+
+/// Rate limits from DESIGN.md §6b.
+#[derive(Debug)]
+pub struct AuthLimits {
+    /// Login + register attempts per client IP: 10 per minute.
+    pub per_ip: RateLimiter,
+    /// Failed password checks per email: 5 per 15 minutes.
+    pub per_email_failures: RateLimiter,
+}
+
+impl Default for AuthLimits {
+    fn default() -> Self {
+        Self {
+            per_ip: RateLimiter::new(10, StdDuration::from_secs(60)),
+            per_email_failures: RateLimiter::new(5, StdDuration::from_secs(15 * 60)),
         }
     }
 }
@@ -86,7 +216,9 @@ pub struct AppState {
     pub content: Arc<Content>,
     pub config: Arc<Config>,
     pub hmac_secret: Arc<Vec<u8>>,
-    pub pin_guard: Arc<Mutex<PinGuard>>,
+    /// Parent PIN brute-force brake, per account.
+    pub pin_guards: Arc<Mutex<HashMap<Uuid, PinGuard>>>,
+    pub auth_limits: Arc<AuthLimits>,
 }
 
 impl AppState {
@@ -99,7 +231,8 @@ impl AppState {
             content: Arc::new(content),
             config: Arc::new(config),
             hmac_secret: Arc::new(hmac_secret),
-            pin_guard: Arc::new(Mutex::new(PinGuard::default())),
+            pin_guards: Arc::new(Mutex::new(HashMap::new())),
+            auth_limits: Arc::new(AuthLimits::default()),
         })
     }
 

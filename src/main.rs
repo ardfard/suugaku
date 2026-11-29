@@ -1,13 +1,17 @@
 use anyhow::Context;
 use std::net::SocketAddr;
 use suugaku::{
-    AppState, Config, build_app,
+    AppState, Config, accounts, auth, build_app,
     content::ContentSource,
-    state::{DEFAULT_DATABASE_URL, connect, sanitize_database_url},
+    state::{DEFAULT_DATABASE_URL, connect, run_migrations, sanitize_database_url},
 };
 use tracing_subscriber::EnvFilter;
 
-const USAGE: &str = "usage: suugaku [serve | validate-content [DIR]]";
+const USAGE: &str =
+    "usage: suugaku [serve | validate-content [DIR] | user list | user reset-password <EMAIL>]
+
+  user reset-password reads the new password from SUUGAKU_NEW_PASSWORD,
+  or prompts for it (without echo). It signs the account out everywhere.";
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -15,6 +19,7 @@ async fn main() -> anyhow::Result<()> {
     match args.first().map(String::as_str) {
         None | Some("serve") => serve().await,
         Some("validate-content") => validate(args.get(1)),
+        Some("user") => user_command(&args[1..]).await,
         Some("-h" | "--help" | "help") => {
             println!("{USAGE}");
             Ok(())
@@ -44,6 +49,65 @@ fn validate(dir: Option<&String>) -> anyhow::Result<()> {
     Ok(())
 }
 
+fn database_url() -> String {
+    std::env::var("DATABASE_URL").unwrap_or_else(|_| DEFAULT_DATABASE_URL.to_string())
+}
+
+async fn user_command(args: &[String]) -> anyhow::Result<()> {
+    let pool = connect(&database_url()).await?;
+    run_migrations(&pool).await?;
+    match (args.first().map(String::as_str), args.get(1)) {
+        (Some("list"), None) => {
+            let users = accounts::list_users(&pool).await?;
+            if users.is_empty() {
+                println!("no accounts");
+            }
+            for u in users {
+                let last = u
+                    .last_login_at
+                    .map(|t| t.format("%Y-%m-%d %H:%M").to_string())
+                    .unwrap_or_else(|| "never".into());
+                println!(
+                    "{}  created {}  last login {}  profiles {}  sessions {}  id {}",
+                    u.email,
+                    u.created_at.format("%Y-%m-%d"),
+                    last,
+                    u.profiles,
+                    u.sessions,
+                    u.id
+                );
+            }
+            Ok(())
+        }
+        (Some("reset-password"), Some(email)) => {
+            let email = auth::normalize_email(email).context("invalid email")?;
+            let id = accounts::find_user_id(&pool, &email)
+                .await?
+                .with_context(|| format!("no account with email {email}"))?;
+            let password = match std::env::var("SUUGAKU_NEW_PASSWORD") {
+                Ok(p) => p,
+                Err(_) => {
+                    let p = rpassword::prompt_password("New password: ")?;
+                    let again = rpassword::prompt_password("Repeat password: ")?;
+                    anyhow::ensure!(p == again, "passwords do not match");
+                    p
+                }
+            };
+            anyhow::ensure!(
+                auth::valid_password(&password),
+                "password must be {}–{} characters",
+                auth::PASSWORD_MIN,
+                auth::PASSWORD_MAX
+            );
+            let hash = auth::hash_secret(&password)?;
+            let revoked = accounts::set_password(&pool, id, &hash, None).await?;
+            println!("password updated for {email}; {revoked} session(s) revoked");
+            Ok(())
+        }
+        _ => anyhow::bail!("{USAGE}"),
+    }
+}
+
 async fn serve() -> anyhow::Result<()> {
     tracing_subscriber::fmt()
         .with_env_filter(
@@ -66,10 +130,22 @@ async fn serve() -> anyhow::Result<()> {
         "content loaded and validated"
     );
 
-    let database_url =
-        std::env::var("DATABASE_URL").unwrap_or_else(|_| DEFAULT_DATABASE_URL.to_string());
+    let database_url = database_url();
     let pool = connect(&database_url).await?;
-    let state = AppState::new(pool, content, Config::from_env()).await?;
+    let config = Config::from_env();
+    if config.production && config.allowed_origins.is_empty() {
+        tracing::warn!(
+            "APP_ENV=production without ALLOWED_ORIGINS: browser writes will be rejected"
+        );
+    }
+    tracing::info!(
+        production = config.production,
+        registration_open = config.registration_open,
+        cookie_secure = config.cookie_secure,
+        trust_proxy = config.trust_proxy,
+        "config"
+    );
+    let state = AppState::new(pool, content, config).await?;
     tracing::info!(db = %sanitize_database_url(&database_url), "database connected and migrated");
 
     let host = std::env::var("HOST").unwrap_or_else(|_| "127.0.0.1".to_string());
@@ -80,9 +156,12 @@ async fn serve() -> anyhow::Result<()> {
     let addr: SocketAddr = format!("{host}:{port}").parse()?;
     let listener = tokio::net::TcpListener::bind(addr).await?;
     tracing::info!("Suugaku running at http://{addr}");
-    axum::serve(listener, build_app(state))
-        .with_graceful_shutdown(shutdown_signal())
-        .await?;
+    axum::serve(
+        listener,
+        build_app(state).into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .with_graceful_shutdown(shutdown_signal())
+    .await?;
     Ok(())
 }
 
