@@ -1,0 +1,280 @@
+@import 'tailwindcss';
+
+/* Design tokens: DESIGN.md §4 / design/suugaku.pen */
+:root {
+  --bg: #fbf7f0;
+  --surface: #ffffff;
+  --surface-2: #f4eee3;
+  --line: #e8dfd0;
+  --ink: #1e2742;
+  --ink-2: #5a6378;
+  --ink-3: #8c93a3;
+  --ink-soft: #c9d0e4;
+
+  --success: #1f9d55;
+  --success-tint: #e3f6ea;
+  --success-ink: #11683a;
+  --success-ink-2: #1e5b3a;
+  --warn: #d9731a;
+  --warn-tint: #fff0e0;
+  --warn-ink: #8a4510;
+  --warn-ink-2: #6b3a12;
+  --star: #f5b301;
+  --star-tint: #fdf1d9;
+  --star-ink: #8a5a00;
+  --hint-ink: #7a4b00;
+  --hint-ink-2: #5c3a00;
+
+  --coral: #e8604f;
+  --coral-tint: #fde9e5;
+  --amber: #e39b12;
+  --amber-tint: #fdf1d9;
+  --lime: #5fa82e;
+  --lime-tint: #eaf5df;
+  --teal: #12948f;
+  --teal-tint: #ddf3f1;
+  --sky: #2f86d8;
+  --sky-tint: #e1effc;
+  --violet: #7a5be0;
+  --violet-tint: #eee9fc;
+  --pink: #d9518f;
+  --pink-tint: #fbe6f0;
+
+  --accent: var(--violet);
+  --accent-tint: var(--violet-tint);
+
+  /* stage tokens: defaults = sd */
+  --stage-display: 'Fredoka', system-ui, sans-serif;
+  --stage-body: 'Andika', system-ui, sans-serif;
+  --prompt-size: clamp(26px, 1.6vw + 14px, 30px);
+  --body-size: clamp(18px, 1vw + 12px, 22px);
+  --answer-h: 96px;
+  --answer-value: 44px;
+  --btn-h: 64px;
+  --r: 20px;
+  --r-lg: 28px;
+  --stroke: 2px;
+  --display-weight: 600;
+}
+
+[data-stage='sd'][data-tier='sd-akhir'] {
+  --prompt-size: clamp(20px, 1.6vw + 10px, 24px);
+  --answer-h: 72px;
+  --answer-value: 32px;
+  --btn-h: 56px;
+}
+
+[data-stage='remaja'] {
+  --stage-display: 'Inter', system-ui, sans-serif;
+  --stage-body: 'Inter', system-ui, sans-serif;
+  --prompt-size: 20px;
+  --body-size: 16px;
+  --answer-h: 56px;
+  --answer-value: 20px;
+  --btn-h: 48px;
+  --r: 12px;
+  --r-lg: 12px;
+  --stroke: 1px;
+  --display-weight: 600;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --answer-h: 76px;
+    --answer-value: 34px;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-soft: var(--ink-soft);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-success-ink: var(--success-ink);
+  --color-warn: var(--warn);
+  --color-warn-tint: var(--warn-tint);
+  --color-warn-ink: var(--warn-ink);
+  --color-star: var(--star);
+  --color-star-tint: var(--star-tint);
+  --color-star-ink: var(--star-ink);
+  --color-sky: var(--sky);
+  --color-sky-tint: var(--sky-tint);
+  --color-violet: var(--violet);
+  --color-violet-tint: var(--violet-tint);
+  --color-teal: var(--teal);
+  --color-teal-tint: var(--teal-tint);
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+
+  --font-display: var(--stage-display);
+  --font-body: var(--stage-body);
+  --font-fredoka: 'Fredoka', system-ui, sans-serif;
+  --font-andika: 'Andika', system-ui, sans-serif;
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+
+  --radius-card: var(--r);
+  --radius-card-lg: var(--r-lg);
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--stage-body);
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+.stage-root {
+  font-family: var(--stage-body);
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* outlined surfaces, matching the design's inner outlines */
+.ring-line {
+  box-shadow: inset 0 0 0 var(--stroke) var(--line);
+}
+
+/* KaTeX sizing inside friendly text */
+.katex {
+  font-size: 1.08em;
+}
+.math-display {
+  display: block;
+  text-align: center;
+  margin: 0.4em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.math-display .katex {
+  font-size: 1.3em;
+}
+
+.svg-visual svg {
+  width: 100%;
+  height: 100%;
+  max-height: 260px;
+  color: var(--ink);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+@keyframes shimmer {
+  0% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.55;
+  }
+}
+.anim-rise {
+  animation: rise 0.28s ease-out both;
+}
+.anim-pop {
+  animation: pop 0.4s ease-out both;
+}
+.anim-fade {
+  animation: fade 0.25s ease-out both;
+}
+.anim-nudge {
+  animation: nudge 0.3s ease-in-out;
+}
+.skeleton {
+  background: var(--surface-2);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

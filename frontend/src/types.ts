@@ -1,0 +1,292 @@
+// Content and API types. Content shapes follow docs/DESIGN.md §5,
+// response shapes follow §6 (and src/routes.rs).
+
+export type Stage = 'sd-awal' | 'sd-akhir' | 'smp' | 'sma'
+export type Theme = 'sd' | 'remaja'
+export type DomainColor = 'coral' | 'amber' | 'lime' | 'teal' | 'sky' | 'violet' | 'pink'
+
+export interface Domain {
+  id: string
+  title: string
+  color: DomainColor
+  icon: string
+  description: string
+}
+
+// ---- Visuals ----
+export type Visual =
+  | { kind: 'emoji_row'; items: string[] }
+  | { kind: 'emoji_grid'; rows: string[][] }
+  | { kind: 'dots'; groups: number[] }
+  | { kind: 'ten_frame'; filled: number; total: number }
+  | { kind: 'number_line'; from: number; to: number; marks?: number[]; jumps?: [number, number][] }
+  | { kind: 'base_ten'; hundreds?: number; tens: number; ones: number }
+  | { kind: 'balance'; left: string[]; right: string[]; tilt: 'left' | 'right' | 'even' }
+  | { kind: 'clock'; hour: number; minute: number }
+  | { kind: 'coins'; items: number[] }
+  | { kind: 'table'; header: string[]; rows: string[][] }
+  | { kind: 'svg'; svg: string }
+
+// ---- Answers ----
+export interface RubricItem {
+  points: number
+  criterion: string
+}
+
+export type Answer =
+  | { type: 'choice'; options: string[]; correct: number }
+  | { type: 'choice_visual'; options: Visual[]; correct: number }
+  | { type: 'number'; value: number; unit?: string }
+  | { type: 'fraction'; numerator: number; denominator: number }
+  | { type: 'text'; accept: string[] }
+  | { type: 'proof'; solution: string[]; rubric: RubricItem[] }
+
+export interface Problem {
+  id: string
+  prompt: string
+  visual?: Visual | null
+  answer: Answer
+  hints: string[]
+  explanation?: string | null
+  difficulty: number
+  source?: string | null
+  /** Challenge problems only. */
+  points?: number
+}
+
+export type Step =
+  | { type: 'explain'; text: string; visual?: Visual | null }
+  | { type: 'example'; problem: string; visual?: Visual | null; solution: string[] }
+  | { type: 'check'; problem: Problem }
+
+// ---- API ----
+export interface Profile {
+  id: string
+  name: string
+  avatar: string
+  grade: number
+}
+
+export interface LessonRef {
+  id: string
+  title: string
+  unit_id: string
+  unit_title?: string | null
+  domain?: string | null
+  level: number
+  stage: Stage
+  stars: number
+  completed: boolean
+}
+
+export interface Me {
+  profile: Profile
+  stage: Stage
+  streak: number
+  active_today?: boolean
+  stars_total: number
+  due_reviews: number
+  last_lesson?: LessonRef | null
+}
+
+export interface UnitSummary {
+  id: string
+  domain: string
+  level: number
+  stage: Stage
+  title: string
+  description: string
+  competitions: string[]
+  lesson_count: number
+  challenge_count: number
+  lessons_completed?: number
+  mastery: number
+  stars: number
+  max_stars?: number
+}
+
+export interface Curriculum {
+  domains: Domain[]
+  units: UnitSummary[]
+}
+
+export interface UnitLesson {
+  id: string
+  title: string
+  summary: string
+  skills?: string[]
+  step_count: number
+  practice_count: number
+  stars: number
+  completed: boolean
+  best_correct?: number | null
+  total?: number | null
+}
+
+export interface UnitChallenge {
+  id: string
+  title: string
+  level: number
+  time_limit_minutes?: number | null
+  problem_count: number
+  max_score: number
+  stars: number
+  completed: boolean
+  best_score?: number | null
+}
+
+export interface UnitDetail {
+  id: string
+  domain: string
+  domain_title?: string | null
+  color?: DomainColor | null
+  level: number
+  stage: Stage
+  title: string
+  description: string
+  competitions: string[]
+  mastery: number
+  stars: number
+  max_stars?: number
+  lessons_completed?: number
+  lessons: UnitLesson[]
+  challenges: UnitChallenge[]
+}
+
+export interface Lesson {
+  id: string
+  unit: string
+  title: string
+  summary: string
+  skills: string[]
+  steps: Step[]
+  practice: Problem[]
+  level: number
+  stage: Stage
+  domain?: string | null
+  unit_title?: string | null
+  stars?: number
+  completed?: boolean
+}
+
+export interface Challenge {
+  id: string
+  unit: string
+  level: number
+  title: string
+  time_limit_minutes?: number | null
+  problems: Problem[]
+  stage: Stage
+  domain?: string | null
+  unit_title?: string | null
+  max_score?: number
+  stars?: number
+  completed?: boolean
+  best_score?: number | null
+}
+
+export interface DailyProblem extends Problem {
+  lesson_id?: string | null
+  challenge_id?: string | null
+  unit_id?: string | null
+  domain?: string | null
+  level: number
+  stage?: Stage
+  reason?: 'review' | 'new' | 'refresh'
+  box?: number | null
+}
+
+export interface Daily {
+  size?: number
+  review_count?: number
+  new_count?: number
+  refresh_count?: number
+  problems: DailyProblem[]
+}
+
+export type AttemptSource = 'lesson' | 'practice' | 'daily' | 'challenge'
+export type AttemptResult = 'correct' | 'incorrect' | 'self_full' | 'self_partial' | 'self_none'
+
+export interface AttemptBody {
+  problem_id: string
+  lesson_id?: string | null
+  unit_id?: string | null
+  source: AttemptSource
+  result: AttemptResult
+  first_try: boolean
+  hints_used: number
+  duration_ms: number
+}
+
+export interface CompleteResult {
+  stars: number
+  best_stars?: number
+  previous_stars?: number | null
+  new_best?: boolean
+}
+
+export interface ParentStatus {
+  pin_set: boolean
+  unlocked: boolean
+}
+
+export interface SkillCell {
+  domain: string
+  level: number
+  stage?: Stage
+  mastery: number
+  attempts: number
+  correct?: number
+  accuracy?: number | null
+  lesson_count?: number
+  lessons_completed?: number
+  unit_ids?: string[]
+}
+
+export interface WeakProblem {
+  problem_id: string
+  prompt: string
+  lesson_id?: string | null
+  lesson_title?: string | null
+  challenge_id?: string | null
+  unit_id?: string | null
+  domain?: string | null
+  level?: number | null
+  attempts: number
+  misses: number
+  last_attempt_at?: string
+  box?: number | null
+}
+
+export interface RecentDay {
+  day: string
+  active: boolean
+  attempts: number
+  correct: number
+  duration_ms: number
+}
+
+export interface ReportLesson {
+  lesson_id: string
+  title: string
+  unit_id: string
+  unit_title?: string | null
+  domain?: string | null
+  level?: number | null
+  stars: number
+  best_correct: number
+  total: number
+  completed_at: string
+}
+
+export interface Report {
+  profile: Profile
+  stage?: Stage
+  streak?: number
+  stars_total?: number
+  skill_map: SkillCell[]
+  weak_problems: WeakProblem[]
+  recent_days: RecentDay[]
+  lessons: ReportLesson[]
+  challenges?: unknown[]
+}

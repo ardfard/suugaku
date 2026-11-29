@@ -321,3 +321,10 @@ Cargo.toml, src/, migrations/, content/, frontend/, design/suugaku.pen, docs/DES
 | 2026-11-29 | Konten JSON statis yang divalidasi tes. |
 | 2026-11-29 | Desain UX di pen.dev (`design/suugaku.pen`). |
 | 2026-11-29 | **Cakupan diperluas ke kelas 1–12.** Kurikulum = matriks bidang × level; tema UX per tahap; jenis jawaban `fraction`, `text`, `proof`; KaTeX. |
+| 2026-11-29 | **Leitner:** hanya "benar di percobaan pertama" (atau bukti `self_full`) yang dihitung berhasil. Benar setelah mencoba ulang tetap masuk kotak 1, karena anak belum benar-benar menguasainya. Kotak hanya naik bila soal sudah jatuh tempo. |
+| 2026-11-29 | **Latihan Harian** punya isian "refresh" (soal lama yang paling lama tidak dikerjakan) agar kartu harian tidak kosong setelah beberapa hari. |
+| 2026-11-29 | **Penilaian bukti** memakai centang per butir rubrik (sesuai desain SMA), bukan tiga tombol Sudah/Sebagian/Belum: semua poin = `self_full`, nol = `self_none`, selain itu `self_partial`. |
+| 2026-11-29 | **Skor tantangan:** poin hanya didapat jika benar di percobaan pertama (seperti lomba). Bukti mendapat poin sebanding dengan rubrik yang dicentang. |
+| 2026-11-29 | **Level 4–6** memakai tema `sd` dengan ukuran tengah (`data-tier=sd-akhir`), sesuai tabel token §4. |
+| 2026-11-29 | **Area orang tua** terbuka sampai PIN dibuat (dengan spanduk "Buat PIN"). Lima kali salah PIN = jeda 60 detik. Zona waktu "hari ini" = WIB (`TZ_OFFSET_MINUTES`). |
+| 2026-11-29 | Kartu ringkasan orang tua memakai jendela 14 hari (bukan 30 hari seperti di desain) agar sama dengan data laporan. |

@@ -1,0 +1,93 @@
+import { describe, expect, test } from 'bun:test'
+import { checkAnswer, fractionsEqual, normalizeText, parseNumber, proofResult, simplifyFraction, starsFor } from './answer'
+import type { Answer } from '../types'
+
+describe('normalizeText', () => {
+  test('ignores case and whitespace', () => {
+    expect(normalizeText('  Segi Tiga ')).toBe('segitiga')
+    expect(normalizeText('2^{10}')).toBe(normalizeText(' 2 ^ { 10 } '))
+  })
+  test('unifies unicode minus and strips math delimiters', () => {
+    expect(normalizeText('$−3$')).toBe('-3')
+  })
+})
+
+describe('text answers', () => {
+  const a: Answer = { type: 'text', accept: ['Segitiga', 'tiga sisi'] }
+  test('accepts any listed form, case/space-insensitive', () => {
+    expect(checkAnswer(a, { type: 'text', value: 'SEGITIGA' })).toBe(true)
+    expect(checkAnswer(a, { type: 'text', value: 'tigasisi' })).toBe(true)
+    expect(checkAnswer(a, { type: 'text', value: 'segi empat' })).toBe(false)
+    expect(checkAnswer(a, { type: 'text', value: '   ' })).toBe(false)
+  })
+})
+
+describe('parseNumber', () => {
+  test('decimal comma and dot', () => {
+    expect(parseNumber('2,5')).toBe(2.5)
+    expect(parseNumber('2.5')).toBe(2.5)
+    expect(parseNumber('0.125')).toBe(0.125)
+  })
+  test('Indonesian thousands separators', () => {
+    expect(parseNumber('1.000')).toBe(1000)
+    expect(parseNumber('25.000')).toBe(25000)
+    expect(parseNumber('1.000.000')).toBe(1000000)
+    expect(parseNumber('1.234,5')).toBe(1234.5)
+  })
+  test('negatives and garbage', () => {
+    expect(parseNumber('−7')).toBe(-7)
+    expect(parseNumber('abc')).toBeNull()
+    expect(parseNumber('')).toBeNull()
+  })
+  test('number answers compare with tolerance', () => {
+    const a: Answer = { type: 'number', value: 3.0 }
+    expect(checkAnswer(a, { type: 'number', value: '3' })).toBe(true)
+    expect(checkAnswer(a, { type: 'number', value: '3,0' })).toBe(true)
+    expect(checkAnswer(a, { type: 'number', value: '4' })).toBe(false)
+  })
+})
+
+describe('fractions', () => {
+  test('simplify', () => {
+    expect(simplifyFraction(2, 4)).toEqual([1, 2])
+    expect(simplifyFraction(3, -6)).toEqual([-1, 2])
+    expect(simplifyFraction(1, 0)).toBeNull()
+  })
+  test('equivalent forms are accepted', () => {
+    expect(fractionsEqual(2, 4, 1, 2)).toBe(true)
+    expect(fractionsEqual(-2, -4, 1, 2)).toBe(true)
+    expect(fractionsEqual(2, 3, 1, 2)).toBe(false)
+    const a: Answer = { type: 'fraction', numerator: 3, denominator: 4 }
+    expect(checkAnswer(a, { type: 'fraction', numerator: '6', denominator: '8' })).toBe(true)
+    expect(checkAnswer(a, { type: 'fraction', numerator: '3', denominator: '0' })).toBe(false)
+    expect(checkAnswer(a, { type: 'text', value: '9/12' })).toBe(true)
+    expect(checkAnswer(a, { type: 'fraction', numerator: '1,5', denominator: '2' })).toBe(false)
+  })
+  test('whole-number fractions accept an integer', () => {
+    const a: Answer = { type: 'fraction', numerator: 4, denominator: 2 }
+    expect(checkAnswer(a, { type: 'fraction', numerator: '2', denominator: '' })).toBe(true)
+  })
+})
+
+describe('choice, proof, stars', () => {
+  test('choice by index', () => {
+    const a: Answer = { type: 'choice', options: ['a', 'b'], correct: 1 }
+    expect(checkAnswer(a, { type: 'choice', index: 1 })).toBe(true)
+    expect(checkAnswer(a, { type: 'choice', index: 0 })).toBe(false)
+  })
+  test('proof self-assessment maps to results', () => {
+    const rubric = [
+      { points: 2, criterion: 'a' },
+      { points: 3, criterion: 'b' },
+    ]
+    expect(proofResult(rubric, [true, true])).toEqual({ score: 5, max: 5, result: 'self_full' })
+    expect(proofResult(rubric, [false, true]).result).toBe('self_partial')
+    expect(proofResult(rubric, [false, false]).result).toBe('self_none')
+  })
+  test('stars thresholds', () => {
+    expect(starsFor(9, 10)).toBe(3)
+    expect(starsFor(7, 10)).toBe(2)
+    expect(starsFor(6, 10)).toBe(1)
+    expect(starsFor(0, 0)).toBe(1)
+  })
+})
