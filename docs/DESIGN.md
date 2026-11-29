@@ -298,8 +298,63 @@ Cargo.toml, src/, migrations/, content/, frontend/, design/suugaku.pen, docs/DES
 ```
 `make dev`: server (8080) + vite (5173, proxy `/api`). `make release`: satu biner.
 
+## 6b. Akun & Deploy (v0.3)
+
+Situs akan di-*deploy* ke server **dalang** (publik lewat tunnel Cloudflare), jadi butuh akun. Versi ini hanya **email + kata sandi**.
+
+### Model
+**Akun = keluarga (orang tua).** Satu akun memiliki banyak profil anak. Anak tidak punya akun sendiri; mereka tetap memilih avatar seperti sebelumnya.
+
+| Keputusan | Alasan |
+|---|---|
+| Akun milik orang tua, profil anak di bawahnya | Anak 7 tahun tidak bisa mengelola email/kata sandi. Satu login di tablet keluarga, lalu anak memilih profil. |
+| PIN orang tua tetap ada (per akun) | Perangkat tetap login. PIN mencegah anak membuka area orang tua. Kata sandi akun hanya dipakai saat masuk. |
+| Sesi di server (tabel `sessions`), cookie `suugaku_session` acak 32 byte, yang disimpan hanya hash SHA-256-nya | Bisa dicabut (logout, ganti kata sandi). Tidak memakai JWT. |
+| Sesi 30 hari, diperpanjang saat dipakai | Anak tidak perlu login ulang setiap minggu. |
+| Cookie `HttpOnly`, `SameSite=Lax`, `Secure` di produksi | Standar. |
+| Kata sandi: argon2id, panjang 8–128 karakter, tanpa aturan komposisi | Mengikuti NIST 800-63B: panjang lebih penting daripada simbol. |
+| Pesan gagal masuk generik ("Email atau kata sandi salah") + verifikasi *dummy* bila email tidak ada | Tidak membocorkan email mana yang terdaftar. |
+| Batas laju: masuk/daftar 10 per menit per IP; 5 gagal per 15 menit per email | Mencegah tebak kata sandi. IP diambil dari `CF-Connecting-IP`/`X-Forwarded-For` hanya jika `TRUST_PROXY=true`. |
+| CSRF: SameSite=Lax + permintaan non-GET wajib JSON + header `Origin` dicek terhadap `ALLOWED_ORIGINS` di produksi | Cukup tanpa token CSRF terpisah. |
+| Pendaftaran bisa ditutup: `REGISTRATION=open` (default) atau `closed` | Server pribadi: buka sebentar untuk membuat akun keluarga, lalu tutup. |
+| Belum ada reset kata sandi lewat email | Belum ada pengirim email. Pengganti: perintah CLI `suugaku user reset-password <email>` di server. |
+| Data lama tanpa pemilik diklaim akun pertama yang mendaftar | Progres dari masa sebelum ada akun tidak hilang. |
+
+### Model data (tambahan)
+```
+users(id uuid pk, email text unique  -- disimpan lowercase + trim,
+      password_hash text, parent_pin_hash text null, created_at, last_login_at)
+sessions(token_hash bytea pk, user_id fk on delete cascade, created_at, last_seen_at, expires_at, user_agent text)
+profiles.user_id uuid fk users on delete cascade   -- semua query profil/progres difilter per akun
+```
+`settings.parent_pin_hash` pindah ke `users.parent_pin_hash`. Cookie orang tua ditandatangani dengan id akun.
+
+### API (tambahan)
+```
+POST /api/auth/register {email, password}  -> 201 {user:{id,email}} + cookie sesi
+POST /api/auth/login    {email, password}  -> {user} + cookie sesi
+POST /api/auth/logout                      -> 204 (hapus sesi + cookie profil & orang tua)
+GET  /api/auth/me                          -> {user:{id,email}, registration_open}  | 401 unauthenticated
+POST /api/auth/password {current_password, new_password} -> 204 (sesi lain dicabut)
+GET  /api/auth/config                      -> {registration_open}   (publik, untuk halaman daftar)
+```
+Semua endpoint `/api` lain wajib login → 401 `{"code":"unauthenticated"}`. Urutan pengecekan: sesi akun → profil (`no_profile`) → orang tua (`parent_locked`). Kode error baru: `unauthenticated`, `invalid_credentials`, `email_taken`, `registration_closed`, `weak_password`, `invalid_email`.
+
+### UX
+- Layar baru (didesain di pen.dev): **Masuk** dan **Daftar**. Satu kolom, ramah, ditujukan ke orang tua ("Akun orang tua"). Tautan silang di antara keduanya.
+- Setelah masuk → Pilih Profil (alur lama).
+- Area orang tua mendapat bagian **Akun**: email, ganti kata sandi, keluar.
+- Tombol keluar tidak ditaruh di layar anak, supaya anak tidak keluar tanpa sengaja.
+
+### Deploy ke dalang
+Mengikuti pola bunamateur:
+- Folder `/opt/suugaku/releases/<sha>`, dengan symlink `current`, dijalankan oleh `suugaku.service` di `127.0.0.1:8050`.
+- PostgreSQL lokal (role dan database `suugaku`). Ingress lewat cloudflared ke `suugaku.ngublag.com`.
+- `deploy/bootstrap-server.sh` dipakai sekali (idempoten). `deploy/deploy.sh` berisi *health gate* dan rollback otomatis.
+- Variabel lingkungan produksi: `APP_ENV=production`, `COOKIE_SECURE=true`, `TRUST_PROXY=true`, `ALLOWED_ORIGINS`, `REGISTRATION`.
+
 ## 7. Di Luar Lingkup MVP (sengaja)
-- Akun email/OAuth, multi-keluarga, hosting publik.
+- OAuth, verifikasi email, reset kata sandi lewat email, 2FA.
 - Papan peringkat, toko hadiah.
 - Audio rekaman manusia (pakai TTS browser).
 - Editor konten di web.

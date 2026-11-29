@@ -11314,6 +11314,1437 @@
           ]
         }
       ]
+    },
+    {
+      "type": "frame",
+      "id": "e9vCL",
+      "x": 0,
+      "y": 6210,
+      "name": "Masuk",
+      "theme": {
+        "stage": "sd"
+      },
+      "clip": true,
+      "width": 1194,
+      "height": 834,
+      "fill": "$bg",
+      "children": [
+        {
+          "type": "frame",
+          "id": "gWiZw",
+          "name": "Brand",
+          "width": 500,
+          "height": "fill_container",
+          "fill": "$ink",
+          "layout": "vertical",
+          "padding": 56,
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Kd8Uu",
+              "name": "Logo",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "BbHlP",
+                  "name": "Mark",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "$star",
+                  "cornerRadius": 12,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G7wc1",
+                      "name": "G",
+                      "fill": "$ink",
+                      "content": "数",
+                      "fontFamily": "Noto Sans JP",
+                      "fontSize": 24,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "qkeuQ",
+                  "name": "W",
+                  "fill": "#FFFFFF",
+                  "content": "Suugaku",
+                  "fontFamily": "$font-head",
+                  "fontSize": 28,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "t7Ctpf",
+              "name": "Pitch",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "DFv9i",
+                  "name": "Headline",
+                  "fill": "#FFFFFF",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Latihan olimpiade matematika, dari kelas 1 SD sampai SMA.",
+                  "lineHeight": 1.15,
+                  "fontFamily": "$font-head",
+                  "fontSize": 38,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "pbTZb",
+                  "name": "Benefits",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "bQA9n",
+                      "name": "Benefit",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vETGA",
+                          "name": "Badge",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#2B3556",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "W3Vr8",
+                              "name": "I",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "book-open",
+                              "library": "lucide",
+                              "fill": "$sky"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "tSJXJ",
+                          "name": "T",
+                          "fill": "#D5DBEC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Pelajaran singkat dengan contoh berpandu",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f5USrE",
+                      "name": "Benefit",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Wix8q",
+                          "name": "Badge",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#2B3556",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "OzRQC",
+                              "name": "I",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "repeat",
+                              "library": "lucide",
+                              "fill": "$violet"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "B5jt9y",
+                          "name": "T",
+                          "fill": "#D5DBEC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Soal yang salah muncul lagi di waktu yang tepat",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Vu2iF",
+                      "name": "Benefit",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "e4z8b",
+                          "name": "Badge",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#2B3556",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "pOMOP",
+                              "name": "I",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "users",
+                              "library": "lucide",
+                              "fill": "$teal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "QvMri",
+                          "name": "T",
+                          "fill": "#D5DBEC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Satu akun untuk semua anak di keluarga",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "rcEkV",
+              "name": "Foot",
+              "fill": "#8C96B5",
+              "content": "Tanpa iklan. Data anak hanya untuk keluargamu.",
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "emTUv",
+          "name": "FormSide",
+          "width": "fill_container",
+          "height": "fill_container",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "t0l4q9",
+              "name": "Form",
+              "width": 420,
+              "layout": "vertical",
+              "gap": 22,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "U9sK7",
+                  "name": "Head",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "p28N9",
+                      "name": "Eyebrow",
+                      "fill": "$ink-3",
+                      "content": "AKUN ORANG TUA",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "700",
+                      "letterSpacing": 1.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "MgMA6",
+                      "name": "Title",
+                      "fill": "$ink",
+                      "content": "Selamat datang kembali",
+                      "fontFamily": "$font-head",
+                      "fontSize": 34,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "R0FRm",
+                      "name": "Sub",
+                      "fill": "$ink-2",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Masuk untuk melanjutkan petualangan anak-anak.",
+                      "fontFamily": "$font-body",
+                      "fontSize": 17,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "gNztS",
+                  "name": "Field Email",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "w1zW7",
+                      "name": "LabelRow",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "DAc5l",
+                          "name": "Label",
+                          "fill": "$ink",
+                          "content": "Email",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Xufa5",
+                      "name": "Input",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$surface",
+                      "cornerRadius": "$radius-sm",
+                      "stroke": "$line",
+                      "strokeWidth": 2,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "pe0AZ",
+                          "name": "Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "mail",
+                          "library": "lucide",
+                          "fill": "$ink-3"
+                        },
+                        {
+                          "type": "text",
+                          "id": "w4bPO",
+                          "name": "Value",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "bunda@contoh.id",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "NJLe9",
+                  "name": "Field Kata sandi",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "iImoB",
+                      "name": "LabelRow",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "P6Sxm",
+                          "name": "Label",
+                          "fill": "$ink",
+                          "content": "Kata sandi",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "E8mnn",
+                      "name": "Input",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$surface",
+                      "cornerRadius": "$radius-sm",
+                      "stroke": "$ink",
+                      "strokeWidth": 2,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "opIIj",
+                          "name": "Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "lock",
+                          "library": "lucide",
+                          "fill": "$ink-3"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Md6iZ",
+                          "name": "Value",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "••••••••••",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "NeQun",
+                          "name": "Eye",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "eye",
+                          "library": "lucide",
+                          "fill": "$ink-3"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Zhe1H",
+                  "type": "ref",
+                  "ref": "xMBFa",
+                  "name": "Submit",
+                  "width": "fill_container",
+                  "descendants": {
+                    "H4hD9": {
+                      "content": "Masuk"
+                    },
+                    "kgVfg": {
+                      "icon": "arrow-right"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "EmrPK",
+                  "name": "Switch",
+                  "width": "fill_container",
+                  "gap": 6,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "XXmMy",
+                      "name": "Q",
+                      "fill": "$ink-2",
+                      "content": "Belum punya akun?",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "X7hA3S",
+                      "name": "L",
+                      "fill": "$sky",
+                      "content": "Daftar",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "f7RDd",
+                  "name": "Forgot",
+                  "fill": "$ink-3",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Lupa kata sandi? Hubungi pengelola server untuk mengatur ulang.",
+                  "textAlign": "center",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "iTntn",
+      "x": 1294,
+      "y": 6210,
+      "name": "Daftar (email terdaftar)",
+      "theme": {
+        "stage": "sd"
+      },
+      "clip": true,
+      "width": 1194,
+      "height": 834,
+      "fill": "$bg",
+      "children": [
+        {
+          "type": "frame",
+          "id": "I8fxcH",
+          "name": "Brand",
+          "width": 500,
+          "height": "fill_container",
+          "fill": "$ink",
+          "layout": "vertical",
+          "padding": 56,
+          "justifyContent": "space_between",
+          "children": [
+            {
+              "type": "frame",
+              "id": "ZiZLl",
+              "name": "Logo",
+              "gap": 12,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J63k5",
+                  "name": "Mark",
+                  "width": 44,
+                  "height": 44,
+                  "fill": "$star",
+                  "cornerRadius": 12,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "UAyXu",
+                      "name": "G",
+                      "fill": "$ink",
+                      "content": "数",
+                      "fontFamily": "Noto Sans JP",
+                      "fontSize": 24,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "tyItc",
+                  "name": "W",
+                  "fill": "#FFFFFF",
+                  "content": "Suugaku",
+                  "fontFamily": "$font-head",
+                  "fontSize": 28,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "eekEx",
+              "name": "Pitch",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 28,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "YIPIt",
+                  "name": "Headline",
+                  "fill": "#FFFFFF",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Latihan olimpiade matematika, dari kelas 1 SD sampai SMA.",
+                  "lineHeight": 1.15,
+                  "fontFamily": "$font-head",
+                  "fontSize": 38,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "frame",
+                  "id": "exly1",
+                  "name": "Benefits",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "q1nNPB",
+                      "name": "Benefit",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ropjp",
+                          "name": "Badge",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#2B3556",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "R1i99v",
+                              "name": "I",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "book-open",
+                              "library": "lucide",
+                              "fill": "$sky"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "i00oQh",
+                          "name": "T",
+                          "fill": "#D5DBEC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Pelajaran singkat dengan contoh berpandu",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bHPTP",
+                      "name": "Benefit",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "rtgJS",
+                          "name": "Badge",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#2B3556",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "d1FqA",
+                              "name": "I",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "repeat",
+                              "library": "lucide",
+                              "fill": "$violet"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "XcezG",
+                          "name": "T",
+                          "fill": "#D5DBEC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Soal yang salah muncul lagi di waktu yang tepat",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aVqR1",
+                      "name": "Benefit",
+                      "width": "fill_container",
+                      "gap": 14,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VW0Lf",
+                          "name": "Badge",
+                          "width": 40,
+                          "height": 40,
+                          "fill": "#2B3556",
+                          "cornerRadius": 12,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "D3vLU",
+                              "name": "I",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "users",
+                              "library": "lucide",
+                              "fill": "$teal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "VRv3K",
+                          "name": "T",
+                          "fill": "#D5DBEC",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Satu akun untuk semua anak di keluarga",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "eFMAA",
+              "name": "Foot",
+              "fill": "#8C96B5",
+              "content": "Tanpa iklan. Data anak hanya untuk keluargamu.",
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mygRh",
+          "name": "FormSide",
+          "width": "fill_container",
+          "height": "fill_container",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "zz1tJ",
+              "name": "Form",
+              "width": 420,
+              "layout": "vertical",
+              "gap": 22,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "aIyFd",
+                  "name": "Head",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "z9XAuD",
+                      "name": "Eyebrow",
+                      "fill": "$ink-3",
+                      "content": "AKUN ORANG TUA",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "700",
+                      "letterSpacing": 1.4
+                    },
+                    {
+                      "type": "text",
+                      "id": "S3IvX",
+                      "name": "Title",
+                      "fill": "$ink",
+                      "content": "Buat akun keluarga",
+                      "fontFamily": "$font-head",
+                      "fontSize": 34,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "VQpIq",
+                      "name": "Sub",
+                      "fill": "$ink-2",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Setelah itu, kamu bisa menambahkan profil untuk setiap anak.",
+                      "fontFamily": "$font-body",
+                      "fontSize": 17,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TAZBK",
+                  "name": "Alert",
+                  "width": "fill_container",
+                  "fill": "$warn-tint",
+                  "cornerRadius": "$radius-sm",
+                  "gap": 12,
+                  "padding": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "yOCFW",
+                      "name": "I",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "circle-alert",
+                      "library": "lucide",
+                      "fill": "$warn"
+                    },
+                    {
+                      "type": "text",
+                      "id": "gydQ1",
+                      "name": "T",
+                      "fill": "#8A4A0E",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Email ini sudah terdaftar. Coba masuk saja.",
+                      "fontFamily": "$font-body",
+                      "fontSize": 15,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "CrHE0",
+                  "name": "Field Email",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "XqQHM",
+                      "name": "LabelRow",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hSJIK",
+                          "name": "Label",
+                          "fill": "$ink",
+                          "content": "Email",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Fq8u6",
+                      "name": "Input",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$surface",
+                      "cornerRadius": "$radius-sm",
+                      "stroke": "$warn",
+                      "strokeWidth": 2,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "uS4rI",
+                          "name": "Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "mail",
+                          "library": "lucide",
+                          "fill": "$ink-3"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FriRN",
+                          "name": "Value",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "ayah@keluarga.id",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "DA1uG",
+                  "name": "Field Kata sandi",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fLcd6",
+                      "name": "LabelRow",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "JuhSb",
+                          "name": "Label",
+                          "fill": "$ink",
+                          "content": "Kata sandi",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "s80OT",
+                      "name": "Input",
+                      "width": "fill_container",
+                      "height": 56,
+                      "fill": "$surface",
+                      "cornerRadius": "$radius-sm",
+                      "stroke": "$ink",
+                      "strokeWidth": 2,
+                      "gap": 10,
+                      "padding": [
+                        0,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "H9JkU",
+                          "name": "Icon",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "lock",
+                          "library": "lucide",
+                          "fill": "$ink-3"
+                        },
+                        {
+                          "type": "text",
+                          "id": "qBXFc",
+                          "name": "Value",
+                          "fill": "$ink",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "••••••",
+                          "fontFamily": "$font-body",
+                          "fontSize": 18,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "icon",
+                          "id": "dxpIK",
+                          "name": "Eye",
+                          "width": 20,
+                          "height": 20,
+                          "icon": "eye",
+                          "library": "lucide",
+                          "fill": "$ink-3"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Z8rBQ3",
+                      "name": "Help",
+                      "fill": "$ink-3",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Minimal 8 karakter. Kalimat pendek lebih mudah diingat dan lebih aman.",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "id": "S81VZ",
+                  "type": "ref",
+                  "ref": "xMBFa",
+                  "name": "Submit",
+                  "width": "fill_container",
+                  "descendants": {
+                    "H4hD9": {
+                      "content": "Buat akun"
+                    },
+                    "kgVfg": {
+                      "icon": "arrow-right"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "WfZUi",
+                  "name": "Switch",
+                  "width": "fill_container",
+                  "gap": 6,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "YB4zP",
+                      "name": "Q",
+                      "fill": "$ink-2",
+                      "content": "Sudah punya akun?",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lI9oE",
+                      "name": "L",
+                      "fill": "$sky",
+                      "content": "Masuk",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "ybEoi",
+      "x": 2588,
+      "y": 6210,
+      "name": "Orang Tua — Akun",
+      "theme": {
+        "stage": "remaja"
+      },
+      "width": 640,
+      "height": 834,
+      "fill": "$bg",
+      "layout": "vertical",
+      "gap": 20,
+      "padding": 32,
+      "children": [
+        {
+          "type": "text",
+          "id": "n07spk",
+          "name": "Note",
+          "fill": "$ink-3",
+          "content": "Bagian baru di Area Orang Tua (tab \"Akun\")",
+          "fontFamily": "$font-body",
+          "fontSize": 13,
+          "fontWeight": "normal"
+        },
+        {
+          "type": "frame",
+          "id": "IssNW",
+          "name": "AccountCard",
+          "width": "fill_container",
+          "fill": "$surface",
+          "cornerRadius": "$radius",
+          "stroke": "$line",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 18,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "Fduw5",
+              "name": "T",
+              "fill": "$ink",
+              "content": "Akun",
+              "fontFamily": "$font-head",
+              "fontSize": 18,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "ngF9s",
+              "name": "Email",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "T9NQQ",
+                  "name": "Tx",
+                  "layout": "vertical",
+                  "gap": 2,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "S4Vwe1",
+                      "name": "L",
+                      "fill": "$ink-2",
+                      "content": "Email",
+                      "fontFamily": "$font-body",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "nzffS",
+                      "name": "V",
+                      "fill": "$ink",
+                      "content": "ayah@keluarga.id",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "I6wgV",
+              "name": "Div",
+              "fill": "$line",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "text",
+              "id": "nWqFJ",
+              "name": "PT",
+              "fill": "$ink",
+              "content": "Ganti kata sandi",
+              "fontFamily": "$font-head",
+              "fontSize": 15,
+              "fontWeight": "600"
+            },
+            {
+              "type": "frame",
+              "id": "MPnJ4",
+              "name": "Field Kata sandi sekarang",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J7jdnq",
+                  "name": "LabelRow",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Z5W5ZL",
+                      "name": "Label",
+                      "fill": "$ink",
+                      "content": "Kata sandi sekarang",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "qnmfV",
+                  "name": "Input",
+                  "width": "fill_container",
+                  "height": 56,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-sm",
+                  "stroke": "$line",
+                  "strokeWidth": 2,
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "U1TAT",
+                      "name": "Icon",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "lock",
+                      "library": "lucide",
+                      "fill": "$ink-3"
+                    },
+                    {
+                      "type": "text",
+                      "id": "EKI4l",
+                      "name": "Value",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "••••••••••",
+                      "fontFamily": "$font-body",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "bbQQF",
+              "name": "Field Kata sandi baru",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "EanNb",
+                  "name": "LabelRow",
+                  "width": "fill_container",
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "z2O9ie",
+                      "name": "Label",
+                      "fill": "$ink",
+                      "content": "Kata sandi baru",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "opUXL",
+                  "name": "Input",
+                  "width": "fill_container",
+                  "height": 56,
+                  "fill": "$surface",
+                  "cornerRadius": "$radius-sm",
+                  "stroke": "$line",
+                  "strokeWidth": 2,
+                  "gap": 10,
+                  "padding": [
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "gmP3B",
+                      "name": "Icon",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "key-round",
+                      "library": "lucide",
+                      "fill": "$ink-3"
+                    },
+                    {
+                      "type": "text",
+                      "id": "TLvYh",
+                      "name": "Value",
+                      "fill": "$ink",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "fontFamily": "$font-body",
+                      "fontSize": 18,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "OZmGJ",
+                  "name": "Help",
+                  "fill": "$ink-3",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Perangkat lain akan otomatis keluar.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "id": "HxAVO",
+              "type": "ref",
+              "ref": "xMBFa",
+              "name": "Save",
+              "padding": [
+                12,
+                20
+              ],
+              "descendants": {
+                "H4hD9": {
+                  "content": "Simpan kata sandi",
+                  "fontSize": 15
+                },
+                "kgVfg": {
+                  "enabled": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jUqNK",
+          "name": "Logout",
+          "width": "fill_container",
+          "fill": "$surface",
+          "cornerRadius": "$radius",
+          "stroke": "$line",
+          "strokeWidth": 1,
+          "gap": 16,
+          "padding": 24,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "NiOI9",
+              "name": "Tx",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 4,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "NXIve",
+                  "name": "T",
+                  "fill": "$ink",
+                  "content": "Keluar dari perangkat ini",
+                  "fontFamily": "$font-head",
+                  "fontSize": 15,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "QVsJD",
+                  "name": "S",
+                  "fill": "$ink-2",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Untuk masuk lagi, perlu email dan kata sandi akun.",
+                  "fontFamily": "$font-body",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "id": "hTqqk",
+              "type": "ref",
+              "ref": "gBPTT",
+              "name": "Out",
+              "padding": [
+                10,
+                16
+              ],
+              "descendants": {
+                "tpNRE": {
+                  "icon": "log-out",
+                  "fill": "$warn",
+                  "width": 18,
+                  "height": 18
+                },
+                "kLanf": {
+                  "content": "Keluar",
+                  "fontSize": 15
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "themes": {
