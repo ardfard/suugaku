@@ -1,0 +1,264 @@
+{
+  "id": "sampai-seribu",
+  "unit": "bilangan-l3-pecahan",
+  "title": "Sampai 1000 & Membulatkan",
+  "summary": "Mengenal 1000 dan membulatkan ke puluhan atau ratusan terdekat.",
+  "skills": [
+    "nilai-tempat",
+    "membulatkan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Sepuluh ratusan adalah seribu, ditulis 1.000. Lompat 100: 100, 200, 300, ..., 1.000.",
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 1000,
+        "marks": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700,
+          800,
+          900,
+          1000
+        ],
+        "jumps": []
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Membulatkan artinya mencari puluhan atau ratusan yang paling dekat. 347 lebih dekat ke 350 daripada ke 340. Angka 5 ke atas dibulatkan ke atas.",
+      "visual": {
+        "kind": "number_line",
+        "from": 340,
+        "to": 350,
+        "marks": [
+          340,
+          347,
+          350
+        ],
+        "jumps": []
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Bulatkan 682 ke ratusan terdekat.",
+      "visual": {
+        "kind": "number_line",
+        "from": 600,
+        "to": 700,
+        "marks": [
+          600,
+          682,
+          700
+        ],
+        "jumps": []
+      },
+      "solution": [
+        "682 ada di antara 600 dan 700.",
+        "Angka puluhannya 8, yaitu 5 atau lebih.",
+        "Jadi dibulatkan ke atas: 700."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "sampai-seribu-c1",
+        "prompt": "Bulatkan 234 ke puluhan terdekat.",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 230
+        },
+        "hints": [
+          "234 ada di antara 230 dan 240."
+        ],
+        "explanation": "Angka satuannya 4, kurang dari 5. Jadi dibulatkan ke bawah: 230.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "sampai-seribu-c2",
+        "prompt": "Mana yang paling dekat dengan 500?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "515",
+            "480",
+            "530",
+            "470"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Hitung jarak setiap bilangan ke 500."
+        ],
+        "explanation": "Jaraknya: 480 → 20, 530 → 30, 515 → 15, 470 → 30. Yang paling dekat 515.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "sampai-seribu-p01",
+      "prompt": "Sepuluh ratusan sama dengan ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1000
+      },
+      "hints": [
+        "Hitung 100, 200, 300, ... sampai sepuluh kali."
+      ],
+      "explanation": "Sepuluh ratusan = 1.000.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sampai-seribu-p02",
+      "prompt": "Bulatkan 68 ke puluhan terdekat.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 70
+      },
+      "hints": [
+        "68 ada di antara 60 dan 70."
+      ],
+      "explanation": "Angka satuannya 8, jadi dibulatkan ke atas: 70.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sampai-seribu-p03",
+      "prompt": "Berapa yang 10 lebih kecil dari 600?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 590
+      },
+      "hints": [
+        "Mundur satu puluhan."
+      ],
+      "explanation": "600 − 10 = 590.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "sampai-seribu-p04",
+      "prompt": "Bulatkan 455 ke ratusan terdekat.",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 500
+      },
+      "hints": [
+        "455 ada di antara 400 dan 500.",
+        "Lihat angka puluhannya."
+      ],
+      "explanation": "Angka puluhannya 5, jadi dibulatkan ke atas: 500.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "sampai-seribu-p05",
+      "prompt": "Bilangan terbesar yang dibulatkan ke puluhan terdekat menjadi 80 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 84
+      },
+      "hints": [
+        "Coba 84 dan 85."
+      ],
+      "explanation": "84 dibulatkan menjadi 80, tetapi 85 dibulatkan menjadi 90. Jadi jawabannya 84.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "sampai-seribu-p06",
+      "prompt": "Kira-kira berapa 298 + 403? Bulatkan dulu ke ratusan.",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "298 kira-kira 300. 403 kira-kira 400."
+      ],
+      "explanation": "300 + 400 = 700. Hasil sebenarnya 701, sangat dekat.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "sampai-seribu-p07",
+      "prompt": "Ada berapa bilangan yang dibulatkan ke puluhan terdekat menjadi 50?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Bilangan terkecil 45.",
+        "Bilangan terbesar 54."
+      ],
+      "explanation": "Bilangannya 45, 46, 47, 48, 49, 50, 51, 52, 53, 54. Ada 10.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "sampai-seribu-p08",
+      "prompt": "Dibulatkan ke puluhan, aku 250. Dibulatkan ke ratusan, aku 200. Aku bilangan genap terbesar yang mungkin. Siapa aku?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 248
+      },
+      "hints": [
+        "Ke puluhan menjadi 250: dari 245 sampai 254.",
+        "Ke ratusan menjadi 200: paling besar 249."
+      ],
+      "explanation": "Bilangan yang cocok: 245, 246, 247, 248, 249. Yang genap terbesar 248.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "sampai-seribu-p09",
+      "prompt": "Kira-kira berapa 9 × 98? Bulatkan 98 ke puluhan dulu.",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "700",
+          "800",
+          "810",
+          "900"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "98 kira-kira 100."
+      ],
+      "explanation": "9 × 100 = 900. Hasil sebenarnya 882, dekat dengan 900.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "id": "tantangan-pola-l3",
+  "unit": "pola-l3-mesin-pola",
+  "level": 3,
+  "title": "Tantangan Pola",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-pola-l3-p01",
+      "prompt": "Aturan mesin: kali 2. Masuk 9, keluar berapa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "11",
+          "12",
+          "14",
+          "16",
+          "18"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "9 + 9."
+      ],
+      "explanation": "9 × 2 = 18.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l3-p02",
+      "prompt": "Berapa batang untuk 6 persegi berjajar?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/></g><text x=\"25\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/></g><text x=\"100\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(160,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"90\" y2=\"0\"/><line x1=\"60\" y1=\"30\" x2=\"90\" y2=\"30\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"30\"/></g><text x=\"205\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "16",
+          "18",
+          "19",
+          "22",
+          "24"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Setiap persegi baru menambah 3."
+      ],
+      "explanation": "4 + 5 × 3 = 19.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l3-p03",
+      "prompt": "Di tabel ratusan, bilangan tepat di bawah 58 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "68",
+          "69",
+          "78",
+          "98",
+          "158"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Turun satu baris = tambah 10."
+      ],
+      "explanation": "58 + 10 = 68.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l3-p04",
+      "prompt": "Berapa yang keluar jika masuk 6?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "1",
+            "6"
+          ],
+          [
+            "2",
+            "7"
+          ],
+          [
+            "4",
+            "9"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Aturannya tambah berapa?"
+      ],
+      "explanation": "Aturannya tambah 5. 6 + 5 = 11.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l3-p05",
+      "prompt": "Aturan mesin: kali 3, lalu tambah 2. Keluar 20. Berapa yang dimasukkan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Mundur: 20 − 2, lalu bagi 3."
+      ],
+      "explanation": "20 − 2 = 18. 18 : 3 = 6.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pola-l3-p06",
+      "prompt": "Bilangan 1, 2, 3, ... ditulis dalam 4 kolom: A, B, C, D. Di kolom mana bilangan 30?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "Tidak ada"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Kolom D berisi kelipatan 4."
+      ],
+      "explanation": "28 ada di kolom D. 29 di A, 30 di B.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pola-l3-p07",
+      "prompt": "Berapa titik pada pola ke-5?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 246 84\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"15\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"60\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"51\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"69\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"123\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"114\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"132\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"105\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"123\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"141\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"204\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"195\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"213\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"186\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"204\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"222\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"177\" cy=\"69\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"195\" cy=\"69\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"213\" cy=\"69\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"231\" cy=\"69\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "15",
+          "16"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Tambahnya 2, 3, 4, ..."
+      ],
+      "explanation": "1, 3, 6, 10, 15.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pola-l3-p08",
+      "prompt": "Berapa batang untuk pola ke-5?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"0\" y2=\"60\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"0\" y1=\"60\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"60\"/></g><text x=\"25\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"0\" y2=\"60\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"0\" y1=\"60\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"30\" y1=\"60\" x2=\"60\" y2=\"60\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"60\"/></g><text x=\"100\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(160,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"0\" y2=\"60\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"0\" y1=\"60\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"30\" y1=\"60\" x2=\"60\" y2=\"60\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"90\" y2=\"0\"/><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"60\"/><line x1=\"60\" y1=\"30\" x2=\"90\" y2=\"30\"/><line x1=\"60\" y1=\"60\" x2=\"90\" y2=\"60\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"30\"/><line x1=\"90\" y1=\"30\" x2=\"90\" y2=\"60\"/></g><text x=\"205\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "25",
+          "27",
+          "29",
+          "31",
+          "32"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Setiap pola menambah 5 batang."
+      ],
+      "explanation": "7, 12, 17, 22, 27.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pola-l3-p09",
+      "prompt": "Di tabel ratusan ada kotak 2 × 2. Jumlah keempat bilangannya 102. Berapa bilangan kiri atasnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "17",
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Empat □ ditambah 22."
+      ],
+      "explanation": "102 − 22 = 80. 80 : 4 = 20. Cek: 20 + 21 + 30 + 31 = 102.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pola-l3-p10",
+      "prompt": "Mesin: genap dibagi 2, ganjil ditambah 1. Mulai dari 13, keluarannya dimasukkan lagi. Berapa kali mesin bekerja sampai keluar 1?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Tulis: 13 → 14 → 7 → ..."
+      ],
+      "explanation": "13 → 14 → 7 → 8 → 4 → 2 → 1. Ada 6 kali.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

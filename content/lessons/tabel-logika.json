@@ -1,0 +1,369 @@
+{
+  "id": "tabel-logika",
+  "unit": "logika-l3-kisi-ajaib",
+  "title": "Tabel Logika",
+  "summary": "Mencoret yang tidak mungkin di tabel sampai jawabannya ketemu.",
+  "skills": [
+    "deduksi",
+    "tabel-logika"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Buat tabel. Tulis ✗ untuk yang tidak mungkin dan ✓ untuk yang pasti. Setiap baris dan setiap kolom punya tepat satu ✓.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Andi, Budi, Citra, dan Dewi masing-masing suka satu buah: apel, jeruk, mangga, pisang. Andi tidak suka apel dan jeruk. Budi suka pisang. Citra tidak suka apel. Siapa suka apel?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "apel",
+          "jeruk",
+          "mangga",
+          "pisang"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "✗",
+            "✗",
+            "✓",
+            "✗"
+          ],
+          [
+            "Budi",
+            "✗",
+            "✗",
+            "✗",
+            "✓"
+          ],
+          [
+            "Citra",
+            "✗",
+            "✓",
+            "✗",
+            "✗"
+          ],
+          [
+            "Dewi",
+            "✓",
+            "✗",
+            "✗",
+            "✗"
+          ]
+        ]
+      },
+      "solution": [
+        "Budi ✓ pisang. Coret pisang untuk anak lain.",
+        "Andi bukan apel, bukan jeruk, bukan pisang. Jadi Andi ✓ mangga.",
+        "Citra bukan apel. Yang tersisa untuk Citra hanya jeruk.",
+        "Tinggal Dewi dan apel. Dewi suka apel."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "tabel-logika-c1",
+        "prompt": "Rina, Siti, Tono, Umar memakai baju merah, kuning, hijau, biru. Siti memakai biru. Rina tidak memakai merah atau hijau. Tono tidak memakai merah. Umar memakai baju apa?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "merah",
+            "kuning",
+            "hijau",
+            "biru"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Rina tidak merah, tidak hijau, dan biru sudah dipakai Siti.",
+          "Lalu lihat Tono."
+        ],
+        "explanation": "Siti biru. Rina kuning (satu-satunya sisa). Tono bukan merah, jadi hijau. Umar merah.",
+        "difficulty": 2,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Tips: jika satu kolom sudah ada ✓, coret semua kotak lain di kolom itu. Jika satu baris tinggal satu kotak kosong, itulah ✓.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "tabel-logika-c2",
+        "prompt": "Siapa suka mangga?",
+        "visual": {
+          "kind": "table",
+          "header": [
+            "",
+            "Apel",
+            "Jeruk",
+            "Mangga"
+          ],
+          "rows": [
+            [
+              "Rina",
+              "✗",
+              "",
+              "✗"
+            ],
+            [
+              "Siti",
+              "",
+              "✗",
+              ""
+            ],
+            [
+              "Tono",
+              "✗",
+              "",
+              ""
+            ]
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Rina",
+            "Siti",
+            "Tono"
+          ],
+          "correct": 2
+        },
+        "hints": [
+          "Rina tinggal satu kotak kosong.",
+          "Jika Rina ✓ jeruk, Tono bukan jeruk."
+        ],
+        "explanation": "Rina pasti jeruk. Tono bukan apel dan bukan jeruk, jadi Tono mangga. Siti apel.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "tabel-logika-p01",
+      "prompt": "Andi, Budi, Citra memelihara kucing, ikan, dan burung. Andi memelihara ikan. Budi tidak memelihara burung. Siapa memelihara burung?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Budi tidak memelihara ikan dan burung."
+      ],
+      "explanation": "Andi ikan. Budi bukan burung, jadi kucing. Citra burung.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "tabel-logika-p02",
+      "prompt": "Andi, Budi, Citra, Dewi masing-masing suka satu olahraga: sepak bola, renang, bulu tangkis, catur. Andi suka sepak bola. Budi suka renang. Citra tidak suka bulu tangkis. Dewi suka apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "bulu tangkis",
+          "sepak bola",
+          "renang",
+          "catur"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Citra hanya bisa catur."
+      ],
+      "explanation": "Andi sepak bola, Budi renang. Citra bukan bulu tangkis, jadi catur. Dewi bulu tangkis.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "tabel-logika-p03",
+      "prompt": "Lihat tabel. Siapa suka jeruk?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Apel",
+          "Jeruk",
+          "Mangga"
+        ],
+        "rows": [
+          [
+            "Rina",
+            "✗",
+            "",
+            "✗"
+          ],
+          [
+            "Siti",
+            "",
+            "✗",
+            ""
+          ],
+          [
+            "Tono",
+            "✗",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rina",
+          "Siti",
+          "Tono"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Lihat baris Rina."
+      ],
+      "explanation": "Rina bukan apel dan bukan mangga, jadi Rina suka jeruk.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "tabel-logika-p04",
+      "prompt": "Rina, Siti, Tono, Umar pergi ke sekolah dengan jalan kaki, sepeda, bus, atau mobil. Rina dan Siti tidak naik bus atau mobil. Rina tidak jalan kaki. Tono tidak naik mobil. Umar naik apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "jalan kaki",
+          "sepeda",
+          "bus",
+          "mobil"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Rina dan Siti memakai jalan kaki dan sepeda.",
+        "Rina tidak jalan kaki."
+      ],
+      "explanation": "Rina sepeda, Siti jalan kaki. Tono bukan mobil, jadi bus. Umar naik mobil.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "tabel-logika-p05",
+      "prompt": "Tiga rumah berjajar: merah, kuning, hijau. Rumah merah ada di sebelah kiri rumah hijau. Rumah kuning tidak di tengah. Rumah hijau tidak paling kanan. Rumah mana yang paling kanan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "merah",
+          "kuning",
+          "hijau"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Hijau tidak paling kanan, dan merah di kirinya.",
+        "Jadi hijau tidak paling kiri juga."
+      ],
+      "explanation": "Hijau di tengah, merah di kiri. Kuning paling kanan.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "tabel-logika-p06",
+      "prompt": "Andi lebih tua dari Budi. Citra paling muda. Dewi lebih muda dari Budi. Siapa yang tertua kedua?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra",
+          "Dewi"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Urutkan dari yang paling tua."
+      ],
+      "explanation": "Urutannya: Andi, Budi, Dewi, Citra. Tertua kedua adalah Budi.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "tabel-logika-p07",
+      "prompt": "Andi, Budi, Citra, Dewi minum teh, susu, jus, atau cokelat. Andi tidak minum teh atau susu. Budi tidak minum teh, susu, atau jus. Citra tidak minum susu. Siapa minum susu?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra",
+          "Dewi"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Mulai dari Budi: hanya satu yang tersisa.",
+        "Lalu Andi, lalu Citra."
+      ],
+      "explanation": "Budi cokelat. Andi bukan teh, susu, cokelat, jadi jus. Citra bukan susu, jadi teh. Dewi susu.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "tabel-logika-p08",
+      "prompt": "Empat rumah berjajar dari kiri ke kanan: merah, kuning, hijau, biru. Rumah biru paling kiri. Rumah merah tepat di kanan rumah kuning. Rumah hijau tidak paling kanan. Rumah ke-3 dari kiri warnanya apa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "merah",
+          "kuning",
+          "hijau",
+          "biru"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Biru di tempat 1.",
+        "Kuning dan merah harus bersebelahan."
+      ],
+      "explanation": "Biru di 1. Hijau tidak di 4, dan kuning-merah harus bersebelahan, jadi hijau di 2. Kuning di 3, merah di 4.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "tabel-logika-p09",
+      "prompt": "Andi, Budi, Citra duduk berjajar. Mereka memegang apel, jeruk, mangga. Andi tidak duduk di ujung. Jeruk dipegang anak paling kanan. Budi tidak memegang jeruk. Andi tidak memegang apel. Siapa paling kiri?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Andi di tengah.",
+        "Siapa yang memegang jeruk?"
+      ],
+      "explanation": "Andi di tengah, bukan apel dan bukan jeruk (jeruk di kanan), jadi mangga. Budi bukan jeruk, jadi tidak di kanan. Budi paling kiri, Citra paling kanan memegang jeruk.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

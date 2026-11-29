@@ -1,0 +1,230 @@
+{
+  "id": "pasti-dapat",
+  "unit": "kombinatorika-l3-urutan-pasti",
+  "title": "Pasti Dapat!",
+  "summary": "Memikirkan nasib paling sial supaya hasilnya pasti.",
+  "skills": [
+    "prinsip-sarang-merpati",
+    "kasus-terburuk"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Mata tertutup, kita ambil bola dari kantong. Supaya \"pasti\", bayangkan nasib paling sial: ambil sebanyak mungkin yang tidak kita mau, lalu tambah 1.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Kantong berisi 5 bola merah dan 4 bola biru. Paling sedikit berapa bola diambil supaya pasti dapat 1 merah?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔵",
+          "🔵",
+          "🔵",
+          "🔵"
+        ]
+      },
+      "solution": [
+        "Paling sial: semua bola biru terambil dulu, yaitu 4 bola.",
+        "Bola berikutnya pasti merah.",
+        "Jadi 4 + 1 = 5 bola."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pasti-dapat-c1",
+        "prompt": "Kotak berisi 3 bola kuning dan 6 bola hijau. Paling sedikit berapa bola diambil supaya pasti dapat 1 kuning?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 7
+        },
+        "hints": [
+          "Paling sial: semua hijau terambil dulu."
+        ],
+        "explanation": "6 hijau dulu, lalu 1 lagi pasti kuning. 6 + 1 = 7.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Laci berisi banyak kaus kaki merah, putih, dan hitam. Paling sedikit berapa diambil supaya pasti ada 2 yang sewarna?",
+      "visual": null,
+      "solution": [
+        "Paling sial: 1 merah, 1 putih, 1 hitam. Belum ada yang sewarna.",
+        "Kaus kaki ke-4 pasti sewarna dengan salah satunya.",
+        "Jadi 4 kaus kaki."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pasti-dapat-c2",
+        "prompt": "Kantong berisi banyak kelereng dengan 4 warna. Paling sedikit berapa diambil supaya pasti ada 2 yang sewarna?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 5
+        },
+        "hints": [
+          "Paling sial: satu dari setiap warna."
+        ],
+        "explanation": "4 kelereng berbeda warna, lalu yang ke-5 pasti sewarna dengan salah satunya.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "pasti-dapat-p01",
+      "prompt": "Kotak berisi 2 pensil merah dan 5 pensil hitam. Paling sedikit berapa diambil supaya pasti dapat 1 merah?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Paling sial: semua hitam dulu."
+      ],
+      "explanation": "5 hitam dulu, lalu 1 lagi pasti merah. 5 + 1 = 6.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pasti-dapat-p02",
+      "prompt": "Kotak berisi 4 permen jeruk dan 4 permen anggur. Paling sedikit berapa diambil supaya pasti ada 2 yang rasanya sama?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Paling sial: 1 jeruk dan 1 anggur."
+      ],
+      "explanation": "Setelah 1 jeruk dan 1 anggur, permen ke-3 pasti sama rasanya dengan salah satunya.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pasti-dapat-p03",
+      "prompt": "Kantong berisi 3 bola merah dan 3 bola biru. Paling sedikit berapa diambil supaya pasti dapat 1 biru?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Paling sial: semua merah dulu."
+      ],
+      "explanation": "3 merah dulu, lalu 1 lagi pasti biru. 3 + 1 = 4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pasti-dapat-p04",
+      "prompt": "Ada 13 anak di sebuah kelompok. Apakah pasti ada 2 anak yang lahir di bulan yang sama?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Ya, pasti",
+          "Tidak pasti"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Ada 12 bulan dalam setahun."
+      ],
+      "explanation": "Paling sial, 12 anak lahir di 12 bulan berbeda. Anak ke-13 pasti sebulan dengan salah satunya.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pasti-dapat-p05",
+      "prompt": "Kantong berisi 5 bola merah, 3 biru, dan 2 hijau. Paling sedikit berapa diambil supaya pasti dapat 1 hijau?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Paling sial: semua merah dan biru dulu."
+      ],
+      "explanation": "5 + 3 = 8 bola bukan hijau. Bola ke-9 pasti hijau.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pasti-dapat-p06",
+      "prompt": "Kantong berisi 5 bola merah, 3 biru, dan 2 hijau. Paling sedikit berapa diambil supaya pasti dapat 2 warna berbeda?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Paling sial: warna yang paling banyak terambil semua dulu."
+      ],
+      "explanation": "Paling sial 5 merah dulu. Bola ke-6 pasti warna lain.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pasti-dapat-p07",
+      "prompt": "Laci berisi banyak kaus kaki merah, putih, dan hitam. Paling sedikit berapa diambil supaya pasti ada 3 yang sewarna?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Paling sial: 2 dari setiap warna.",
+        "2 + 2 + 2 = 6 belum cukup."
+      ],
+      "explanation": "6 kaus kaki bisa 2 merah, 2 putih, 2 hitam. Yang ke-7 pasti menjadi 3 sewarna.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pasti-dapat-p08",
+      "prompt": "Kantong berisi 4 bola merah dan 4 bola biru. Paling sedikit berapa diambil supaya pasti dapat 2 merah?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Paling sial: semua biru dulu.",
+        "Lalu butuh 2 merah, bukan 1."
+      ],
+      "explanation": "4 biru dulu, lalu 2 lagi pasti merah. 4 + 2 = 6.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pasti-dapat-p09",
+      "prompt": "Di kelas ada 25 anak. Pasti ada paling sedikit berapa anak yang lahir pada hari yang sama dalam seminggu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Ada 7 hari dalam seminggu.",
+        "Bagi anak serata mungkin ke 7 hari."
+      ],
+      "explanation": "Jika setiap hari paling banyak 3 anak, hanya ada 7 × 3 = 21 anak. Padahal ada 25 anak, jadi pasti ada hari dengan 4 anak.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "geometri-l3-keliling-luas",
+  "domain": "geometri",
+  "level": 3,
+  "title": "Keliling & Luas Petak",
+  "description": "Keliling bangun, luas dengan menghitung petak, dan trik keliling bangun gabungan.",
+  "competitions": [
+    "kangaroo-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "keliling",
+    "luas-petak",
+    "keliling-gabungan"
+  ],
+  "challenges": [
+    "tantangan-geometri-l3"
+  ]
+}

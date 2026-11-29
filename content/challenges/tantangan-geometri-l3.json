@@ -1,0 +1,251 @@
+{
+  "id": "tantangan-geometri-l3",
+  "unit": "geometri-l3-keliling-luas",
+  "level": 3,
+  "title": "Tantangan Keliling & Luas",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-geometri-l3-p01",
+      "prompt": "Berapa keliling persegi panjang 7 cm × 3 cm?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "14",
+          "17",
+          "20",
+          "21"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Dua panjang dan dua lebar."
+      ],
+      "explanation": "7 + 3 + 7 + 3 = 20 cm.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l3-p02",
+      "prompt": "Berapa luas bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"100\" y2=\"100\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Hitung petak yang diwarnai."
+      ],
+      "explanation": "Ada 7 petak.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l3-p03",
+      "prompt": "Persegi sisinya 4 cm. Berapa kelilingnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "12",
+          "16",
+          "20",
+          "24"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Ada 4 sisi sama panjang."
+      ],
+      "explanation": "4 + 4 + 4 + 4 = 16 cm.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l3-p04",
+      "prompt": "Segitiga bersisi 5 cm, 5 cm, dan 6 cm. Berapa kelilingnya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "16",
+          "17",
+          "18",
+          "21",
+          "30"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Jumlahkan ketiga sisi."
+      ],
+      "explanation": "5 + 5 + 6 = 16 cm.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l3-p05",
+      "prompt": "Setiap petak bersisi 1 cm. Berapa keliling bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"100\" y2=\"100\"/></g><rect x=\"10\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Geser sisi tangga ke luar."
+      ],
+      "explanation": "Sama dengan persegi 3 × 3: 12 cm.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l3-p06",
+      "prompt": "Persegi luasnya 25 petak. Berapa kelilingnya, dihitung dalam sisi petak?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "8",
+          "10",
+          "12",
+          "16",
+          "20"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Sisinya berapa petak?"
+      ],
+      "explanation": "5 × 5 = 25, jadi sisinya 5. Kelilingnya 4 × 5 = 20.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l3-p07",
+      "prompt": "Dua persegi bersisi 3 cm ditempel berdampingan. Berapa keliling bangun baru?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "15",
+          "18",
+          "21",
+          "24",
+          "27"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Bangun baru 6 cm × 3 cm."
+      ],
+      "explanation": "6 + 3 + 6 + 3 = 18 cm.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l3-p08",
+      "prompt": "Persegi panjang disusun dari 12 petak persegi. Berapa keliling terbesar yang mungkin, dalam sisi petak?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "14",
+          "16",
+          "24",
+          "26",
+          "28"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Susunan yang mungkin: 1 × 12, 2 × 6, 3 × 4.",
+        "Makin panjang dan kurus, makin besar kelilingnya."
+      ],
+      "explanation": "1 × 12: 26. 2 × 6: 16. 3 × 4: 14. Terbesar 26.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-geometri-l3-p09",
+      "prompt": "Lima persegi bersisi 2 cm membentuk tanda plus. Berapa kelilingnya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"100\" y2=\"100\"/></g><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "12",
+          "16",
+          "20",
+          "24",
+          "28"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Hitung sisi di tepi: ada 12.",
+        "Setiap sisi 2 cm."
+      ],
+      "explanation": "Plus punya 12 sisi di tepi. 12 × 2 = 24 cm.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-geometri-l3-p10",
+      "prompt": "Persegi dipotong menjadi dua persegi panjang sama besar. Keliling satu persegi panjang 18 cm. Berapa keliling persegi semula?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "18",
+          "20",
+          "22",
+          "24",
+          "27"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Persegi panjangnya: panjang = sisi persegi, lebar = setengahnya.",
+        "Kelilingnya sama dengan 3 sisi persegi."
+      ],
+      "explanation": "Keliling persegi panjang = sisi + setengah + sisi + setengah = 3 sisi = 18. Sisi = 6 cm. Keliling persegi = 24 cm.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

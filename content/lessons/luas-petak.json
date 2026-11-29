@@ -1,0 +1,265 @@
+{
+  "id": "luas-petak",
+  "unit": "geometri-l3-keliling-luas",
+  "title": "Luas dengan Petak",
+  "summary": "Luas adalah banyak petak satuan yang menutupi bangun.",
+  "skills": [
+    "luas"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Luas adalah banyak petak yang menutupi sebuah bangun. Bangun ini luasnya 6 petak.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"130\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"130\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"130\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"130\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"130\" y2=\"100\"/><line x1=\"10\" y1=\"130\" x2=\"130\" y2=\"130\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa luas persegi panjang 4 petak × 3 petak?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"130\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"130\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"130\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"130\"/><line x1=\"160\" y1=\"10\" x2=\"160\" y2=\"130\"/><line x1=\"10\" y1=\"10\" x2=\"160\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"160\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"160\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"160\" y2=\"100\"/><line x1=\"10\" y1=\"130\" x2=\"160\" y2=\"130\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "solution": [
+        "Ada 3 baris.",
+        "Setiap baris 4 petak.",
+        "3 × 4 = 12 petak."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "luas-petak-c1",
+        "prompt": "Berapa luas bangun ini?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"130\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"130\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"130\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"130\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"130\" y2=\"100\"/><line x1=\"10\" y1=\"130\" x2=\"130\" y2=\"130\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 5,
+          "unit": "petak"
+        },
+        "hints": [
+          "Hitung petak yang diwarnai."
+        ],
+        "explanation": "Ada 5 petak yang diwarnai.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Setengah petak ditambah setengah petak sama dengan 1 petak. Segitiga ini menutupi setengah dari 4 petak, jadi luasnya 4 petak.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"70\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"70\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"70\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"70\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"70\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/></g><polygon points=\"10,70 130,70 10,10\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "luas-petak-c2",
+        "prompt": "Berapa luas bangun ini? Dua petak hanya terisi setengah.",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"130\" y2=\"100\"/></g><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><polygon points=\"40,10 40,40 10,40\" fill=\"currentColor\" fill-opacity=\"0.35\"/><polygon points=\"70,10 70,40 100,40\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 5,
+          "unit": "petak"
+        },
+        "hints": [
+          "Dua setengah petak = 1 petak."
+        ],
+        "explanation": "4 petak penuh + 2 setengah petak = 4 + 1 = 5 petak.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "luas-petak-p01",
+      "prompt": "Berapa luas bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"130\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"130\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"130\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"130\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"130\" y2=\"100\"/><line x1=\"10\" y1=\"130\" x2=\"130\" y2=\"130\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 5,
+        "unit": "petak"
+      },
+      "hints": [
+        "Hitung petak yang diwarnai."
+      ],
+      "explanation": "Ada 5 petak.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "luas-petak-p02",
+      "prompt": "Berapa luas persegi panjang 5 petak × 2 petak?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "petak"
+      },
+      "hints": [
+        "2 baris, setiap baris 5."
+      ],
+      "explanation": "2 × 5 = 10 petak.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "luas-petak-p03",
+      "prompt": "Bangun mana yang luasnya paling besar?",
+      "visual": null,
+      "answer": {
+        "type": "choice_visual",
+        "options": [
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"100\" y2=\"100\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+          },
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"100\" y2=\"100\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+          },
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"100\" y2=\"100\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+          }
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Hitung petak setiap bangun."
+      ],
+      "explanation": "Luasnya 4, 6, dan 5 petak. Yang paling besar 6 petak.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "luas-petak-p04",
+      "prompt": "Berapa luas bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"70\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"70\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"70\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"70\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"70\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/></g><polygon points=\"10,70 130,70 10,10\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "petak"
+      },
+      "hints": [
+        "Segitiga ini adalah setengah dari persegi panjang.",
+        "Persegi panjangnya 4 × 2 = 8 petak."
+      ],
+      "explanation": "Persegi panjang 4 × 2 = 8 petak. Segitiganya setengahnya: 4 petak.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "luas-petak-p05",
+      "prompt": "Sebuah persegi luasnya 16 petak. Berapa petak panjang sisinya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "petak"
+      },
+      "hints": [
+        "Bilangan apa dikali dirinya sendiri sama dengan 16?"
+      ],
+      "explanation": "4 × 4 = 16. Sisinya 4 petak.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "luas-petak-p06",
+      "prompt": "Kedua bangun luasnya 6 petak. Bangun mana yang kelilingnya lebih panjang?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(0,0)\"><rect x=\"10\" y=\"10\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"35\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"35\" y=\"10\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"35\" y=\"35\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"60\" y=\"10\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"60\" y=\"35\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/></g><rect x=\"10\" y=\"80\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"35\" y=\"80\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"60\" y=\"80\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"85\" y=\"80\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"110\" y=\"80\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"135\" y=\"80\" width=\"25\" height=\"25\" fill=\"currentColor\" fill-opacity=\"0.35\"/><text x=\"110\" y=\"45\" font-size=\"18\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"175\" y=\"98\" font-size=\"18\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">B</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "A (2 baris)",
+          "B (1 baris)",
+          "Sama panjang"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Hitung sisi petak di tepi setiap bangun."
+      ],
+      "explanation": "A: 3 + 2 + 3 + 2 = 10. B: 6 + 1 + 6 + 1 = 14. Luas sama belum tentu keliling sama.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "luas-petak-p07",
+      "prompt": "Persegi 4 × 4 petak dipotong pojoknya, berupa persegi 2 × 2. Berapa luas sisanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"130\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"130\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"130\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"130\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"130\" y2=\"100\"/><line x1=\"10\" y1=\"130\" x2=\"130\" y2=\"130\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"100\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"100\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "petak"
+      },
+      "hints": [
+        "Luas persegi besar dikurangi luas pojok."
+      ],
+      "explanation": "16 − 4 = 12 petak.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "luas-petak-p08",
+      "prompt": "Berapa luas segitiga ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"130\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"130\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"130\"/><line x1=\"10\" y1=\"100\" x2=\"130\" y2=\"100\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"130\"/><line x1=\"10\" y1=\"130\" x2=\"130\" y2=\"130\"/></g><polygon points=\"10,130 130,130 70,10\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "petak"
+      },
+      "hints": [
+        "Bingkainya persegi 4 × 4 = 16 petak.",
+        "Dua segitiga putih di kiri dan kanan bisa digabung."
+      ],
+      "explanation": "Kedua segitiga putih digabung menjadi persegi panjang 2 × 4 = 8 petak. Segitiga berwarna = 16 − 8 = 8 petak.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "luas-petak-p09",
+      "prompt": "Kertas 3 × 8 petak dipotong menjadi persegi 2 × 2 sebanyak mungkin. Berapa persegi yang didapat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "persegi"
+      },
+      "hints": [
+        "Tinggi kertas hanya 3 petak.",
+        "Hanya muat satu baris persegi 2 × 2."
+      ],
+      "explanation": "Satu baris persegi 2 × 2 memakai tinggi 2 petak. Panjang 8 muat 4 persegi. Sisa satu baris tidak cukup. Jadi 4.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

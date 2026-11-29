@@ -1,0 +1,20 @@
+{
+  "id": "kombinatorika-l3-urutan-pasti",
+  "domain": "kombinatorika",
+  "level": 3,
+  "title": "Menyusun, Pasti Dapat & Irisan",
+  "description": "Menghitung susunan berjajar, memikirkan kasus paling sial, dan diagram dua lingkaran.",
+  "competitions": [
+    "kangaroo-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "menyusun-berjajar",
+    "pasti-dapat",
+    "suka-dua-duanya"
+  ],
+  "challenges": [
+    "tantangan-kombinatorika-l3"
+  ]
+}

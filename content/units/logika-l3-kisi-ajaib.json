@@ -1,0 +1,20 @@
+{
+  "id": "logika-l3-kisi-ajaib",
+  "domain": "logika",
+  "level": 3,
+  "title": "Tabel Logika & Persegi Ajaib",
+  "description": "Tabel logika 4 × 4, persegi ajaib dan piramida bilangan, serta teka-teki antrean.",
+  "competitions": [
+    "kangaroo-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "tabel-logika",
+    "persegi-ajaib",
+    "antrean-posisi"
+  ],
+  "challenges": [
+    "tantangan-logika-l3"
+  ]
+}

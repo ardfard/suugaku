@@ -1,0 +1,260 @@
+{
+  "id": "perkalian-cerdas",
+  "unit": "aljabar-l3-kali-bagi",
+  "title": "Perkalian Cerdas",
+  "summary": "Perkalian sampai 10 × 10 dengan trik menukar dan memecah.",
+  "skills": [
+    "perkalian"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Perkalian boleh ditukar: 3 × 7 = 7 × 3 = 21. Putar susunannya, banyaknya tetap.",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬"
+          ],
+          [
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬"
+          ],
+          [
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Trik × 5: hitung × 10, lalu ambil setengahnya. 8 × 5 = setengah dari 80 = 40.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Hitung 7 × 12.",
+      "visual": null,
+      "solution": [
+        "Pecah 12 menjadi 10 dan 2.",
+        "7 × 10 = 70 dan 7 × 2 = 14.",
+        "70 + 14 = 84."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "perkalian-cerdas-c1",
+        "prompt": "6 × 5 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 30
+        },
+        "hints": [
+          "6 × 10 = 60. Ambil setengahnya."
+        ],
+        "explanation": "Setengah dari 60 adalah 30.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "perkalian-cerdas-c2",
+        "prompt": "9 × 4 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 36
+        },
+        "hints": [
+          "10 × 4, lalu kurangi satu 4."
+        ],
+        "explanation": "10 × 4 = 40. 40 − 4 = 36.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "perkalian-cerdas-p01",
+      "prompt": "4 × 6 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 24
+      },
+      "hints": [
+        "6 + 6 + 6 + 6."
+      ],
+      "explanation": "4 × 6 = 24.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perkalian-cerdas-p02",
+      "prompt": "7 × 3 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 21
+      },
+      "hints": [
+        "Sama dengan 3 × 7."
+      ],
+      "explanation": "7 + 7 + 7 = 21.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perkalian-cerdas-p03",
+      "prompt": "6 × ... = 42",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Lompat 6: 6, 12, 18, ..."
+      ],
+      "explanation": "6 × 7 = 42.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perkalian-cerdas-p04",
+      "prompt": "7 × 8 = 56. Berapa 7 × 9?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 63
+      },
+      "hints": [
+        "7 × 9 adalah satu 7 lebih banyak dari 7 × 8."
+      ],
+      "explanation": "56 + 7 = 63.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perkalian-cerdas-p05",
+      "prompt": "8 × 12 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 96
+      },
+      "hints": [
+        "Pecah 12 menjadi 10 dan 2."
+      ],
+      "explanation": "8 × 10 = 80. 8 × 2 = 16. 80 + 16 = 96.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perkalian-cerdas-p06",
+      "prompt": "Mana yang hasilnya sama dengan 6 × 8?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3 × 16",
+          "4 × 10",
+          "5 × 9",
+          "7 × 7"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "6 × 8 = 48."
+      ],
+      "explanation": "3 × 16 = 48. Yang lain: 40, 45, 49. 6 dibagi 2 menjadi 3, 8 dikali 2 menjadi 16, hasilnya tetap.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perkalian-cerdas-p07",
+      "prompt": "25 × 4 × 7 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 700
+      },
+      "hints": [
+        "Kalikan 25 × 4 dulu."
+      ],
+      "explanation": "25 × 4 = 100. 100 × 7 = 700.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "perkalian-cerdas-p08",
+      "prompt": "Kotak telur berisi 2 baris, setiap baris 5 telur. Berapa telur dalam 6 kotak?",
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🥚",
+            "🥚",
+            "🥚",
+            "🥚",
+            "🥚"
+          ],
+          [
+            "🥚",
+            "🥚",
+            "🥚",
+            "🥚",
+            "🥚"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 60,
+        "unit": "telur"
+      },
+      "hints": [
+        "Satu kotak berisi 2 × 5 = 10."
+      ],
+      "explanation": "Satu kotak 10 telur. 6 kotak: 6 × 10 = 60.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "perkalian-cerdas-p09",
+      "prompt": "□ × □ = 64. Berapa □ + □?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 16
+      },
+      "hints": [
+        "Bilangan yang dikali dirinya sendiri menjadi 64."
+      ],
+      "explanation": "8 × 8 = 64. Jadi □ = 8 dan 8 + 8 = 16.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

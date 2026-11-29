@@ -1,0 +1,248 @@
+{
+  "id": "persegi-ajaib",
+  "unit": "logika-l3-kisi-ajaib",
+  "title": "Persegi Ajaib",
+  "summary": "Melengkapi persegi ajaib, segitiga ajaib, dan piramida bilangan.",
+  "skills": [
+    "persegi-ajaib",
+    "penalaran-bilangan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Di persegi ajaib, jumlah setiap baris, setiap kolom, dan kedua diagonal sama. Di sini jumlahnya 15.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Jumlah ajaibnya 15. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text></svg>"
+      },
+      "solution": [
+        "Lihat baris atas: 2 + ? + 6 = 15.",
+        "2 + 6 = 8.",
+        "15 − 8 = 7."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "persegi-ajaib-c1",
+        "prompt": "Jumlah ajaibnya 15. Berapa bilangan di tanda tanya?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 9
+        },
+        "hints": [
+          "Pakai kolom tengah."
+        ],
+        "explanation": "1 + 5 + ? = 15, jadi ? = 9.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Jika angka 1 sampai 9 dipakai sekali, jumlahnya 45. Dibagi 3 baris yang sama, jumlah ajaibnya 15.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "persegi-ajaib-c2",
+        "prompt": "Berapa jumlah ajaib persegi ini?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">10</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 18
+        },
+        "hints": [
+          "Jumlahkan satu baris yang lengkap."
+        ],
+        "explanation": "3 + 8 + 7 = 18. Cek kolom: 3 + 10 + 5 = 18.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "persegi-ajaib-p01",
+      "prompt": "Jumlah ajaibnya 15. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Lihat baris tengah: 9 + ? + 1."
+      ],
+      "explanation": "9 + 1 = 10. 15 − 10 = 5.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "persegi-ajaib-p02",
+      "prompt": "Jumlah ajaibnya 15. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Lihat kolom kanan."
+      ],
+      "explanation": "6 + ? + 2 = 15. 6 + 2 = 8. 15 − 8 = 7.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "persegi-ajaib-p03",
+      "prompt": "Jumlah ajaibnya 15. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Pakai diagonal."
+      ],
+      "explanation": "2 + 5 + ? = 15, jadi ? = 8.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "persegi-ajaib-p04",
+      "prompt": "Berapa jumlah ajaib persegi ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">11</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">16</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">13</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">15</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">17</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">14</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">19</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 45
+      },
+      "hints": [
+        "Jumlahkan satu baris."
+      ],
+      "explanation": "13 + 15 + 17 = 45.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "persegi-ajaib-p05",
+      "prompt": "Jumlah ajaibnya 15. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Kotak kiri atas bisa dicari dari kolom kiri.",
+        "? + 9 + 4 = 15."
+      ],
+      "explanation": "Kolom kiri: 15 − 9 − 4 = 2. Baris atas: 15 − 2 − 6 = 7.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "persegi-ajaib-p06",
+      "prompt": "Angka 1 sampai 6 ditulis di lingkaran. Jumlah setiap sisi segitiga sama, yaitu 12. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"91.4\" y1=\"39.7\" x2=\"73.6\" y2=\"70.3\"/><line x1=\"56.4\" y1=\"99.7\" x2=\"38.6\" y2=\"130.3\"/><line x1=\"47.0\" y1=\"145.0\" x2=\"83.0\" y2=\"145.0\"/><line x1=\"117.0\" y1=\"145.0\" x2=\"153.0\" y2=\"145.0\"/><line x1=\"161.4\" y1=\"130.3\" x2=\"143.6\" y2=\"99.7\"/><line x1=\"126.4\" y1=\"70.3\" x2=\"108.6\" y2=\"39.7\"/><circle cx=\"100\" cy=\"25\" r=\"17\"/><text x=\"100\" y=\"32\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><circle cx=\"30\" cy=\"145\" r=\"17\"/><text x=\"30\" y=\"152\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><circle cx=\"170\" cy=\"145\" r=\"17\"/><text x=\"170\" y=\"152\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><circle cx=\"65\" cy=\"85\" r=\"17\"/><text x=\"65\" y=\"92\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><circle cx=\"100\" cy=\"145\" r=\"17\"/><text x=\"100\" y=\"152\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"></text><circle cx=\"135\" cy=\"85\" r=\"17\"/><text x=\"135\" y=\"92\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"></text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Sisi kiri: 4 + ? + 5 = 12."
+      ],
+      "explanation": "4 + 5 = 9. 12 − 9 = 3.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "persegi-ajaib-p07",
+      "prompt": "Persegi ajaib memakai angka 1 sampai 9. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Jumlah ajaibnya 15.",
+        "Cari dulu angka di atas tanda tanya."
+      ],
+      "explanation": "Baris atas: 15 − 2 − 6 = 7. Kolom tengah: 15 − 7 − 5 = 3.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "persegi-ajaib-p08",
+      "prompt": "Setiap kotak adalah jumlah dua kotak di bawahnya. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"70.0\" y=\"10\" width=\"60\" height=\"40\"/><text x=\"100\" y=\"37\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">22</text><rect x=\"40.0\" y=\"50\" width=\"60\" height=\"40\"/><text x=\"70\" y=\"77\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"></text><rect x=\"100.0\" y=\"50\" width=\"60\" height=\"40\"/><text x=\"130\" y=\"77\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"></text><rect x=\"10.0\" y=\"90\" width=\"60\" height=\"40\"/><text x=\"40\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"70.0\" y=\"90\" width=\"60\" height=\"40\"/><text x=\"100\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"130.0\" y=\"90\" width=\"60\" height=\"40\"/><text x=\"160\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Kotak tengah: 3 + ? dan ? + 5.",
+        "Puncak = 3 + ? + ? + 5."
+      ],
+      "explanation": "Puncak 22 = 3 + 5 + ? + ?. 22 − 8 = 14. Jadi ? = 7. Cek: 10 + 12 = 22.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "persegi-ajaib-p09",
+      "prompt": "Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">18</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">11</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">15</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">12</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 19
+      },
+      "hints": [
+        "Diagonal sudah lengkap. Hitung jumlah ajaibnya.",
+        "Lalu pakai kolom tengah."
+      ],
+      "explanation": "Diagonal: 18 + 15 + 12 = 45. Kolom tengah: 45 − 11 − 15 = 19.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

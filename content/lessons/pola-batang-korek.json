@@ -1,0 +1,247 @@
+{
+  "id": "pola-batang-korek",
+  "unit": "pola-l3-mesin-pola",
+  "title": "Pola Batang Korek",
+  "summary": "Pola bangun yang tumbuh dari batang korek dan titik.",
+  "skills": [
+    "pola-bangun"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Satu persegi butuh 4 batang. Dua persegi berjajar hanya butuh 7, karena satu batang dipakai bersama.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/></g><text x=\"25\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/></g><text x=\"100\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(160,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"90\" y2=\"0\"/><line x1=\"60\" y1=\"30\" x2=\"90\" y2=\"30\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"30\"/></g><text x=\"205\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa batang untuk 5 persegi berjajar?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/></g><text x=\"25\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/></g><text x=\"100\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(160,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"90\" y2=\"0\"/><line x1=\"60\" y1=\"30\" x2=\"90\" y2=\"30\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"30\"/></g><text x=\"205\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "solution": [
+        "Persegi pertama: 4 batang.",
+        "Setiap persegi baru hanya menambah 3 batang.",
+        "4 + 3 + 3 + 3 + 3 = 16 batang."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pola-batang-korek-c1",
+        "prompt": "Berapa batang untuk 4 persegi berjajar?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/></g><text x=\"25\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/></g><text x=\"100\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(160,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"90\" y2=\"0\"/><line x1=\"60\" y1=\"30\" x2=\"90\" y2=\"30\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"30\"/></g><text x=\"205\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 13
+        },
+        "hints": [
+          "Pola ke-3 butuh 10 batang."
+        ],
+        "explanation": "10 + 3 = 13 batang.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Segitiga berjajar: 3, 5, 7, ... Setiap segitiga baru menambah 2 batang.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/></g><text x=\"25\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"45\" y2=\"0\"/></g><text x=\"92.5\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(145.0,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"60\" y2=\"26\"/><line x1=\"45\" y1=\"0\" x2=\"60\" y2=\"26\"/></g><text x=\"175\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pola-batang-korek-c2",
+        "prompt": "Berapa batang untuk 4 segitiga berjajar?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/></g><text x=\"25\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"45\" y2=\"0\"/></g><text x=\"92.5\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(145.0,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"60\" y2=\"26\"/><line x1=\"45\" y1=\"0\" x2=\"60\" y2=\"26\"/></g><text x=\"175\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 9
+        },
+        "hints": [
+          "Pola ke-3 butuh 7 batang."
+        ],
+        "explanation": "7 + 2 = 9 batang.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "pola-batang-korek-p01",
+      "prompt": "Berapa batang korek di gambar ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"90\" y2=\"0\"/><line x1=\"60\" y1=\"30\" x2=\"90\" y2=\"30\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"30\"/></g></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Hitung batang mendatar, lalu batang tegak."
+      ],
+      "explanation": "Mendatar 6, tegak 4. Jumlahnya 10.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-batang-korek-p02",
+      "prompt": "Pada pola segitiga ini, setiap segitiga baru menambah berapa batang?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/></g><text x=\"25\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"45\" y2=\"0\"/></g><text x=\"92.5\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(145.0,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"60\" y2=\"26\"/><line x1=\"45\" y1=\"0\" x2=\"60\" y2=\"26\"/></g><text x=\"175\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Bandingkan pola 1 dan pola 2."
+      ],
+      "explanation": "3, 5, 7: setiap kali tambah 2.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-batang-korek-p03",
+      "prompt": "Berapa titik pada pola ke-4?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 156 66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"15\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"51\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"51\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"69\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"69\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"105\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"105\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"105\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"123\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"123\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"123\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"141\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"141\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"141\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 16
+      },
+      "hints": [
+        "Pola persegi: 1, 4, 9, ..."
+      ],
+      "explanation": "Pola ke-4 adalah persegi 4 × 4 = 16 titik.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pola-batang-korek-p04",
+      "prompt": "Berapa batang untuk 10 persegi berjajar?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/></g><text x=\"25\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/></g><text x=\"100\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(160,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"90\" y2=\"0\"/><line x1=\"60\" y1=\"30\" x2=\"90\" y2=\"30\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"30\"/></g><text x=\"205\" y=\"64\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 31
+      },
+      "hints": [
+        "Persegi pertama 4 batang.",
+        "Ada 9 persegi tambahan, masing-masing 3 batang."
+      ],
+      "explanation": "4 + 9 × 3 = 4 + 27 = 31 batang.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-batang-korek-p05",
+      "prompt": "Berapa batang untuk 3 rumah berjajar?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"21\" x2=\"0\" y2=\"51\"/><line x1=\"0\" y1=\"21\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"21\" x2=\"30\" y2=\"21\"/><line x1=\"0\" y1=\"51\" x2=\"30\" y2=\"51\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"21\"/><line x1=\"30\" y1=\"21\" x2=\"30\" y2=\"51\"/></g><text x=\"25\" y=\"85\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"21\" x2=\"0\" y2=\"51\"/><line x1=\"0\" y1=\"21\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"21\" x2=\"30\" y2=\"21\"/><line x1=\"0\" y1=\"51\" x2=\"30\" y2=\"51\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"21\"/><line x1=\"30\" y1=\"21\" x2=\"30\" y2=\"51\"/><line x1=\"30\" y1=\"21\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"21\" x2=\"60\" y2=\"21\"/><line x1=\"30\" y1=\"51\" x2=\"60\" y2=\"51\"/><line x1=\"45\" y1=\"0\" x2=\"60\" y2=\"21\"/><line x1=\"60\" y1=\"21\" x2=\"60\" y2=\"51\"/></g><text x=\"100\" y=\"85\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 16
+      },
+      "hints": [
+        "Rumah pertama 6 batang. Rumah kedua menambah berapa?"
+      ],
+      "explanation": "Rumah pertama 6 batang. Setiap rumah baru menambah 5 batang. 6 + 5 + 5 = 16.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-batang-korek-p06",
+      "prompt": "Berapa titik pada pola ke-6?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 246 84\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"15\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"60\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"51\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"69\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"123\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"114\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"132\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"105\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"123\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"141\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"204\" cy=\"15\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"195\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"213\" cy=\"33\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"186\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"204\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"222\" cy=\"51\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"177\" cy=\"69\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"195\" cy=\"69\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"213\" cy=\"69\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"231\" cy=\"69\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 21
+      },
+      "hints": [
+        "Pola segitiga: 1, 3, 6, 10, ...",
+        "Tambahnya 2, 3, 4, ..."
+      ],
+      "explanation": "1, 3, 6, 10, 15, 21. Pola ke-6 punya 21 titik.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pola-batang-korek-p07",
+      "prompt": "Ada 22 batang korek. Semuanya dipakai untuk persegi berjajar. Berapa persegi yang terbentuk?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Persegi pertama memakai 4 batang.",
+        "Sisa batang dibagi 3."
+      ],
+      "explanation": "22 − 4 = 18. 18 : 3 = 6 persegi tambahan. Jadi 1 + 6 = 7 persegi.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-batang-korek-p08",
+      "prompt": "Berapa batang untuk pola ke-4?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 104\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"0\" y2=\"60\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"0\" y1=\"60\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"60\"/></g><text x=\"25\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"0\" y2=\"60\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"0\" y1=\"60\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"30\" y1=\"60\" x2=\"60\" y2=\"60\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"60\"/></g><text x=\"100\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(160,10)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"30\"/><line x1=\"0\" y1=\"0\" x2=\"30\" y2=\"0\"/><line x1=\"0\" y1=\"30\" x2=\"0\" y2=\"60\"/><line x1=\"0\" y1=\"30\" x2=\"30\" y2=\"30\"/><line x1=\"0\" y1=\"60\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"0\" x2=\"30\" y2=\"30\"/><line x1=\"30\" y1=\"0\" x2=\"60\" y2=\"0\"/><line x1=\"30\" y1=\"30\" x2=\"30\" y2=\"60\"/><line x1=\"30\" y1=\"30\" x2=\"60\" y2=\"30\"/><line x1=\"30\" y1=\"60\" x2=\"60\" y2=\"60\"/><line x1=\"60\" y1=\"0\" x2=\"60\" y2=\"30\"/><line x1=\"60\" y1=\"0\" x2=\"90\" y2=\"0\"/><line x1=\"60\" y1=\"30\" x2=\"60\" y2=\"60\"/><line x1=\"60\" y1=\"30\" x2=\"90\" y2=\"30\"/><line x1=\"60\" y1=\"60\" x2=\"90\" y2=\"60\"/><line x1=\"90\" y1=\"0\" x2=\"90\" y2=\"30\"/><line x1=\"90\" y1=\"30\" x2=\"90\" y2=\"60\"/></g><text x=\"205\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 22
+      },
+      "hints": [
+        "Pola: 7, 12, 17, ...",
+        "Setiap pola menambah 5."
+      ],
+      "explanation": "7, 12, 17, 22. Pola ke-4 butuh 22 batang.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pola-batang-korek-p09",
+      "prompt": "Berapa batang untuk 7 segitiga berjajar?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 215 70\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g transform=\"translate(10,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/></g><text x=\"25\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><g transform=\"translate(70,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"45\" y2=\"0\"/></g><text x=\"92.5\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><g transform=\"translate(145.0,10)\"><line x1=\"0\" y1=\"26\" x2=\"15\" y2=\"0\"/><line x1=\"0\" y1=\"26\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"30\" y2=\"26\"/><line x1=\"15\" y1=\"0\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"45\" y2=\"0\"/><line x1=\"30\" y1=\"26\" x2=\"60\" y2=\"26\"/><line x1=\"45\" y1=\"0\" x2=\"60\" y2=\"26\"/></g><text x=\"175\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "Segitiga pertama 3 batang, lalu tambah 2 setiap segitiga."
+      ],
+      "explanation": "3 + 6 × 2 = 15 batang.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

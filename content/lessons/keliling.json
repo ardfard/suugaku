@@ -1,0 +1,237 @@
+{
+  "id": "keliling",
+  "unit": "geometri-l3-keliling-luas",
+  "title": "Keliling Bangun",
+  "summary": "Keliling adalah jumlah panjang semua sisi.",
+  "skills": [
+    "keliling"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Keliling adalah panjang jalan mengelilingi tepi bangun. Jumlahkan semua sisinya: 3 + 4 + 5 = 12 cm.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 2 260 168\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"30,140 190,140 70,30\"/><text x=\"110\" y=\"160\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5 cm</text><text x=\"135.4\" y=\"84.1\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">4 cm</text><text x=\"42.5\" y=\"87.3\" font-size=\"15\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">3 cm</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Persegi panjang ini panjangnya 6 cm dan lebarnya 4 cm. Berapa kelilingnya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 -3 250 158\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"30,25 180,25 180,125 30,125\"/><text x=\"105\" y=\"17\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6 cm</text><text x=\"188\" y=\"80\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">4 cm</text></svg>"
+      },
+      "solution": [
+        "Ada dua sisi 6 cm dan dua sisi 4 cm.",
+        "6 + 4 + 6 + 4 = 20.",
+        "Kelilingnya 20 cm."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "keliling-c1",
+        "prompt": "Berapa keliling persegi ini?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 -3 210 168\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"30,25 140,25 140,135 30,135\"/><text x=\"85\" y=\"17\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5 cm</text><text x=\"148\" y=\"85\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">5 cm</text></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 20,
+          "unit": "cm"
+        },
+        "hints": [
+          "Keempat sisi persegi sama panjang."
+        ],
+        "explanation": "5 + 5 + 5 + 5 = 20 cm.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "keliling-c2",
+        "prompt": "Semut berjalan sekali mengelilingi bangun ini. Berapa cm jalannya?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-25 -13 270 183\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"40,140 180,140 195,70 110,15 25,70\"/><text x=\"110\" y=\"160\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4 cm</text><text x=\"195.3\" y=\"111.7\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">3 cm</text><text x=\"156.8\" y=\"40.8\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">2 cm</text><text x=\"63.2\" y=\"40.8\" font-size=\"15\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">2 cm</text><text x=\"24.7\" y=\"111.7\" font-size=\"15\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">3 cm</text></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 14,
+          "unit": "cm"
+        },
+        "hints": [
+          "Jumlahkan kelima sisi."
+        ],
+        "explanation": "4 + 3 + 2 + 2 + 3 = 14 cm.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "keliling-p01",
+      "prompt": "Berapa keliling segitiga ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 2 260 168\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"30,140 190,140 70,30\"/><text x=\"110\" y=\"160\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7 cm</text><text x=\"135.4\" y=\"84.1\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">6 cm</text><text x=\"42.5\" y=\"87.3\" font-size=\"15\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">4 cm</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 17,
+        "unit": "cm"
+      },
+      "hints": [
+        "Jumlahkan ketiga sisi."
+      ],
+      "explanation": "7 + 6 + 4 = 17 cm.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "keliling-p02",
+      "prompt": "Berapa keliling persegi bersisi 3 cm?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 -3 190 148\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"30,25 120,25 120,115 30,115\"/><text x=\"75\" y=\"17\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3 cm</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "cm"
+      },
+      "hints": [
+        "Ada 4 sisi sama panjang."
+      ],
+      "explanation": "3 + 3 + 3 + 3 = 12 cm.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "keliling-p03",
+      "prompt": "Berapa keliling persegi panjang ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 -3 270 108\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"30,25 200,25 200,75 30,75\"/><text x=\"115\" y=\"17\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8 cm</text><text x=\"208\" y=\"55\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">2 cm</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 20,
+        "unit": "cm"
+      },
+      "hints": [
+        "Dua sisi 8 cm dan dua sisi 2 cm."
+      ],
+      "explanation": "8 + 2 + 8 + 2 = 20 cm.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "keliling-p04",
+      "prompt": "Keliling sebuah persegi 24 cm. Berapa panjang sisinya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6,
+        "unit": "cm"
+      },
+      "hints": [
+        "Keempat sisinya sama panjang."
+      ],
+      "explanation": "24 : 4 = 6 cm.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "keliling-p05",
+      "prompt": "Pak Andi memagari kebun persegi panjang 10 m × 5 m. Berapa meter pagar yang diperlukan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "m"
+      },
+      "hints": [
+        "Pagar mengelilingi kebun."
+      ],
+      "explanation": "10 + 5 + 10 + 5 = 30 m.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "keliling-p06",
+      "prompt": "Keliling persegi panjang 18 cm. Panjangnya 6 cm. Berapa lebarnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3,
+        "unit": "cm"
+      },
+      "hints": [
+        "Dua panjang: 6 + 6 = 12.",
+        "Sisanya untuk dua lebar."
+      ],
+      "explanation": "18 − 12 = 6. Dua lebar = 6 cm, jadi lebarnya 3 cm.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "keliling-p07",
+      "prompt": "Dua persegi bersisi 4 cm ditempel berdampingan. Berapa keliling bangun baru?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 220 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"20\" y=\"20\" width=\"90\" height=\"90\"/><rect x=\"110\" y=\"20\" width=\"90\" height=\"90\"/><text x=\"65\" y=\"135\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4 cm</text><text x=\"155\" y=\"135\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4 cm</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 24,
+        "unit": "cm"
+      },
+      "hints": [
+        "Bangun barunya persegi panjang.",
+        "Panjangnya 8 cm, lebarnya 4 cm."
+      ],
+      "explanation": "Persegi panjang 8 cm × 4 cm. Kelilingnya 8 + 4 + 8 + 4 = 24 cm.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "keliling-p08",
+      "prompt": "Panjang persegi panjang 2 kali lebarnya. Kelilingnya 30 cm. Berapa panjangnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "cm"
+      },
+      "hints": [
+        "Keliling = 2 panjang + 2 lebar = 6 lebar.",
+        "30 : 6 = ..."
+      ],
+      "explanation": "Satu panjang sama dengan 2 lebar. Keliling = 6 lebar = 30, jadi lebar 5 cm dan panjang 10 cm.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "keliling-p09",
+      "prompt": "Segitiga sama sisi dan persegi punya keliling sama. Sisi segitiga 8 cm. Berapa sisi persegi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6,
+        "unit": "cm"
+      },
+      "hints": [
+        "Hitung keliling segitiga dulu."
+      ],
+      "explanation": "Keliling segitiga 3 × 8 = 24 cm. Sisi persegi 24 : 4 = 6 cm.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

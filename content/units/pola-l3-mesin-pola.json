@@ -1,0 +1,20 @@
+{
+  "id": "pola-l3-mesin-pola",
+  "domain": "pola",
+  "level": 3,
+  "title": "Mesin Bilangan & Pola Bangun",
+  "description": "Aturan mesin bilangan, pola batang korek dan titik, serta letak bilangan dalam tabel.",
+  "competitions": [
+    "kangaroo-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "mesin-bilangan",
+    "pola-batang-korek",
+    "tabel-bilangan"
+  ],
+  "challenges": [
+    "tantangan-pola-l3"
+  ]
+}

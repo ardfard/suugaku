@@ -1,0 +1,247 @@
+{
+  "id": "tantangan-bilangan-l3",
+  "unit": "bilangan-l3-pecahan",
+  "level": 3,
+  "title": "Tantangan Bilangan",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-bilangan-l3-p01",
+      "prompt": "Bulatkan 763 ke puluhan terdekat.",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "720",
+          "730",
+          "740",
+          "750",
+          "760"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Lihat angka satuannya."
+      ],
+      "explanation": "Angka satuan 3 kurang dari 5. Jadi 760.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l3-p02",
+      "prompt": "Berapa bagian yang diwarnai?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80,80 L80,20 A60,60 0 0 1 140,80 Z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M80,80 L140,80 A60,60 0 0 1 80,140 Z\" /><path d=\"M80,80 L80,140 A60,60 0 0 1 20,80 Z\" /><path d=\"M80,80 L20,80 A60,60 0 0 1 80,20 Z\" /></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1/4",
+          "1/3",
+          "1/2",
+          "2/3",
+          "3/4"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Lingkaran dibagi berapa bagian sama besar?"
+      ],
+      "explanation": "Dibagi 4 sama besar, 1 diwarnai: 1/4.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l3-p03",
+      "prompt": "Berapa 1/3 dari 18?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "12",
+          "15"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Bagi 18 menjadi 3 kelompok."
+      ],
+      "explanation": "18 dibagi 3 = 6.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l3-p04",
+      "prompt": "Delapan ratusan dan dua belas satuan adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "128",
+          "802",
+          "812",
+          "820",
+          "8012"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Dua belas satuan = 1 puluhan dan 2 satuan."
+      ],
+      "explanation": "800 + 12 = 812.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l3-p05",
+      "prompt": "Kue dipotong 8 sama besar. Andi makan 1/4 kue. Berapa potong yang Andi makan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Bagi 8 potong menjadi 4 kelompok."
+      ],
+      "explanation": "1/4 dari 8 = 2 potong.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l3-p06",
+      "prompt": "Mana yang dibulatkan ke ratusan terdekat menjadi 400?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "345",
+          "449",
+          "451",
+          "460",
+          "470"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Bilangannya harus dari 350 sampai 449."
+      ],
+      "explanation": "449 dibulatkan menjadi 400. 345 menjadi 300. 451, 460, 470 menjadi 500.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l3-p07",
+      "prompt": "Persegi dipotong pada kedua diagonalnya. Berapa bagian yang diwarnai?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"10,10 150,10 80.0,80.0\" fill=\"currentColor\" fill-opacity=\"0.35\"/><polygon points=\"150,10 150,150 80.0,80.0\" fill=\"currentColor\" fill-opacity=\"0.35\"/><polygon points=\"150,150 10,150 80.0,80.0\" /><polygon points=\"10,150 10,10 80.0,80.0\" /></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1/4",
+          "1/3",
+          "1/2",
+          "2/3",
+          "3/4"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Ada 4 segitiga sama besar."
+      ],
+      "explanation": "2 dari 4 segitiga diwarnai: 2/4 = 1/2.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l3-p08",
+      "prompt": "1/4 dari sebuah bilangan adalah 6. Berapa 1/3 dari bilangan itu?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "6",
+          "8",
+          "12",
+          "24"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Cari bilangannya dulu.",
+        "4 kelompok berisi 6."
+      ],
+      "explanation": "Bilangannya 4 × 6 = 24. 1/3 dari 24 = 8.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-bilangan-l3-p09",
+      "prompt": "Pita 100 cm. Setengahnya dipakai. Lalu setengah dari sisanya dipakai. Berapa cm sisa pita?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "15",
+          "20",
+          "25",
+          "50"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Setelah dipakai pertama, sisa 50 cm."
+      ],
+      "explanation": "Sisa pertama 50 cm. Setengahnya dipakai, sisa 25 cm.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-bilangan-l3-p10",
+      "prompt": "Ada berapa bilangan tiga angka yang dibulatkan ke ratusan terdekat menjadi 1.000?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "50",
+          "51",
+          "55",
+          "99",
+          "100"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Bilangan terkecil 950.",
+        "Bilangan tiga angka terbesar 999."
+      ],
+      "explanation": "Dari 950 sampai 999 ada 999 − 950 + 1 = 50 bilangan.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

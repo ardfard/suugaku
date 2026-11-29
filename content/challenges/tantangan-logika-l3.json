@@ -1,0 +1,254 @@
+{
+  "id": "tantangan-logika-l3",
+  "unit": "logika-l3-kisi-ajaib",
+  "level": 3,
+  "title": "Tantangan Logika",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-logika-l3-p01",
+      "prompt": "Andi urutan ke-3 dari depan dan ke-3 dari belakang. Berapa anak dalam antrean?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Andi terhitung dua kali."
+      ],
+      "explanation": "3 + 3 − 1 = 5.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l3-p02",
+      "prompt": "Jumlah ajaibnya 15. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">7</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">9</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Kolom kiri: 2 + 9 + ?"
+      ],
+      "explanation": "2 + 9 = 11. 15 − 11 = 4.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l3-p03",
+      "prompt": "Andi, Budi, Citra memelihara kucing, ikan, burung. Budi memelihara kucing. Citra tidak memelihara burung. Siapa memelihara ikan?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra",
+          "Tidak ada",
+          "Tidak bisa ditentukan"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Citra bukan kucing dan bukan burung."
+      ],
+      "explanation": "Budi kucing. Citra bukan burung, jadi ikan. Andi burung.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l3-p04",
+      "prompt": "Berapa anak di antara urutan ke-4 dan ke-10?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Urutan ke-5 sampai ke-9."
+      ],
+      "explanation": "10 − 4 − 1 = 5.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l3-p05",
+      "prompt": "Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 170 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"50\"/><rect x=\"60\" y=\"10\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"44.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"110\" y=\"10\" width=\"50\" height=\"50\"/><rect x=\"10\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"35.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">13</text><rect x=\"60\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">15</text><rect x=\"110\" y=\"60\" width=\"50\" height=\"50\"/><text x=\"135.0\" y=\"94.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">17</text><rect x=\"10\" y=\"110\" width=\"50\" height=\"50\"/><rect x=\"60\" y=\"110\" width=\"50\" height=\"50\"/><text x=\"85.0\" y=\"144.0\" font-size=\"26\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">19</text><rect x=\"110\" y=\"110\" width=\"50\" height=\"50\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "14",
+          "15"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Hitung jumlah ajaib dari baris yang lengkap.",
+        "Lalu pakai kolom tengah."
+      ],
+      "explanation": "Baris tengah: 13 + 15 + 17 = 45. Kolom tengah: 45 − 15 − 19 = 11.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l3-p06",
+      "prompt": "Andi, Budi, Citra, Dewi suka menyanyi, menari, melukis, membaca. Andi tidak suka menyanyi atau menari. Budi suka membaca. Citra tidak suka menyanyi. Siapa suka menyanyi?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra",
+          "Dewi",
+          "Tidak bisa ditentukan"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Andi tinggal satu pilihan."
+      ],
+      "explanation": "Budi membaca. Andi bukan menyanyi, menari, membaca, jadi melukis. Citra bukan menyanyi, jadi menari. Dewi menyanyi.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l3-p07",
+      "prompt": "Setiap kotak adalah jumlah dua kotak di bawahnya. Berapa bilangan di puncak?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"70.0\" y=\"10\" width=\"60\" height=\"40\"/><text x=\"100\" y=\"37\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><rect x=\"40.0\" y=\"50\" width=\"60\" height=\"40\"/><text x=\"70\" y=\"77\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"></text><rect x=\"100.0\" y=\"50\" width=\"60\" height=\"40\"/><text x=\"130\" y=\"77\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"></text><rect x=\"10.0\" y=\"90\" width=\"60\" height=\"40\"/><text x=\"40\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"70.0\" y=\"90\" width=\"60\" height=\"40\"/><text x=\"100\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><rect x=\"130.0\" y=\"90\" width=\"60\" height=\"40\"/><text x=\"160\" y=\"117\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "17",
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Hitung baris tengah dulu."
+      ],
+      "explanation": "Tengah: 4 + 6 = 10 dan 6 + 5 = 11. Puncak: 10 + 11 = 21.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l3-p08",
+      "prompt": "Anak-anak berdiri melingkar dengan jarak sama, bernomor 1, 2, 3, ... berurutan. Nomor 5 berhadapan dengan nomor 17. Berapa anak?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "12",
+          "17",
+          "20",
+          "22",
+          "24"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "17 − 5 = 12 adalah setengah lingkaran."
+      ],
+      "explanation": "Setengah lingkaran 12 langkah. Satu lingkaran 24 langkah, jadi 24 anak.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-logika-l3-p09",
+      "prompt": "Angka 1 sampai 6 ditulis di lingkaran, masing-masing sekali. Jumlah ketiga sisi segitiga sama. Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"91.4\" y1=\"39.7\" x2=\"73.6\" y2=\"70.3\"/><line x1=\"56.4\" y1=\"99.7\" x2=\"38.6\" y2=\"130.3\"/><line x1=\"47.0\" y1=\"145.0\" x2=\"83.0\" y2=\"145.0\"/><line x1=\"117.0\" y1=\"145.0\" x2=\"153.0\" y2=\"145.0\"/><line x1=\"161.4\" y1=\"130.3\" x2=\"143.6\" y2=\"99.7\"/><line x1=\"126.4\" y1=\"70.3\" x2=\"108.6\" y2=\"39.7\"/><circle cx=\"100\" cy=\"25\" r=\"17\"/><text x=\"100\" y=\"32\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><circle cx=\"30\" cy=\"145\" r=\"17\"/><text x=\"30\" y=\"152\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><circle cx=\"170\" cy=\"145\" r=\"17\"/><text x=\"170\" y=\"152\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6</text><circle cx=\"65\" cy=\"85\" r=\"17\"/><text x=\"65\" y=\"92\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"></text><circle cx=\"100\" cy=\"145\" r=\"17\"/><text x=\"100\" y=\"152\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">?</text><circle cx=\"135\" cy=\"85\" r=\"17\"/><text x=\"135\" y=\"92\" font-size=\"20\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\"></text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Angka 1, 2, 3 harus di tengah sisi.",
+        "Sisi bawah punya pojok 5 dan 6, jumlah pojok paling besar."
+      ],
+      "explanation": "Pojok sisi bawah 5 + 6 = 11, paling besar, jadi tengahnya paling kecil: 1. Sisi kanan 6 + 4 mendapat 2, sisi kiri 4 + 5 mendapat 3. Semua sisi berjumlah 12.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-logika-l3-p10",
+      "prompt": "Andi, Budi, Citra, Dewi duduk berjajar. Andi tidak di ujung. Dewi paling kanan. Budi dan Citra bersebelahan. Citra di kiri Budi. Siapa paling kiri?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi",
+          "Budi",
+          "Citra",
+          "Dewi",
+          "Tidak bisa ditentukan"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Dewi di tempat ke-4.",
+        "Andi harus di tempat ke-2 atau ke-3."
+      ],
+      "explanation": "Jika Andi di tempat ke-2, Budi dan Citra tidak bisa bersebelahan. Jadi Andi di tempat ke-3. Urutannya: Citra, Budi, Andi, Dewi.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

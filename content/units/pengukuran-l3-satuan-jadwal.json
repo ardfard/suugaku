@@ -1,0 +1,20 @@
+{
+  "id": "pengukuran-l3-satuan-jadwal",
+  "domain": "pengukuran",
+  "level": 3,
+  "title": "Satuan, Jam 24 & Potongan",
+  "description": "Meter dan kilogram, jam 24 dan jadwal, serta soal potongan dan tiang.",
+  "competitions": [
+    "kangaroo-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "meter-dan-kilogram",
+    "jam-24-dan-jadwal",
+    "potong-dan-tiang"
+  ],
+  "challenges": [
+    "tantangan-pengukuran-l3"
+  ]
+}

@@ -13,10 +13,10 @@ from pathlib import Path
 
 COLORS = {"coral", "amber", "lime", "teal", "sky", "violet", "pink"}
 COMPETITIONS = {
-    "kangaroo-pre-ecolier", "kangaroo-ecolier", "kangaroo-benjamin", "kangaroo-cadet",
-    "kangaroo-junior", "kangaroo-student", "kmnr", "sasmo", "hkimo", "seamo", "imso",
-    "osn-sd", "osn-smp", "osn-sma", "amc8", "amc10", "amc12", "aime", "imo",
+    "kangaroo-pre-ecolier", "kangaroo-ecolier", "kangaroo-benjamin", "kmnr", "sasmo",
+    "hkimo", "seamo", "imso", "osn-sd",
 }
+MAX_LEVEL = 6
 CHALLENGE_POINTS = {1, 3, 4, 5}
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SLUG_RE = re.compile(rf"^{SLUG}$")
@@ -50,7 +50,6 @@ ANSWER_TYPES = {
     "number": ({"value"}, {"unit"}),
     "fraction": ({"numerator", "denominator"}, set()),
     "text": ({"accept"}, set()),
-    "proof": ({"solution", "rubric"}, set()),
 }
 
 
@@ -268,18 +267,6 @@ def check_answer(ctx, where, a):
             ctx.err(where, "numerator/denominator must be integers, denominator != 0")
     elif t == "text":
         check_str_list(ctx, f"{where}.accept", a["accept"])
-    elif t == "proof":
-        check_str_list(ctx, f"{where}.solution", a["solution"])
-        rubric = a["rubric"]
-        if not isinstance(rubric, list) or not rubric:
-            ctx.err(where, "rubric must be a non-empty list")
-        else:
-            for i, r in enumerate(rubric):
-                rw = f"{where}.rubric[{i}]"
-                if check_keys(ctx, rw, r, {"points", "criterion"}):
-                    if not is_int(r["points"]) or r["points"] <= 0:
-                        ctx.err(rw, "points must be a positive integer")
-                    check_text(ctx, f"{rw}.criterion", r["criterion"])
     return t
 
 
@@ -299,14 +286,11 @@ def check_problem(ctx, where, p, owner, in_challenge=False):
     ctx.stats["problems"] += 1
     check_text(ctx, f"{where}.prompt", p["prompt"])
     check_visual(ctx, f"{where}.visual", p["visual"])
-    t = check_answer(ctx, f"{where}.answer", p["answer"])
+    check_answer(ctx, f"{where}.answer", p["answer"])
     check_str_list(ctx, f"{where}.hints", p["hints"], min_len=1, max_len=3)
-    if t != "proof":
-        if "explanation" not in p:
-            ctx.err(where, "missing explanation")
-        else:
-            check_text(ctx, f"{where}.explanation", p["explanation"])
-    elif "explanation" in p and p["explanation"] is not None:
+    if "explanation" not in p:
+        ctx.err(where, "missing explanation")
+    else:
         check_text(ctx, f"{where}.explanation", p["explanation"])
     if not is_int(p["difficulty"]) or p["difficulty"] not in (1, 2, 3):
         ctx.err(where, "difficulty must be 1, 2 or 3")
@@ -390,8 +374,8 @@ def validate(root: Path) -> Ctx:
         if u["domain"] not in domains:
             ctx.err(uw, f"unknown domain {u['domain']!r}")
         lvl = u["level"]
-        if not is_int(lvl) or not 1 <= lvl <= 12:
-            ctx.err(uw, "level must be integer 1..12")
+        if not is_int(lvl) or not 1 <= lvl <= MAX_LEVEL:
+            ctx.err(uw, f"level must be integer 1..{MAX_LEVEL}")
         if not re.match(rf"^{re.escape(str(u['domain']))}-l{lvl}-{SLUG}$", uid):
             ctx.err(uw, "unit id must follow <domain>-l<level>-<slug>")
         check_text(ctx, f"{uw}.title", u["title"])

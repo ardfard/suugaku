@@ -1,0 +1,20 @@
+{
+  "id": "aljabar-l3-kali-bagi",
+  "domain": "aljabar",
+  "level": 3,
+  "title": "Kali, Bagi & Kerja Mundur",
+  "description": "Perkalian cerdas, membagi sama rata, dan soal cerita yang diselesaikan mundur.",
+  "competitions": [
+    "kangaroo-ecolier",
+    "kmnr",
+    "sasmo"
+  ],
+  "lessons": [
+    "perkalian-cerdas",
+    "membagi-rata",
+    "kerja-mundur"
+  ],
+  "challenges": [
+    "tantangan-aljabar-l3"
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "jam-24-dan-jadwal",
+  "unit": "pengukuran-l3-satuan-jadwal",
+  "title": "Jam 24 & Jadwal",
+  "summary": "Menulis waktu dengan 24 jam dan menghitung lama kegiatan.",
+  "skills": [
+    "waktu",
+    "durasi"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Sehari ada 24 jam. Setelah pukul 12.00 siang, kita bisa menulis 13.00, 14.00, dan seterusnya. Pukul 15.00 sama dengan pukul 3 sore.",
+      "visual": {
+        "kind": "clock",
+        "hour": 15,
+        "minute": 0
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Pukul 19.30 sama dengan pukul berapa malam?",
+      "visual": {
+        "kind": "clock",
+        "hour": 19,
+        "minute": 30
+      },
+      "solution": [
+        "Kurangi 12 dari jamnya: 19 − 12 = 7.",
+        "Jadi pukul 7.30 malam."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jam-24-dan-jadwal-c1",
+        "prompt": "Pukul 4 sore ditulis ...",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "04.00",
+            "14.00",
+            "16.00"
+          ],
+          "correct": 2
+        },
+        "hints": [
+          "Tambah 12 untuk jam sesudah siang."
+        ],
+        "explanation": "4 + 12 = 16. Jadi 16.00.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Bus berangkat pukul 08.45 dan tiba pukul 11.20. Berapa lama perjalanannya?",
+      "visual": null,
+      "solution": [
+        "Dari 08.45 ke 09.00: 15 menit.",
+        "Dari 09.00 ke 11.00: 2 jam.",
+        "Dari 11.00 ke 11.20: 20 menit.",
+        "Jumlahnya 2 jam 35 menit."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jam-24-dan-jadwal-c2",
+        "prompt": "Kereta berangkat 06.50 dan tiba 09.10. Berapa menit perjalanannya?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 140,
+          "unit": "menit"
+        },
+        "hints": [
+          "06.50 ke 07.00: 10 menit.",
+          "07.00 ke 09.00: 120 menit."
+        ],
+        "explanation": "10 + 120 + 10 = 140 menit.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jam-24-dan-jadwal-p01",
+      "prompt": "Pukul 13.00 sama dengan ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "pukul 1 siang",
+          "pukul 3 siang",
+          "pukul 11 siang"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "13 − 12 = ..."
+      ],
+      "explanation": "13 − 12 = 1. Jadi pukul 1 siang.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jam-24-dan-jadwal-p02",
+      "prompt": "Berapa jam dari pukul 09.00 sampai pukul 14.00?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5,
+        "unit": "jam"
+      },
+      "hints": [
+        "Hitung: 10, 11, 12, 13, 14."
+      ],
+      "explanation": "14 − 9 = 5 jam.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jam-24-dan-jadwal-p03",
+      "prompt": "2 jam = ... menit",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 120,
+        "unit": "menit"
+      },
+      "hints": [
+        "1 jam = 60 menit."
+      ],
+      "explanation": "60 + 60 = 120 menit.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jam-24-dan-jadwal-p04",
+      "prompt": "Sekolah mulai pukul 07.15 dan selesai pukul 12.45. Berapa lama di sekolah?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4 jam 30 menit",
+          "5 jam 30 menit",
+          "5 jam 45 menit",
+          "6 jam 30 menit"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "07.15 ke 12.15 adalah 5 jam."
+      ],
+      "explanation": "07.15 ke 12.15 = 5 jam. 12.15 ke 12.45 = 30 menit. Jadi 5 jam 30 menit.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jam-24-dan-jadwal-p05",
+      "prompt": "Berapa menit pelajaran Matematika?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kegiatan",
+          "Mulai",
+          "Selesai"
+        ],
+        "rows": [
+          [
+            "Upacara",
+            "07.00",
+            "07.30"
+          ],
+          [
+            "Matematika",
+            "07.30",
+            "08.40"
+          ],
+          [
+            "Istirahat",
+            "08.40",
+            "09.00"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 70,
+        "unit": "menit"
+      },
+      "hints": [
+        "Dari 07.30 sampai 08.40."
+      ],
+      "explanation": "07.30 ke 08.30 = 60 menit. Lalu 10 menit lagi. Jadi 70 menit.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jam-24-dan-jadwal-p06",
+      "prompt": "Andi tidur pukul 21.00 dan bangun pukul 05.00. Berapa jam ia tidur?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "jam"
+      },
+      "hints": [
+        "21.00 ke 24.00 berapa jam?",
+        "Lalu 00.00 ke 05.00."
+      ],
+      "explanation": "21.00 ke 24.00 = 3 jam. 00.00 ke 05.00 = 5 jam. Jadi 8 jam.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jam-24-dan-jadwal-p07",
+      "prompt": "Film lamanya 1 jam 50 menit. Film mulai pukul 19.25. Pukul berapa film selesai?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "20.15",
+          "21.05",
+          "21.15",
+          "21.25"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Tambah 1 jam dulu: 20.25.",
+        "50 menit = 35 menit + 15 menit."
+      ],
+      "explanation": "19.25 + 1 jam = 20.25. 20.25 + 35 menit = 21.00. Lalu 15 menit lagi: 21.15.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jam-24-dan-jadwal-p08",
+      "prompt": "Jam Siti terlambat 5 menit setiap jam. Pukul 08.00 jamnya dicocokkan. Pada pukul 12.00 sebenarnya, jam Siti menunjukkan pukul berapa?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "11.40",
+          "11.45",
+          "11.55",
+          "12.20"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Dari 08.00 ke 12.00 ada 4 jam.",
+        "Setiap jam terlambat 5 menit."
+      ],
+      "explanation": "4 jam × 5 menit = 20 menit terlambat. 12.00 − 20 menit = 11.40.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jam-24-dan-jadwal-p09",
+      "prompt": "Sekarang pukul 22.00. Pukul berapa 5 jam lagi?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "01.00",
+          "03.00",
+          "05.00",
+          "27.00"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Setelah 24.00, jam mulai lagi dari 00.00."
+      ],
+      "explanation": "22.00 + 2 jam = 24.00 (00.00). Lalu 3 jam lagi: 03.00.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

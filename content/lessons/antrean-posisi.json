@@ -1,0 +1,229 @@
+{
+  "id": "antrean-posisi",
+  "unit": "logika-l3-kisi-ajaib",
+  "title": "Antrean dan Posisi",
+  "summary": "Menghitung banyak orang dari urutan depan dan belakang.",
+  "skills": [
+    "urutan",
+    "posisi"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Andi urutan ke-3 dari depan dan ke-5 dari belakang. Andi terhitung dua kali, jadi banyak orang = 3 + 5 − 1 = 7.",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🙂",
+          "🙂",
+          "😀",
+          "🙂",
+          "🙂",
+          "🙂",
+          "🙂"
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Siti urutan ke-4 dari kiri dan ke-4 dari kanan. Berapa anak yang berjajar?",
+      "visual": null,
+      "solution": [
+        "Dari kiri sampai Siti ada 4 anak.",
+        "Dari kanan sampai Siti ada 4 anak.",
+        "Siti terhitung dua kali: 4 + 4 − 1 = 7 anak."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "antrean-posisi-c1",
+        "prompt": "Budi urutan ke-2 dari depan dan ke-6 dari belakang. Berapa orang dalam antrean?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 7
+        },
+        "hints": [
+          "Jumlahkan, lalu kurangi 1."
+        ],
+        "explanation": "2 + 6 − 1 = 7 orang.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Berapa orang di antara urutan ke-3 dan ke-8? Mereka adalah urutan ke-4, 5, 6, 7. Jadi 8 − 3 − 1 = 4 orang.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "antrean-posisi-c2",
+        "prompt": "Berapa anak di antara urutan ke-2 dan ke-9?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 6
+        },
+        "hints": [
+          "Urutan ke-3 sampai ke-8."
+        ],
+        "explanation": "9 − 2 − 1 = 6 anak.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "antrean-posisi-p01",
+      "prompt": "🐰 urutan ke berapa dari kanan?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🐶",
+          "🐱",
+          "🐰",
+          "🐻",
+          "🐸",
+          "🐵"
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Hitung dari ujung kanan."
+      ],
+      "explanation": "🐵, 🐸, 🐻, 🐰. 🐰 urutan ke-4 dari kanan.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "antrean-posisi-p02",
+      "prompt": "Rina urutan ke-5 dari depan. Berapa orang di depan Rina?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Rina sendiri tidak dihitung."
+      ],
+      "explanation": "Di depan Rina ada urutan ke-1 sampai ke-4: 4 orang.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "antrean-posisi-p03",
+      "prompt": "Ada 10 anak antre. Andi urutan ke-3 dari depan. Andi urutan ke berapa dari belakang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Di belakang Andi ada 7 anak."
+      ],
+      "explanation": "10 − 3 = 7 anak di belakang Andi. Jadi Andi ke-8 dari belakang.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "antrean-posisi-p04",
+      "prompt": "Dewi urutan ke-6 dari kiri dan ke-9 dari kanan. Berapa anak yang berjajar?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 14
+      },
+      "hints": [
+        "Dewi terhitung dua kali."
+      ],
+      "explanation": "6 + 9 − 1 = 14 anak.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "antrean-posisi-p05",
+      "prompt": "Andi urutan ke-2 dari depan. Budi di belakang Andi. Ada 3 anak di antara mereka. Budi urutan ke berapa?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Setelah Andi ada 3 anak, lalu Budi."
+      ],
+      "explanation": "2 + 3 + 1 = 6. Budi urutan ke-6.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "antrean-posisi-p06",
+      "prompt": "Ada 5 siswa di depan Rina dan 7 siswa di belakangnya. Berapa siswa dalam barisan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 13
+      },
+      "hints": [
+        "Jangan lupa Rina."
+      ],
+      "explanation": "5 + 1 + 7 = 13 siswa.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "antrean-posisi-p07",
+      "prompt": "Andi urutan ke-4 dari depan. Budi urutan ke-3 dari belakang. Ada 2 anak di antara mereka. Andi di depan Budi. Berapa anak dalam antrean?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Budi urutan ke berapa dari depan?",
+        "4 + 2 + 1 = 7."
+      ],
+      "explanation": "Budi urutan ke-7 dari depan dan ke-3 dari belakang. Jadi 7 + 3 − 1 = 9 anak.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "antrean-posisi-p08",
+      "prompt": "Ada 20 anak berbaris. Siti urutan ke-7 dari depan. Dewi urutan ke-7 dari belakang. Berapa anak di antara mereka?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Dewi urutan ke berapa dari depan?",
+        "20 − 7 + 1 = 14."
+      ],
+      "explanation": "Dewi urutan ke-14 dari depan. Di antara ke-7 dan ke-14 ada 14 − 7 − 1 = 6 anak.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "antrean-posisi-p09",
+      "prompt": "Anak-anak berdiri melingkar dengan jarak sama dan diberi nomor 1, 2, 3, ... berurutan. Nomor 3 berhadapan dengan nomor 10. Berapa anak?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 14
+      },
+      "hints": [
+        "Dari nomor 3 ke nomor 10 adalah setengah lingkaran.",
+        "10 − 3 = 7 langkah."
+      ],
+      "explanation": "Setengah lingkaran 7 langkah, jadi satu lingkaran 14 langkah. Ada 14 anak.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

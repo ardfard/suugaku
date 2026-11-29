@@ -1,0 +1,241 @@
+{
+  "id": "tantangan-kombinatorika-l3",
+  "unit": "kombinatorika-l3-urutan-pasti",
+  "level": 3,
+  "title": "Tantangan Membilang",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-kombinatorika-l3-p01",
+      "prompt": "Berapa cara menyusun 3 boneka berbeda berjajar?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "8",
+          "9",
+          "12",
+          "27"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "3 × 2 × 1."
+      ],
+      "explanation": "3 × 2 × 1 = 6 cara.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p02",
+      "prompt": "Kantong berisi 3 bola merah dan 5 bola biru. Paling sedikit berapa diambil supaya pasti dapat 1 merah?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Paling sial: semua biru dulu."
+      ],
+      "explanation": "5 biru dulu, lalu 1 lagi pasti merah: 6.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p03",
+      "prompt": "7 anak suka apel, 5 suka jeruk, 2 suka keduanya. Setiap anak suka paling sedikit satu. Berapa anak semuanya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "12"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Yang suka keduanya terhitung dua kali."
+      ],
+      "explanation": "7 + 5 − 2 = 10.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p04",
+      "prompt": "Laci berisi banyak kaus kaki merah dan putih. Paling sedikit berapa diambil supaya pasti ada 2 yang sewarna?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Paling sial: 1 merah dan 1 putih."
+      ],
+      "explanation": "Kaus kaki ke-3 pasti sewarna dengan salah satunya.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p05",
+      "prompt": "Dari 5 anak dipilih ketua dan sekretaris. Berapa cara?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "15",
+          "20",
+          "21",
+          "25"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Ketua 5 pilihan, sekretaris 4 pilihan."
+      ],
+      "explanation": "5 × 4 = 20.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p06",
+      "prompt": "Angka 2, 5, 7 disusun menjadi bilangan tiga angka. Setiap angka dipakai sekali. Berapa bilangan yang lebih dari 500?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Angka depannya harus 5 atau 7."
+      ],
+      "explanation": "Depan 5: 527, 572. Depan 7: 725, 752. Ada 4.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p07",
+      "prompt": "Ada 20 anak. 11 suka sepak bola, 13 suka bulu tangkis. Setiap anak suka paling sedikit satu. Berapa anak yang suka keduanya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "7",
+          "9",
+          "24"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "11 + 13 lebih dari 20."
+      ],
+      "explanation": "11 + 13 = 24. 24 − 20 = 4.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p08",
+      "prompt": "Kantong berisi 6 bola merah, 5 biru, dan 4 hijau. Paling sedikit berapa diambil supaya pasti dapat semua warna?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "7",
+          "10",
+          "11",
+          "12"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Paling sial: dua warna terbanyak habis dulu.",
+        "6 merah dan 5 biru."
+      ],
+      "explanation": "6 + 5 = 11 bola bisa hanya merah dan biru. Bola ke-12 pasti hijau.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p09",
+      "prompt": "Andi, Budi, Citra, dan Dewi duduk berjajar. Andi dan Budi harus bersebelahan. Berapa cara?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "6",
+          "8",
+          "10",
+          "12"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Anggap Andi dan Budi satu kelompok.",
+        "Kelompok itu bisa AB atau BA."
+      ],
+      "explanation": "Kelompok AB, Citra, Dewi disusun: 3 × 2 × 1 = 6. Di dalam kelompok: 2 cara. 6 × 2 = 12.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-kombinatorika-l3-p10",
+      "prompt": "Angka 0, 1, 2, 3 dipakai untuk membuat bilangan dua angka dengan angka berbeda. Berapa bilangan yang bisa dibuat?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "8",
+          "9",
+          "12",
+          "16"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Angka puluhan tidak boleh 0."
+      ],
+      "explanation": "Puluhan: 3 pilihan (1, 2, 3). Satuan: 3 pilihan sisanya (termasuk 0). 3 × 3 = 9.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

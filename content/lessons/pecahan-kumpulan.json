@@ -1,0 +1,258 @@
+{
+  "id": "pecahan-kumpulan",
+  "unit": "bilangan-l3-pecahan",
+  "title": "Pecahan dari Kumpulan",
+  "summary": "Mencari 1/2, 1/3, dan 1/4 dari sekumpulan benda.",
+  "skills": [
+    "pecahan",
+    "pembagian"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "1/2 dari 8 kelereng: bagi 8 menjadi 2 kelompok sama banyak. Satu kelompok berisi 4.",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa 1/3 dari 12 permen?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          4,
+          4,
+          4
+        ]
+      },
+      "solution": [
+        "Bagi 12 permen menjadi 3 kelompok sama banyak.",
+        "Setiap kelompok berisi 4.",
+        "Jadi 1/3 dari 12 = 4."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pecahan-kumpulan-c1",
+        "prompt": "Berapa 1/4 dari 8?",
+        "visual": {
+          "kind": "dots",
+          "groups": [
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 2
+        },
+        "hints": [
+          "Bagi 8 menjadi 4 kelompok."
+        ],
+        "explanation": "8 dibagi 4 kelompok, setiap kelompok 2.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Dari benda yang sama, makin banyak bagiannya, makin kecil setiap bagian. Jadi 1/4 < 1/3 < 1/2.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pecahan-kumpulan-c2",
+        "prompt": "Mana yang paling besar?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "1/2",
+            "1/3",
+            "1/4"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Bagian mana yang paling sedikit potongannya?"
+        ],
+        "explanation": "1/2 berarti dibagi 2 saja, jadi potongannya paling besar.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "pecahan-kumpulan-p01",
+      "prompt": "Berapa 1/2 dari 10?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          5,
+          5
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Bagi 10 menjadi 2 kelompok."
+      ],
+      "explanation": "10 dibagi 2 kelompok, setiap kelompok 5.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pecahan-kumpulan-p02",
+      "prompt": "Ada 9 apel. Berapa 1/3 dari apel itu?",
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍎",
+          "🍎",
+          "🍎",
+          "🍎",
+          "🍎",
+          "🍎",
+          "🍎",
+          "🍎",
+          "🍎"
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Bagi 9 menjadi 3 kelompok."
+      ],
+      "explanation": "9 dibagi 3 = 3 apel.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pecahan-kumpulan-p03",
+      "prompt": "Setengah dari 20 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Setengah berarti 1/2."
+      ],
+      "explanation": "20 dibagi 2 = 10.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pecahan-kumpulan-p04",
+      "prompt": "Ada 12 rambutan. Siti makan 1/4 dari rambutan itu. Berapa rambutan yang Siti makan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Bagi 12 menjadi 4 kelompok."
+      ],
+      "explanation": "12 dibagi 4 = 3. Siti makan 3 rambutan.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pecahan-kumpulan-p05",
+      "prompt": "Ada 15 kelereng. 1/3 berwarna merah. Berapa kelereng yang bukan merah?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Cari yang merah dulu: 1/3 dari 15.",
+        "Kurangkan dari 15."
+      ],
+      "explanation": "Merah: 15 dibagi 3 = 5. Bukan merah: 15 − 5 = 10.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pecahan-kumpulan-p06",
+      "prompt": "Mana yang lebih banyak?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1/2 dari 8",
+          "1/3 dari 15",
+          "sama banyak"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Hitung keduanya."
+      ],
+      "explanation": "1/2 dari 8 = 4. 1/3 dari 15 = 5. Jadi 1/3 dari 15 lebih banyak.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pecahan-kumpulan-p07",
+      "prompt": "Setengah dari setengah dari 20 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Setengah dari 20 dulu."
+      ],
+      "explanation": "Setengah dari 20 = 10. Setengah dari 10 = 5.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pecahan-kumpulan-p08",
+      "prompt": "Andi punya kelereng. 1/4 dari kelerengnya adalah 5. Berapa kelereng Andi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 20
+      },
+      "hints": [
+        "Ada 4 kelompok sama banyak.",
+        "Setiap kelompok berisi 5."
+      ],
+      "explanation": "4 kelompok berisi 5: 5 + 5 + 5 + 5 = 20.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pecahan-kumpulan-p09",
+      "prompt": "Ibu membeli 24 kue. 1/2 untuk tetangga dan 1/3 untuk nenek. Berapa kue yang tersisa?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "1/2 dari 24 = 12.",
+        "1/3 dari 24 = 8."
+      ],
+      "explanation": "Tetangga 12, nenek 8. 12 + 8 = 20. Sisa 24 − 20 = 4.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

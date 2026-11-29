@@ -1,0 +1,240 @@
+{
+  "id": "tantangan-aljabar-l3",
+  "unit": "aljabar-l3-kali-bagi",
+  "level": 3,
+  "title": "Tantangan Kali & Bagi",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-aljabar-l3-p01",
+      "prompt": "6 × 7 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "36",
+          "42",
+          "48",
+          "49",
+          "56"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "6 × 7 = 7 × 6."
+      ],
+      "explanation": "6 × 7 = 42.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l3-p02",
+      "prompt": "24 : 4 = ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "4 × ... = 24."
+      ],
+      "explanation": "4 × 6 = 24, jadi 24 : 4 = 6.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l3-p03",
+      "prompt": "Ada 5 kotak. Setiap kotak berisi 8 pensil. Berapa pensil semuanya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "13",
+          "25",
+          "30",
+          "35",
+          "40"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "5 × 8."
+      ],
+      "explanation": "5 × 8 = 40.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l3-p04",
+      "prompt": "Sebuah bilangan dikali 3 hasilnya 27. Bilangan apa itu?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "27 : 3."
+      ],
+      "explanation": "3 × 9 = 27.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-aljabar-l3-p05",
+      "prompt": "26 anak dibagi menjadi kelompok berisi 4 anak. Kelompok terakhir boleh kurang dari 4. Paling sedikit berapa kelompok?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "6 kelompok memuat 24 anak."
+      ],
+      "explanation": "6 kelompok memuat 24 anak. Sisa 2 anak membentuk kelompok ke-7.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l3-p06",
+      "prompt": "□ + □ + □ = 6 × 4. Berapa □?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "6 × 4 = 24."
+      ],
+      "explanation": "24 : 3 = 8. Cek: 8 + 8 + 8 = 24.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l3-p07",
+      "prompt": "Sebuah bilangan dikali 5, lalu dikurangi 5. Hasilnya 30. Bilangan apa itu?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "10",
+          "35"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Mundur: 30 + 5, lalu bagi 5."
+      ],
+      "explanation": "30 + 5 = 35. 35 : 5 = 7.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-aljabar-l3-p08",
+      "prompt": "Laba-laba berkaki 8. Kumbang berkaki 6. Ada 5 hewan dengan 34 kaki. Berapa laba-laba?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Jika semua kumbang, ada 30 kaki.",
+        "Setiap laba-laba menambah 2 kaki."
+      ],
+      "explanation": "Jika semuanya kumbang: 5 × 6 = 30 kaki. Kurang 4 kaki. Setiap laba-laba menambah 2, jadi ada 2 laba-laba. Cek: 16 + 18 = 34.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l3-p09",
+      "prompt": "Bilangan terkecil yang dibagi 3 sisa 2 dan dibagi 5 sisa 4 adalah ...",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "9",
+          "11",
+          "14",
+          "19",
+          "29"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Dibagi 5 sisa 4: 4, 9, 14, 19, ..."
+      ],
+      "explanation": "Coba 4, 9, 14. 14 : 3 = 4 sisa 2. Jadi 14.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l3-p10",
+      "prompt": "Siti memberi setengah kelerengnya ke Rina, lalu 3 ke Andi. Sisa 5. Berapa kelereng Siti mula-mula?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "13",
+          "16",
+          "18",
+          "20",
+          "22"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Mundur: 5 + 3, lalu kali 2."
+      ],
+      "explanation": "5 + 3 = 8. 8 × 2 = 16. Cek: 16 → 8 → 5.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

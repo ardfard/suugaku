@@ -1,0 +1,278 @@
+{
+  "id": "pecahan-bagian",
+  "unit": "bilangan-l3-pecahan",
+  "title": "Setengah, Sepertiga, Seperempat",
+  "summary": "Pecahan sebagai bagian yang sama besar dari satu benda.",
+  "skills": [
+    "pecahan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Roti dibagi menjadi 2 bagian sama besar. Satu bagian disebut setengah, ditulis 1/2.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80,80 L80,20 A60,60 0 0 1 80,140 Z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M80,80 L80,140 A60,60 0 0 1 80,20 Z\" /></svg>"
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Dibagi 3 sama besar: satu bagian = 1/3 (sepertiga). Dibagi 4 sama besar: satu bagian = 1/4 (seperempat). Bagian-bagiannya harus sama besar!",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80,80 L80,20 A60,60 0 0 1 140,80 Z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M80,80 L140,80 A60,60 0 0 1 80,140 Z\" /><path d=\"M80,80 L80,140 A60,60 0 0 1 20,80 Z\" /><path d=\"M80,80 L20,80 A60,60 0 0 1 80,20 Z\" /></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa bagian yang diwarnai?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"45\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"55\" y=\"10\" width=\"45\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"10\" width=\"45\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"145\" y=\"10\" width=\"45\" height=\"60\" /></svg>"
+      },
+      "solution": [
+        "Persegi panjang dibagi 4 bagian sama besar.",
+        "Yang diwarnai 3 bagian.",
+        "Jadi 3/4 (tiga perempat)."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pecahan-bagian-c1",
+        "prompt": "Berapa bagian yang diwarnai? Tulis sebagai pecahan.",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80,80 L80,20 A60,60 0 0 1 132,110 Z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M80,80 L132,110 A60,60 0 0 1 28,110 Z\" /><path d=\"M80,80 L28,110 A60,60 0 0 1 80,20 Z\" /></svg>"
+        },
+        "answer": {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 3
+        },
+        "hints": [
+          "Hitung semua bagian dulu."
+        ],
+        "explanation": "Lingkaran dibagi 3 sama besar. Satu diwarnai: 1/3.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "pecahan-bagian-c2",
+        "prompt": "Gambar mana yang diwarnai tepat 1/2?",
+        "visual": null,
+        "answer": {
+          "type": "choice_visual",
+          "options": [
+            {
+              "kind": "svg",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"54\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"64\" y=\"10\" width=\"126\" height=\"60\" /></svg>"
+            },
+            {
+              "kind": "svg",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"60\" height=\"60\" /><rect x=\"130\" y=\"10\" width=\"60\" height=\"60\" /></svg>"
+            },
+            {
+              "kind": "svg",
+              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"90\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"10\" width=\"90\" height=\"60\" /></svg>"
+            }
+          ],
+          "correct": 2
+        },
+        "hints": [
+          "Kedua bagian harus sama besar."
+        ],
+        "explanation": "Gambar ketiga dibagi 2 sama besar dan satu diwarnai. Gambar pertama dibagi 2 tetapi tidak sama besar.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "pecahan-bagian-p01",
+      "prompt": "Berapa bagian yang diwarnai? Tulis sebagai pecahan.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80,80 L80,20 A60,60 0 0 1 140,80 Z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M80,80 L140,80 A60,60 0 0 1 80,140 Z\" /><path d=\"M80,80 L80,140 A60,60 0 0 1 20,80 Z\" /><path d=\"M80,80 L20,80 A60,60 0 0 1 80,20 Z\" /></svg>"
+      },
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 4
+      },
+      "hints": [
+        "Lingkaran dibagi berapa bagian?"
+      ],
+      "explanation": "Dibagi 4 sama besar, 1 diwarnai: 1/4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pecahan-bagian-p02",
+      "prompt": "Berapa bagian yang diwarnai? Tulis sebagai pecahan.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"90\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"10\" width=\"90\" height=\"60\" /></svg>"
+      },
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 2
+      },
+      "hints": [
+        "Ada 2 bagian sama besar."
+      ],
+      "explanation": "Satu dari dua bagian: 1/2.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pecahan-bagian-p03",
+      "prompt": "Pizza dipotong 4 sama besar. Budi makan 1 potong. Budi makan berapa bagian pizza?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1/2",
+          "1/4",
+          "1/3"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Ada 4 potong sama besar."
+      ],
+      "explanation": "Satu dari 4 potong adalah 1/4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "pecahan-bagian-p04",
+      "prompt": "Berapa bagian yang diwarnai? Tulis sebagai pecahan.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"60\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"130\" y=\"10\" width=\"60\" height=\"60\" /></svg>"
+      },
+      "answer": {
+        "type": "fraction",
+        "numerator": 2,
+        "denominator": 3
+      },
+      "hints": [
+        "Hitung bagian yang diwarnai dan semua bagian."
+      ],
+      "explanation": "Dibagi 3 sama besar, 2 diwarnai: 2/3.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pecahan-bagian-p05",
+      "prompt": "Gambar mana yang diwarnai 1/3?",
+      "visual": null,
+      "answer": {
+        "type": "choice_visual",
+        "options": [
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"60\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"60\" height=\"60\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"130\" y=\"10\" width=\"60\" height=\"60\" /></svg>"
+          },
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80,80 L80,20 A60,60 0 0 1 132,110 Z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M80,80 L132,110 A60,60 0 0 1 28,110 Z\" /><path d=\"M80,80 L28,110 A60,60 0 0 1 80,20 Z\" /></svg>"
+          },
+          {
+            "kind": "svg",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M80,80 L80,20 A60,60 0 0 1 140,80 Z\" fill=\"currentColor\" fill-opacity=\"0.35\"/><path d=\"M80,80 L140,80 A60,60 0 0 1 80,140 Z\" /><path d=\"M80,80 L80,140 A60,60 0 0 1 20,80 Z\" /><path d=\"M80,80 L20,80 A60,60 0 0 1 80,20 Z\" /></svg>"
+          }
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Cari yang dibagi 3 sama besar dan 1 diwarnai."
+      ],
+      "explanation": "Lingkaran kedua dibagi 3, satu diwarnai. Gambar pertama 2/3, gambar ketiga 1/4.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pecahan-bagian-p06",
+      "prompt": "Dua kue sama besar. Mana yang lebih besar: 1/2 kue atau 1/4 kue?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1/2 kue",
+          "1/4 kue",
+          "sama besar"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Kue dibagi 2 atau dibagi 4: potongan mana yang lebih besar?"
+      ],
+      "explanation": "Makin sedikit potongannya, makin besar setiap potongan. 1/2 lebih besar.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "pecahan-bagian-p07",
+      "prompt": "Persegi dipotong pada kedua diagonalnya. Berapa bagian yang diwarnai? Tulis sebagai pecahan.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"10,10 150,10 80.0,80.0\" fill=\"currentColor\" fill-opacity=\"0.35\"/><polygon points=\"150,10 150,150 80.0,80.0\" /><polygon points=\"150,150 10,150 80.0,80.0\" /><polygon points=\"10,150 10,10 80.0,80.0\" /></svg>"
+      },
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 4
+      },
+      "hints": [
+        "Ada berapa segitiga?",
+        "Keempat segitiga sama besar."
+      ],
+      "explanation": "Ada 4 segitiga sama besar. Satu diwarnai: 1/4.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pecahan-bagian-p08",
+      "prompt": "Setengah kue dipotong lagi menjadi 2 bagian sama besar. Satu potong kecil itu berapa bagian dari kue utuh?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 4
+      },
+      "hints": [
+        "Berapa potong kecil kalau seluruh kue dipotong seperti itu?"
+      ],
+      "explanation": "Kue utuh menjadi 4 potong kecil yang sama. Satu potong = 1/4.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "pecahan-bagian-p09",
+      "prompt": "Berapa bagian yang diwarnai? Tulis sebagai pecahan.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 180 100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"10\" y=\"10\" width=\"40\" height=\"40\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"50\" y=\"10\" width=\"40\" height=\"40\" /><rect x=\"90\" y=\"10\" width=\"40\" height=\"40\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"130\" y=\"10\" width=\"40\" height=\"40\" /><rect x=\"10\" y=\"50\" width=\"40\" height=\"40\" /><rect x=\"50\" y=\"50\" width=\"40\" height=\"40\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"90\" y=\"50\" width=\"40\" height=\"40\" /><rect x=\"130\" y=\"50\" width=\"40\" height=\"40\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 2
+      },
+      "hints": [
+        "Ada 8 kotak sama besar.",
+        "Berapa kotak yang diwarnai?"
+      ],
+      "explanation": "4 dari 8 kotak diwarnai: 4/8. Itu sama dengan setengah, 1/2.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

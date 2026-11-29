@@ -1,0 +1,216 @@
+{
+  "id": "kerja-mundur",
+  "unit": "aljabar-l3-kali-bagi",
+  "title": "Bekerja Mundur",
+  "summary": "Mencari bilangan awal dengan berjalan mundur.",
+  "skills": [
+    "soal-cerita",
+    "kerja-mundur"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Kalau hasil akhirnya diketahui, kita bisa berjalan mundur. Kebalikan + adalah −. Kebalikan × adalah :.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Aku memikirkan sebuah bilangan. Aku kalikan 2, lalu tambah 3. Hasilnya 15. Bilangan apa?",
+      "visual": null,
+      "solution": [
+        "Mundur dari 15. Kebalikan \"tambah 3\" adalah kurangi 3: 15 − 3 = 12.",
+        "Kebalikan \"kali 2\" adalah bagi 2: 12 : 2 = 6.",
+        "Cek: 6 × 2 + 3 = 15. Benar!"
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kerja-mundur-c1",
+        "prompt": "Sebuah bilangan dikali 3, lalu dikurangi 2. Hasilnya 13. Berapa bilangan itu?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 5
+        },
+        "hints": [
+          "Mundur: 13 + 2, lalu bagi 3."
+        ],
+        "explanation": "13 + 2 = 15. 15 : 3 = 5. Cek: 5 × 3 − 2 = 13.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Siti membeli buku Rp5.000. Sisa uangnya dibagi dua dengan adik. Kini Siti punya Rp3.000. Berapa uang Siti mula-mula?",
+      "visual": null,
+      "solution": [
+        "Sebelum dibagi dua, uangnya 2 × 3.000 = 6.000.",
+        "Sebelum membeli buku: 6.000 + 5.000 = 11.000.",
+        "Uang Siti mula-mula Rp11.000."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kerja-mundur-c2",
+        "prompt": "Rina memberi 4 kelereng ke Andi. Lalu ia mendapat 7 dari Budi. Sekarang kelerengnya 15. Berapa kelereng Rina mula-mula?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 12
+        },
+        "hints": [
+          "Mundur: kurangi 7, lalu tambah 4."
+        ],
+        "explanation": "15 − 7 = 8. 8 + 4 = 12. Cek: 12 − 4 + 7 = 15.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "kerja-mundur-p01",
+      "prompt": "□ × 2 = 16. Berapa □?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Kebalikan kali 2 adalah bagi 2."
+      ],
+      "explanation": "16 : 2 = 8.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kerja-mundur-p02",
+      "prompt": "Sebuah bilangan dikurangi 7 hasilnya 20. Bilangan apa itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 27
+      },
+      "hints": [
+        "Kebalikan kurangi 7 adalah tambah 7."
+      ],
+      "explanation": "20 + 7 = 27.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kerja-mundur-p03",
+      "prompt": "Sebuah bilangan dibagi 3 hasilnya 5. Bilangan apa itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "Kebalikan bagi 3 adalah kali 3."
+      ],
+      "explanation": "5 × 3 = 15.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kerja-mundur-p04",
+      "prompt": "Ibu membeli 3 bungkus kue. Setiap bungkus Rp4.000. Ibu membayar Rp20.000. Berapa kembaliannya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Hitung harga semua kue dulu."
+      ],
+      "explanation": "3 × 4.000 = 12.000. 20.000 − 12.000 = 8.000.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kerja-mundur-p05",
+      "prompt": "Sebuah bilangan dikali 4, lalu ditambah 1. Hasilnya 29. Berapa bilangan itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Mundur: kurangi 1, lalu bagi 4."
+      ],
+      "explanation": "29 − 1 = 28. 28 : 4 = 7.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kerja-mundur-p06",
+      "prompt": "Pak Budi menjual 8 ayam. Sisanya dibagi rata ke 3 kandang. Setiap kandang berisi 5 ayam. Berapa ayam mula-mula?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 23,
+        "unit": "ayam"
+      },
+      "hints": [
+        "Sisa ayam: 3 × 5.",
+        "Lalu tambahkan yang dijual."
+      ],
+      "explanation": "Sisa 3 × 5 = 15 ayam. 15 + 8 = 23 ayam.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kerja-mundur-p07",
+      "prompt": "Sebuah bilangan ditambah 3, lalu dikali 2, lalu dikurangi 4. Hasilnya 20. Berapa bilangan itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Mulai dari belakang: 20 + 4.",
+        "Lalu bagi 2, lalu kurangi 3."
+      ],
+      "explanation": "20 + 4 = 24. 24 : 2 = 12. 12 − 3 = 9.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kerja-mundur-p08",
+      "prompt": "Andi memakai setengah uangnya untuk buku. Lalu ia membeli pensil Rp2.000. Sisa uangnya Rp3.000. Berapa uang Andi mula-mula?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Sebelum membeli pensil: 3.000 + 2.000.",
+        "Itu adalah setengah uangnya."
+      ],
+      "explanation": "Sebelum membeli pensil ada Rp5.000. Itu setengah uangnya, jadi mula-mula Rp10.000.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kerja-mundur-p09",
+      "prompt": "Teratai di kolam tumbuh menjadi dua kali lipat setiap hari. Pada hari ke-10 kolam penuh. Pada hari ke berapa kolam setengah penuh?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Dari setengah penuh, satu hari kemudian menjadi dua kali lipat."
+      ],
+      "explanation": "Setengah penuh, lalu sehari kemudian dua kali lipat menjadi penuh. Jadi hari ke-9.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

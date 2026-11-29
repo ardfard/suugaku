@@ -1,0 +1,421 @@
+{
+  "id": "mesin-bilangan",
+  "unit": "pola-l3-mesin-pola",
+  "title": "Mesin Bilangan",
+  "summary": "Menemukan aturan mesin dari tabel masuk dan keluar.",
+  "skills": [
+    "pola-aturan",
+    "fungsi"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Mesin bilangan punya aturan tetap. Masuk 2, keluar 6. Masuk 5, keluar 15. Aturannya: kali 3.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "2",
+            "6"
+          ],
+          [
+            "5",
+            "15"
+          ],
+          [
+            "4",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Apa aturan mesin ini? Berapa yang keluar jika masuk 10?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "7"
+          ],
+          [
+            "4",
+            "9"
+          ]
+        ]
+      },
+      "solution": [
+        "Setiap masukan naik 1, keluaran naik 2. Jadi ada \"kali 2\".",
+        "1 × 2 = 2, padahal keluarnya 3. Jadi kali 2, lalu tambah 1.",
+        "10 × 2 + 1 = 21."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "mesin-bilangan-c1",
+        "prompt": "Berapa yang keluar jika masuk 10?",
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Masuk",
+            "Keluar"
+          ],
+          "rows": [
+            [
+              "1",
+              "5"
+            ],
+            [
+              "2",
+              "6"
+            ],
+            [
+              "3",
+              "7"
+            ]
+          ]
+        },
+        "answer": {
+          "type": "number",
+          "value": 14
+        },
+        "hints": [
+          "Bandingkan masuk dan keluar."
+        ],
+        "explanation": "Aturannya tambah 4. 10 + 4 = 14.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "mesin-bilangan-c2",
+        "prompt": "Apa aturan mesin ini?",
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Masuk",
+            "Keluar"
+          ],
+          "rows": [
+            [
+              "2",
+              "4"
+            ],
+            [
+              "3",
+              "9"
+            ],
+            [
+              "4",
+              "16"
+            ]
+          ]
+        },
+        "answer": {
+          "type": "choice",
+          "options": [
+            "kali 2",
+            "tambah 2",
+            "kali bilangan itu sendiri"
+          ],
+          "correct": 2
+        },
+        "hints": [
+          "Coba setiap aturan pada semua baris, bukan hanya baris pertama."
+        ],
+        "explanation": "2 × 2 = 4, 3 × 3 = 9, 4 × 4 = 16. \"Kali 2\" dan \"tambah 2\" hanya cocok untuk 2.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "mesin-bilangan-p01",
+      "prompt": "Berapa yang keluar jika masuk 5?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "2",
+            "20"
+          ],
+          [
+            "3",
+            "30"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 50
+      },
+      "hints": [
+        "Lihat: 1 menjadi 10."
+      ],
+      "explanation": "Aturannya kali 10. 5 × 10 = 50.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mesin-bilangan-p02",
+      "prompt": "Berapa yang keluar jika masuk 8?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "4",
+            "2"
+          ],
+          [
+            "6",
+            "3"
+          ],
+          [
+            "10",
+            "5"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Keluarannya setengah dari masukan."
+      ],
+      "explanation": "Aturannya bagi 2. 8 : 2 = 4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mesin-bilangan-p03",
+      "prompt": "Berapa yang keluar jika masuk 20?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "3",
+            "8"
+          ],
+          [
+            "5",
+            "10"
+          ],
+          [
+            "9",
+            "14"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 25
+      },
+      "hints": [
+        "3 menjadi 8: tambah berapa?"
+      ],
+      "explanation": "Aturannya tambah 5. 20 + 5 = 25.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mesin-bilangan-p04",
+      "prompt": "Berapa yang keluar jika masuk 7?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "1",
+            "3"
+          ],
+          [
+            "2",
+            "5"
+          ],
+          [
+            "3",
+            "7"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "Kali 2, lalu ..."
+      ],
+      "explanation": "Aturannya kali 2 lalu tambah 1. 7 × 2 + 1 = 15.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mesin-bilangan-p05",
+      "prompt": "Aturan mesin: kali 4, lalu kurangi 1. Yang keluar 23. Berapa yang dimasukkan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Bekerja mundur: 23 + 1, lalu bagi 4."
+      ],
+      "explanation": "23 + 1 = 24. 24 : 4 = 6. Cek: 6 × 4 − 1 = 23.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mesin-bilangan-p06",
+      "prompt": "Apa aturan mesin ini?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "10"
+          ],
+          [
+            "5",
+            "16"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "kali 3 lalu tambah 1",
+          "kali 2 lalu tambah 3",
+          "tambah 5",
+          "kali 3 lalu kurangi 1"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Cek setiap aturan pada ketiga baris."
+      ],
+      "explanation": "2 × 3 + 1 = 7, 3 × 3 + 1 = 10, 5 × 3 + 1 = 16. Aturan lain gagal di salah satu baris.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mesin-bilangan-p07",
+      "prompt": "Mesin A: tambah 3. Mesin B: kali 2. Angka 5 masuk A lalu B. Angka 5 juga masuk B lalu A. Berapa selisih kedua hasil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "A lalu B: (5 + 3) × 2.",
+        "B lalu A: 5 × 2 + 3."
+      ],
+      "explanation": "A lalu B: 8 × 2 = 16. B lalu A: 10 + 3 = 13. Selisihnya 3. Urutan mesin penting!",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "mesin-bilangan-p08",
+      "prompt": "Berapa bilangan di tanda tanya?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Masuk",
+          "Keluar"
+        ],
+        "rows": [
+          [
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "7"
+          ],
+          [
+            "3",
+            "10"
+          ],
+          [
+            "?",
+            "25"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Cari aturannya dari tiga baris pertama.",
+        "Lalu bekerja mundur dari 25."
+      ],
+      "explanation": "Aturannya kali 3 lalu tambah 1. Mundur: 25 − 1 = 24, 24 : 3 = 8.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "mesin-bilangan-p09",
+      "prompt": "Mesin: bilangan genap dibagi 2, bilangan ganjil ditambah 1. Mulai dari 7, keluarannya dimasukkan lagi. Berapa kali mesin bekerja sampai keluar 1?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Tulis satu per satu: 7 → 8 → ..."
+      ],
+      "explanation": "7 → 8 → 4 → 2 → 1. Mesin bekerja 4 kali.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

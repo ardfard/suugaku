@@ -1,0 +1,243 @@
+{
+  "id": "tantangan-pengukuran-l3",
+  "unit": "pengukuran-l3-satuan-jadwal",
+  "level": 3,
+  "title": "Tantangan Pengukuran",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-pengukuran-l3-p01",
+      "prompt": "4 m = ... cm",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "40",
+          "400",
+          "4000",
+          "40000"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "1 m = 100 cm."
+      ],
+      "explanation": "4 × 100 = 400 cm.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p02",
+      "prompt": "Berapa jam dari pukul 08.00 sampai pukul 13.00?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8",
+          "21"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Hitung: 9, 10, 11, 12, 13."
+      ],
+      "explanation": "13 − 8 = 5 jam.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p03",
+      "prompt": "Tali dipotong 4 kali. Berapa bagian yang didapat?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Bagian = potongan + 1."
+      ],
+      "explanation": "4 + 1 = 5.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p04",
+      "prompt": "Pukul 17.00 sama dengan pukul berapa sore?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "pukul 3",
+          "pukul 5",
+          "pukul 7",
+          "pukul 10",
+          "pukul 17"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "17 − 12."
+      ],
+      "explanation": "17 − 12 = 5. Pukul 5 sore.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p05",
+      "prompt": "Mana yang paling berat?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1 kg 50 g",
+          "1.005 g",
+          "1 kg",
+          "950 g",
+          "900 g"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Ubah semua ke gram."
+      ],
+      "explanation": "1.050, 1.005, 1.000, 950, 900 gram. Yang paling berat 1 kg 50 g = 1.050 g.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p06",
+      "prompt": "Bus berangkat pukul 09.40 dan tiba pukul 11.15. Berapa menit perjalanannya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "75",
+          "85",
+          "95",
+          "105",
+          "135"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "09.40 ke 10.00: 20 menit.",
+        "10.00 ke 11.15: 75 menit."
+      ],
+      "explanation": "20 + 75 = 95 menit.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p07",
+      "prompt": "Jalan 40 m. Pohon ditanam setiap 8 m, termasuk di kedua ujung. Berapa pohon?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "40 : 8 = 5 jarak."
+      ],
+      "explanation": "5 jarak, jadi 6 pohon.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p08",
+      "prompt": "Jam berdentang 4 kali dalam 9 detik. Berapa detik untuk 7 dentang?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "18",
+          "21",
+          "24",
+          "28",
+          "36"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "4 dentang punya 3 jeda.",
+        "Satu jeda 3 detik."
+      ],
+      "explanation": "1 jeda = 9 : 3 = 3 detik. 7 dentang = 6 jeda = 18 detik.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p09",
+      "prompt": "Siti naik tangga dari lantai 1 ke lantai 3 dalam 40 detik. Berapa detik dari lantai 1 ke lantai 6?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "100",
+          "120",
+          "140",
+          "160",
+          "240"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Lantai 1 ke 3 adalah 2 kali naik.",
+        "Satu kali naik 20 detik."
+      ],
+      "explanation": "Satu kali naik 20 detik. Lantai 1 ke 6 = 5 kali naik = 100 detik.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-pengukuran-l3-p10",
+      "prompt": "Botol penuh air beratnya 900 g. Jika airnya tinggal setengah, beratnya 500 g. Berapa berat botol kosong?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "50",
+          "100",
+          "200",
+          "400",
+          "450"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Selisih 400 g adalah setengah air.",
+        "Air penuh 800 g."
+      ],
+      "explanation": "Setengah air = 900 − 500 = 400 g. Air penuh 800 g. Botol = 900 − 800 = 100 g.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    }
+  ]
+}

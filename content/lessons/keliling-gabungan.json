@@ -1,0 +1,252 @@
+{
+  "id": "keliling-gabungan",
+  "unit": "geometri-l3-keliling-luas",
+  "title": "Keliling Bangun Gabungan",
+  "summary": "Trik menggeser sisi dan menempel bangun.",
+  "skills": [
+    "keliling",
+    "penalaran-geometri"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Bangun tangga ini punya keliling yang sama dengan persegi yang membingkainya. Geser sisi-sisi tangga ke luar, hasilnya sisi persegi.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 160 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"20,20 60,20 60,60 100,60 100,100 140,100 140,140 20,140\"/><rect x=\"20\" y=\"20\" width=\"120\" height=\"120\" stroke-dasharray=\"6 6\" stroke-width=\"1.5\"/></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Berapa keliling bangun L ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 -8 250 178\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"30,20 80,20 80,90 180,90 180,140 30,140\"/><text x=\"55\" y=\"12\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2 cm</text><text x=\"130\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4 cm</text><text x=\"188\" y=\"120\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">2 cm</text><text x=\"105\" y=\"160\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">6 cm</text><text x=\"22\" y=\"85\" font-size=\"15\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">5 cm</text></svg>"
+      },
+      "solution": [
+        "Geser sisi 2 cm dan sisi 4 cm yang di dalam ke luar.",
+        "Bangunnya menjadi persegi panjang 6 cm × 5 cm.",
+        "6 + 5 + 6 + 5 = 22 cm."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "keliling-gabungan-c1",
+        "prompt": "Setiap petak bersisi 1 cm. Berapa keliling bangun tangga ini?",
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"100\" y2=\"100\"/></g><rect x=\"10\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+        },
+        "answer": {
+          "type": "number",
+          "value": 12,
+          "unit": "cm"
+        },
+        "hints": [
+          "Geser sisi tangga ke luar: menjadi persegi 3 × 3."
+        ],
+        "explanation": "Sama dengan keliling persegi 3 × 3: 3 + 3 + 3 + 3 = 12 cm.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Jika dua bangun ditempel, sisi yang menempel masuk ke dalam. Sisi itu tidak dihitung lagi sebagai keliling.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "keliling-gabungan-c2",
+        "prompt": "Dua persegi panjang 5 cm × 2 cm ditempel di sisi pendeknya. Hasilnya persegi panjang 10 cm × 2 cm. Berapa kelilingnya?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 24,
+          "unit": "cm"
+        },
+        "hints": [
+          "Hitung keliling persegi panjang 10 cm × 2 cm."
+        ],
+        "explanation": "10 + 2 + 10 + 2 = 24 cm. Atau: 14 + 14 − 2 − 2 = 24.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "keliling-gabungan-p01",
+      "prompt": "Setiap petak bersisi 1 cm. Berapa keliling bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 50\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"40\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"40\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"40\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "cm"
+      },
+      "hints": [
+        "Hitung sisi petak di tepi."
+      ],
+      "explanation": "Atas 3, bawah 3, kiri 1, kanan 1. Jumlahnya 8 cm.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "keliling-gabungan-p02",
+      "prompt": "Setiap petak bersisi 1 cm. Berapa keliling bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"70\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"70\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"70\"/><line x1=\"10\" y1=\"10\" x2=\"70\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"70\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"70\" y2=\"70\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "cm"
+      },
+      "hints": [
+        "Bangunnya persegi 2 cm × 2 cm."
+      ],
+      "explanation": "2 + 2 + 2 + 2 = 8 cm.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "keliling-gabungan-p03",
+      "prompt": "Setiap petak bersisi 1 cm. Berapa keliling bangun ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"70\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"70\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"70\"/><line x1=\"10\" y1=\"10\" x2=\"70\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"70\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"70\" y2=\"70\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "cm"
+      },
+      "hints": [
+        "Geser sisi sudut ke luar."
+      ],
+      "explanation": "Sama dengan persegi 2 × 2: 8 cm.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "keliling-gabungan-p04",
+      "prompt": "Setiap petak bersisi 1 cm. Berapa keliling bangun plus ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"100\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"100\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"100\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"100\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"100\" y2=\"100\"/></g><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "cm"
+      },
+      "hints": [
+        "Hitung sisi di tepi, satu per satu berkeliling."
+      ],
+      "explanation": "Setiap ujung plus punya 3 sisi di tepi. 4 ujung × 3 = 12 cm.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "keliling-gabungan-p05",
+      "prompt": "Tiga persegi bersisi 2 cm ditempel berjajar. Berapa keliling bangun baru?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 16,
+        "unit": "cm"
+      },
+      "hints": [
+        "Bangun baru adalah persegi panjang 6 cm × 2 cm."
+      ],
+      "explanation": "6 + 2 + 6 + 2 = 16 cm.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "keliling-gabungan-p06",
+      "prompt": "Berapa keliling bangun L ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-20 -8 260 178\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"30,20 110,20 110,80 190,80 190,140 30,140\"/><text x=\"102\" y=\"55\" font-size=\"15\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">3 cm</text><text x=\"198\" y=\"115\" font-size=\"15\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">3 cm</text><text x=\"110\" y=\"160\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">8 cm</text><text x=\"22\" y=\"85\" font-size=\"15\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">6 cm</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 28,
+        "unit": "cm"
+      },
+      "hints": [
+        "Geser sisi-sisi dalam ke luar."
+      ],
+      "explanation": "Bangun menjadi persegi panjang 8 cm × 6 cm. Kelilingnya 8 + 6 + 8 + 6 = 28 cm.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "keliling-gabungan-p07",
+      "prompt": "Setiap petak bersisi 1 cm. Berapa keliling bangun U ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 110 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"70\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"70\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"70\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"70\"/><line x1=\"10\" y1=\"10\" x2=\"100\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"100\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"100\" y2=\"70\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "cm"
+      },
+      "hints": [
+        "Bingkainya 3 × 2, kelilingnya 10.",
+        "Lekukan di atas menambah 2 sisi."
+      ],
+      "explanation": "Hitung berkeliling: ada 12 sisi petak di tepi. Lekukan membuat keliling lebih panjang dari bingkainya.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "keliling-gabungan-p08",
+      "prompt": "Persegi 4 × 4 petak. Satu petak di pojok dibuang. Bagaimana kelilingnya?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 140 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><g stroke-width=\"1\" stroke-opacity=\"0.35\"><line x1=\"10\" y1=\"10\" x2=\"10\" y2=\"130\"/><line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"130\"/><line x1=\"70\" y1=\"10\" x2=\"70\" y2=\"130\"/><line x1=\"100\" y1=\"10\" x2=\"100\" y2=\"130\"/><line x1=\"130\" y1=\"10\" x2=\"130\" y2=\"130\"/><line x1=\"10\" y1=\"10\" x2=\"130\" y2=\"10\"/><line x1=\"10\" y1=\"40\" x2=\"130\" y2=\"40\"/><line x1=\"10\" y1=\"70\" x2=\"130\" y2=\"70\"/><line x1=\"10\" y1=\"100\" x2=\"130\" y2=\"100\"/><line x1=\"10\" y1=\"130\" x2=\"130\" y2=\"130\"/></g><rect x=\"10\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"10\" y=\"100\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"40\" y=\"100\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"10\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"70\" y=\"100\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"40\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"70\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/><rect x=\"100\" y=\"100\" width=\"30\" height=\"30\" fill=\"currentColor\" fill-opacity=\"0.35\"/></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Tetap sama",
+          "Bertambah",
+          "Berkurang"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Sisi yang hilang diganti sisi baru yang sama panjang."
+      ],
+      "explanation": "Dua sisi di luar hilang, dua sisi di dalam muncul. Kelilingnya tetap 16.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "keliling-gabungan-p09",
+      "prompt": "Dua persegi bersisi 5 cm ditempel berdampingan. Berapa keliling bangun baru?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "cm"
+      },
+      "hints": [
+        "Keliling satu persegi 20 cm.",
+        "Dua sisi 5 cm masuk ke dalam."
+      ],
+      "explanation": "20 + 20 = 40. Sisi yang menempel dihitung dua kali: 40 − 10 = 30 cm.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

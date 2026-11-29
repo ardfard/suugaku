@@ -1,0 +1,225 @@
+{
+  "id": "membagi-rata",
+  "unit": "aljabar-l3-kali-bagi",
+  "title": "Membagi Sama Rata",
+  "summary": "Pembagian sebagai membagi rata, kebalikan perkalian, dan sisa.",
+  "skills": [
+    "pembagian"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "12 permen dibagi rata ke 3 anak. Setiap anak mendapat 4. Kita tulis 12 : 3 = 4.",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Pembagian adalah kebalikan perkalian. Karena 3 × 4 = 12, maka 12 : 3 = 4 dan 12 : 4 = 3.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "14 kelereng dibagi rata ke 4 anak. Berapa kelereng setiap anak, dan berapa sisanya?",
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          3,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      "solution": [
+        "4 × 3 = 12, dan 4 × 4 = 16 terlalu banyak.",
+        "Setiap anak mendapat 3 kelereng.",
+        "Sisa 14 − 12 = 2 kelereng."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "membagi-rata-c1",
+        "prompt": "20 : 4 = ...",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 5
+        },
+        "hints": [
+          "4 × ... = 20."
+        ],
+        "explanation": "4 × 5 = 20, jadi 20 : 4 = 5.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "membagi-rata-c2",
+        "prompt": "17 permen dibagi rata ke 5 anak. Berapa sisanya?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 2
+        },
+        "hints": [
+          "5 × 3 = 15."
+        ],
+        "explanation": "Setiap anak 3 permen, terpakai 15. Sisa 17 − 15 = 2.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "membagi-rata-p01",
+      "prompt": "15 : 3 = ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "3 × ... = 15."
+      ],
+      "explanation": "3 × 5 = 15, jadi 15 : 3 = 5.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membagi-rata-p02",
+      "prompt": "Ada 18 kue. Setiap piring berisi 6 kue. Berapa piring yang diperlukan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3,
+        "unit": "piring"
+      },
+      "hints": [
+        "Berapa kali 6 sampai 18?"
+      ],
+      "explanation": "6, 12, 18. Jadi 3 piring.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membagi-rata-p03",
+      "prompt": "Satu kue dibagi rata untuk 4 anak. Setiap anak mendapat berapa bagian kue?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 4
+      },
+      "hints": [
+        "Kue dibagi menjadi 4 bagian sama besar."
+      ],
+      "explanation": "Setiap anak mendapat 1 dari 4 bagian: 1/4.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "membagi-rata-p04",
+      "prompt": "23 anak naik mobil. Setiap mobil muat 5 anak. Paling sedikit berapa mobil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5,
+        "unit": "mobil"
+      },
+      "hints": [
+        "4 mobil memuat 20 anak.",
+        "Sisa anak juga butuh mobil."
+      ],
+      "explanation": "4 mobil memuat 20 anak. Sisa 3 anak butuh 1 mobil lagi. Jadi 5 mobil.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membagi-rata-p05",
+      "prompt": "29 : 4 = 7 sisa ...",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "4 × 7 = 28."
+      ],
+      "explanation": "29 − 28 = 1.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membagi-rata-p06",
+      "prompt": "Ibu membagi 30 rambutan sama rata untuk 6 anak. Berapa rambutan setiap anak?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "6 × ... = 30."
+      ],
+      "explanation": "6 × 5 = 30. Setiap anak 5 rambutan.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "membagi-rata-p07",
+      "prompt": "Bilangan berapa yang jika dibagi 5 hasilnya 6 sisa 3?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 33
+      },
+      "hints": [
+        "Kalikan dulu, lalu tambah sisanya."
+      ],
+      "explanation": "5 × 6 = 30. 30 + 3 = 33.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "membagi-rata-p08",
+      "prompt": "Budi punya 40 permen. Ia membaginya sama rata untuk dirinya dan 4 temannya. Berapa permen setiap anak?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Ada berapa anak semuanya? Jangan lupa Budi."
+      ],
+      "explanation": "Ada 5 anak: Budi dan 4 teman. 40 : 5 = 8.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "membagi-rata-p09",
+      "prompt": "Ada berapa bilangan dari 1 sampai 30 yang jika dibagi 4 sisanya 1?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8
+      },
+      "hints": [
+        "Yang pertama 1, lalu 5, 9, ...",
+        "Setiap kali tambah 4."
+      ],
+      "explanation": "1, 5, 9, 13, 17, 21, 25, 29. Ada 8.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

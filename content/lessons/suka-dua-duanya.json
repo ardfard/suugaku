@@ -1,0 +1,215 @@
+{
+  "id": "suka-dua-duanya",
+  "unit": "kombinatorika-l3-urutan-pasti",
+  "title": "Suka Dua-duanya",
+  "summary": "Menghitung dengan diagram dua lingkaran yang bertumpuk.",
+  "skills": [
+    "diagram-venn",
+    "membilang"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Ada anak yang suka apel, ada yang suka jeruk, ada yang suka keduanya. Bagian tengah adalah anak yang suka keduanya.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 165\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"80\" cy=\"95\" r=\"58\"/><circle cx=\"150\" cy=\"95\" r=\"58\"/><text x=\"60\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Apel</text><text x=\"170\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Jeruk</text><text x=\"58\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"115\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"172\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "10 anak suka apel, 7 suka jeruk, dan 3 suka keduanya. Setiap anak suka paling sedikit satu. Berapa anak semuanya?",
+      "visual": null,
+      "solution": [
+        "Hanya apel: 10 − 3 = 7 anak.",
+        "Hanya jeruk: 7 − 3 = 4 anak.",
+        "Semuanya: 7 + 3 + 4 = 14 anak.",
+        "Cara cepat: 10 + 7 − 3 = 14, karena yang suka keduanya terhitung dua kali."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "suka-dua-duanya-c1",
+        "prompt": "6 anak suka bola, 5 suka renang, 2 suka keduanya. Setiap anak suka paling sedikit satu. Berapa anak semuanya?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 9
+        },
+        "hints": [
+          "Yang suka keduanya terhitung dua kali."
+        ],
+        "explanation": "6 + 5 − 2 = 9 anak.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "suka-dua-duanya-c2",
+        "prompt": "Ada 20 anak. 12 punya kucing, 10 punya ikan. Setiap anak punya paling sedikit satu. Berapa anak yang punya keduanya?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 2
+        },
+        "hints": [
+          "12 + 10 = 22, lebih dari 20."
+        ],
+        "explanation": "12 + 10 = 22. Kelebihan 2 itu adalah anak yang terhitung dua kali. Jadi 2 anak punya keduanya.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "suka-dua-duanya-p01",
+      "prompt": "Berapa anak yang suka apel?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 165\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"80\" cy=\"95\" r=\"58\"/><circle cx=\"150\" cy=\"95\" r=\"58\"/><text x=\"60\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Apel</text><text x=\"170\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Jeruk</text><text x=\"58\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"115\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"172\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Hitung seluruh lingkaran Apel, termasuk bagian tengah."
+      ],
+      "explanation": "4 + 2 = 6 anak.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "suka-dua-duanya-p02",
+      "prompt": "Berapa anak semuanya pada diagram ini?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 165\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"80\" cy=\"95\" r=\"58\"/><circle cx=\"150\" cy=\"95\" r=\"58\"/><text x=\"60\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Apel</text><text x=\"170\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Jeruk</text><text x=\"58\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"115\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"172\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 9
+      },
+      "hints": [
+        "Jumlahkan ketiga bagian."
+      ],
+      "explanation": "4 + 2 + 3 = 9 anak.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "suka-dua-duanya-p03",
+      "prompt": "8 anak suka nasi goreng, 5 suka mi, 2 suka keduanya. Berapa anak yang hanya suka mi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "Kurangi yang suka keduanya."
+      ],
+      "explanation": "5 − 2 = 3 anak.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "suka-dua-duanya-p04",
+      "prompt": "15 anak ikut pramuka atau menari. 9 ikut pramuka, 8 ikut menari. Berapa anak yang ikut keduanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "9 + 8 lebih dari 15."
+      ],
+      "explanation": "9 + 8 = 17. 17 − 15 = 2 anak ikut keduanya.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "suka-dua-duanya-p05",
+      "prompt": "Di kelas ada 25 anak. 14 suka matematika, 12 suka IPA, 5 suka keduanya. Berapa anak yang tidak suka keduanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4
+      },
+      "hints": [
+        "Hitung yang suka paling sedikit satu: 14 + 12 − 5.",
+        "Kurangkan dari 25."
+      ],
+      "explanation": "14 + 12 − 5 = 21 suka paling sedikit satu. 25 − 21 = 4 anak.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "suka-dua-duanya-p06",
+      "prompt": "Berapa anak yang suka bola tetapi tidak suka renang?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 190\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"4\" y=\"4\" width=\"222\" height=\"180\"/><circle cx=\"80\" cy=\"95\" r=\"58\"/><circle cx=\"150\" cy=\"95\" r=\"58\"/><text x=\"60\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Bola</text><text x=\"170\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Renang</text><text x=\"58\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"115\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"172\" y=\"102\" font-size=\"22\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"205\" y=\"175\" font-size=\"18\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">2</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Lihat bagian Bola yang tidak bertumpuk."
+      ],
+      "explanation": "Bagian kiri saja: 5 anak.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "suka-dua-duanya-p07",
+      "prompt": "Dari bilangan 1 sampai 20, berapa yang genap atau kelipatan 5 (atau keduanya)?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "Genap: 10 bilangan. Kelipatan 5: 4 bilangan.",
+        "Ada yang genap dan juga kelipatan 5."
+      ],
+      "explanation": "Genap 10, kelipatan 5 ada 4 (5, 10, 15, 20). 10 dan 20 terhitung dua kali. 10 + 4 − 2 = 12.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "suka-dua-duanya-p08",
+      "prompt": "Ada 30 anak. 18 membawa topi, 15 membawa payung. Paling sedikit berapa anak yang membawa keduanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "18 + 15 = 33, lebih dari 30."
+      ],
+      "explanation": "18 + 15 = 33. Hanya ada 30 anak, jadi paling sedikit 3 anak membawa keduanya.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "suka-dua-duanya-p09",
+      "prompt": "Ada 10 anak. 7 suka cokelat, 6 suka vanila. Paling banyak berapa anak yang suka keduanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Yang suka keduanya juga suka vanila."
+      ],
+      "explanation": "Yang suka keduanya tidak bisa lebih dari 6, karena hanya 6 suka vanila. Bisa: semua 6 pencinta vanila juga suka cokelat.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

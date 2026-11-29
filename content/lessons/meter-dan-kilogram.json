@@ -1,0 +1,230 @@
+{
+  "id": "meter-dan-kilogram",
+  "unit": "pengukuran-l3-satuan-jadwal",
+  "title": "Meter, Sentimeter, Kilogram, Gram",
+  "summary": "Mengubah satuan panjang dan berat, lalu membandingkan.",
+  "skills": [
+    "satuan-panjang",
+    "satuan-berat"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "1 meter (m) = 100 sentimeter (cm). 1 kilogram (kg) = 1.000 gram (g).",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Panjang tali 2 m 35 cm. Berapa cm panjang tali itu?",
+      "visual": null,
+      "solution": [
+        "2 m = 200 cm.",
+        "200 cm + 35 cm = 235 cm."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "meter-dan-kilogram-c1",
+        "prompt": "3 m = ... cm",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 300,
+          "unit": "cm"
+        },
+        "hints": [
+          "1 m = 100 cm."
+        ],
+        "explanation": "3 × 100 = 300 cm.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Untuk membandingkan, ubah ke satuan yang sama dulu. 1 kg = 1.000 g, jadi 1 kg lebih berat dari 900 g.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "meter-dan-kilogram-c2",
+        "prompt": "Mana yang lebih berat?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "1 kg kapas",
+            "800 g besi",
+            "sama berat"
+          ],
+          "correct": 0
+        },
+        "hints": [
+          "Ubah 1 kg menjadi gram."
+        ],
+        "explanation": "1 kg = 1.000 g, lebih dari 800 g. Kapas terasa ringan, tetapi 1 kg kapas tetap 1.000 g.",
+        "difficulty": 2,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "meter-dan-kilogram-p01",
+      "prompt": "5 m = ... cm",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 500,
+        "unit": "cm"
+      },
+      "hints": [
+        "1 m = 100 cm."
+      ],
+      "explanation": "5 × 100 = 500 cm.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "meter-dan-kilogram-p02",
+      "prompt": "2 kg = ... g",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2000,
+        "unit": "g"
+      },
+      "hints": [
+        "1 kg = 1.000 g."
+      ],
+      "explanation": "2 × 1.000 = 2.000 g.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "meter-dan-kilogram-p03",
+      "prompt": "Satuan apa yang cocok untuk jarak Jakarta ke Bandung?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "cm",
+          "m",
+          "km"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Jaraknya sangat jauh."
+      ],
+      "explanation": "Jarak antarkota diukur dengan kilometer (km). 1 km = 1.000 m.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "meter-dan-kilogram-p04",
+      "prompt": "1 m − 35 cm = ... cm",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 65,
+        "unit": "cm"
+      },
+      "hints": [
+        "1 m = 100 cm."
+      ],
+      "explanation": "100 − 35 = 65 cm.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "meter-dan-kilogram-p05",
+      "prompt": "Satu kotak susu beratnya 250 g. Berapa kilogram berat 4 kotak susu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1,
+        "unit": "kg"
+      },
+      "hints": [
+        "4 × 250 = ... g."
+      ],
+      "explanation": "4 × 250 = 1.000 g = 1 kg.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "meter-dan-kilogram-p06",
+      "prompt": "Pita mana yang paling panjang?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "150 cm",
+          "1 m 40 cm",
+          "1 m 90 cm",
+          "2 m"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Ubah semua ke cm."
+      ],
+      "explanation": "150 cm, 140 cm, 200 cm, 190 cm. Yang paling panjang 2 m = 200 cm.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "meter-dan-kilogram-p07",
+      "prompt": "Tumpukan 10 buku yang sama tingginya 30 cm. Berapa cm tinggi tumpukan 25 buku itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 75,
+        "unit": "cm"
+      },
+      "hints": [
+        "Satu buku tebalnya berapa?"
+      ],
+      "explanation": "Satu buku 30 : 10 = 3 cm. 25 buku: 25 × 3 = 75 cm.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "meter-dan-kilogram-p08",
+      "prompt": "Sekarung beras 5 kg dibagi ke kantong berisi 500 g. Berapa kantong yang didapat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "kantong"
+      },
+      "hints": [
+        "5 kg = 5.000 g.",
+        "Setiap 1 kg menjadi 2 kantong."
+      ],
+      "explanation": "5 kg = 5.000 g. 1.000 g = 2 kantong, jadi 5 kg = 10 kantong.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "meter-dan-kilogram-p09",
+      "prompt": "Berat semangka dan melon 3 kg. Semangka 1 kg lebih berat dari melon. Berapa gram berat melon?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1000,
+        "unit": "g"
+      },
+      "hints": [
+        "Jika semangka tidak lebih berat, keduanya sama.",
+        "3 kg − 1 kg = 2 kg, bagi dua."
+      ],
+      "explanation": "Melon 1 kg, semangka 2 kg. 1 kg = 1.000 g.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}
