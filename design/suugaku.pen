@@ -4715,120 +4715,6 @@
                               "fontWeight": "600"
                             }
                           ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "y5W9d",
-                          "name": "L",
-                          "width": "fill_container",
-                          "justifyContent": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "mAEVt",
-                              "name": "T",
-                              "fill": "$ink-3",
-                              "content": "7",
-                              "fontFamily": "$font-body",
-                              "fontSize": 12,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "f6FLp",
-                          "name": "L",
-                          "width": "fill_container",
-                          "justifyContent": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "tNEka",
-                              "name": "T",
-                              "fill": "$ink-3",
-                              "content": "8",
-                              "fontFamily": "$font-body",
-                              "fontSize": 12,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "ieZEo",
-                          "name": "L",
-                          "width": "fill_container",
-                          "justifyContent": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "UR7en",
-                              "name": "T",
-                              "fill": "$ink-3",
-                              "content": "9",
-                              "fontFamily": "$font-body",
-                              "fontSize": 12,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "BCRCV",
-                          "name": "L",
-                          "width": "fill_container",
-                          "justifyContent": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "B5s0D",
-                              "name": "T",
-                              "fill": "$ink-3",
-                              "content": "10",
-                              "fontFamily": "$font-body",
-                              "fontSize": 12,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "aL1mA",
-                          "name": "L",
-                          "width": "fill_container",
-                          "justifyContent": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "YDQCF",
-                              "name": "T",
-                              "fill": "$ink-3",
-                              "content": "11",
-                              "fontFamily": "$font-body",
-                              "fontSize": 12,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "J0OGE",
-                          "name": "L",
-                          "width": "fill_container",
-                          "justifyContent": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "cFRwA",
-                              "name": "T",
-                              "fill": "$ink-3",
-                              "content": "12",
-                              "fontFamily": "$font-body",
-                              "fontSize": 12,
-                              "fontWeight": "600"
-                            }
-                          ]
                         }
                       ]
                     },
@@ -4923,72 +4809,6 @@
                           "cornerRadius": 6,
                           "id": "UnhEE",
                           "name": "C6",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "KKeKf",
-                          "name": "C7",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "UIeny",
-                          "name": "C8",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "rNnfJ",
-                          "name": "C9",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "nlfNU",
-                          "name": "C10",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "AFRf1",
-                          "name": "C11",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "Fys5s",
-                          "name": "C12",
                           "fill": "$surface-2",
                           "width": "fill_container",
                           "height": 40,
@@ -5096,72 +4916,6 @@
                           "height": 40,
                           "stroke": "$line",
                           "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "qeT2D",
-                          "name": "C7",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "ggFne",
-                          "name": "C8",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "U2Mvs",
-                          "name": "C9",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "t2yQGR",
-                          "name": "C10",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "CyfI8",
-                          "name": "C11",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "M7UK3",
-                          "name": "C12",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
                         }
                       ]
                     },
@@ -5258,72 +5012,6 @@
                           "cornerRadius": 6,
                           "id": "McZYL",
                           "name": "C6",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "L5rLvZ",
-                          "name": "C7",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "y3OIIS",
-                          "name": "C8",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "pTf5Q",
-                          "name": "C9",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "mPzIq",
-                          "name": "C10",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "p9BWB",
-                          "name": "C11",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "z8evV",
-                          "name": "C12",
                           "fill": "$surface-2",
                           "width": "fill_container",
                           "height": 40,
@@ -5431,72 +5119,6 @@
                           "height": 40,
                           "stroke": "$line",
                           "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "OPmQ5",
-                          "name": "C7",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "Gfpz2",
-                          "name": "C8",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "mHw3B",
-                          "name": "C9",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "cPn88",
-                          "name": "C10",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "tY458",
-                          "name": "C11",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "eFt8b",
-                          "name": "C12",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
                         }
                       ]
                     },
@@ -5594,72 +5216,6 @@
                           "cornerRadius": 6,
                           "id": "wvy81",
                           "name": "C6",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "x8tjv",
-                          "name": "C7",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "TVilY",
-                          "name": "C8",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "a7xrI6",
-                          "name": "C9",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "VRU8S",
-                          "name": "C10",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "zyPrR",
-                          "name": "C11",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "K1vonH",
-                          "name": "C12",
                           "fill": "$surface-2",
                           "width": "fill_container",
                           "height": 40,
@@ -5767,72 +5323,6 @@
                           "height": 40,
                           "stroke": "$line",
                           "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "SSg6h",
-                          "name": "C7",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "PH16C",
-                          "name": "C8",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "XbxlG",
-                          "name": "C9",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "SAvME",
-                          "name": "C10",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "axB8M",
-                          "name": "C11",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "H08TB",
-                          "name": "C12",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
                         }
                       ]
                     },
@@ -5930,72 +5420,6 @@
                           "cornerRadius": 6,
                           "id": "qJ6rx",
                           "name": "C6",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "BeQJQ",
-                          "name": "C7",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "S2tDt",
-                          "name": "C8",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "P30rN",
-                          "name": "C9",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "Y6HI0L",
-                          "name": "C10",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "wevYH",
-                          "name": "C11",
-                          "fill": "$surface-2",
-                          "width": "fill_container",
-                          "height": 40,
-                          "stroke": "$line",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "rectangle",
-                          "cornerRadius": 6,
-                          "id": "bcNgu",
-                          "name": "C12",
                           "fill": "$surface-2",
                           "width": "fill_container",
                           "height": 40,
@@ -6514,7 +5938,7 @@
                   "fill": "#FFFFFF",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "Latihan olimpiade matematika, dari kelas 1 SD sampai SMA.",
+                  "content": "Latihan olimpiade matematika untuk anak SD, kelas 1 sampai 6.",
                   "lineHeight": 1.15,
                   "fontFamily": "$font-head",
                   "fontSize": 38,
@@ -7037,7 +6461,7 @@
                   "fill": "#FFFFFF",
                   "textGrowth": "fixed-width",
                   "width": "fill_container",
-                  "content": "Latihan olimpiade matematika, dari kelas 1 SD sampai SMA.",
+                  "content": "Latihan olimpiade matematika untuk anak SD, kelas 1 sampai 6.",
                   "lineHeight": 1.15,
                   "fontFamily": "$font-head",
                   "fontSize": 38,
