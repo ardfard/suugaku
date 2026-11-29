@@ -3,7 +3,6 @@ import { ArrowRight, CircleCheck, CloudOff, Lightbulb, Repeat, RotateCcw, Star, 
 import type { Stage } from '../types'
 import type { SessionSummary } from './problem/ProblemSession'
 import { minutesLabel } from '../lib/format'
-import { themeFromStage } from '../lib/stage'
 import { Button, ThemeScope } from './ui'
 
 function praise(stars: number | null, s: SessionSummary): { title: (n: string) => string; sub: string } {
@@ -40,7 +39,6 @@ export function SessionResult({
   extra?: ReactNode
 }) {
   const p = praise(stars, summary)
-  const sd = themeFromStage(stage) === 'sd'
   return (
     <ThemeScope stage={stage}>
       <main className="flex min-h-dvh flex-col items-center justify-center gap-7 px-4 py-10 text-center">
@@ -67,8 +65,8 @@ export function SessionResult({
           </span>
         )}
         <div className="flex flex-col gap-3">
-          <h1 className={`m-0 font-display font-semibold text-ink ${sd ? 'text-[34px] sm:text-[44px]' : 'text-3xl'}`}>{p.title(name)}</h1>
-          <p className={`m-0 font-body text-ink-2 ${sd ? 'text-xl sm:text-[22px]' : 'text-lg'}`}>{p.sub}</p>
+          <h1 className="m-0 font-display text-[34px] font-semibold text-ink sm:text-[44px]">{p.title(name)}</h1>
+          <p className="m-0 font-body text-xl text-ink-2 sm:text-[22px]">{p.sub}</p>
         </div>
         <div className="grid w-full max-w-[640px] grid-cols-1 gap-4 sm:grid-cols-3">
           <Stat icon={<CircleCheck aria-hidden className="h-7 w-7 text-success" />} value={scoreLabel ?? `${summary.firstTryCorrect} / ${summary.total}`} label={scoreLabel ? 'poin' : 'benar di percobaan pertama'} />
@@ -106,7 +104,7 @@ function Stat({ icon, value, label }: { icon: ReactNode; value: string; label: s
   return (
     <div className="flex flex-col items-center gap-1.5 rounded-card bg-surface p-5 ring-line">
       {icon}
-      <span className="font-display text-[30px] font-semibold text-ink [[data-stage=remaja]_&]:text-2xl">{value}</span>
+      <span className="font-display text-[30px] font-semibold text-ink">{value}</span>
       <span className="font-body text-base text-ink-2">{label}</span>
     </div>
   )

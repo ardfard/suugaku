@@ -37,11 +37,11 @@ JSON over HTTP. Everything is under `/api` except `/healthz` and `/readyz`. Any 
 - **Student endpoints** need a session and `suugaku_profile`: `/me`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/daily`, `/attempts`.
 - **Parent endpoints** (`POST/PATCH/DELETE /profiles`, `/parent/report/*`) are open while no PIN is set. Once a PIN is set, they need an unlocked parent session.
 - **Dates** are `"YYYY-MM-DD"` in local time (`TZ_OFFSET_MINUTES`, default WIB +07:00). Timestamps are RFC 3339 UTC.
-- `stage` is one of `"sd-awal" | "sd-akhir" | "smp" | "sma"` and is derived from level or grade (1–3, 4–6, 7–9, 10–12).
+- `stage` is one of `"sd-awal" | "sd-akhir"` and is derived from level or grade (1–3, 4–6).
 - `mastery` is a float from 0 to 1 rounded to 3 decimals: the mean of stars/3 over the lessons involved, where unstarted lessons count as 0.
 - **Content objects** (lesson, step, Problem, Visual, Answer) are serialized exactly as in DESIGN.md §5. Optional fields that are absent come back as `null` (`visual`, `explanation`, `source`). `answer.value` for `number` is a JSON number and may be rendered as `3.0`. The answer key is included, because grading happens on the client.
 
-`Profile` = `{"id": uuid, "name": string, "avatar": string, "grade": 1..12}`
+`Profile` = `{"id": uuid, "name": string, "avatar": string, "grade": 1..6}`
 
 ---
 
@@ -87,7 +87,7 @@ Errors: `400 weak_password`, `403 invalid_credentials`, `429 rate_limited`.
 `200 [Profile, ...]` of this account, oldest first. Used by the profile picker; no PIN needed.
 
 ### `POST /api/profiles` (parent)
-Body `{"name": string (1–40), "avatar": string (1–64), "grade": 1..12}` → `201 Profile`.
+Body `{"name": string (1–40), "avatar": string (1–64), "grade": 1..6}` → `201 Profile`. A grade outside 1–6 is `400 bad_request` ("Kelas harus antara 1 dan 6 (SD).").
 
 ### `PATCH /api/profiles/{id}` (parent)
 Body `{"name"?, "avatar"?, "grade"?}` → `200 Profile`.
@@ -172,7 +172,7 @@ This is the full challenge JSON (`id, unit, level, title, time_limit_minutes, pr
   } ]
 }
 ```
-The queue has `size` problems: 10, or 5 when the profile's grade is in the SMA stage. It is filled in this order and may be shorter, or empty if no lesson has been started:
+The queue has `size` problems (always 10). It is filled in this order and may be shorter, or empty if no lesson has been started:
 1. **review**: Leitner items due today or earlier, oldest due date first, then lowest box. Challenge problems can appear here.
 2. **new**: practice problems never attempted, taken from lessons the student has started. The queue alternates between lessons, starting with the most recently active one.
 3. **refresh**: practice problems from started lessons that were already attempted but are not scheduled in Leitner, least recently attempted first.
@@ -184,7 +184,7 @@ Body:
 ```json
 {"problem_id": "...", "lesson_id"?: "...", "unit_id"?: "...",
  "source": "lesson"|"practice"|"daily"|"challenge",
- "result": "correct"|"incorrect"|"self_full"|"self_partial"|"self_none",
+ "result": "correct"|"incorrect",
  "first_try": bool, "hints_used"?: int, "duration_ms"?: int}
 ```
 → `201`
@@ -195,7 +195,7 @@ Body:
 ```
 - Send **one attempt per problem shown**, with the final result. If the first answer was wrong and the retry was right, send `result: "correct", first_try: false`.
 - The server takes `lesson_id` and `unit_id` from the content. The client values are only used when the content has none.
-- **Leitner:** a *success* is `correct` with `first_try: true`, or `self_full`. Everything else is a *failure*.
+- **Leitner:** a *success* is `correct` with `first_try: true`. Everything else is a *failure*.
   - failure → box 1, due tomorrow.
   - success on an item that is due → box + 1, due in 3, 7, or 14 days (boxes 2, 3, 4). A success in box 4 removes the item (`review: null, graduated: true`).
   - success on an item not yet due, or on a problem that has no item → no change. `review` then shows the current item, or `null`.
@@ -247,7 +247,7 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
                   "best_score", "max_score", "completed_at"}]
 }
 ```
-- `skill_map` has one cell for every (domain, level) that has units in the content. Cells are sorted by domain in `curriculum.json` order, then by level. `correct` counts first-try correct answers and `self_full`.
+- `skill_map` has one cell for every (domain, level) that has units in the content. Cells are sorted by domain in `curriculum.json` order, then by level. `correct` counts first-try correct answers.
 - `weak_problems` lists up to 10 problems with at least one miss, most misses first.
 - `recent_days` covers exactly the last 14 days, oldest first, ending today.
 - `lessons` and `challenges` list completed items only, most recent first.

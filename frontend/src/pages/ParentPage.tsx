@@ -1,12 +1,12 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { ArrowLeft, KeyRound, Lock, Pencil, Plus, ShieldCheck, Trash2, Volume2 } from 'lucide-react'
+import { ArrowLeft, KeyRound, Lock, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react'
 import { api, isParentLocked } from '../api'
 import type { Domain, Profile, Report } from '../types'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { domainSwatch } from '../lib/colors'
 import { dayMonth, minutesLabel, pct, shortDay } from '../lib/format'
-import { readAloudRemajaEnabled, setReadAloudRemaja } from '../lib/speech'
+import { STAGES } from '../lib/stage'
 import { Avatar, Button, ConfirmDialog, Dialog, EmptyState, ErrorState, IconButton, Loading, SkeletonBlock, ThemeScope } from '../components/ui'
 import { SetPin, UnlockPin } from '../components/PinGate'
 import { PinPad } from '../components/PinPad'
@@ -32,7 +32,7 @@ export function ParentPage() {
   else body = <Dashboard pinSet={status.data.pin_set} onLocked={status.reload} onBack={back} />
 
   return (
-    <ThemeScope stage="sma">
+    <ThemeScope stage="sd-akhir">
       {(!status.data || !status.data.unlocked) && (
         <header className="flex items-center gap-4 border-b border-line bg-surface px-4 py-4 sm:px-8">
           <IconButton label="Kembali" size={44} onClick={back}>
@@ -244,7 +244,7 @@ function Kpi({ label, value, note, tone }: { label: string; value: string; note:
 }
 
 function SkillMap({ report, domains }: { report: Report; domains: Domain[] }) {
-  const levels = Array.from({ length: 12 }, (_, i) => i + 1)
+  const levels = STAGES.flatMap((s) => s.levels)
   const opacityFor = (m: number) => (m <= 0 ? 0 : m < 0.25 ? 0.15 : m < 0.5 ? 0.35 : m < 0.75 ? 0.6 : m < 1 ? 0.85 : 1)
   return (
     <section className="flex min-w-0 flex-1 flex-col gap-3.5 rounded-card bg-surface p-6 ring-line" aria-labelledby="skillmap">
@@ -264,7 +264,7 @@ function SkillMap({ report, domains }: { report: Report; domains: Domain[] }) {
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] table-fixed border-separate border-spacing-[6px]" aria-describedby="skillmap-note">
+        <table className="w-full min-w-[480px] table-fixed border-separate border-spacing-[6px]" aria-describedby="skillmap-note">
           <thead>
             <tr>
               <th className="w-[150px]" />
@@ -463,34 +463,12 @@ function ManageProfiles({ profiles, reload, onLocked }: { profiles: Profile[]; r
 // ------------------------------------------------------------------ settings
 
 function Settings({ pinSet }: { pinSet: boolean }) {
-  const [readAloud, setReadAloud] = useState(readAloudRemajaEnabled())
   const [changing, setChanging] = useState<'closed' | 'current' | 'new'>('closed')
   const [currentPin, setCurrentPin] = useState('')
   const [done, setDone] = useState(false)
 
   return (
     <section className="flex max-w-[760px] flex-col gap-4" aria-label="Pengaturan">
-      <div className="flex items-center gap-4 rounded-card bg-surface p-5 ring-line">
-        <Volume2 aria-hidden className="h-6 w-6 shrink-0 text-sky" />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <span className="text-base font-semibold text-ink">Tombol bacakan untuk SMP/SMA</span>
-          <span className="text-sm text-ink-2">Di SD tombol bacakan selalu tampil (jika perangkat punya suara bahasa Indonesia). Pengaturan ini hanya untuk perangkat ini.</span>
-        </div>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={readAloud}
-          aria-label="Tampilkan tombol bacakan untuk SMP dan SMA"
-          onClick={() => {
-            setReadAloudRemaja(!readAloud)
-            setReadAloud(!readAloud)
-          }}
-          className="relative h-8 w-14 shrink-0 rounded-full transition"
-          style={{ background: readAloud ? 'var(--success)' : 'var(--line)' }}
-        >
-          <span className="absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all" style={{ left: readAloud ? 28 : 4 }} />
-        </button>
-      </div>
       {pinSet && (
       <div className="flex items-center gap-4 rounded-card bg-surface p-5 ring-line">
         <KeyRound aria-hidden className="h-6 w-6 shrink-0 text-ink-2" />

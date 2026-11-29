@@ -8,7 +8,7 @@ import { authErrorField, authErrorMessage, checkEmail, checkPassword, PASSWORD_M
 import { ThemeScope } from '../components/ui'
 import { Field, FormAlert, PasswordField, Spinner } from '../components/AuthFields'
 
-const HEADLINE = 'Latihan olimpiade matematika, dari kelas 1 SD sampai SMA.'
+const HEADLINE = 'Latihan olimpiade matematika untuk anak SD, kelas 1 sampai 6.'
 
 const BENEFITS = [
   { icon: BookOpen, color: 'var(--sky)', text: 'Pelajaran singkat dengan contoh berpandu' },

@@ -1,5 +1,6 @@
 // Dev-only gallery (route /dev, not included in production builds):
-// every visual kind plus sample problems for each answer type and theme.
+// every visual kind plus sample problems for each answer type. Use
+// ?mode=player&level=1 for SD Awal, level=4 for SD Akhir.
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import type { Problem, Visual as V } from '../types'
@@ -22,28 +23,26 @@ const VISUALS: V[] = [
   { kind: 'svg', svg: '<svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="3" onload="alert(1)"><script>alert(2)</script><polygon points="100,10 10,150 190,150"/></svg>' },
 ]
 
-const DOMAINS: Domain[] = [{ id: 'bilangan', title: 'Teori Bilangan', color: 'teal', icon: '🔢', description: '' }]
+const DOMAINS: Domain[] = [{ id: 'bilangan', title: 'Bilangan', color: 'sky', icon: '🔢', description: '' }]
 
 const SAMPLES: Problem[] = [
-  { id: 'dev-n', prompt: 'Tentukan sisa pembagian bilangan berikut oleh 7. $$2^{2026} + 3^{2026}$$ Tuliskan jawabanmu sebagai bilangan bulat dari 0 sampai 6.', answer: { type: 'number', value: 6 }, hints: ['Hitung $2^1, 2^2, 2^3 \\pmod 7$. Apakah sisanya berulang?', 'Siklus $2^n$ mod 7 panjangnya 3.', '$2026 = 3 \\cdot 675 + 1$.'], explanation: '$2^{2026} \\equiv 2$, $3^{2026} \\equiv 4$, jumlah $\\equiv 6$.', difficulty: 2, source: 'Terinspirasi OSN SMA' },
+  { id: 'dev-n', prompt: 'Lampu A berkedip setiap 6 detik dan lampu B setiap 8 detik. Keduanya berkedip bersama pada detik ke-0. Pada detik ke berapa mereka berkedip bersama lagi untuk pertama kali?', answer: { type: 'number', value: 24 }, hints: ['Tulis kelipatan 6 dan kelipatan 8. Cari bilangan yang ada di kedua daftar.', 'Kelipatan 6: 6, 12, 18, 24, ...', 'KPK(6, 8) = ?'], explanation: 'KPK(6, 8) = 24, jadi detik ke-24.', difficulty: 2, source: 'Terinspirasi OSN SD' },
   { id: 'dev-f', prompt: 'Sederhanakan $\\frac{6}{8}$.', answer: { type: 'fraction', numerator: 3, denominator: 4 }, hints: ['Bagi dengan FPB.'], explanation: '$\\frac{6}{8} = \\frac{3}{4}$.', difficulty: 1 },
   { id: 'dev-t', prompt: 'Bangun dengan tiga sisi disebut ...', answer: { type: 'text', accept: ['segitiga'] }, hints: ['Tiga = tri.'], explanation: 'Segitiga.', difficulty: 1 },
   { id: 'dev-c5', prompt: 'Berapa banyak bilangan prima kurang dari 20?', answer: { type: 'choice', options: ['6', '7', '8', '9', '10'], correct: 2 }, hints: ['2, 3, 5, 7, ...'], explanation: '2, 3, 5, 7, 11, 13, 17, 19.', difficulty: 3, points: 5 },
-  { id: 'dev-p', prompt: 'Buktikan bahwa untuk setiap bilangan bulat positif $n$, $$7 \\mid 3^{2n+1} + 2^{n+2}$$', answer: { type: 'proof', solution: ['Tulis $3^{2n+1} = 3 \\cdot 9^n$ dan $2^{n+2} = 4 \\cdot 2^n$.', 'Karena $9 \\equiv 2 \\pmod 7$, maka $3 \\cdot 9^n \\equiv 3 \\cdot 2^n$.', 'Jadi jumlahnya $\\equiv 7 \\cdot 2^n \\equiv 0 \\pmod 7$. ∎'], rubric: [{ points: 2, criterion: 'Menyederhanakan ke bentuk $9^n$ dan $2^n$' }, { points: 3, criterion: 'Menggunakan $9 \\equiv 2 \\pmod 7$ dengan benar' }, { points: 2, criterion: 'Menyimpulkan habis dibagi 7 dengan rapi' }] }, hints: [], difficulty: 3 },
+  { id: 'dev-cv', prompt: 'Mana yang berikutnya? 🔴🔵🔴🔵🔴 ...', answer: { type: 'choice_visual', options: [{ kind: 'emoji_row', items: ['🔴'] }, { kind: 'emoji_row', items: ['🔵'] }], correct: 1 }, hints: ['Lihat warnanya bergantian.'], explanation: 'Setelah 🔴 datang 🔵.', difficulty: 1 },
 ]
 
 export default function DevGallery() {
   const [params] = useSearchParams()
-  const level = Number(params.get('level') ?? 10)
+  const level = Number(params.get('level') ?? 4)
   const [mode, setMode] = useState<'visuals' | 'player'>(params.get('mode') === 'player' ? 'player' : 'visuals')
   if (mode === 'player')
     return (
       <ProblemSession
-        problems={SAMPLES.map((p) => ({ problem: p, level, domain: 'bilangan', tags: ['OSN SMA'], points: p.points }))}
+        problems={SAMPLES.map((p) => ({ problem: p, level, domain: 'bilangan', tags: ['Gaya OSN SD'], points: p.points }))}
         source="practice"
         domains={DOMAINS}
-        title="Latihan: Sisa Pembagian Pangkat"
-        crumb={`Teori Bilangan · Level ${level} · Aritmetika Modular`}
         onExit={() => setMode('visuals')}
         onFinish={() => setMode('visuals')}
       />

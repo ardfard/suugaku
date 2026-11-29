@@ -1,14 +1,12 @@
 import { useEffect } from 'react'
 import { Volume2 } from 'lucide-react'
-import type { Theme } from '../types'
-import { readAloudRemajaEnabled, speak, stopSpeaking, useSpeechSupported } from '../lib/speech'
+import { speak, stopSpeaking, useSpeechSupported } from '../lib/speech'
 
-/** 🔊 button. Hidden when the browser has no Indonesian voice, and in remaja unless enabled. */
-export function ReadAloud({ text, theme, size = 48 }: { text: string; theme: Theme; size?: number }) {
+/** 🔊 button. Hidden when the browser has no Indonesian voice. */
+export function ReadAloud({ text, size = 48 }: { text: string; size?: number }) {
   const supported = useSpeechSupported()
   useEffect(() => () => stopSpeaking(), [text])
   if (!supported) return null
-  if (theme === 'remaja' && !readAloudRemajaEnabled()) return null
   return (
     <button
       type="button"

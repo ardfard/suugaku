@@ -7,13 +7,7 @@ pub const LEITNER_INTERVALS: [i64; 4] = [1, 3, 7, 14];
 pub const MAX_BOX: i32 = 4;
 
 pub const SOURCES: &[&str] = &["lesson", "practice", "daily", "challenge"];
-pub const RESULTS: &[&str] = &[
-    "correct",
-    "incorrect",
-    "self_full",
-    "self_partial",
-    "self_none",
-];
+pub const RESULTS: &[&str] = &["correct", "incorrect"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Outcome {
@@ -23,13 +17,11 @@ pub enum Outcome {
 
 /// Collapse an attempt into a Leitner outcome.
 ///
-/// Only a first-try `correct` (or a proof self-graded `self_full`) is a success;
-/// a correct answer after a retry, `incorrect`, `self_partial` and `self_none`
-/// all count as a miss.
+/// Only a first-try `correct` is a success; a correct answer after a retry and
+/// `incorrect` both count as a miss.
 pub fn outcome(result: &str, first_try: bool) -> Outcome {
     match result {
         "correct" if first_try => Outcome::Success,
-        "self_full" => Outcome::Success,
         _ => Outcome::Failure,
     }
 }
@@ -202,8 +194,7 @@ mod tests {
     fn outcomes() {
         assert_eq!(outcome("correct", true), Outcome::Success);
         assert_eq!(outcome("correct", false), Outcome::Failure);
-        assert_eq!(outcome("self_full", false), Outcome::Success);
-        assert_eq!(outcome("self_partial", true), Outcome::Failure);
+        assert_eq!(outcome("incorrect", true), Outcome::Failure);
     }
 
     #[test]

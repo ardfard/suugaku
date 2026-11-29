@@ -1,18 +1,16 @@
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { AlertCircle, Loader2, RefreshCw, Star } from 'lucide-react'
 import type { Stage } from '../types'
-import { themeFromStage } from '../lib/stage'
 import { avatarColors } from '../lib/colors'
 
-/** Sets the stage theme (data-stage) for everything inside. */
+/** Sets the stage density (data-stage: sd-awal | sd-akhir) for everything inside. */
 export function ThemeScope({ stage, children, className = '' }: { stage: Stage; children: ReactNode; className?: string }) {
-  const theme = themeFromStage(stage)
   useEffect(() => {
-    // body background follows the page theme (keeps overscroll consistent)
-    document.documentElement.dataset.stage = theme
-  }, [theme])
+    // keep the document in sync with the page's stage (overscroll, portals)
+    document.documentElement.dataset.stage = stage
+  }, [stage])
   return (
-    <div data-stage={theme} data-tier={stage} className={`stage-root ${className}`}>
+    <div data-stage={stage} className={`stage-root ${className}`}>
       {children}
     </div>
   )
@@ -41,8 +39,8 @@ export function Button({
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: 'lg' | 'md' | 'sm'; accent?: string }) {
   const sizes = {
-    lg: 'min-h-(--btn-h) px-6 sm:px-8 text-[20px] sm:text-[22px] [[data-stage=remaja]_&]:text-base font-semibold',
-    md: 'min-h-12 px-5 text-[18px] [[data-stage=remaja]_&]:text-sm font-medium',
+    lg: 'min-h-(--btn-h) px-6 sm:px-8 text-[20px] sm:text-[22px] font-semibold',
+    md: 'min-h-12 px-5 text-[18px] font-medium',
     sm: 'min-h-10 px-3 text-sm font-semibold',
   }
   return (
@@ -164,7 +162,7 @@ export function ProgressBar({
 
 export function Pill({ children, bg, color, className = '' }: { children: ReactNode; bg: string; color: string; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[15px] font-bold [[data-stage=remaja]_&]:text-[13px] [[data-stage=remaja]_&]:font-semibold [[data-stage=remaja]_&]:py-1 [[data-stage=remaja]_&]:px-2.5 ${className}`} style={{ background: bg, color }}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[15px] font-bold ${className}`} style={{ background: bg, color }}>
       {children}
     </span>
   )
@@ -173,7 +171,7 @@ export function Pill({ children, bg, color, className = '' }: { children: ReactN
 export function DomainPill({ title, main, tint, text }: { title: string; main: string; tint: string; text: string }) {
   return (
     <Pill bg={tint} color={text}>
-      <span aria-hidden className="h-2.5 w-2.5 rounded-full [[data-stage=remaja]_&]:h-2 [[data-stage=remaja]_&]:w-2" style={{ background: main }} />
+      <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: main }} />
       {title}
     </Pill>
   )

@@ -305,8 +305,8 @@ fn clean_avatar(avatar: &str) -> ApiResult<String> {
 }
 
 fn check_grade(grade: i32) -> ApiResult<i32> {
-    if !(1..=12).contains(&grade) {
-        return Err(ApiError::bad_request("Kelas harus 1–12."));
+    if !(1..=6).contains(&grade) {
+        return Err(ApiError::bad_request("Kelas harus antara 1 dan 6 (SD)."));
     }
     Ok(grade)
 }
@@ -638,20 +638,14 @@ fn daily_item(entry: &ProblemEntry, reason: &str, review_box: Option<i32>) -> Va
     )
 }
 
-pub fn daily_size(grade: i32) -> usize {
-    if stage_for_level(grade) == "sma" {
-        5
-    } else {
-        10
-    }
-}
+const DAILY_SIZE: usize = 10;
 
 async fn daily(
     State(state): State<AppState>,
     CurrentProfile(profile): CurrentProfile,
 ) -> ApiResult<Json<Value>> {
     let content = &state.content;
-    let size = daily_size(profile.grade);
+    let size = DAILY_SIZE;
     let today = state.today();
 
     let reviews = sqlx::query_as::<_, (String, i32, NaiveDate)>(
@@ -1122,7 +1116,7 @@ struct DayRow {
     duration_ms: i64,
 }
 
-const SUCCESS_SQL: &str = "(result = 'self_full' OR (result = 'correct' AND first_try))";
+const SUCCESS_SQL: &str = "(result = 'correct' AND first_try)";
 pub const REPORT_DAYS: i64 = 14;
 
 async fn report(

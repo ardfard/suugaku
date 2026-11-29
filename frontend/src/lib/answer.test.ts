@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { checkAnswer, fractionsEqual, normalizeText, parseNumber, proofResult, simplifyFraction, starsFor } from './answer'
+import { checkAnswer, fractionsEqual, normalizeText, parseNumber, simplifyFraction, starsFor } from './answer'
 import type { Answer } from '../types'
 
 describe('normalizeText', () => {
@@ -69,20 +69,11 @@ describe('fractions', () => {
   })
 })
 
-describe('choice, proof, stars', () => {
+describe('choice, stars', () => {
   test('choice by index', () => {
     const a: Answer = { type: 'choice', options: ['a', 'b'], correct: 1 }
     expect(checkAnswer(a, { type: 'choice', index: 1 })).toBe(true)
     expect(checkAnswer(a, { type: 'choice', index: 0 })).toBe(false)
-  })
-  test('proof self-assessment maps to results', () => {
-    const rubric = [
-      { points: 2, criterion: 'a' },
-      { points: 3, criterion: 'b' },
-    ]
-    expect(proofResult(rubric, [true, true])).toEqual({ score: 5, max: 5, result: 'self_full' })
-    expect(proofResult(rubric, [false, true]).result).toBe('self_partial')
-    expect(proofResult(rubric, [false, false]).result).toBe('self_none')
   })
   test('stars thresholds', () => {
     expect(starsFor(9, 10)).toBe(3)

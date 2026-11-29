@@ -7,5 +7,5 @@
     { "id": "geometri", "title": "Geometri", "color": "teal", "icon": "📐",
       "description": "Bangun, ukuran, dan ruang." }
   ],
-  "units": ["pola-l1-pola-gambar", "bilangan-l1-membilang", "geometri-l7-pythagoras"]
+  "units": ["pola-l1-pola-gambar", "bilangan-l1-membilang", "geometri-l4-luas"]
 }

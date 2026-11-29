@@ -1,5 +1,5 @@
-// Form pieces for the account screens (design/screens/12–14). The fonts follow
-// the stage theme: Andika/Fredoka on Masuk/Daftar, Inter in the parent area.
+// Form pieces for the account screens (design/screens/12–14). Fonts follow the
+// stage theme (Fredoka/Andika).
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, type LucideIcon } from 'lucide-react'
 
@@ -28,7 +28,7 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         {label}
       </label>
       <div
-        className={`flex h-14 w-full items-center gap-2.5 rounded-[12px] bg-surface px-4 transition-shadow [[data-stage=remaja]_&]:rounded-[8px] ${
+        className={`flex h-14 w-full items-center gap-2.5 rounded-[12px] bg-surface px-4 transition-shadow ${
           hasError
             ? 'shadow-[inset_0_0_0_2px_var(--warn)] focus-within:shadow-[inset_0_0_0_3px_var(--warn)]'
             : 'shadow-[inset_0_0_0_2px_var(--line)] focus-within:shadow-[inset_0_0_0_2px_var(--ink)]'
@@ -93,7 +93,7 @@ export function FormAlert({ tone = 'warn', children }: { tone?: 'warn' | 'succes
   return (
     <div
       role={warn ? 'alert' : 'status'}
-      className={`flex w-full items-center gap-3 rounded-[12px] p-3.5 font-body text-[15px] font-bold anim-fade [[data-stage=remaja]_&]:rounded-[8px] ${
+      className={`flex w-full items-center gap-3 rounded-[12px] p-3.5 font-body text-[15px] font-bold anim-fade ${
         warn ? 'bg-warn-tint text-warn-ink' : 'bg-success-tint text-success-ink'
       }`}
     >

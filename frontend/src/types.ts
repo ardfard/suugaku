@@ -1,8 +1,7 @@
 // Content and API types. Content shapes follow docs/DESIGN.md §5,
 // response shapes follow §6 (and src/routes.rs).
 
-export type Stage = 'sd-awal' | 'sd-akhir' | 'smp' | 'sma'
-export type Theme = 'sd' | 'remaja'
+export type Stage = 'sd-awal' | 'sd-akhir'
 export type DomainColor = 'coral' | 'amber' | 'lime' | 'teal' | 'sky' | 'violet' | 'pink'
 
 export interface Domain {
@@ -28,18 +27,12 @@ export type Visual =
   | { kind: 'svg'; svg: string }
 
 // ---- Answers ----
-export interface RubricItem {
-  points: number
-  criterion: string
-}
-
 export type Answer =
   | { type: 'choice'; options: string[]; correct: number }
   | { type: 'choice_visual'; options: Visual[]; correct: number }
   | { type: 'number'; value: number; unit?: string }
   | { type: 'fraction'; numerator: number; denominator: number }
   | { type: 'text'; accept: string[] }
-  | { type: 'proof'; solution: string[]; rubric: RubricItem[] }
 
 export interface Problem {
   id: string
@@ -205,7 +198,7 @@ export interface Daily {
 }
 
 export type AttemptSource = 'lesson' | 'practice' | 'daily' | 'challenge'
-export type AttemptResult = 'correct' | 'incorrect' | 'self_full' | 'self_partial' | 'self_none'
+export type AttemptResult = 'correct' | 'incorrect'
 
 export interface AttemptBody {
   problem_id: string

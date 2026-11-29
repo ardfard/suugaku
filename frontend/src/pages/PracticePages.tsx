@@ -70,8 +70,6 @@ export function DailyPage() {
       }))}
       source="daily"
       domains={curriculum?.domains}
-      title="Latihan Harian"
-      crumb={`${me.profile.name} · Kelas ${me.profile.grade}`}
       onExit={() => navigate('/')}
       onFinish={(s) => {
         setResult(s)
@@ -108,7 +106,6 @@ export function ChallengePage() {
   }
   const c: Challenge = ch.data
   const stage = c.stage ?? stageFromLevel(c.level)
-  const domain = curriculum?.domains.find((d) => d.id === c.domain)
   const unit = curriculum?.units.find((u) => u.id === c.unit)
   const comp = unit?.competitions[0]
   const maxScore = c.max_score ?? c.problems.reduce((s, p) => s + (p.points ?? 1), 0)
@@ -152,8 +149,6 @@ export function ChallengePage() {
       }))}
       source="challenge"
       domains={curriculum?.domains}
-      title={`Tantangan: ${c.title.replace(/^Tantangan\s*/i, '') || c.title}`}
-      crumb={[domain?.title, `Level ${c.level}`, c.unit_title].filter(Boolean).join(' · ')}
       onExit={() => navigate(`/unit/${c.unit}`)}
       onFinish={async (s) => {
         const summary = { ...s, maxScore: maxScore || s.maxScore }

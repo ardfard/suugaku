@@ -87,6 +87,37 @@ fn schema_errors_have_file_and_path() {
 }
 
 #[test]
+fn smp_sma_content_is_rejected() {
+    // SD only: levels 1..=6, no `proof` answers, SD competitions only.
+    let mut files = fixture_files();
+    edit(&mut files, "units/geometri-l4-luas.json", |v| {
+        v["id"] = json!("geometri-l7-luas");
+        v["level"] = json!(7);
+        v["competitions"] = json!(["osn-smp"]);
+    });
+    edit(&mut files, "curriculum.json", |v| {
+        v["units"][2] = json!("geometri-l7-luas");
+    });
+    files.insert(
+        "units/geometri-l7-luas.json".into(),
+        files["units/geometri-l4-luas.json"].clone(),
+    );
+    files.remove("units/geometri-l4-luas.json");
+    edit(&mut files, "lessons/luas-persegi-panjang.json", |v| {
+        v["unit"] = json!("geometri-l7-luas");
+    });
+    let errors = errors_of(&files);
+    assert_has(&errors, "units/geometri-l7-luas.json: level: must be 1..=6");
+    assert_has(&errors, "unknown competition `osn-smp`");
+
+    let mut files = fixture_files();
+    edit(&mut files, "lessons/luas-persegi-panjang.json", |v| {
+        v["practice"][1]["answer"] = json!({ "type": "proof", "solution": ["x"], "rubric": [] });
+    });
+    assert_has(&errors_of(&files), "unknown variant `proof`");
+}
+
+#[test]
 fn semantic_errors_are_collected() {
     let mut files = fixture_files();
     edit(&mut files, "curriculum.json", |v| {
@@ -100,7 +131,7 @@ fn semantic_errors_are_collected() {
         v["practice"][4]["prompt"] = json!("Harga $5 saja");
         v["practice"][5]["id"] = json!("pola-gambar-tumbuh-p01");
     });
-    edit(&mut files, "lessons/teorema-pythagoras.json", |v| {
+    edit(&mut files, "lessons/luas-persegi-panjang.json", |v| {
         v["steps"][0]["visual"]["svg"] =
             json!("<svg viewBox=\"0 0 1 1\"><script>alert(1)</script></svg>");
         v["practice"][0]["answer"]["denominator"] = json!(0);
@@ -147,8 +178,8 @@ fn reference_errors_are_reported() {
 
     // Unit id convention, unknown domain, unlisted unit file.
     let mut files = fixture_files();
-    edit(&mut files, "units/geometri-l7-pythagoras.json", |v| {
-        v["level"] = json!(8);
+    edit(&mut files, "units/geometri-l4-luas.json", |v| {
+        v["level"] = json!(5);
     });
     files.insert(
         "units/extra-unit.json".into(),

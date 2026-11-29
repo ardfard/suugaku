@@ -66,10 +66,11 @@ async fn profiles_and_session() {
     let r = app
         .post(
             "/api/profiles",
-            json!({ "name": "Siti", "avatar": "🐱", "grade": 13 }),
+            json!({ "name": "Siti", "avatar": "🐱", "grade": 7 }),
         )
         .await;
     assert_eq!(r.status, StatusCode::BAD_REQUEST);
+    assert!(r.body["error"].as_str().unwrap().contains("Kelas"));
     let r = app
         .post(
             "/api/profiles",
@@ -125,12 +126,16 @@ async fn profiles_and_session() {
     let r = app
         .patch(&format!("/api/profiles/{id}"), json!({ "grade": 7 }))
         .await;
-    assert_eq!(r.status, StatusCode::OK);
-    assert_eq!(r.body["grade"], 7);
-    assert_eq!(r.body["name"], "Siti");
-    assert_eq!(app.get("/api/me").await.body["stage"], "smp");
+    assert_eq!(r.status, StatusCode::BAD_REQUEST);
     let r = app
-        .patch("/api/profiles/not-a-uuid", json!({ "grade": 7 }))
+        .patch(&format!("/api/profiles/{id}"), json!({ "grade": 5 }))
+        .await;
+    assert_eq!(r.status, StatusCode::OK);
+    assert_eq!(r.body["grade"], 5);
+    assert_eq!(r.body["name"], "Siti");
+    assert_eq!(app.get("/api/me").await.body["stage"], "sd-akhir");
+    let r = app
+        .patch("/api/profiles/not-a-uuid", json!({ "grade": 5 }))
         .await;
     assert_eq!(r.status, StatusCode::NOT_FOUND);
 
@@ -241,7 +246,7 @@ async fn parent_pin_gate() {
             &kid,
             Method::PATCH,
             &format!("/api/profiles/{kid_id}"),
-            Some(json!({ "grade": 12 })),
+            Some(json!({ "grade": 6 })),
         )
         .await;
     assert_eq!(r.status, StatusCode::FORBIDDEN);
@@ -519,13 +524,9 @@ async fn attempts_drive_leitner_boxes() {
     let r = app.attempt(p, "daily", "incorrect", true).await;
     assert_eq!(r.body["review"]["box"], 1);
 
-    // Proof self-grading: self_none → box 1; self_full when due → advances.
-    let proof = "teorema-pythagoras-p02";
-    let r = app.attempt(proof, "practice", "self_none", true).await;
-    assert_eq!(r.body["review"]["box"], 1);
-    set_due_today(&app, proof).await;
-    let r = app.attempt(proof, "daily", "self_full", true).await;
-    assert_eq!(r.body["review"]["box"], 2);
+    // Legacy proof self-grades are no longer accepted.
+    let r = app.attempt(p, "practice", "self_full", true).await;
+    assert_eq!(r.status, StatusCode::BAD_REQUEST);
 
     // Attempts store content-derived lesson/unit ids.
     let row: (Option<String>, Option<String>) =
@@ -651,9 +652,10 @@ async fn lesson_and_challenge_completion_stars() {
     assert_eq!(pola["mastery"], 0.833);
     let geo = units
         .iter()
-        .find(|u| u["id"] == "geometri-l7-pythagoras")
+        .find(|u| u["id"] == "geometri-l4-luas")
         .unwrap();
-    assert_eq!(geo["stage"], "smp");
+    assert_eq!(geo["level"], 4);
+    assert_eq!(geo["stage"], "sd-akhir");
     assert_eq!(geo["mastery"], 0.0);
 
     let lesson = app.get("/api/lessons/pola-gambar-berulang").await.body;
@@ -761,27 +763,6 @@ async fn daily_queue_composition() {
     assert_eq!(ch["challenge_id"], "tantangan-pola-l1");
     assert_eq!(d["problems"].as_array().unwrap().len(), 10);
 
-    // SMA profiles get 5.
-    app.login_new_profile("Andi", 10).await;
-    for p in [
-        "pola-gambar-berulang-p01",
-        "pola-gambar-berulang-p02",
-        "pola-gambar-berulang-p03",
-        "pola-gambar-berulang-p04",
-        "pola-gambar-berulang-p05",
-        "pola-gambar-berulang-p06",
-    ] {
-        app.attempt(p, "practice", "incorrect", true).await;
-    }
-    sqlx::query("UPDATE review_items SET due_on = $1")
-        .bind(app.today())
-        .execute(&app.pool)
-        .await
-        .unwrap();
-    let d = app.get("/api/daily").await.body;
-    assert_eq!(d["size"], 5);
-    assert_eq!(d["problems"].as_array().unwrap().len(), 5);
-    assert_eq!(d["review_count"], 5);
     app.cleanup().await;
 }
 
@@ -884,7 +865,7 @@ async fn parent_report_skill_map() {
         vec![
             ("bilangan".to_string(), 1),
             ("pola".to_string(), 1),
-            ("geometri".to_string(), 7)
+            ("geometri".to_string(), 4)
         ]
     );
     let pola = &cells[1];
@@ -902,7 +883,7 @@ async fn parent_report_skill_map() {
     let geo = &cells[2];
     assert_eq!(geo["attempts"], 0);
     assert_eq!(geo["accuracy"], Value::Null);
-    assert_eq!(geo["stage"], "smp");
+    assert_eq!(geo["stage"], "sd-akhir");
 
     // Weak problems: most misses first.
     let weak = rep["weak_problems"].as_array().unwrap();

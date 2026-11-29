@@ -1,5 +1,5 @@
 // Client-side answer checking (DESIGN.md §6: "Penilaian jawaban di klien").
-import type { Answer, AttemptResult, RubricItem } from '../types'
+import type { Answer } from '../types'
 
 export type Response =
   | { type: 'choice'; index: number }
@@ -112,8 +112,6 @@ export function checkAnswer(answer: Answer, r: Response): boolean {
       const v = normalizeText(r.value)
       return v.length > 0 && answer.accept.some((a) => normalizeText(a) === v)
     }
-    case 'proof':
-      return false
   }
 }
 
@@ -130,17 +128,7 @@ export function correctAnswerText(answer: Answer): string | null {
       return `$\\frac{${answer.numerator}}{${answer.denominator}}$`
     case 'text':
       return answer.accept[0] ?? null
-    case 'proof':
-      return null
   }
-}
-
-/** Proof self-assessment: rubric items checked → attempt result. */
-export function proofResult(rubric: RubricItem[], checked: boolean[]): { score: number; max: number; result: AttemptResult } {
-  const max = rubric.reduce((s, r) => s + r.points, 0)
-  const score = rubric.reduce((s, r, i) => s + (checked[i] ? r.points : 0), 0)
-  const result: AttemptResult = score <= 0 ? 'self_none' : score >= max ? 'self_full' : 'self_partial'
-  return { score, max, result }
 }
 
 /** DESIGN.md §6: ≥90% first-try correct = 3, ≥70% = 2, finished = 1. */

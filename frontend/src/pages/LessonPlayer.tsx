@@ -7,7 +7,6 @@ import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { domainSwatch, type Swatch } from '../lib/colors'
 import { starsFor } from '../lib/answer'
-import { themeFromStage } from '../lib/stage'
 import { MathText } from '../components/MathText'
 import { Visual } from '../components/Visual'
 import { ReadAloud } from '../components/ReadAloud'
@@ -105,8 +104,6 @@ function LessonFlow({ lesson, startInPractice }: { lesson: Lesson; startInPracti
         problems={lesson.practice.map((p) => ({ problem: p, level: lesson.level, domain: lesson.domain, lessonId: lesson.id, unitId: lesson.unit }))}
         source="practice"
         domains={domains}
-        title={`Latihan: ${lesson.title}`}
-        crumb={[domain?.title, `Level ${lesson.level}`, lesson.unit_title].filter(Boolean).join(' · ')}
         onExit={exitToUnit}
         onFinish={(s) => void complete(s)}
       />
@@ -186,8 +183,6 @@ function StepPlayer({
   const [checked, setChecked] = useState<Set<number>>(new Set())
   const steps = lesson.steps
   const step = steps[i]
-  const theme = themeFromStage(lesson.stage)
-  const sd = theme === 'sd'
   const last = i === steps.length - 1
 
   const go = useCallback(
@@ -247,16 +242,16 @@ function StepPlayer({
 
   return (
     <ThemeScope stage={lesson.stage} className="flex min-h-dvh flex-col">
-      <header className={`flex items-center gap-4 px-4 sm:gap-5 sm:px-10 ${sd ? 'py-4 sm:py-5' : 'border-b border-line py-3.5'}`}>
-        <IconButton label="Keluar dari pelajaran" onClick={onExit} size={sd ? 56 : 40}>
-          <X aria-hidden className={sd ? 'h-[26px] w-[26px]' : 'h-5 w-5'} />
+      <header className="flex items-center gap-4 px-4 py-4 sm:gap-5 sm:px-10 sm:py-5">
+        <IconButton label="Keluar dari pelajaran" onClick={onExit} size={56}>
+          <X aria-hidden className="h-[26px] w-[26px]" />
         </IconButton>
         <div className="flex flex-1 gap-2" role="progressbar" aria-label={`Langkah ${i + 1} dari ${steps.length}`} aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={i + 1}>
           {steps.map((_, k) => (
-            <span key={k} className="flex-1 rounded-full transition-colors" style={{ height: sd ? 12 : 8, background: k < i ? sw.main : k === i ? sw.tint : 'var(--surface-2)', boxShadow: k === i ? `inset 0 0 0 2px ${sw.main}` : undefined }} />
+            <span key={k} className="flex-1 rounded-full transition-colors" style={{ height: 12, background: k < i ? sw.main : k === i ? sw.tint : 'var(--surface-2)', boxShadow: k === i ? `inset 0 0 0 2px ${sw.main}` : undefined }} />
           ))}
         </div>
-        {step.type !== 'check' ? <ReadAloud text={readText} theme={theme} size={sd ? 56 : 40} /> : <span className="hidden w-14 sm:block" />}
+        {step.type !== 'check' ? <ReadAloud text={readText} size={56} /> : <span className="hidden w-14 sm:block" />}
       </header>
 
       {step.type === 'check' ? (
@@ -267,7 +262,6 @@ function StepPlayer({
           <ProblemCard
             key={i}
             problem={step.problem}
-            theme={theme}
             meta={{ domainTitle, swatch: sw, level: lesson.level }}
             doneLabel={last ? (lesson.practice.length ? 'Mulai latihan' : 'Selesai') : 'Lanjut'}
             onDone={(o) => {
@@ -281,11 +275,11 @@ function StepPlayer({
         </main>
       ) : (
         <>
-          <main key={i} className={`mx-auto flex w-full flex-1 flex-col items-center gap-7 px-4 pb-10 pt-4 anim-fade sm:px-10 ${sd ? 'max-w-[1000px]' : 'max-w-[860px]'}`}>
+          <main key={i} className="mx-auto flex w-full max-w-[1000px] flex-1 flex-col items-center gap-7 px-4 pb-10 pt-4 anim-fade sm:px-10">
             <TagPill tag={tag} />
             {step.type === 'explain' ? (
               <>
-                <MathText as="p" className={`m-0 text-center font-body leading-normal text-ink ${sd ? 'text-[24px] sm:text-[28px]' : 'text-lg'}`} text={step.text} />
+                <MathText as="p" className="m-0 text-center font-body text-[24px] leading-normal text-ink sm:text-[28px]" text={step.text} />
                 {step.visual && <Visual visual={step.visual} />}
               </>
             ) : (
@@ -299,7 +293,7 @@ function StepPlayer({
                         <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold text-white" style={{ background: sw.main }}>
                           {k + 1}
                         </span>
-                        <MathText className={`flex-1 font-body text-ink ${sd ? 'text-[22px] sm:text-2xl' : 'text-lg'}`} text={line} />
+                        <MathText className="flex-1 font-body text-[22px] text-ink sm:text-2xl" text={line} />
                       </li>
                     ) : k === revealed ? (
                       <li key={k} aria-hidden className="flex items-center gap-4 opacity-35">

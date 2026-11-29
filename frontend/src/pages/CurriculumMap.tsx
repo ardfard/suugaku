@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ArrowLeft, Check, CircleHelp, CirclePlay } from 'lucide-react'
+import { ArrowLeft, Check, CirclePlay } from 'lucide-react'
 import type { Stage, UnitSummary } from '../types'
 import { useSession } from '../lib/session'
 import { domainSwatch, type Swatch } from '../lib/colors'
@@ -37,7 +37,7 @@ export function CurriculumMap() {
         </IconButton>
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h1 className="m-0 font-display text-[26px] font-semibold text-ink sm:text-[30px]">Peta Kurikulum</h1>
-          <p className="m-0 font-body text-base text-ink-2 sm:text-[17px]">Dari kelas 1 SD sampai kelas 12 SMA. Semua level boleh dicoba!</p>
+          <p className="m-0 font-body text-base text-ink-2 sm:text-[17px]">Kelas 1 sampai kelas 6. Semua level boleh dicoba!</p>
         </div>
         <Legend />
       </header>
@@ -70,7 +70,9 @@ export function CurriculumMap() {
               {STAGES.map((s) => (
                 <div key={s.id} role="columnheader" className="flex flex-1 flex-col gap-1.5 border-b-2 border-line pb-2">
                   <span className="font-display text-lg font-semibold text-ink">{s.title}</span>
-                  <span className="font-body text-[13px] font-bold text-ink-2">{s.grades}</span>
+                  <span className="font-body text-[13px] font-bold text-ink-2">
+                    {s.grades} · {s.competitions}
+                  </span>
                 </div>
               ))}
             </div>
@@ -83,10 +85,10 @@ export function CurriculumMap() {
                     <div
                       key={l}
                       role="columnheader"
-                      className={`flex h-7 flex-1 items-center justify-center rounded-[8px] font-body text-[13px] font-bold ${l === grade ? 'bg-ink text-white' : 'text-ink-3'}`}
+                      className={`flex h-7 flex-1 items-center justify-center rounded-[8px] font-body text-[13px] font-bold whitespace-nowrap ${l === grade ? 'bg-ink text-white' : 'text-ink-3'}`}
                     >
-                      L{l}
-                      {l === grade ? ' · kamu' : ''}
+                      Kelas {l}
+                      {l === grade && <span className="hidden sm:inline">&nbsp;· kamu</span>}
                     </div>
                   ))}
                 </div>
@@ -124,8 +126,10 @@ function Cell({ units, sw, level, domainTitle }: { units: UnitSummary[]; sw: Swa
   const base = 'flex h-16 min-w-0 flex-1 items-center justify-center rounded-[14px] transition'
   if (state === 'soon') {
     return (
-      <div role="cell" aria-label={`${domainTitle} level ${level}: segera hadir`} className={base} style={{ background: 'var(--bg)', boxShadow: 'inset 0 0 0 2px var(--line)' }}>
-        <CircleHelp aria-hidden className="h-4 w-4 text-line" />
+      <div role="cell" aria-label={`${domainTitle} kelas ${level}: segera hadir`} className={base} style={{ background: 'var(--bg)', boxShadow: 'inset 0 0 0 2px var(--line)' }}>
+        <span aria-hidden className="font-body text-xs font-bold text-ink-3 opacity-60">
+          segera
+        </span>
       </div>
     )
   }
@@ -142,7 +146,7 @@ function Cell({ units, sw, level, domainTitle }: { units: UnitSummary[]; sw: Swa
         ? { background: sw.tint, boxShadow: `inset 0 0 0 2px ${sw.main}`, color: sw.text }
         : { background: 'var(--surface)', boxShadow: 'inset 0 0 0 2px var(--line)', color: 'var(--ink-2)' }
   return (
-    <Link role="cell" to={`/unit/${u.id}`} title={titles} aria-label={`${domainTitle} level ${level}: ${titles}, ${label}`} className={`${base} relative no-underline hover:-translate-y-0.5 hover:shadow-md`} style={style}>
+    <Link role="cell" to={`/unit/${u.id}`} title={titles} aria-label={`${domainTitle} kelas ${level}: ${titles}, ${label}`} className={`${base} relative no-underline hover:-translate-y-0.5 hover:shadow-md`} style={style}>
       {state === 'mastered' ? (
         <Check aria-hidden className="h-6 w-6" strokeWidth={3} />
       ) : state === 'progress' ? (

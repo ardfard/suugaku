@@ -68,7 +68,7 @@ export function PinPad({
               disabled={disabled}
               onClick={() => press(k)}
               aria-label={k === 'back' ? 'Hapus' : k}
-              className="flex h-16 w-20 items-center justify-center rounded-card bg-surface font-inter text-2xl font-semibold text-ink ring-line transition hover:bg-surface-2 active:scale-95 disabled:opacity-50"
+              className="flex h-16 w-20 items-center justify-center rounded-card bg-surface font-fredoka text-2xl font-semibold text-ink ring-line transition hover:bg-surface-2 active:scale-95 disabled:opacity-50"
             >
               {k === 'back' ? <Delete aria-hidden className="h-6 w-6" /> : k}
             </button>

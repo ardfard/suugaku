@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
 import { speakable } from './math'
 
-const SETTING_KEY = 'suugaku.readAloudRemaja'
-
 function hasIndonesianVoice(): boolean {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return false
   return window.speechSynthesis.getVoices().some((v) => v.lang.toLowerCase().replace('_', '-').startsWith('id'))
@@ -35,21 +33,4 @@ export function speak(text: string) {
 
 export function stopSpeaking() {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel()
-}
-
-/** Remaja hides read-aloud unless enabled in the parent settings (stored on this device). */
-export function readAloudRemajaEnabled(): boolean {
-  try {
-    return localStorage.getItem(SETTING_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-export function setReadAloudRemaja(on: boolean) {
-  try {
-    localStorage.setItem(SETTING_KEY, on ? '1' : '0')
-  } catch {
-    /* storage unavailable */
-  }
 }

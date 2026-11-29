@@ -1,0 +1,40 @@
+{
+  "id": "luas-persegi-panjang",
+  "unit": "geometri-l4-luas",
+  "title": "Luas Persegi Panjang",
+  "summary": "Luas persegi panjang $= p \\times l$.",
+  "skills": ["luas-persegi-panjang"],
+  "steps": [
+    { "type": "explain", "text": "Luas persegi panjang adalah panjang kali lebar: $L = p \\times l$.",
+      "visual": { "kind": "svg", "svg": "<svg viewBox=\"0 0 100 60\"><rect x=\"5\" y=\"5\" width=\"90\" height=\"50\" fill=\"none\" stroke=\"currentColor\"/></svg>" } },
+    { "type": "example", "problem": "Panjang 6 cm dan lebar 4 cm. Berapa luasnya?", "visual": null,
+      "solution": ["$L = 6 \\times 4$.", "$L = 24$ cm²."] },
+    { "type": "check", "problem": {
+      "id": "luas-persegi-panjang-c01",
+      "prompt": "Panjang 8 cm dan lebar 5 cm. Berapa luasnya?",
+      "answer": { "type": "number", "value": 40, "unit": "cm²" },
+      "hints": ["$L = 8 \\times 5$."],
+      "explanation": "$8 \\times 5 = 40$, jadi luasnya 40 cm².",
+      "difficulty": 1
+    } }
+  ],
+  "practice": [
+    {
+      "id": "luas-persegi-panjang-p01",
+      "prompt": "Sebuah persegi panjang dibagi menjadi 8 bagian sama besar, 6 bagian diarsir. Berapa bagian yang diarsir, dalam bentuk paling sederhana?",
+      "answer": { "type": "fraction", "numerator": 3, "denominator": 4 },
+      "hints": ["Bagi pembilang dan penyebut dengan FPB."],
+      "explanation": "$\\frac{6}{8}$, FPB(6, 8) = 2, jadi $\\frac{3}{4}$.",
+      "difficulty": 1,
+      "source": "Terinspirasi OSN SD 2019"
+    },
+    {
+      "id": "luas-persegi-panjang-p02",
+      "prompt": "Luas persegi panjang 36 cm² dan panjangnya 9 cm. Berapa lebarnya?",
+      "answer": { "type": "number", "value": 4, "unit": "cm" },
+      "hints": ["$36 = 9 \\times l$."],
+      "explanation": "$36 : 9 = 4$, jadi lebarnya 4 cm.",
+      "difficulty": 2
+    }
+  ]
+}

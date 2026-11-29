@@ -43,7 +43,7 @@
   --accent: var(--violet);
   --accent-tint: var(--violet-tint);
 
-  /* stage tokens: defaults = sd */
+  /* stage tokens: defaults = sd-awal (DESIGN.md §4) */
   --stage-display: 'Fredoka', system-ui, sans-serif;
   --stage-body: 'Andika', system-ui, sans-serif;
   --prompt-size: clamp(26px, 1.6vw + 14px, 30px);
@@ -57,25 +57,13 @@
   --display-weight: 600;
 }
 
-[data-stage='sd'][data-tier='sd-akhir'] {
+/* SD Akhir (levels 4–6): question text 24px, answer options 72px */
+[data-stage='sd-akhir'] {
   --prompt-size: clamp(20px, 1.6vw + 10px, 24px);
+  --body-size: clamp(16px, 0.5vw + 12px, 18px);
   --answer-h: 72px;
   --answer-value: 32px;
   --btn-h: 56px;
-}
-
-[data-stage='remaja'] {
-  --stage-display: 'Inter', system-ui, sans-serif;
-  --stage-body: 'Inter', system-ui, sans-serif;
-  --prompt-size: 20px;
-  --body-size: 16px;
-  --answer-h: 56px;
-  --answer-value: 20px;
-  --btn-h: 48px;
-  --r: 12px;
-  --r-lg: 12px;
-  --stroke: 1px;
-  --display-weight: 600;
 }
 
 @media (max-width: 640px) {
@@ -116,7 +104,6 @@
   --font-body: var(--stage-body);
   --font-fredoka: 'Fredoka', system-ui, sans-serif;
   --font-andika: 'Andika', system-ui, sans-serif;
-  --font-inter: 'Inter', system-ui, sans-serif;
   --font-jp: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
 
   --radius-card: var(--r);

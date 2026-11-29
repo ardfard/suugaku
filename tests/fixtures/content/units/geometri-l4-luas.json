@@ -1,0 +1,10 @@
+{
+  "id": "geometri-l4-luas",
+  "domain": "geometri",
+  "level": 4,
+  "title": "Luas Persegi Panjang",
+  "description": "Menghitung luas persegi panjang dan bagian-bagiannya.",
+  "competitions": ["osn-sd", "imso"],
+  "lessons": ["luas-persegi-panjang"],
+  "challenges": []
+}

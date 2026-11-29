@@ -14,7 +14,7 @@ export function Visual({ visual, size = 'md', framed = true }: { visual: V | nul
   const body = renderBody(visual, size)
   if (!framed) return body
   return (
-    <div className="max-w-full overflow-x-auto rounded-card-lg bg-surface px-5 py-5 ring-line sm:px-10 sm:py-7 [[data-stage=remaja]_&]:px-6 [[data-stage=remaja]_&]:py-5">
+    <div className="max-w-full overflow-x-auto rounded-card-lg bg-surface px-5 py-5 ring-line sm:px-10 sm:py-7">
       {body}
     </div>
   )
@@ -69,8 +69,8 @@ function Item({ s, size }: { s: string; size: Size }) {
   if (isNumberish(s)) {
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center rounded-card bg-surface-2 font-fredoka font-semibold text-ink [[data-stage=remaja]_&]:font-inter ${
-          sm ? 'h-10 min-w-10 px-2 text-xl' : 'h-[64px] min-w-[64px] px-3 text-[30px] sm:h-[84px] sm:min-w-[84px] sm:text-[38px] [[data-stage=remaja]_&]:h-14 [[data-stage=remaja]_&]:min-w-14 [[data-stage=remaja]_&]:text-2xl'
+        className={`inline-flex shrink-0 items-center justify-center rounded-card bg-surface-2 font-fredoka font-semibold text-ink ${
+          sm ? 'h-10 min-w-10 px-2 text-xl' : 'h-[64px] min-w-[64px] px-3 text-[30px] sm:h-[84px] sm:min-w-[84px] sm:text-[38px]'
         }`}
       >
         {s}
@@ -78,7 +78,7 @@ function Item({ s, size }: { s: string; size: Size }) {
     )
   }
   return (
-    <span className={`inline-flex shrink-0 items-center justify-center leading-none ${sm ? 'text-[32px]' : 'text-[40px] sm:text-[52px] [[data-stage=remaja]_&]:text-[36px]'}`}>
+    <span className={`inline-flex shrink-0 items-center justify-center leading-none ${sm ? 'text-[32px]' : 'text-[40px] sm:text-[52px]'}`}>
       <MathText text={s} />
     </span>
   )
@@ -187,7 +187,7 @@ function NumberLine({ from, to, marks, jumps }: { from: number; to: number; mark
           <g key={n}>
             <line x1={x(n)} y1={y - (major ? 10 : 6)} x2={x(n)} y2={y + (major ? 10 : 6)} stroke="var(--ink)" strokeWidth={major ? 2.5 : 1.5} />
             {major && (
-              <text x={x(n)} y={y + 32} textAnchor="middle" fontSize="18" fontFamily="Fredoka, Inter, sans-serif" fontWeight={600} fill="var(--ink)">
+              <text x={x(n)} y={y + 32} textAnchor="middle" fontSize="18" fontFamily="Fredoka, sans-serif" fontWeight={600} fill="var(--ink)">
                 {n}
               </text>
             )}
@@ -204,7 +204,7 @@ function NumberLine({ from, to, marks, jumps }: { from: number; to: number; mark
           <g key={i}>
             <path d={`M${x1},${y - 6} Q${mid},${y - 6 - h * 1.6} ${x2},${y - 6}`} fill="none" stroke="var(--violet)" strokeWidth={2.5} markerEnd="url(#nl-arrow)" />
             <rect x={mid - 20} y={y - 12 - h * 0.8 - 22} width={40} height={22} rx={11} fill="var(--violet-tint)" />
-            <text x={mid} y={y - 12 - h * 0.8 - 6} textAnchor="middle" fontSize="14" fontWeight={700} fontFamily="Andika, Inter, sans-serif" fill="var(--violet)">
+            <text x={mid} y={y - 12 - h * 0.8 - 6} textAnchor="middle" fontSize="14" fontWeight={700} fontFamily="Andika, sans-serif" fill="var(--violet)">
               {d >= 0 ? `+${d}` : d}
             </text>
           </g>
@@ -332,7 +332,7 @@ function Clock({ hour, minute, size }: { hour: number; minute: number; size: Siz
         const n = i + 1
         const a = ((n * 30 - 90) * Math.PI) / 180
         return (
-          <text key={n} x={R + 68 * Math.cos(a)} y={R + 68 * Math.sin(a) + 7} textAnchor="middle" fontSize="20" fontWeight={600} fontFamily="Fredoka, Inter, sans-serif" fill="var(--ink)">
+          <text key={n} x={R + 68 * Math.cos(a)} y={R + 68 * Math.sin(a) + 7} textAnchor="middle" fontSize="20" fontWeight={600} fontFamily="Fredoka, sans-serif" fill="var(--ink)">
             {n}
           </text>
         )

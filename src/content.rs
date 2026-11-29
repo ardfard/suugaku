@@ -22,32 +22,17 @@ pub const KNOWN_COMPETITIONS: &[&str] = &[
     "kangaroo-pre-ecolier",
     "kangaroo-ecolier",
     "kangaroo-benjamin",
-    "kangaroo-cadet",
-    "kangaroo-junior",
-    "kangaroo-student",
     "kmnr",
     "sasmo",
     "hkimo",
     "seamo",
     "imso",
     "osn-sd",
-    "osn-smp",
-    "osn-sma",
-    "amc8",
-    "amc10",
-    "amc12",
-    "aime",
-    "imo",
 ];
 
-/// Stage (tahap) derived from a level 1..=12.
+/// Stage (tahap) derived from a level 1..=6.
 pub fn stage_for_level(level: i32) -> &'static str {
-    match level {
-        ..=3 => "sd-awal",
-        4..=6 => "sd-akhir",
-        7..=9 => "smp",
-        _ => "sma",
-    }
+    if level <= 3 { "sd-awal" } else { "sd-akhir" }
 }
 
 // ---------------------------------------------------------------------------
@@ -156,10 +141,6 @@ pub enum Answer {
     Text {
         accept: Vec<String>,
     },
-    Proof {
-        solution: Vec<String>,
-        rubric: Vec<RubricItem>,
-    },
 }
 
 impl Answer {
@@ -170,16 +151,8 @@ impl Answer {
             Answer::Number { .. } => "number",
             Answer::Fraction { .. } => "fraction",
             Answer::Text { .. } => "text",
-            Answer::Proof { .. } => "proof",
         }
     }
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct RubricItem {
-    pub points: i32,
-    pub criterion: String,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -719,15 +692,13 @@ fn check_problem(ctx: &mut Ctx, file: &str, path: &str, p: &Problem) {
             "use null instead of an empty string",
         );
     }
-    let is_proof = matches!(p.answer, Answer::Proof { .. });
     match &p.explanation {
         Some(e) => check_text(ctx, file, &format!("{path}.explanation"), e),
-        None if !is_proof => ctx.err(
+        None => ctx.err(
             file,
             &format!("{path}.explanation"),
-            "explanation is required (only `proof` problems may omit it)",
+            "explanation is required",
         ),
-        None => {}
     }
 
     let apath = format!("{path}.answer");
@@ -809,36 +780,6 @@ fn check_problem(ctx: &mut Ctx, file: &str, path: &str, p: &Problem) {
                 if a.trim().is_empty() {
                     ctx.err(file, &format!("{apath}.accept[{i}]"), "must not be empty");
                 }
-            }
-        }
-        Answer::Proof { solution, rubric } => {
-            if solution.is_empty() {
-                ctx.err(
-                    file,
-                    &format!("{apath}.solution"),
-                    "must have at least one step",
-                );
-            }
-            for (i, s) in solution.iter().enumerate() {
-                check_text(ctx, file, &format!("{apath}.solution[{i}]"), s);
-            }
-            if rubric.is_empty() {
-                ctx.err(
-                    file,
-                    &format!("{apath}.rubric"),
-                    "must have at least one criterion",
-                );
-            }
-            for (i, r) in rubric.iter().enumerate() {
-                if r.points < 1 {
-                    ctx.err(file, &format!("{apath}.rubric[{i}].points"), "must be ≥ 1");
-                }
-                check_text(
-                    ctx,
-                    file,
-                    &format!("{apath}.rubric[{i}].criterion"),
-                    &r.criterion,
-                );
             }
         }
     }
@@ -963,8 +904,8 @@ impl Content {
             if !domain_ids.contains(&unit.domain) {
                 ctx.err(file, "domain", format!("unknown domain `{}`", unit.domain));
             }
-            if !(1..=12).contains(&unit.level) {
-                ctx.err(file, "level", "must be 1..=12");
+            if !(1..=6).contains(&unit.level) {
+                ctx.err(file, "level", "must be 1..=6");
             }
             let prefix = format!("{}-l{}-", unit.domain, unit.level);
             if !unit.id.starts_with(&prefix) || unit.id.len() == prefix.len() {
@@ -1219,8 +1160,8 @@ impl Content {
                 .get(owner)
                 .map(|u| (u.domain.clone(), u.level))
                 .unwrap_or_default();
-            if !(1..=12).contains(&raw.level) {
-                ctx.err(file, "level", "must be 1..=12");
+            if !(1..=6).contains(&raw.level) {
+                ctx.err(file, "level", "must be 1..=6");
             } else if raw.level != unit_level {
                 ctx.warn(
                     file,
@@ -1339,7 +1280,7 @@ mod tests {
     fn stages() {
         assert_eq!(stage_for_level(1), "sd-awal");
         assert_eq!(stage_for_level(4), "sd-akhir");
-        assert_eq!(stage_for_level(9), "smp");
-        assert_eq!(stage_for_level(12), "sma");
+        assert_eq!(stage_for_level(3), "sd-awal");
+        assert_eq!(stage_for_level(6), "sd-akhir");
     }
 }

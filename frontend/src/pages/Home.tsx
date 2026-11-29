@@ -33,7 +33,7 @@ export function Home() {
   const n = d?.problems.length ?? 0
   const reviews = d?.review_count ?? d?.problems.filter((p) => p.reason === 'review').length ?? 0
   const fresh = n - reviews
-  const minutes = Math.max(5, Math.round(n * (me.stage === 'sma' ? 3 : 1)))
+  const minutes = Math.max(5, n)
 
   return (
     <ThemeScope stage={me.stage}>
