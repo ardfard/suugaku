@@ -24,7 +24,7 @@ make dev                        # API on http://127.0.0.1:8080, reads content/ f
 cd frontend && bun run dev      # Vite on :5173, proxies /api to :8080
 ```
 
-Migrations run automatically at startup. Open the app and register the parent account first; every `/api` route except register/login/config needs a session. The first account registered takes over any profiles and parent PIN from before accounts existed.
+Migrations run automatically at startup. Open the app and register the parent account first; every `/api` route except register/login/config needs a session.
 
 ## Accounts (CLI)
 

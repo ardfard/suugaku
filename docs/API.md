@@ -65,7 +65,6 @@ Every response carries `X-Content-Type-Options: nosniff`, `Referrer-Policy: stri
 ### `POST /api/auth/register` (public)
 Body `{"email": string, "password": string (8–128 chars)}` → `201 {"user": User}`, sets `suugaku_session` and clears `suugaku_profile` / `suugaku_parent`.
 Errors: `400 invalid_email`, `400 weak_password`, `403 registration_closed`, `409 email_taken`, `429 rate_limited`.
-The first account ever registered takes over profiles (with their progress) and the parent PIN that existed before accounts.
 
 ### `POST /api/auth/login` (public)
 Body `{"email", "password"}` → `200 {"user": User}`, sets `suugaku_session` and clears `suugaku_profile` / `suugaku_parent`.

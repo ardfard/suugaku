@@ -27,9 +27,6 @@ pub const PROFILE_COOKIE: &str = "suugaku_profile";
 pub const PARENT_COOKIE: &str = "suugaku_parent";
 pub const PARENT_SESSION_SECS: i64 = 12 * 60 * 60;
 const PROFILE_COOKIE_DAYS: i64 = 365;
-/// Legacy (pre-account) location of the parent PIN; moved to
-/// `users.parent_pin_hash` by the first account that registers.
-pub const LEGACY_PIN_HASH_KEY: &str = "parent_pin_hash";
 /// Sliding expiry is written at most this often per session.
 const SESSION_TOUCH_SECS: i64 = 60 * 60;
 pub const PASSWORD_MIN: usize = 8;

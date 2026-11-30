@@ -315,7 +315,6 @@ Situs akan di-*deploy* ke server **dalang** (publik lewat tunnel Cloudflare), ja
 | CSRF: SameSite=Lax + permintaan non-GET wajib JSON + header `Origin` dicek terhadap `ALLOWED_ORIGINS` di produksi | Cukup tanpa token CSRF terpisah. |
 | Pendaftaran bisa ditutup: `REGISTRATION=open` (default) atau `closed` | Server pribadi: buka sebentar untuk membuat akun keluarga, lalu tutup. |
 | Belum ada reset kata sandi lewat email | Belum ada pengirim email. Pengganti: perintah CLI `suugaku user reset-password <email>` di server. |
-| Data lama tanpa pemilik diklaim akun pertama yang mendaftar | Progres dari masa sebelum ada akun tidak hilang. |
 
 ### Model data (tambahan)
 ```
@@ -382,3 +381,4 @@ Mengikuti pola bunamateur:
 | 2026-11-29 | Kartu ringkasan orang tua memakai jendela 14 hari (bukan 30 hari seperti di desain) agar sama dengan data laporan. |
 | 2026-11-29 | **Cakupan dipersempit ke SD (kelas 1–6).** SMP/SMA akan menjadi situs terpisah. Level 1–6, `grade` 1–6, tema `remaja` dan jenis jawaban `proof` dihapus. Konten L7/L10 dihapus, level 3 ditambahkan. |
 | 2026-11-29 | Lisensi: Apache-2.0. Repo publik di GitHub dengan CI/CD ke dalang. |
+| 2026-11-30 | Kode klaim data lama (profil tanpa akun + PIN di `settings`) dihapus: data produksi sudah dimiliki akun. |

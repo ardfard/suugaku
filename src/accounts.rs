@@ -2,8 +2,7 @@
 //! behind the `suugaku user ...` CLI.
 
 use crate::auth::{
-    self, ClientIp, CurrentUser, LEGACY_PIN_HASH_KEY, PARENT_COOKIE, PROFILE_COOKIE,
-    SESSION_COOKIE, User,
+    self, ClientIp, CurrentUser, PARENT_COOKIE, PROFILE_COOKIE, SESSION_COOKIE, User,
 };
 use crate::error::{ApiError, ApiJson, ApiResult};
 use crate::state::AppState;
@@ -100,57 +99,20 @@ async fn register(
     ))
 }
 
-/// Insert the account; `None` when the email is taken. The very first account
-/// claims profiles (and the parent PIN) left over from before accounts existed.
+/// Insert the account; `None` when the email is taken.
 pub async fn create_user(
     pool: &PgPool,
     email: &str,
     password_hash: &str,
 ) -> Result<Option<User>, sqlx::Error> {
-    let mut tx = pool.begin().await?;
-    // Serialise registrations so exactly one account sees "no users yet".
-    sqlx::query("SELECT pg_advisory_xact_lock(hashtext('suugaku.register'))")
-        .execute(&mut *tx)
-        .await?;
-    let first: bool = sqlx::query_scalar("SELECT NOT EXISTS (SELECT 1 FROM users)")
-        .fetch_one(&mut *tx)
-        .await?;
-    let user = sqlx::query_as::<_, User>(
+    sqlx::query_as::<_, User>(
         "INSERT INTO users (email, password_hash) VALUES ($1, $2)
          ON CONFLICT (email) DO NOTHING RETURNING id, email",
     )
     .bind(email)
     .bind(password_hash)
-    .fetch_optional(&mut *tx)
-    .await?;
-    let Some(user) = user else {
-        return Ok(None);
-    };
-    if first {
-        let claimed = sqlx::query("UPDATE profiles SET user_id = $1 WHERE user_id IS NULL")
-            .bind(user.id)
-            .execute(&mut *tx)
-            .await?
-            .rows_affected();
-        sqlx::query(
-            "UPDATE users SET parent_pin_hash =
-                 (SELECT value FROM settings WHERE key = $2)
-             WHERE id = $1",
-        )
-        .bind(user.id)
-        .bind(LEGACY_PIN_HASH_KEY)
-        .execute(&mut *tx)
-        .await?;
-        sqlx::query("DELETE FROM settings WHERE key = $1")
-            .bind(LEGACY_PIN_HASH_KEY)
-            .execute(&mut *tx)
-            .await?;
-        if claimed > 0 {
-            tracing::info!(user = %user.id, profiles = claimed, "claimed pre-account profiles");
-        }
-    }
-    tx.commit().await?;
-    Ok(Some(user))
+    .fetch_optional(pool)
+    .await
 }
 
 #[derive(FromRow)]
