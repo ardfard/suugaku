@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Delete } from 'lucide-react'
+import { sfx } from '../lib/sound'
 
 /** 4-digit PIN entry with on-screen keypad and keyboard support. */
 export function PinPad({
@@ -15,10 +16,18 @@ export function PinPad({
 }) {
   const [pin, setPin] = useState('')
 
+  useEffect(() => {
+    if (error) sfx.retry()
+  }, [error])
+
   const press = (k: string) => {
     if (disabled) return
-    if (k === 'back') return setPin(pin.slice(0, -1))
+    if (k === 'back') {
+      if (pin.length > 0) sfx.backspace()
+      return setPin(pin.slice(0, -1))
+    }
     if (pin.length >= 4) return
+    sfx.tap(Number(k))
     const next = pin + k
     setPin(next)
     if (next.length === 4)
@@ -44,13 +53,16 @@ export function PinPad({
         {label}
       </p>
       <div className={`flex gap-4 ${error ? 'anim-nudge' : ''}`} role="img" aria-labelledby="pin-label" aria-label={`${pin.length} dari 4 angka`}>
-        {[0, 1, 2, 3].map((i) => (
-          <span
-            key={i}
-            className="h-5 w-5 rounded-full transition"
-            style={{ background: i < pin.length ? 'var(--ink)' : 'transparent', boxShadow: 'inset 0 0 0 2px var(--ink-3)' }}
-          />
-        ))}
+        {[0, 1, 2, 3].map((i) => {
+          const filled = i < pin.length
+          return (
+            <span
+              key={filled ? `${i}-on` : `${i}-off`}
+              className={`h-5 w-5 rounded-full transition ${filled ? 'anim-pop-sm' : ''}`}
+              style={{ background: filled ? 'var(--ink)' : 'transparent', boxShadow: 'inset 0 0 0 2px var(--ink-3)' }}
+            />
+          )
+        })}
       </div>
       {error && (
         <p role="alert" className="m-0 font-body font-bold text-warn-ink">

@@ -47,7 +47,7 @@ export function Button({
     <button
       {...rest}
       style={variant === 'accent' ? { background: accent ?? 'var(--accent)', ...style } : style}
-      className={`inline-flex items-center justify-center gap-2.5 rounded-card font-display transition select-none disabled:opacity-50 disabled:hover:brightness-100 ${sizes[size]} ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2.5 rounded-card font-display transition duration-150 select-none hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.96] disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:brightness-100 disabled:active:scale-100 ${sizes[size]} ${VARIANTS[variant]} ${className}`}
     >
       {children}
     </button>
@@ -68,7 +68,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       style={{ width: size, height: size }}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full transition ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full transition duration-150 active:scale-90 ${
         tone === 'sky' ? 'bg-sky-tint text-ink hover:brightness-95' : 'bg-surface text-ink ring-line hover:bg-surface-2'
       } ${className}`}
     >
@@ -80,10 +80,10 @@ export function IconButton({
 export function Logo({ size = 'md' }: { size?: 'md' | 'lg' }) {
   const lg = size === 'lg'
   return (
-    <div className="flex items-center gap-2.5">
+    <div className="group flex items-center gap-2.5">
       <div
         aria-hidden
-        className={`flex items-center justify-center bg-ink text-white font-jp font-bold ${lg ? 'h-12 w-12 rounded-[14px] text-[26px]' : 'h-10 w-10 rounded-[12px] text-[22px]'}`}
+        className={`flex items-center justify-center bg-ink text-white font-jp font-bold transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-105 ${lg ? 'h-12 w-12 rounded-[14px] text-[26px]' : 'h-10 w-10 rounded-[12px] text-[22px]'}`}
       >
         数
       </div>
@@ -155,7 +155,7 @@ export function ProgressBar({
       className={`w-full overflow-hidden rounded-full ${className}`}
       style={{ height, background: track }}
     >
-      <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${v * 100}%`, background: color }} />
+      <div className="progress-fill h-full rounded-full" style={{ width: `${v * 100}%`, background: color }} />
     </div>
   )
 }
@@ -274,7 +274,7 @@ export function Dialog({
       className="m-auto w-[min(92vw,480px)] rounded-card-lg bg-surface p-0 text-ink shadow-2xl backdrop:bg-ink/40"
     >
       {open && (
-        <div className="flex flex-col gap-5 p-6 sm:p-8">
+        <div className="flex flex-col gap-5 p-6 anim-dialog-pop sm:p-8">
           <h2 id={labelledBy} className="font-display text-2xl font-semibold">
             {title}
           </h2>

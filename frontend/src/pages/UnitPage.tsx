@@ -5,6 +5,7 @@ import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { domainSwatch, swatch } from '../lib/colors'
 import { competitionLabel } from '../lib/competitions'
+import { sfx } from '../lib/sound'
 import { Button, EmptyState, ErrorState, IconButton, Loading, Stars, ThemeScope } from '../components/ui'
 
 export function UnitPage() {
@@ -52,10 +53,10 @@ export function UnitPage() {
           </nav>
         </div>
         <div className="flex items-center gap-4 sm:gap-6">
-          <span aria-hidden className="flex h-20 w-20 shrink-0 items-center justify-center rounded-card-lg text-[40px] sm:h-24 sm:w-24 sm:text-[48px]" style={{ background: sw.main }}>
+          <span aria-hidden className="flex h-20 w-20 shrink-0 items-center justify-center rounded-card-lg text-[40px] anim-pop sm:h-24 sm:w-24 sm:text-[48px]" style={{ background: sw.main }}>
             {domain?.icon ?? '📘'}
           </span>
-          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5 anim-rise">
             <h1 className="m-0 font-display text-[30px] font-semibold leading-tight text-ink sm:text-[40px]">{u.title}</h1>
             <p className="m-0 font-body text-[17px] text-ink-2 sm:text-[19px]">{u.description}</p>
             {u.competitions.length > 0 && (
@@ -79,16 +80,17 @@ export function UnitPage() {
           {u.lessons.map((l, i) => {
             const current = i === currentIdx
             return (
-              <li key={l.id}>
+              <li key={l.id} className="anim-rise" style={{ animationDelay: `${60 + i * 50}ms` }}>
                 <Link
                   to={`/pelajaran/${l.id}`}
+                  onClick={() => (current ? sfx.whoosh() : sfx.tap())}
                   aria-label={`Pelajaran ${i + 1}: ${l.title}${l.completed ? `, selesai dengan ${l.stars} bintang` : current ? ', berikutnya' : ''}`}
-                  className="flex items-center gap-4 rounded-card bg-surface p-4 no-underline transition hover:-translate-y-0.5 hover:shadow-md sm:gap-5 sm:p-5"
+                  className="group flex items-center gap-4 rounded-card bg-surface p-4 no-underline transition duration-150 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.99] sm:gap-5 sm:p-5"
                   style={{ boxShadow: current ? `inset 0 0 0 3px ${sw.main}` : 'inset 0 0 0 var(--stroke) var(--line)' }}
                 >
                   <span
                     aria-hidden
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-2xl font-semibold"
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-2xl font-semibold transition-transform duration-200 group-hover:scale-105"
                     style={
                       l.completed
                         ? { background: sw.main, color: '#fff' }
@@ -111,10 +113,11 @@ export function UnitPage() {
                   {current && (
                     <span
                       aria-hidden
-                      className="inline-flex min-h-(--btn-h) items-center gap-2.5 rounded-card px-5 font-display text-xl font-semibold text-white sm:px-8 sm:text-[22px]"
+                      className="inline-flex min-h-(--btn-h) items-center gap-2.5 rounded-card px-5 font-display text-xl font-semibold text-white transition group-hover:brightness-110 sm:px-8 sm:text-[22px]"
                       style={{ background: sw.main }}
                     >
-                      {u.lessons.some((x) => x.completed) || l.stars > 0 ? 'Lanjut' : 'Mulai'} <ArrowRight className="h-[22px] w-[22px]" />
+                      {u.lessons.some((x) => x.completed) || l.stars > 0 ? 'Lanjut' : 'Mulai'}{' '}
+                      <ArrowRight className="h-[22px] w-[22px] transition-transform duration-150 group-hover:translate-x-1" />
                     </span>
                   )}
                 </Link>
@@ -122,13 +125,15 @@ export function UnitPage() {
             )
           })}
         </ol>
-        {u.challenges.map((c) => (
+        {u.challenges.map((c, ci) => (
           <Link
             key={c.id}
             to={`/tantangan/${c.id}`}
-            className="flex items-center gap-4 rounded-card bg-ink p-4 no-underline transition hover:-translate-y-0.5 hover:shadow-md sm:gap-5 sm:p-5"
+            onClick={() => sfx.whoosh()}
+            className="group flex items-center gap-4 rounded-card bg-ink p-4 no-underline transition duration-150 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.99] anim-rise sm:gap-5 sm:p-5"
+            style={{ animationDelay: `${60 + (u.lessons.length + ci) * 50}ms` }}
           >
-            <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-star">
+            <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-star transition-transform duration-200 group-hover:rotate-6 group-hover:scale-105">
               <Trophy className="h-7 w-7 text-ink" />
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-1">
@@ -144,7 +149,8 @@ export function UnitPage() {
               </span>
             )}
             <span aria-hidden className="inline-flex min-h-(--btn-h) items-center gap-2.5 rounded-card bg-white px-5 font-display text-xl font-semibold text-ink sm:px-8 sm:text-[22px]">
-              {c.completed ? 'Lagi' : 'Coba'} <ArrowRight className="h-[22px] w-[22px]" />
+              {c.completed ? 'Lagi' : 'Coba'}{' '}
+              <ArrowRight className="h-[22px] w-[22px] transition-transform duration-150 group-hover:translate-x-1" />
             </span>
           </Link>
         ))}

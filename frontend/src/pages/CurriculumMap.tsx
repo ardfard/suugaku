@@ -6,6 +6,7 @@ import { useSession } from '../lib/session'
 import { domainSwatch, type Swatch } from '../lib/colors'
 import { STAGES, stageFromLevel } from '../lib/stage'
 import { pct } from '../lib/format'
+import { sfx } from '../lib/sound'
 import { EmptyState, IconButton, Loading, ThemeScope } from '../components/ui'
 
 type CellState = 'soon' | 'new' | 'progress' | 'mastered'
@@ -50,7 +51,10 @@ export function CurriculumMap() {
             role="tab"
             type="button"
             aria-selected={tab === s.id}
-            onClick={() => setTab(s.id)}
+            onClick={() => {
+              if (tab !== s.id) sfx.tap()
+              setTab(s.id)
+            }}
             className={`flex min-h-12 flex-1 flex-col items-center justify-center rounded-[14px] px-3 py-1 font-display text-base font-semibold whitespace-nowrap transition ${tab === s.id ? 'bg-surface text-ink shadow-sm' : 'text-ink-2'}`}
           >
             {s.title}
@@ -94,10 +98,10 @@ export function CurriculumMap() {
                 </div>
               ))}
             </div>
-            {domains.map((d) => {
+            {domains.map((d, di) => {
               const sw = domainSwatch(domains, d.id)
               return (
-                <div key={d.id} role="row" className="flex items-center gap-2 lg:gap-4">
+                <div key={d.id} role="row" className="flex items-center gap-2 anim-rise lg:gap-4" style={{ animationDelay: `${di * 40}ms` }}>
                   <div role="rowheader" className="flex w-[96px] shrink-0 items-center gap-2.5 sm:w-[210px]">
                     <span aria-hidden className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-[12px] text-xl sm:flex" style={{ background: sw.tint }}>
                       {d.icon}
@@ -146,7 +150,15 @@ function Cell({ units, sw, level, domainTitle }: { units: UnitSummary[]; sw: Swa
         ? { background: sw.tint, boxShadow: `inset 0 0 0 2px ${sw.main}`, color: sw.text }
         : { background: 'var(--surface)', boxShadow: 'inset 0 0 0 2px var(--line)', color: 'var(--ink-2)' }
   return (
-    <Link role="cell" to={`/unit/${u.id}`} title={titles} aria-label={`${domainTitle} kelas ${level}: ${titles}, ${label}`} className={`${base} relative no-underline hover:-translate-y-0.5 hover:shadow-md`} style={style}>
+    <Link
+      role="cell"
+      to={`/unit/${u.id}`}
+      onClick={() => sfx.tap()}
+      title={titles}
+      aria-label={`${domainTitle} kelas ${level}: ${titles}, ${label}`}
+      className={`${base} relative no-underline duration-150 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-95`}
+      style={style}
+    >
       {state === 'mastered' ? (
         <Check aria-hidden className="h-6 w-6" strokeWidth={3} />
       ) : state === 'progress' ? (

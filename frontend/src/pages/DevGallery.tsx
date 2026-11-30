@@ -4,8 +4,10 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import type { Problem, Visual as V } from '../types'
+import { sfx } from '../lib/sound'
+import { ConfettiBurst, SoundToggle } from '../components/Effects'
 import { Visual } from '../components/Visual'
-import { ThemeScope } from '../components/ui'
+import { Button, ThemeScope } from '../components/ui'
 import { ProblemSession } from '../components/problem/ProblemSession'
 import type { Domain } from '../types'
 
@@ -37,6 +39,7 @@ export default function DevGallery() {
   const [params] = useSearchParams()
   const level = Number(params.get('level') ?? 4)
   const [mode, setMode] = useState<'visuals' | 'player'>(params.get('mode') === 'player' ? 'player' : 'visuals')
+  const [confettiKey, setConfettiKey] = useState(0)
   if (mode === 'player')
     return (
       <ProblemSession
@@ -49,14 +52,37 @@ export default function DevGallery() {
     )
   return (
     <ThemeScope stage="sd-awal">
-      <main className="grid grid-cols-1 gap-6 p-8 md:grid-cols-2">
-        <button onClick={() => setMode('player')}>Player</button>
-        {VISUALS.map((v) => (
-          <div key={v.kind} className="flex flex-col gap-2">
-            <code>{v.kind}</code>
-            <Visual visual={v} />
-          </div>
-        ))}
+      {confettiKey > 0 && <ConfettiBurst key={confettiKey} intensity="big" />}
+      <main className="flex flex-col gap-6 p-8">
+        <div className="flex flex-wrap items-center gap-3 rounded-card bg-surface p-4 ring-line">
+          <SoundToggle />
+          <Button size="sm" onClick={() => setMode('player')}>Player</Button>
+          <Button size="sm" variant="secondary" onClick={() => sfx.tap(3)}>Tap</Button>
+          <Button size="sm" variant="secondary" onClick={() => sfx.select()}>Select</Button>
+          <Button size="sm" variant="secondary" onClick={() => sfx.hint()}>Hint</Button>
+          <Button size="sm" variant="success" onClick={() => sfx.correct(0)}>Correct</Button>
+          <Button size="sm" variant="success" onClick={() => sfx.correct(4)}>Streak</Button>
+          <Button size="sm" variant="warn" onClick={() => sfx.retry()}>Retry</Button>
+          <Button size="sm" variant="secondary" onClick={() => sfx.reveal()}>Reveal</Button>
+          <Button
+            size="sm"
+            variant="star"
+            onClick={() => {
+              setConfettiKey((k) => k + 1)
+              sfx.fanfare(3)
+            }}
+          >
+            Fanfare + Confetti
+          </Button>
+        </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {VISUALS.map((v) => (
+            <div key={v.kind} className="flex flex-col gap-2">
+              <code>{v.kind}</code>
+              <Visual visual={v} />
+            </div>
+          ))}
+        </div>
       </main>
     </ThemeScope>
   )

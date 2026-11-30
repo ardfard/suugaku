@@ -5,6 +5,8 @@ import { checkAnswer, correctAnswerText, isComplete, type Response } from '../..
 import { stageFromLevel } from '../../lib/stage'
 import type { Swatch } from '../../lib/colors'
 import { PRAISE_CORRECT, PRAISE_CORRECT_RETRY, PRAISE_RETRY, PRAISE_REVEAL, pick } from '../../lib/format'
+import { sfx } from '../../lib/sound'
+import { SparkleBurst } from '../Effects'
 import { MathText } from '../MathText'
 import { Visual } from '../Visual'
 import { ReadAloud } from '../ReadAloud'
@@ -35,11 +37,15 @@ export function ProblemCard({
   problem,
   meta,
   onDone,
+  onResolved,
+  streak = 0,
   doneLabel = 'Lanjut',
 }: {
   problem: Problem
   meta: ProblemMeta
   onDone: (o: ProblemOutcome) => void
+  onResolved?: (o: ProblemOutcome) => void
+  streak?: number
   doneLabel?: string
 }) {
   const answer = problem.answer
@@ -62,7 +68,7 @@ export function ProblemCard({
 
   const finish = useCallback(
     (result: AttemptResult, firstTry: boolean, correct: boolean) => {
-      outcome.current = {
+      const o: ProblemOutcome = {
         problemId: problem.id,
         result,
         firstTry,
@@ -70,8 +76,10 @@ export function ProblemCard({
         hintsUsed: hints,
         durationMs: Math.round(performance.now() - start.current),
       }
+      outcome.current = o
+      onResolved?.(o)
     },
-    [problem.id, hints],
+    [problem.id, hints, onResolved],
   )
 
   const check = useCallback(() => {
@@ -79,23 +87,27 @@ export function ProblemCard({
     const ok = checkAnswer(answer, response)
     const firstTry = !triedOnce.current
     if (ok) {
+      sfx.correct(firstTry ? streak : 0)
       finish('correct', firstTry, true)
       setMessage(firstTry ? pick(PRAISE_CORRECT) : pick(PRAISE_CORRECT_RETRY))
       setPhase('correct')
     } else if (!triedOnce.current) {
+      sfx.retry()
       triedOnce.current = true
       setLastWrong(response.type === 'choice' ? response.index : -1)
       setMessage(pick(PRAISE_RETRY))
       setPhase('retry')
     } else {
+      sfx.reveal()
       setLastWrong(response.type === 'choice' ? response.index : -1)
       finish('incorrect', false, false)
       setMessage(pick(PRAISE_REVEAL))
       setPhase('reveal')
     }
-  }, [phase, response, complete, answer, finish])
+  }, [phase, response, complete, answer, finish, streak])
 
   const retry = useCallback(() => {
+    sfx.tap()
     setPhase('answer')
     setLastWrong(null)
     setResponse(emptyResponse(answer.type))
@@ -103,9 +115,10 @@ export function ProblemCard({
   }, [answer.type])
 
   const showHint = useCallback(() => {
-    if (finished) return
+    if (finished || hints >= maxHints) return
+    sfx.hint()
     setHints((h) => Math.min(maxHints, h + 1))
-  }, [finished, maxHints])
+  }, [finished, hints, maxHints])
 
   const sent = useRef(false)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -132,6 +145,7 @@ export function ProblemCard({
         setPhase('answer')
         setLastWrong(null)
       } else if (phase !== 'answer') return
+      sfx.select()
       setResponse({ type: 'choice', index: i })
     },
     [phase],
@@ -180,6 +194,9 @@ export function ProblemCard({
         if (!/^(\d|,|back)$/.test(k)) return
         if (response.type === 'fraction' && k === ',') return
         e.preventDefault()
+        if (k === 'back') sfx.backspace()
+        else if (/^\d$/.test(k)) sfx.tap(Number(k))
+        else sfx.tap()
         if (phase === 'retry') {
           setPhase('answer')
           setLastWrong(null)
@@ -272,9 +289,9 @@ export function ProblemCard({
     hints > 0 ? (
       <div className="flex w-full flex-col gap-2.5 rounded-card bg-star-tint p-5 anim-rise" aria-live="polite">
         {problem.hints.slice(0, hints).map((h, i) => (
-          <div key={i} className="flex flex-col gap-1">
+          <div key={i} className="flex flex-col gap-1 anim-rise">
             <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--hint-ink)]">
-              <Lightbulb aria-hidden className="h-[18px] w-[18px] text-star" /> Petunjuk {i + 1} dari {maxHints}
+              <Lightbulb aria-hidden className="h-[18px] w-[18px] text-star anim-wiggle" /> Petunjuk {i + 1} dari {maxHints}
             </div>
             <MathText as="p" className="m-0 text-(length:--body-size) leading-normal text-[var(--hint-ink-2)]" text={h} />
           </div>
@@ -321,7 +338,12 @@ export function ProblemCard({
             <Lightbulb aria-hidden className="h-5 w-5 text-star" />
             Petunjuk{hints > 0 ? ` ${hints}/${maxHints}` : ''}
           </Button>
-          <Button variant="success" onClick={check} disabled={!complete || phase !== 'answer'} className="min-w-[180px] sm:min-w-[260px]">
+          <Button
+            variant="success"
+            onClick={check}
+            disabled={!complete || phase !== 'answer'}
+            className={`min-w-[180px] sm:min-w-[260px] ${complete && phase === 'answer' ? 'anim-ready-pulse' : ''}`}
+          >
             Periksa <Check aria-hidden className="h-[22px] w-[22px]" />
           </Button>
         </div>
@@ -335,7 +357,7 @@ export function ProblemCard({
     const keypad = answer.type === 'number' || answer.type === 'fraction'
     return (
       <>
-        <div ref={rootRef} className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-4 pb-8 pt-3 sm:px-10 lg:flex-row lg:items-start lg:gap-10">
+        <div ref={rootRef} className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-4 pb-8 pt-3 anim-question-in sm:px-10 lg:flex-row lg:items-start lg:gap-10">
           <div className="flex min-w-0 flex-1 flex-col gap-5">
             {metaRow}
             <div className="flex items-start gap-4">
@@ -362,7 +384,7 @@ export function ProblemCard({
 
   return (
     <>
-      <div ref={rootRef} className="flex w-full flex-1 flex-col items-center gap-6 px-4 pb-8 pt-3 sm:gap-7 sm:px-10 lg:px-[120px]">
+      <div ref={rootRef} className="flex w-full flex-1 flex-col items-center gap-6 px-4 pb-8 pt-3 anim-question-in sm:gap-7 sm:px-10 lg:px-[120px]">
         {metaRow}
         <div className="flex max-w-[900px] items-center gap-4">
           <MathText as="h1" className="m-0 text-center font-display text-(length:--prompt-size) font-semibold leading-tight text-ink" text={problem.prompt} />
@@ -411,10 +433,16 @@ function Feedback({
       <div className="flex min-w-0 flex-1 items-center gap-4">
         <span
           aria-hidden
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white anim-pop sm:h-16 sm:w-16"
+          className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white anim-pop sm:h-16 sm:w-16"
           style={{ background: colors.line }}
         >
-          <Icon className="h-8 w-8" strokeWidth={3} />
+          {ok && (
+            <>
+              <span className="ring-ripple pointer-events-none absolute inset-0 rounded-full" style={{ border: `4px solid ${colors.line}` }} />
+              <SparkleBurst spread={1.15} />
+            </>
+          )}
+          <Icon className={`h-8 w-8 ${ok ? '' : 'anim-wiggle'}`} strokeWidth={3} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p className="m-0 font-display text-[22px] font-semibold sm:text-[26px]" style={{ color: colors.title }}>
@@ -440,7 +468,7 @@ function Feedback({
     <div
       role="status"
       aria-live="polite"
-      className="flex flex-col gap-4 px-4 py-5 anim-rise sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-10 sm:py-6"
+      className="flex flex-col gap-4 px-4 py-5 anim-sheet-up sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-10 sm:py-6"
       style={{ background: colors.bg, borderTop: `3px solid ${colors.line}`, color: colors.body }}
     >
       {body}

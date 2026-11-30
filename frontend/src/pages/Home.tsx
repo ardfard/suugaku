@@ -5,6 +5,7 @@ import type { Domain, UnitSummary } from '../types'
 import { useSession } from '../lib/session'
 import { useAsync } from '../lib/useAsync'
 import { domainSwatch } from '../lib/colors'
+import { sfx } from '../lib/sound'
 import { TopBar } from '../components/TopBar'
 import { Button, EmptyState, ProgressBar, SkeletonBlock, ThemeScope } from '../components/ui'
 
@@ -39,13 +40,13 @@ export function Home() {
     <ThemeScope stage={me.stage}>
       <TopBar me={me} />
       <main className="flex flex-col gap-7 px-4 pb-10 pt-2 sm:px-10">
-        <h1 className="m-0 font-display text-[28px] font-semibold text-ink sm:text-[34px]">Halo, {me.profile.name}! Siap berpetualang hari ini?</h1>
+        <h1 className="m-0 font-display text-[28px] font-semibold text-ink anim-rise sm:text-[34px]">Halo, {me.profile.name}! Siap berpetualang hari ini?</h1>
 
         <section className="flex flex-col gap-6 lg:flex-row">
-          <div className="flex min-h-[260px] flex-1 flex-col justify-between gap-6 rounded-card-lg bg-ink p-7 text-white sm:p-9">
+          <div className="flex min-h-[260px] flex-1 flex-col justify-between gap-6 rounded-card-lg bg-ink p-7 text-white anim-rise sm:p-9" style={{ animationDelay: '60ms' }}>
             <div className="flex flex-col gap-2.5">
               <span className="flex items-center gap-2 font-body text-[15px] font-bold tracking-[1.5px] text-ink-soft">
-                <Sun aria-hidden className="h-5 w-5 text-star" /> LATIHAN HARIAN
+                <Sun aria-hidden className="h-5 w-5 text-star anim-sun-spin" /> LATIHAN HARIAN
               </span>
               {daily.loading ? (
                 <SkeletonBlock className="h-11 w-3/4 !bg-white/10" />
@@ -71,11 +72,24 @@ export function Home() {
                   Coba lagi
                 </Button>
               ) : n === 0 && !daily.loading ? (
-                <Button variant="star" onClick={() => navigate(recs[0] ? `/unit/${recs[0].id}` : '/peta')}>
+                <Button
+                  variant="star"
+                  onClick={() => {
+                    sfx.whoosh()
+                    navigate(recs[0] ? `/unit/${recs[0].id}` : '/peta')
+                  }}
+                >
                   Pilih pelajaran <ArrowRight aria-hidden className="h-[22px] w-[22px]" />
                 </Button>
               ) : (
-                <Button variant="star" disabled={daily.loading} onClick={() => navigate('/latihan-harian')}>
+                <Button
+                  variant="star"
+                  disabled={daily.loading}
+                  onClick={() => {
+                    sfx.whoosh()
+                    navigate('/latihan-harian')
+                  }}
+                >
                   Mulai <Play aria-hidden className="h-[22px] w-[22px]" />
                 </Button>
               )}
@@ -85,8 +99,9 @@ export function Home() {
           {last && (
             <Link
               to={last.completed ? `/unit/${last.unit_id}` : `/pelajaran/${last.id}`}
-              className="group flex min-h-[220px] flex-col justify-between gap-4 rounded-card-lg p-7 no-underline lg:w-[360px]"
-              style={{ background: lastSw.tint }}
+              onClick={() => sfx.whoosh()}
+              className="group flex min-h-[220px] flex-col justify-between gap-4 rounded-card-lg p-7 no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] anim-rise lg:w-[360px]"
+              style={{ background: lastSw.tint, animationDelay: '120ms' }}
             >
               <div className="flex flex-col gap-2.5">
                 <span className="font-body text-[15px] font-bold tracking-[1.5px]" style={{ color: lastSw.text }}>
@@ -136,8 +151,8 @@ export function Home() {
             <EmptyState icon="🗺️" title="Belum ada unit" message="Konten untuk kelas ini sedang disiapkan. Coba level lain di peta, ya." />
           ) : (
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {recs.map((u) => (
-                <UnitCard key={u.id} unit={u} domains={domains} />
+              {recs.map((u, idx) => (
+                <UnitCard key={u.id} unit={u} domains={domains} index={idx} />
               ))}
             </div>
           )}
@@ -147,14 +162,23 @@ export function Home() {
   )
 }
 
-function UnitCard({ unit, domains }: { unit: UnitSummary; domains: Domain[] }) {
+function UnitCard({ unit, domains, index }: { unit: UnitSummary; domains: Domain[]; index: number }) {
   const d = domains.find((x) => x.id === unit.domain)
   const sw = domainSwatch(domains, unit.domain)
   const done = unit.lessons_completed ?? 0
   return (
-    <Link to={`/unit/${unit.id}`} className="flex min-h-[196px] flex-col justify-between gap-4 rounded-[24px] bg-surface p-[22px] no-underline ring-line transition hover:-translate-y-0.5 hover:shadow-md">
+    <Link
+      to={`/unit/${unit.id}`}
+      onClick={() => sfx.tap()}
+      className="group flex min-h-[196px] flex-col justify-between gap-4 rounded-[24px] bg-surface p-[22px] no-underline ring-line transition duration-200 hover:-translate-y-1 hover:shadow-md active:translate-y-0 active:scale-[0.98] anim-rise"
+      style={{ animationDelay: `${160 + index * 55}ms` }}
+    >
       <div className="flex items-start justify-between">
-        <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-[16px] text-[28px]" style={{ background: sw.tint }}>
+        <span
+          aria-hidden
+          className="flex h-14 w-14 items-center justify-center rounded-[16px] text-[28px] transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110"
+          style={{ background: sw.tint }}
+        >
           {d?.icon ?? '📘'}
         </span>
         <span className="rounded-full bg-surface-2 px-2.5 py-1 font-body text-sm font-bold text-ink-2">Level {unit.level}</span>

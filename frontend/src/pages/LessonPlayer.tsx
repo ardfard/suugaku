@@ -7,6 +7,8 @@ import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { domainSwatch, type Swatch } from '../lib/colors'
 import { starsFor } from '../lib/answer'
+import { sfx } from '../lib/sound'
+import { SoundToggle } from '../components/Effects'
 import { MathText } from '../components/MathText'
 import { Visual } from '../components/Visual'
 import { ReadAloud } from '../components/ReadAloud'
@@ -79,6 +81,7 @@ function LessonFlow({ lesson, startInPractice }: { lesson: Lesson; startInPracti
 
   const finishSteps = useCallback(() => {
     if (lesson.practice.length > 0) {
+      sfx.whoosh()
       setPhase({ kind: 'practice', run: 0 })
       return
     }
@@ -179,6 +182,7 @@ function StepPlayer({
   onFinish: () => void
 }) {
   const [i, setI] = useState(0)
+  const [dir, setDir] = useState<'next' | 'prev'>('next')
   const [revealed, setRevealed] = useState(1)
   const [checked, setChecked] = useState<Set<number>>(new Set())
   const steps = lesson.steps
@@ -189,17 +193,23 @@ function StepPlayer({
     (to: number) => {
       if (to >= steps.length) return onFinish()
       if (to < 0) return
+      const forward = to > i
+      setDir(forward ? 'next' : 'prev')
+      if (forward) sfx.step()
+      else sfx.back()
       setI(to)
       setRevealed(1)
       window.scrollTo({ top: 0 })
     },
-    [steps.length, onFinish],
+    [i, steps.length, onFinish],
   )
 
   const exampleLeft = step?.type === 'example' ? step.solution.length - revealed : 0
   const primary = useCallback(() => {
-    if (step?.type === 'example' && exampleLeft > 0) setRevealed((r) => r + 1)
-    else go(i + 1)
+    if (step?.type === 'example' && exampleLeft > 0) {
+      sfx.step()
+      setRevealed((r) => r + 1)
+    } else go(i + 1)
   }, [step, exampleLeft, go, i])
 
   useEffect(() => {
@@ -242,16 +252,23 @@ function StepPlayer({
 
   return (
     <ThemeScope stage={lesson.stage} className="flex min-h-dvh flex-col">
-      <header className="flex items-center gap-4 px-4 py-4 sm:gap-5 sm:px-10 sm:py-5">
+      <header className="flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-10 sm:py-5">
         <IconButton label="Keluar dari pelajaran" onClick={onExit} size={56}>
           <X aria-hidden className="h-[26px] w-[26px]" />
         </IconButton>
         <div className="flex flex-1 gap-2" role="progressbar" aria-label={`Langkah ${i + 1} dari ${steps.length}`} aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={i + 1}>
           {steps.map((_, k) => (
-            <span key={k} className="flex-1 rounded-full transition-colors" style={{ height: 12, background: k < i ? sw.main : k === i ? sw.tint : 'var(--surface-2)', boxShadow: k === i ? `inset 0 0 0 2px ${sw.main}` : undefined }} />
+            <span
+              key={k}
+              className={`flex-1 rounded-full transition-all duration-300 ${k === i ? 'scale-y-110' : ''}`}
+              style={{ height: 12, background: k < i ? sw.main : k === i ? sw.tint : 'var(--surface-2)', boxShadow: k === i ? `inset 0 0 0 2px ${sw.main}` : undefined }}
+            />
           ))}
         </div>
-        {step.type !== 'check' ? <ReadAloud text={readText} size={56} /> : <span className="hidden w-14 sm:block" />}
+        <div className="flex shrink-0 items-center gap-2">
+          {step.type !== 'check' && <ReadAloud text={readText} size={52} />}
+          <SoundToggle size={52} />
+        </div>
       </header>
 
       {step.type === 'check' ? (
@@ -275,7 +292,7 @@ function StepPlayer({
         </main>
       ) : (
         <>
-          <main key={i} className="mx-auto flex w-full max-w-[1000px] flex-1 flex-col items-center gap-7 px-4 pb-10 pt-4 anim-fade sm:px-10">
+          <main key={i} className={`mx-auto flex w-full max-w-[1000px] flex-1 flex-col items-center gap-7 px-4 pb-10 pt-4 sm:px-10 ${dir === 'next' ? 'anim-step-next' : 'anim-step-prev'}`}>
             <TagPill tag={tag} />
             {step.type === 'explain' ? (
               <>
@@ -290,13 +307,13 @@ function StepPlayer({
                   {step.solution.map((line, k) =>
                     k < revealed ? (
                       <li key={k} className="flex items-center gap-4 anim-rise">
-                        <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold text-white" style={{ background: sw.main }}>
+                        <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold text-white anim-pop" style={{ background: sw.main }}>
                           {k + 1}
                         </span>
                         <MathText className="flex-1 font-body text-[22px] text-ink sm:text-2xl" text={line} />
                       </li>
                     ) : k === revealed ? (
-                      <li key={k} aria-hidden className="flex items-center gap-4 opacity-35">
+                      <li key={k} aria-hidden className="flex items-center gap-4 opacity-35 transition-opacity">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold text-white" style={{ background: sw.main }}>
                           {k + 1}
                         </span>
