@@ -57,7 +57,7 @@ function Item({ s, size }: { s: string; size: Size }) {
     return (
       <span
         aria-label="yang dicari"
-        className={`inline-flex shrink-0 items-center justify-center rounded-card bg-violet-tint font-fredoka font-bold text-violet ${
+        className={`inline-flex shrink-0 items-center justify-center rounded-card bg-violet-tint font-fredoka font-bold text-violet anim-float ${
           sm ? 'h-10 w-10 text-2xl' : 'h-[60px] w-[60px] text-[32px] sm:h-[76px] sm:w-[76px] sm:text-[40px]'
         }`}
         style={{ boxShadow: 'inset 0 0 0 3px var(--violet)' }}
@@ -120,7 +120,11 @@ function Dots({ groups, size }: { groups: number[]; size: Size }) {
         return (
           <div key={gi} className="rounded-card bg-surface-2 p-3" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(cols, Math.max(1, n))}, ${d}px)`, gap }}>
             {Array.from({ length: n }, (_, i) => (
-              <span key={i} className="rounded-full" style={{ width: d, height: d, background: 'var(--ink)' }} />
+              <span
+                key={i}
+                className="rounded-full anim-pop"
+                style={{ width: d, height: d, background: 'var(--ink)', animationDelay: `${Math.min(260, (gi * 4 + i) * 18)}ms` }}
+              />
             ))}
             {n === 0 && <span style={{ width: d, height: d }} />}
           </div>
@@ -143,7 +147,12 @@ function TenFrame({ filled, total, size }: { filled: number; total: number; size
             const idx = f * 10 + i
             return (
               <span key={i} className="flex items-center justify-center bg-surface" style={{ width: cell, height: cell, borderRadius: 6 }}>
-                {idx < filled && <span className="rounded-full" style={{ width: cell * 0.68, height: cell * 0.68, background: 'var(--coral)' }} />}
+                {idx < filled && (
+                  <span
+                    className="rounded-full anim-pop"
+                    style={{ width: cell * 0.68, height: cell * 0.68, background: 'var(--coral)', animationDelay: `${idx * 24}ms` }}
+                  />
+                )}
               </span>
             )
           })}
@@ -202,9 +211,37 @@ function NumberLine({ from, to, marks, jumps }: { from: number; to: number; mark
         const d = b - a
         return (
           <g key={i}>
-            <path d={`M${x1},${y - 6} Q${mid},${y - 6 - h * 1.6} ${x2},${y - 6}`} fill="none" stroke="var(--violet)" strokeWidth={2.5} markerEnd="url(#nl-arrow)" />
-            <rect x={mid - 20} y={y - 12 - h * 0.8 - 22} width={40} height={22} rx={11} fill="var(--violet-tint)" />
-            <text x={mid} y={y - 12 - h * 0.8 - 6} textAnchor="middle" fontSize="14" fontWeight={700} fontFamily="Andika, sans-serif" fill="var(--violet)">
+            <path
+              d={`M${x1},${y - 6} Q${mid},${y - 6 - h * 1.6} ${x2},${y - 6}`}
+              pathLength={1}
+              fill="none"
+              stroke="var(--violet)"
+              strokeWidth={2.5}
+              markerEnd="url(#nl-arrow)"
+              className="anim-jump-draw"
+              style={{ animationDelay: `${i * 180}ms` }}
+            />
+            <rect
+              x={mid - 20}
+              y={y - 12 - h * 0.8 - 22}
+              width={40}
+              height={22}
+              rx={11}
+              fill="var(--violet-tint)"
+              className="anim-fade"
+              style={{ animationDelay: `${i * 180 + 180}ms` }}
+            />
+            <text
+              x={mid}
+              y={y - 12 - h * 0.8 - 6}
+              textAnchor="middle"
+              fontSize="14"
+              fontWeight={700}
+              fontFamily="Andika, sans-serif"
+              fill="var(--violet)"
+              className="anim-fade"
+              style={{ animationDelay: `${i * 180 + 180}ms` }}
+            >
               {d >= 0 ? `+${d}` : d}
             </text>
           </g>
@@ -298,10 +335,12 @@ function Balance({ left, right, tilt }: { left: string[]; right: string[]; tilt:
     <svg role="img" aria-label={`Timbangan ${desc}. Kiri: ${left.join(' ')}. Kanan: ${right.join(' ')}.`} viewBox={`0 0 ${W} 250`} className="mx-auto block h-auto max-w-full" style={{ width: 520 }}>
       <path d={`M${cx},${beamY} L${cx - 40},230 L${cx + 40},230 Z`} fill="var(--surface-2)" stroke="var(--ink)" strokeWidth={3} strokeLinejoin="round" />
       <line x1={cx - 90} y1={232} x2={cx + 90} y2={232} stroke="var(--ink)" strokeWidth={4} strokeLinecap="round" />
-      <line x1={lx} y1={ly} x2={rx} y2={ry} stroke="var(--ink)" strokeWidth={6} strokeLinecap="round" />
-      <circle cx={cx} cy={beamY} r={9} fill="var(--star)" stroke="var(--ink)" strokeWidth={3} />
-      {pan(lx, ly, left, 'l')}
-      {pan(rx, ry, right, 'r')}
+      <g className="anim-balance">
+        <line x1={lx} y1={ly} x2={rx} y2={ry} stroke="var(--ink)" strokeWidth={6} strokeLinecap="round" />
+        <circle cx={cx} cy={beamY} r={9} fill="var(--star)" stroke="var(--ink)" strokeWidth={3} />
+        {pan(lx, ly, left, 'l')}
+        {pan(rx, ry, right, 'r')}
+      </g>
     </svg>
   )
 }
@@ -372,7 +411,7 @@ function Coins({ items, size }: { items: number[]; size: Size }) {
           return (
             <span
               key={i}
-              className="inline-flex items-center justify-center rounded-full font-fredoka font-semibold"
+              className="inline-flex items-center justify-center rounded-full font-fredoka font-semibold anim-pop"
               style={{
                 width: d,
                 height: d,
@@ -380,6 +419,7 @@ function Coins({ items, size }: { items: number[]; size: Size }) {
                 boxShadow: `inset 0 0 0 3px ${gold ? '#C99A2E' : '#A7A9AE'}, inset 0 0 0 6px ${gold ? '#FBE7B5' : '#ECEAE6'}, inset 0 0 0 7px ${gold ? '#E3C27A' : '#C9CBD0'}`,
                 color: gold ? '#7A5800' : '#4A4F5A',
                 fontSize: sm ? 12 : 16,
+                animationDelay: `${Math.min(260, i * 40)}ms`,
               }}
             >
               {v}
@@ -390,8 +430,16 @@ function Coins({ items, size }: { items: number[]; size: Size }) {
         return (
           <span
             key={i}
-            className="inline-flex flex-col items-center justify-center rounded-lg font-fredoka font-semibold"
-            style={{ width: sm ? 72 : 120, height: sm ? 38 : 60, background: bg, color: fg, boxShadow: `inset 0 0 0 2px ${fg}`, fontSize: sm ? 12 : 18 }}
+            className="inline-flex flex-col items-center justify-center rounded-lg font-fredoka font-semibold anim-pop"
+            style={{
+              width: sm ? 72 : 120,
+              height: sm ? 38 : 60,
+              background: bg,
+              color: fg,
+              boxShadow: `inset 0 0 0 2px ${fg}`,
+              fontSize: sm ? 12 : 18,
+              animationDelay: `${Math.min(260, i * 40)}ms`,
+            }}
           >
             {rupiah(v)}
           </span>

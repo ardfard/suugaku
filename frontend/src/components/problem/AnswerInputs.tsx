@@ -1,6 +1,7 @@
 import { Check, Delete, RotateCcw, X } from 'lucide-react'
 import type { Visual as V } from '../../types'
 import type { Response } from '../../lib/answer'
+import { sfx } from '../../lib/sound'
 import { MathText } from '../MathText'
 import { Visual } from '../Visual'
 
@@ -59,14 +60,17 @@ export function ChoiceOptions({
             aria-label={`Pilihan ${LETTERS[i]}${options ? `: ${options[i]}` : ''}${stateLabel}`}
             disabled={disabled}
             onClick={() => onSelect(i)}
-            className={`group relative flex ${layout === 'list' ? 'min-h-[72px]' : 'min-h-(--answer-h)'} w-full items-center gap-4 rounded-card px-4 py-2 text-left transition sm:px-5 ${
-              disabled ? 'cursor-default' : 'hover:-translate-y-0.5 hover:shadow-sm'
-            } ${mark === 'wrong' ? 'anim-nudge' : ''}`}
+            className={`group relative flex ${layout === 'list' ? 'min-h-[72px]' : 'min-h-(--answer-h)'} w-full items-center gap-4 rounded-card px-4 py-2 text-left transition duration-150 sm:px-5 ${
+              disabled ? 'cursor-default' : 'hover:-translate-y-0.5 hover:shadow-sm active:translate-y-0 active:scale-[0.97]'
+            } ${mark === 'wrong' ? 'anim-nudge' : mark === 'correct' ? 'anim-celebrate' : mark === 'reveal-correct' ? 'anim-pop-sm' : ''}`}
             style={{ background: s.bg, boxShadow: `inset 0 0 0 3px ${s.ring}` }}
           >
             <span
+              key={mark === 'selected' || mark === 'correct' ? `${i}-${mark}` : i}
               aria-hidden
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold"
+              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold transition-colors ${
+                mark === 'selected' || mark === 'correct' ? 'anim-pop-sm' : ''
+              }`}
               style={{ background: s.key, color: s.keyText }}
             >
               {LETTERS[i]}
@@ -75,9 +79,9 @@ export function ChoiceOptions({
               {options ? <MathText text={options[i]} /> : <span className="block [&>*]:!justify-start [&>*]:!mx-0"><Visual visual={visualOptions![i]} size="sm" framed={false} /></span>}
             </span>
             {(mark === 'correct' || mark === 'reveal-correct') && (
-              <Check aria-hidden className="h-7 w-7 shrink-0 text-success" strokeWidth={3} />
+              <Check aria-hidden className="h-7 w-7 shrink-0 text-success anim-pop" strokeWidth={3} />
             )}
-            {mark === 'wrong' && (revealed ? <X aria-hidden className="h-6 w-6 shrink-0 text-warn" strokeWidth={3} /> : <RotateCcw aria-hidden className="h-6 w-6 shrink-0 text-warn" strokeWidth={2.5} />)}
+            {mark === 'wrong' && (revealed ? <X aria-hidden className="h-6 w-6 shrink-0 text-warn anim-pop-sm" strokeWidth={3} /> : <RotateCcw aria-hidden className="h-6 w-6 shrink-0 text-warn anim-pop-sm" strokeWidth={2.5} />)}
           </button>
         )
       })}
@@ -100,9 +104,14 @@ export function Keypad({ onKey, disabled, allowDecimal = true, stacked = false }
             key={i}
             type="button"
             disabled={disabled}
-            onClick={() => onKey(k)}
+            onClick={() => {
+              if (k === 'back') sfx.backspace()
+              else if (/^\d$/.test(k)) sfx.tap(Number(k))
+              else sfx.tap()
+              onKey(k)
+            }}
             aria-label={k === 'back' ? 'Hapus' : k === ',' ? 'Koma' : k}
-            className={`flex items-center justify-center rounded-card bg-surface font-fredoka font-semibold text-ink ring-line transition hover:bg-surface-2 active:scale-95 disabled:opacity-50 ${
+            className={`flex items-center justify-center rounded-card bg-surface font-fredoka font-semibold text-ink ring-line transition duration-150 hover:bg-surface-2 active:scale-90 disabled:opacity-50 ${
               stacked ? 'h-14 text-2xl' : 'h-16 text-[30px] md:h-[60px]'
             }`}
           >
@@ -145,10 +154,14 @@ export function NumberAnswer({
       <div
         aria-live="polite"
         aria-label={`Jawabanmu: ${value || 'kosong'}`}
-        className={`flex items-center justify-center gap-3 rounded-card bg-surface px-6 ${stacked ? 'h-(--answer-h) w-full' : 'h-[84px] min-w-[200px]'}`}
+        className={`flex items-center justify-center gap-3 rounded-card bg-surface px-6 transition-shadow ${stacked ? 'h-(--answer-h) w-full' : 'h-[84px] min-w-[200px]'} ${
+          status === 'wrong' ? 'anim-nudge' : status === 'correct' ? 'anim-celebrate' : ''
+        }`}
         style={{ boxShadow: `inset 0 0 0 3px ${ring}` }}
       >
-        <span className={`font-fredoka text-(length:--answer-value) font-semibold ${value ? 'text-ink' : 'text-ink-3'}`}>{value || '?'}</span>
+        <span key={value} className={`font-fredoka text-(length:--answer-value) font-semibold ${value ? 'text-ink anim-digit-pop' : 'text-ink-3'}`}>
+          {value || '?'}
+        </span>
         {unit && <span className="font-body text-2xl text-ink-2">{unit}</span>}
       </div>
       <Keypad disabled={disabled} stacked={stacked} onKey={(k) => onChange(applyKey(value, k))} />
@@ -183,18 +196,27 @@ export function FractionAnswer({
     <button
       type="button"
       disabled={disabled}
-      onClick={() => setActive(which)}
+      onClick={() => {
+        if (active !== which) sfx.tap()
+        setActive(which)
+      }}
       aria-label={`${label}: ${v || 'kosong'}`}
       aria-pressed={active === which}
-      className="flex h-[72px] w-[120px] items-center justify-center rounded-card bg-surface font-fredoka text-[38px] font-semibold"
+      className="flex h-[72px] w-[120px] items-center justify-center rounded-card bg-surface font-fredoka text-[38px] font-semibold transition duration-150 active:scale-95"
       style={{ boxShadow: `inset 0 0 0 3px ${ringFor(v, active === which)}` }}
     >
-      <span className={v ? 'text-ink' : 'text-ink-3'}>{v || '?'}</span>
+      <span key={v} className={v ? 'text-ink anim-digit-pop' : 'text-ink-3'}>
+        {v || '?'}
+      </span>
     </button>
   )
   return (
     <div className={`flex w-full flex-col items-center justify-center gap-4 ${stacked ? '' : 'md:flex-row md:gap-10'}`}>
-      <div className="flex flex-col items-center gap-2" role="group" aria-label="Jawaban pecahan">
+      <div
+        className={`flex flex-col items-center gap-2 ${status === 'wrong' ? 'anim-nudge' : status === 'correct' ? 'anim-celebrate' : ''}`}
+        role="group"
+        aria-label="Jawaban pecahan"
+      >
         {box(numerator, 'n', 'Pembilang')}
         <div aria-hidden className="h-1 w-[140px] rounded-full bg-ink" />
         {box(denominator, 'd', 'Penyebut')}
@@ -238,7 +260,9 @@ export function TextAnswer({
       value={value}
       placeholder="Tulis jawabanmu"
       onChange={(e) => onChange(e.target.value)}
-      className="h-[76px] w-full max-w-[480px] rounded-card bg-surface px-6 text-center font-fredoka text-[32px] text-ink outline-none placeholder:text-ink-3"
+      className={`h-[76px] w-full max-w-[480px] rounded-card bg-surface px-6 text-center font-fredoka text-[32px] text-ink outline-none transition-shadow placeholder:text-ink-3 ${
+        status === 'wrong' ? 'anim-nudge' : status === 'correct' ? 'anim-celebrate' : ''
+      }`}
       style={{ boxShadow: `inset 0 0 0 3px ${ring}` }}
     />
   )

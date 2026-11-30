@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { X } from 'lucide-react'
+import { Flame, X } from 'lucide-react'
 import type { AttemptSource, Domain, Problem } from '../../types'
 import { api } from '../../api'
 import { domainSwatch } from '../../lib/colors'
+import { sfx } from '../../lib/sound'
 import { stageFromLevel } from '../../lib/stage'
+import { SoundToggle } from '../Effects'
 import { ConfirmDialog, IconButton, ProgressBar, ThemeScope } from '../ui'
 import { ProblemCard, type ProblemOutcome } from './ProblemCard'
 
@@ -45,6 +47,8 @@ export function ProblemSession({
   onExit: () => void
 }) {
   const [index, setIndex] = useState(0)
+  const [answered, setAnswered] = useState(false)
+  const [streak, setStreak] = useState(0)
   const [confirmExit, setConfirmExit] = useState(false)
   const outcomes = useRef<ProblemOutcome[]>([])
   const pending = useRef<Promise<unknown>[]>([])
@@ -78,12 +82,19 @@ export function ProblemSession({
     [source],
   )
 
+  const onResolved = useCallback((o: ProblemOutcome) => {
+    setAnswered(true)
+    setStreak((s) => (o.correct && o.firstTry ? s + 1 : 0))
+  }, [])
+
   const onDone = useCallback(
     async (o: ProblemOutcome) => {
       const sp = problems[index]
       outcomes.current.push(o)
       post(sp, o)
       if (index + 1 < problems.length) {
+        sfx.step()
+        setAnswered(false)
         setIndex(index + 1)
         window.scrollTo({ top: 0 })
         return
@@ -132,26 +143,43 @@ export function ProblemSession({
   }, [confirmExit, index, onExit])
 
   if (!current) return null
-  const progress = index / problems.length
+  const progress = (index + (answered ? 1 : 0)) / problems.length
   const counter = `${index + 1} / ${problems.length}`
   const askExit = () => (outcomes.current.length === 0 ? onExit() : setConfirmExit(true))
 
   return (
     <ThemeScope stage={stageFromLevel(current.level)} className="flex min-h-dvh flex-col">
-      <header className="flex items-center gap-4 px-4 py-4 sm:gap-5 sm:px-10 sm:py-5">
+      <header className="flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-10 sm:py-5">
         <IconButton label="Keluar" onClick={askExit}>
           <X aria-hidden className="h-[26px] w-[26px]" />
         </IconButton>
         <ProgressBar value={progress} height={16} label={`Soal ${counter}`} />
+        <span className="sr-only" aria-live="polite">
+          {streak >= 2 ? `${streak} jawaban benar berturut-turut!` : ''}
+        </span>
+        {streak >= 2 && (
+          <span
+            key={streak}
+            aria-hidden
+            className="flex shrink-0 items-center gap-1 rounded-full bg-star-tint px-3 py-1.5 font-fredoka text-base font-semibold text-star-ink anim-pop"
+            title={`${streak} benar berturut-turut!`}
+          >
+            <Flame className="h-[18px] w-[18px] anim-flame" style={{ color: 'var(--amber)' }} />
+            {streak}
+          </span>
+        )}
         <span className="shrink-0 font-fredoka text-xl font-semibold text-ink-2" aria-hidden>
           {counter}
         </span>
+        <SoundToggle size={48} />
       </header>
       <main className="flex flex-1 flex-col">
         <ProblemCard
           key={`${index}-${current.problem.id}`}
           problem={current.problem}
           meta={{ domainTitle: domain?.title, swatch: sw, level: current.level, tags: current.tags }}
+          streak={streak}
+          onResolved={onResolved}
           onDone={onDone}
           doneLabel={index + 1 < problems.length ? 'Lanjut' : 'Selesai'}
         />

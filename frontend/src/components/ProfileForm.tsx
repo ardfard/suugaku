@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Check } from 'lucide-react'
 import type { Profile } from '../types'
 import { AVATARS } from '../lib/colors'
+import { sfx } from '../lib/sound'
 import { STAGES } from '../lib/stage'
 import { Avatar, Button } from './ui'
 
@@ -61,8 +62,13 @@ export function ProfileForm({
               type="button"
               aria-label={`Avatar ${a}`}
               aria-pressed={avatar === a}
-              onClick={() => setAvatar(a)}
-              className="flex items-center justify-center rounded-full p-0.5 transition"
+              onClick={() => {
+                sfx.select()
+                setAvatar(a)
+              }}
+              className={`flex items-center justify-center rounded-full p-0.5 transition duration-150 hover:scale-110 active:scale-95 ${
+                avatar === a ? 'anim-pop-sm' : ''
+              }`}
               style={{ boxShadow: avatar === a ? 'inset 0 0 0 3px var(--ink)' : undefined }}
             >
               <Avatar emoji={a} size={44} />
@@ -82,9 +88,12 @@ export function ProfileForm({
                 type="button"
                 aria-pressed={grade === g}
                 aria-label={`Kelas ${g}`}
-                onClick={() => setGrade(g)}
-                className={`flex h-12 min-w-12 items-center justify-center gap-1 rounded-card px-3 font-display text-lg font-semibold transition ${
-                  grade === g ? 'bg-ink text-white' : 'bg-surface text-ink ring-line hover:bg-surface-2'
+                onClick={() => {
+                  sfx.tap(g)
+                  setGrade(g)
+                }}
+                className={`flex h-12 min-w-12 items-center justify-center gap-1 rounded-card px-3 font-display text-lg font-semibold transition duration-150 active:scale-95 ${
+                  grade === g ? 'bg-ink text-white anim-pop-sm' : 'bg-surface text-ink ring-line hover:bg-surface-2'
                 }`}
               >
                 {grade === g && <Check aria-hidden className="h-4 w-4" />}
