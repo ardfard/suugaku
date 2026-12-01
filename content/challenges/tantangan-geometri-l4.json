@@ -1,0 +1,181 @@
+{
+  "id": "tantangan-geometri-l4",
+  "unit": "geometri-l4-sudut-luas",
+  "level": 4,
+  "title": "Tantangan Sudut & Luas (gaya OSN SD)",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-geometri-l4-p01",
+      "prompt": "Dua sudut segitiga 45° dan 65°. Berapa sudut ketiga?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 70,
+        "unit": "°"
+      },
+      "hints": [
+        "180° − 45° − 65°"
+      ],
+      "explanation": "180° − 110° = 70°.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p02",
+      "prompt": "Berapa luas segitiga dengan alas 14 cm dan tinggi 9 cm?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 63,
+        "unit": "cm²"
+      },
+      "hints": [
+        "alas × tinggi : 2"
+      ],
+      "explanation": "14 × 9 : 2 = 63 cm².",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p03",
+      "prompt": "Berapa derajat sudut terkecil antara jarum jam dan jarum menit pada pukul 4.00?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 120,
+        "unit": "°"
+      },
+      "hints": [
+        "Tiap angka 30°."
+      ],
+      "explanation": "4 × 30° = 120°.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p04",
+      "prompt": "Sebuah persegi luasnya 64 cm². Berapa kelilingnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 32,
+        "unit": "cm"
+      },
+      "hints": [
+        "Sisinya berapa kali dirinya sendiri sama dengan 64?"
+      ],
+      "explanation": "Sisi 8 cm, keliling 4 × 8 = 32 cm.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p05",
+      "prompt": "Pada segitiga sama kaki, sudut puncaknya 40°. Berapa besar salah satu sudut alasnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 70,
+        "unit": "°"
+      },
+      "hints": [
+        "Kedua sudut alas sama besar."
+      ],
+      "explanation": "(180° − 40°) : 2 = 70°.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p06",
+      "prompt": "Lantai kamar 4 m × 3 m akan ditutup ubin persegi bersisi 20 cm. Berapa banyak ubin yang dibutuhkan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 300,
+        "unit": "ubin"
+      },
+      "hints": [
+        "Ubah dulu ke cm: 400 cm × 300 cm."
+      ],
+      "explanation": "400 : 20 = 20 dan 300 : 20 = 15. Banyak ubin 20 × 15 = 300.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p07",
+      "prompt": "Sebuah persegi panjang 12 cm × 8 cm. Dari setiap pojoknya dipotong persegi kecil bersisi 2 cm. Berapa luas sisanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 80,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Empat persegi kecil dibuang."
+      ],
+      "explanation": "96 − 4 × 4 = 80 cm².",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p08",
+      "prompt": "Pada pukul 2.30, berapa derajat sudut terkecil antara jarum jam dan jarum menit?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 105,
+        "unit": "°"
+      },
+      "hints": [
+        "Jarum menit di angka 6.",
+        "Jarum jam berada tepat di tengah antara angka 2 dan 3."
+      ],
+      "explanation": "Jarum menit di 180°. Jarum jam di 2,5 × 30° = 75°. Selisihnya 180° − 75° = 105°.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p09",
+      "prompt": "Dua persegi panjang 10 cm × 4 cm diletakkan bersilangan membentuk tanda tambah (+), dengan bagian tengah yang bertumpuk berbentuk persegi 4 cm × 4 cm. Berapa luas tanda tambah itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 64,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Luas dua persegi panjang dikurangi bagian yang dihitung dua kali."
+      ],
+      "explanation": "40 + 40 − 16 = 64 cm².",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-geometri-l4-p10",
+      "prompt": "Sebuah segitiga siku-siku punya sisi siku-siku 6 cm dan 8 cm, dan sisi miring 10 cm. Berapa tinggi segitiga itu jika sisi miringnya dipakai sebagai alas?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 4.8,
+        "unit": "cm"
+      },
+      "hints": [
+        "Luas segitiga = 6 × 8 : 2 = 24 cm².",
+        "Luas juga = 10 × tinggi : 2."
+      ],
+      "explanation": "10 × tinggi : 2 = 24, jadi tinggi = 48 : 10 = 4,8 cm.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    }
+  ]
+}

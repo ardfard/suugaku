@@ -1,0 +1,219 @@
+{
+  "id": "luas-segitiga-gabungan",
+  "unit": "geometri-l4-sudut-luas",
+  "title": "Luas Segitiga & Bangun Gabungan",
+  "summary": "Luas persegi panjang, segitiga, dan bangun yang tersusun darinya.",
+  "skills": [
+    "luas-persegi-panjang",
+    "luas-segitiga",
+    "luas-gabungan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Luas persegi panjang = panjang × lebar. Luas persegi = sisi × sisi. Satuannya cm² (sentimeter persegi).",
+      "visual": null
+    },
+    {
+      "type": "explain",
+      "text": "Sebuah segitiga adalah setengah dari persegi panjang yang mengelilinginya. Jadi luas segitiga = alas × tinggi : 2. Tinggi selalu tegak lurus alas.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg viewBox=\"0 0 220 140\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><polygon points=\"20,120 180,120 120,20\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"120\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"90\" y=\"136\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">alas 10 cm</text><text x=\"126\" y=\"76\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">tinggi 6 cm</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Hitung luas segitiga dengan alas 10 cm dan tinggi 6 cm.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg viewBox=\"0 0 220 140\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><polygon points=\"20,120 180,120 120,20\"/><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"120\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"90\" y=\"136\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">alas 10 cm</text><text x=\"126\" y=\"76\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">tinggi 6 cm</text></svg>"
+      },
+      "solution": [
+        "10 × 6 = 60.",
+        "60 : 2 = 30 cm²."
+      ]
+    },
+    {
+      "type": "example",
+      "problem": "Hitung luas bangun L pada gambar.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg viewBox=\"0 0 200 160\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><polygon points=\"20,20 80,20 80,90 180,90 180,140 20,140\"/><text x=\"40\" y=\"14\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">6 cm</text><text x=\"88\" y=\"60\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">7 cm</text><text x=\"85\" y=\"156\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">16 cm</text><text x=\"184\" y=\"120\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">5 cm</text></svg>"
+      },
+      "solution": [
+        "Potong menjadi dua persegi panjang.",
+        "Bagian kiri atas: 6 × 7 = 42 cm².",
+        "Bagian bawah: 16 × 5 = 80 cm².",
+        "Luas = 42 + 80 = 122 cm²."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "luas-segitiga-gabungan-c1",
+        "prompt": "Berapa luas persegi panjang 12 cm × 5 cm?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 60,
+          "unit": "cm²"
+        },
+        "hints": [
+          "panjang × lebar"
+        ],
+        "explanation": "12 × 5 = 60 cm².",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "luas-segitiga-gabungan-p01",
+      "prompt": "Berapa luas persegi dengan sisi 9 cm?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 81,
+        "unit": "cm²"
+      },
+      "hints": [
+        "sisi × sisi"
+      ],
+      "explanation": "9 × 9 = 81 cm².",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "luas-segitiga-gabungan-p02",
+      "prompt": "Berapa luas segitiga dengan alas 8 cm dan tinggi 5 cm?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 20,
+        "unit": "cm²"
+      },
+      "hints": [
+        "alas × tinggi : 2"
+      ],
+      "explanation": "8 × 5 : 2 = 20 cm².",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "luas-segitiga-gabungan-p03",
+      "prompt": "Luas persegi panjang 48 cm² dan panjangnya 8 cm. Berapa lebarnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6,
+        "unit": "cm"
+      },
+      "hints": [
+        "48 : 8"
+      ],
+      "explanation": "48 : 8 = 6 cm.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "luas-segitiga-gabungan-p04",
+      "prompt": "Keliling sebuah persegi 36 cm. Berapa luasnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 81,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Sisinya 36 : 4."
+      ],
+      "explanation": "Sisi 9 cm, luas 9 × 9 = 81 cm².",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "luas-segitiga-gabungan-p05",
+      "prompt": "Sebuah persegi panjang 10 cm × 6 cm dipotong menurut diagonalnya. Berapa luas salah satu segitiga?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Diagonal membagi persegi panjang menjadi dua bagian sama."
+      ],
+      "explanation": "10 × 6 : 2 = 30 cm².",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "luas-segitiga-gabungan-p06",
+      "prompt": "Halaman 20 m × 15 m. Di tengahnya ada kolam 5 m × 4 m. Berapa luas halaman yang bukan kolam?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 280,
+        "unit": "m²"
+      },
+      "hints": [
+        "Luas halaman dikurangi luas kolam."
+      ],
+      "explanation": "20 × 15 − 5 × 4 = 300 − 20 = 280 m².",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "luas-segitiga-gabungan-p07",
+      "prompt": "Luas segitiga 42 cm² dan alasnya 12 cm. Berapa tingginya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7,
+        "unit": "cm"
+      },
+      "hints": [
+        "alas × tinggi = 2 × luas."
+      ],
+      "explanation": "12 × tinggi = 84, jadi tinggi 7 cm.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "luas-segitiga-gabungan-p08",
+      "prompt": "Sebuah persegi bersisi 10 cm. Di dalamnya digambar segitiga dengan alas sisi bawah persegi dan puncak di sisi atas persegi. Berapa luas daerah persegi di luar segitiga?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 50,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Tinggi segitiga sama dengan sisi persegi.",
+        "Luas segitiga setengah luas persegi."
+      ],
+      "explanation": "Luas persegi 100 cm², segitiga 10 × 10 : 2 = 50 cm². Sisanya 50 cm².",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "luas-segitiga-gabungan-p09",
+      "prompt": "Sebuah persegi panjang kelilingnya 30 cm dan panjangnya 2 kali lebarnya. Berapa luasnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 50,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Panjang + lebar = 15 cm.",
+        "Lebar 1 bagian, panjang 2 bagian."
+      ],
+      "explanation": "3 bagian = 15 cm, lebar 5 cm, panjang 10 cm. Luas 50 cm².",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

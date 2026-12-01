@@ -1,0 +1,20 @@
+{
+  "id": "pengukuran-l4-kecepatan-satuan",
+  "domain": "pengukuran",
+  "level": 4,
+  "title": "Kecepatan & Tangga Satuan",
+  "description": "Jarak, waktu, dan kecepatan (termasuk berpapasan dan menyusul), konversi satuan panjang, berat, dan isi.",
+  "competitions": [
+    "osn-sd",
+    "kmnr",
+    "imso",
+    "sasmo"
+  ],
+  "lessons": [
+    "jarak-waktu-kecepatan",
+    "konversi-satuan"
+  ],
+  "challenges": [
+    "tantangan-pengukuran-l4"
+  ]
+}

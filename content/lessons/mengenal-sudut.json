@@ -1,0 +1,242 @@
+{
+  "id": "mengenal-sudut",
+  "unit": "geometri-l4-sudut-luas",
+  "title": "Sudut",
+  "summary": "Jenis sudut, sudut pada garis lurus, dan sudut segitiga.",
+  "skills": [
+    "jenis-sudut",
+    "sudut-lurus",
+    "sudut-segitiga"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Sudut diukur dalam derajat (°). Sudut siku-siku 90°. Sudut lancip kurang dari 90°. Sudut tumpul lebih dari 90° tetapi kurang dari 180°. Sudut lurus 180°.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Jenis",
+          "Besar"
+        ],
+        "rows": [
+          [
+            "lancip",
+            "< 90°"
+          ],
+          [
+            "siku-siku",
+            "= 90°"
+          ],
+          [
+            "tumpul",
+            "90° sampai 180°"
+          ],
+          [
+            "lurus",
+            "= 180°"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Dua sudut bersebelahan membentuk garis lurus. Salah satunya 50°. Berapa sudut yang lain?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg viewBox=\"0 0 220 110\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><line x1=\"10\" y1=\"90\" x2=\"210\" y2=\"90\"/><line x1=\"110\" y1=\"90\" x2=\"170\" y2=\"20\"/><path d=\"M135 90 A25 25 0 0 0 126 71\" stroke-width=\"2\"/><path d=\"M85 90 A25 25 0 0 1 126 71\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"140\" y=\"82\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">50°</text><text x=\"70\" y=\"70\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
+      "solution": [
+        "Sudut pada garis lurus berjumlah 180°.",
+        "180° − 50° = 130°."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Jumlah ketiga sudut dalam setiap segitiga selalu 180°. Satu putaran penuh besarnya 360°.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Dua sudut segitiga 60° dan 40°. Berapa sudut ketiga?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg viewBox=\"0 0 220 140\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"><polygon points=\"20,120 200,120 80,20\"/><text x=\"32\" y=\"112\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">60°</text><text x=\"160\" y=\"112\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">40°</text><text x=\"76\" y=\"48\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
+      "solution": [
+        "60° + 40° = 100°.",
+        "180° − 100° = 80°."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "mengenal-sudut-c1",
+        "prompt": "Sudut 120° termasuk sudut apa?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "lancip",
+            "siku-siku",
+            "tumpul",
+            "lurus"
+          ],
+          "correct": 2
+        },
+        "hints": [
+          "Bandingkan dengan 90° dan 180°."
+        ],
+        "explanation": "120° lebih dari 90° dan kurang dari 180°, jadi tumpul.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "mengenal-sudut-p01",
+      "prompt": "Berapa derajat sudut siku-siku?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 90,
+        "unit": "°"
+      },
+      "hints": [
+        "Sudut di pojok buku."
+      ],
+      "explanation": "Sudut siku-siku 90°.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mengenal-sudut-p02",
+      "prompt": "Dua sudut bersebelahan membentuk garis lurus. Salah satunya 35°. Berapa sudut yang lain?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 145,
+        "unit": "°"
+      },
+      "hints": [
+        "Sudut lurus 180°."
+      ],
+      "explanation": "180° − 35° = 145°.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mengenal-sudut-p03",
+      "prompt": "Dua sudut segitiga 70° dan 50°. Berapa sudut ketiga?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 60,
+        "unit": "°"
+      },
+      "hints": [
+        "Jumlah sudut segitiga 180°."
+      ],
+      "explanation": "180° − 70° − 50° = 60°.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "mengenal-sudut-p04",
+      "prompt": "Berapa derajat sudut antara jarum jam dan jarum menit pada pukul 3.00?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 90,
+        "unit": "°"
+      },
+      "hints": [
+        "Jarum menit di angka 12, jarum jam di angka 3."
+      ],
+      "explanation": "Satu putaran 360° dibagi 12 angka, jadi tiap angka 30°. Dari 12 ke 3 ada 3 × 30° = 90°.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mengenal-sudut-p05",
+      "prompt": "Sebuah segitiga siku-siku punya satu sudut 35°. Berapa sudut lancip yang lain?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 55,
+        "unit": "°"
+      },
+      "hints": [
+        "Satu sudutnya 90°."
+      ],
+      "explanation": "180° − 90° − 35° = 55°.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mengenal-sudut-p06",
+      "prompt": "Ketiga sudut sebuah segitiga sama besar. Berapa besar setiap sudutnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 60,
+        "unit": "°"
+      },
+      "hints": [
+        "180° dibagi 3."
+      ],
+      "explanation": "180° : 3 = 60°.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "mengenal-sudut-p07",
+      "prompt": "Berapa derajat sudut terkecil antara jarum jam dan jarum menit pada pukul 5.00?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 150,
+        "unit": "°"
+      },
+      "hints": [
+        "Dari angka 12 ke angka 5 ada 5 angka."
+      ],
+      "explanation": "5 × 30° = 150°.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "mengenal-sudut-p08",
+      "prompt": "Pada segitiga ABC, sudut A dua kali sudut B, dan sudut C = 90°. Berapa sudut B?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "°"
+      },
+      "hints": [
+        "Sudut A + sudut B = 90°.",
+        "Sudut B 1 bagian, sudut A 2 bagian."
+      ],
+      "explanation": "3 bagian = 90°, jadi sudut B = 30° dan sudut A = 60°.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "mengenal-sudut-p09",
+      "prompt": "Tiga sudut mengelilingi satu titik. Dua di antaranya 100° dan 140°. Berapa sudut ketiga?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 120,
+        "unit": "°"
+      },
+      "hints": [
+        "Satu putaran penuh 360°."
+      ],
+      "explanation": "360° − 100° − 140° = 120°.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "kombinatorika-l4-kali-peluang",
+  "domain": "kombinatorika",
+  "level": 4,
+  "title": "Aturan Perkalian & Peluang",
+  "description": "Aturan perkalian, menyusun bilangan dan benda berjajar, serta peluang sederhana dengan koin dan dadu.",
+  "competitions": [
+    "osn-sd",
+    "kmnr",
+    "kangaroo-ecolier",
+    "sasmo"
+  ],
+  "lessons": [
+    "aturan-perkalian",
+    "peluang-sederhana"
+  ],
+  "challenges": [
+    "tantangan-kombinatorika-l4"
+  ]
+}

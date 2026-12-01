@@ -1,0 +1,20 @@
+{
+  "id": "pola-l4-suku-dan-deret",
+  "domain": "pola",
+  "level": 4,
+  "title": "Suku ke-n & Jumlah Deret",
+  "description": "Rumus suku ke-n barisan aritmetika, menjumlahkan deret dengan cara Gauss, dan soal pola ala OSN SD.",
+  "competitions": [
+    "osn-sd",
+    "kmnr",
+    "kangaroo-ecolier",
+    "imso"
+  ],
+  "lessons": [
+    "suku-ke-n",
+    "jumlah-deret"
+  ],
+  "challenges": [
+    "tantangan-pola-l4"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "id": "aturan-perkalian",
+  "unit": "kombinatorika-l4-kali-peluang",
+  "title": "Aturan Perkalian",
+  "summary": "Jika pilihan dibuat bertahap, kalikan banyak pilihan setiap tahap.",
+  "skills": [
+    "aturan-perkalian",
+    "menyusun-angka"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Rina punya 3 kaos dan 2 celana. Untuk setiap kaos ada 2 pilihan celana, jadi ada 3 × 2 = 6 pasangan pakaian.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kaos",
+          "Celana A",
+          "Celana B"
+        ],
+        "rows": [
+          [
+            "merah",
+            "merah-A",
+            "merah-B"
+          ],
+          [
+            "biru",
+            "biru-A",
+            "biru-B"
+          ],
+          [
+            "hijau",
+            "hijau-A",
+            "hijau-B"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Aturan perkalian: jika langkah pertama punya a pilihan dan langkah kedua punya b pilihan, maka seluruhnya ada a × b cara.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Dari kota A ke B ada 3 jalan, dari B ke C ada 4 jalan. Ada berapa rute dari A ke C lewat B?",
+      "visual": null,
+      "solution": [
+        "Pilih jalan A ke B: 3 cara.",
+        "Pilih jalan B ke C: 4 cara.",
+        "Seluruhnya 3 × 4 = 12 rute."
+      ]
+    },
+    {
+      "type": "example",
+      "problem": "Berapa bilangan tiga angka yang bisa dibentuk dari angka 1, 2, 3, 4 jika angka tidak boleh berulang?",
+      "visual": null,
+      "solution": [
+        "Ratusan: 4 pilihan.",
+        "Puluhan: 3 pilihan (satu angka sudah dipakai).",
+        "Satuan: 2 pilihan.",
+        "4 × 3 × 2 = 24 bilangan."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "aturan-perkalian-c1",
+        "prompt": "Ada 4 rasa es krim dan 3 jenis cone. Ada berapa pilihan es krim satu rasa dengan satu cone?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 12
+        },
+        "hints": [
+          "4 × 3"
+        ],
+        "explanation": "4 × 3 = 12 pilihan.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "aturan-perkalian-p01",
+      "prompt": "Budi punya 5 kemeja dan 3 celana. Ada berapa pasangan kemeja dan celana?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "5 × 3"
+      ],
+      "explanation": "5 × 3 = 15.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "aturan-perkalian-p02",
+      "prompt": "Sebuah warung menjual 3 jenis nasi dan 4 jenis lauk. Ada berapa pilihan satu nasi dengan satu lauk?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "3 × 4"
+      ],
+      "explanation": "3 × 4 = 12.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "aturan-perkalian-p03",
+      "prompt": "Ada berapa cara menyusun 3 buku berbeda berjajar di rak?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "3 × 2 × 1"
+      ],
+      "explanation": "Buku pertama 3 pilihan, kedua 2, ketiga 1. 3 × 2 × 1 = 6.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "aturan-perkalian-p04",
+      "prompt": "Berapa bilangan dua angka yang bisa dibentuk dari angka 1, 3, 5, 7 jika angka boleh berulang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 16
+      },
+      "hints": [
+        "Puluhan 4 pilihan, satuan 4 pilihan."
+      ],
+      "explanation": "4 × 4 = 16.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "aturan-perkalian-p05",
+      "prompt": "Ada berapa cara 4 anak berdiri berjajar untuk difoto?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 24
+      },
+      "hints": [
+        "4 × 3 × 2 × 1"
+      ],
+      "explanation": "4 × 3 × 2 × 1 = 24 cara.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "aturan-perkalian-p06",
+      "prompt": "Sebuah kelas memilih 1 ketua dan 1 wakil dari 6 calon. Satu orang tidak boleh merangkap. Ada berapa cara?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30
+      },
+      "hints": [
+        "Ketua 6 pilihan, lalu wakil 5 pilihan."
+      ],
+      "explanation": "6 × 5 = 30 cara.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "aturan-perkalian-p07",
+      "prompt": "Berapa bilangan tiga angka yang semua angkanya ganjil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 125
+      },
+      "hints": [
+        "Angka ganjil ada 5: 1, 3, 5, 7, 9."
+      ],
+      "explanation": "5 × 5 × 5 = 125.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "aturan-perkalian-p08",
+      "prompt": "Berapa bilangan genap tiga angka yang bisa dibentuk dari angka 1, 2, 3, 4, 5 tanpa angka berulang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 24
+      },
+      "hints": [
+        "Mulai dari angka satuan: harus 2 atau 4.",
+        "Lalu ratusan dan puluhan dari 4 angka sisanya."
+      ],
+      "explanation": "Satuan 2 pilihan, ratusan 4, puluhan 3. 2 × 4 × 3 = 24.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "aturan-perkalian-p09",
+      "prompt": "Ada berapa cara menyusun huruf-huruf kata BOLA (semua huruf dipakai sekali) sehingga huruf B selalu di depan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "B sudah pasti di depan. Susun 3 huruf sisanya."
+      ],
+      "explanation": "3 × 2 × 1 = 6 cara.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

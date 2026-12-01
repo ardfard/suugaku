@@ -1,0 +1,184 @@
+{
+  "id": "tantangan-logika-l4",
+  "unit": "logika-l4-jujur-kriptaritma",
+  "level": 4,
+  "title": "Tantangan Logika & Kriptaritma (gaya OSN SD)",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-logika-l4-p01",
+      "prompt": "AB + AB + AB = 141. Berapa AB?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 47
+      },
+      "hints": [
+        "3 × AB = 141."
+      ],
+      "explanation": "AB = 141 : 3 = 47.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p02",
+      "prompt": "AB + BA = 77 dan A − B = 1. Berapa AB?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 43
+      },
+      "hints": [
+        "AB + BA = 11 × (A + B)."
+      ],
+      "explanation": "A + B = 7 dan A − B = 1, jadi A = 4, B = 3. AB = 43.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p03",
+      "prompt": "P berkata, \"Q pembohong.\" Q berkata, \"P dan saya berbeda jenis.\" Siapa P dan Q?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Keduanya jujur",
+          "P jujur, Q pembohong",
+          "P pembohong, Q jujur",
+          "Keduanya pembohong"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Misalkan Q pembohong, lalu periksa kalimat P."
+      ],
+      "explanation": "Jika Q pembohong, P dan Q sejenis, jadi P pembohong; tetapi kalimat P (\"Q pembohong\") jadi benar. Bertentangan. Jadi Q jujur, P berbeda jenis yaitu pembohong. Periksa: kalimat P memang salah.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p04",
+      "prompt": "Satu dari empat anak mengambil pensil. A: \"Bukan saya.\" B: \"C pelakunya.\" C: \"D pelakunya.\" D: \"C berbohong.\" Tepat satu yang berbohong. Siapa pelakunya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "C dan D tidak mungkin sama-sama jujur."
+      ],
+      "explanation": "Jika C pelakunya: A benar, B benar, C salah, D benar. Tepat satu bohong. Kemungkinan lain memberi dua pembohong atau lebih.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p05",
+      "prompt": "A berkata, \"Tepat satu dari kami bertiga jujur.\" B berkata, \"Tepat dua dari kami jujur.\" C berkata, \"Kami bertiga pembohong.\" Berapa banyak yang jujur?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "C pasti pembohong. Mengapa?"
+      ],
+      "explanation": "C tidak mungkin jujur. Jika B jujur, harus ada dua orang jujur, padahal A dan C bohong: bertentangan. Jika semua bohong, kalimat C benar: bertentangan. Jadi hanya A yang jujur.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p06",
+      "prompt": "Angka 2, 4, 6, 8 masing-masing dipakai sekali untuk membentuk dua bilangan dua angka. Berapa jumlah terbesar yang mungkin?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 146
+      },
+      "hints": [
+        "Angka besar ditaruh di puluhan."
+      ],
+      "explanation": "Puluhan 8 dan 6, satuan 4 dan 2: 80 + 60 + 4 + 2 = 146 (misalnya 84 + 62).",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p07",
+      "prompt": "Angka 2, 4, 6, 8 masing-masing dipakai sekali untuk membentuk dua bilangan dua angka. Berapa selisih terkecil yang mungkin?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 14
+      },
+      "hints": [
+        "Angka puluhan harus berdekatan.",
+        "Bilangan besar diberi satuan kecil, bilangan kecil diberi satuan besar."
+      ],
+      "explanation": "Puluhan berselisih 2, misalnya 6 dan 4: 62 − 48 = 14. Tidak ada selisih yang lebih kecil.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p08",
+      "prompt": "Sebuah bilangan dua angka, jumlah angkanya 9. Jika angkanya ditukar, bilangannya bertambah 45. Berapa bilangan itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 27
+      },
+      "hints": [
+        "Ditukar bertambah 45 berarti 9 × (b − a) = 45."
+      ],
+      "explanation": "b − a = 5 dan a + b = 9, jadi a = 2, b = 7. Bilangannya 27.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p09",
+      "prompt": "ABCD × 4 = DCBA, dengan A, B, C, D angka berbeda. Berapa ABCD?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2178
+      },
+      "hints": [
+        "A harus 1 atau 2 supaya hasilnya tetap empat angka, dan DCBA genap.",
+        "Jadi A = 2, lalu D × 4 berakhiran 2."
+      ],
+      "explanation": "A = 2. D × 4 berakhiran 2 dan D ≥ 8, jadi D = 8. Lalu dicoba B dan C: 2178 × 4 = 8712.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-logika-l4-p10",
+      "prompt": "Lima penduduk pulau jujur-bohong duduk melingkar. Setiap orang berkata, \"Kedua tetangga saya pembohong.\" Paling banyak berapa orang yang jujur?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2
+      },
+      "hints": [
+        "Dua orang jujur tidak boleh duduk bersebelahan.",
+        "Setiap pembohong harus punya minimal satu tetangga jujur."
+      ],
+      "explanation": "Orang jujur tidak bersebelahan, jadi dari 5 kursi melingkar paling banyak 2 orang jujur (kursi 1 dan 3). Periksa: pembohong di kursi 2, 4, 5 masing-masing punya tetangga jujur.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    }
+  ]
+}

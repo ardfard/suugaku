@@ -1,0 +1,208 @@
+{
+  "id": "peluang-sederhana",
+  "unit": "kombinatorika-l4-kali-peluang",
+  "title": "Peluang Sederhana",
+  "summary": "Seberapa mungkin sebuah kejadian terjadi, dinyatakan dengan pecahan.",
+  "skills": [
+    "peluang",
+    "ruang-sampel"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Peluang = banyak hasil yang diinginkan : banyak semua hasil yang mungkin. Semua hasil harus sama-sama mungkin.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Sebuah dadu dilempar sekali. Berapa peluang muncul angka genap?",
+      "visual": null,
+      "solution": [
+        "Semua hasil: 1, 2, 3, 4, 5, 6 (ada 6).",
+        "Hasil genap: 2, 4, 6 (ada 3).",
+        "Peluang = 3/6 = 1/2."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Peluang selalu antara 0 dan 1. Peluang 0 berarti mustahil, peluang 1 berarti pasti terjadi.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Dalam kantong ada 3 kelereng merah dan 5 biru. Diambil satu tanpa melihat. Berapa peluang terambil merah?",
+      "visual": null,
+      "solution": [
+        "Semua kelereng: 8.",
+        "Kelereng merah: 3.",
+        "Peluang = 3/8."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "peluang-sederhana-c1",
+        "prompt": "Sebuah koin dilempar sekali. Berapa peluang muncul gambar?",
+        "visual": null,
+        "answer": {
+          "type": "fraction",
+          "numerator": 1,
+          "denominator": 2
+        },
+        "hints": [
+          "Ada 2 sisi."
+        ],
+        "explanation": "1 dari 2 hasil, peluangnya 1/2.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "peluang-sederhana-p01",
+      "prompt": "Sebuah dadu dilempar. Berapa peluang muncul angka 5?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 6
+      },
+      "hints": [
+        "Ada 6 hasil."
+      ],
+      "explanation": "1 hasil dari 6, peluang 1/6.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "peluang-sederhana-p02",
+      "prompt": "Kantong berisi 4 bola merah dan 6 bola putih. Berapa peluang terambil bola putih?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 3,
+        "denominator": 5
+      },
+      "hints": [
+        "6 dari 10."
+      ],
+      "explanation": "6/10 = 3/5.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "peluang-sederhana-p03",
+      "prompt": "Sebuah dadu dilempar. Berapa peluang muncul angka 7?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 0
+      },
+      "hints": [
+        "Apakah ada angka 7 di dadu?"
+      ],
+      "explanation": "Mustahil, peluangnya 0.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "peluang-sederhana-p04",
+      "prompt": "Sebuah dadu dilempar. Berapa peluang muncul angka lebih dari 4?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 3
+      },
+      "hints": [
+        "Angka lebih dari 4: 5 dan 6."
+      ],
+      "explanation": "2/6 = 1/3.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "peluang-sederhana-p05",
+      "prompt": "Dari kartu bernomor 1 sampai 20 diambil satu. Berapa peluang terambil kelipatan 5?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 5
+      },
+      "hints": [
+        "Kelipatan 5: 5, 10, 15, 20."
+      ],
+      "explanation": "4/20 = 1/5.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "peluang-sederhana-p06",
+      "prompt": "Dari huruf-huruf kata MATEMATIKA diambil satu huruf secara acak. Berapa peluang terambil huruf A?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 3,
+        "denominator": 10
+      },
+      "hints": [
+        "Hitung banyak huruf dan banyak huruf A."
+      ],
+      "explanation": "Ada 10 huruf, huruf A ada 3. Peluang 3/10.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "peluang-sederhana-p07",
+      "prompt": "Dua koin dilempar bersama. Berapa peluang keduanya muncul gambar?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 4
+      },
+      "hints": [
+        "Daftar semua hasil: GG, GA, AG, AA.",
+        "G = gambar, A = angka."
+      ],
+      "explanation": "Ada 4 hasil sama mungkin, hanya GG yang diinginkan. Peluang 1/4.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "peluang-sederhana-p08",
+      "prompt": "Dua dadu dilempar bersama. Berapa peluang jumlah mata dadu sama dengan 7?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 6
+      },
+      "hints": [
+        "Ada 6 × 6 = 36 hasil.",
+        "Pasangan berjumlah 7: (1,6), (2,5), ..."
+      ],
+      "explanation": "Ada 6 pasangan dari 36 hasil. 6/36 = 1/6.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "peluang-sederhana-p09",
+      "prompt": "Dua dadu dilempar bersama. Berapa peluang kedua mata dadu sama?",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 1,
+        "denominator": 6
+      },
+      "hints": [
+        "Mata kembar: (1,1), (2,2), ..., (6,6)."
+      ],
+      "explanation": "6 hasil kembar dari 36. Peluang 1/6.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

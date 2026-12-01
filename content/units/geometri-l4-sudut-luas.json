@@ -1,0 +1,20 @@
+{
+  "id": "geometri-l4-sudut-luas",
+  "domain": "geometri",
+  "level": 4,
+  "title": "Sudut & Luas",
+  "description": "Jenis sudut, sudut pada garis lurus dan segitiga, sudut jarum jam, serta luas segitiga dan bangun gabungan.",
+  "competitions": [
+    "osn-sd",
+    "kmnr",
+    "kangaroo-ecolier",
+    "imso"
+  ],
+  "lessons": [
+    "mengenal-sudut",
+    "luas-segitiga-gabungan"
+  ],
+  "challenges": [
+    "tantangan-geometri-l4"
+  ]
+}

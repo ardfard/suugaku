@@ -1,0 +1,247 @@
+{
+  "id": "jujur-dan-bohong",
+  "unit": "logika-l4-jujur-kriptaritma",
+  "title": "Jujur dan Bohong",
+  "summary": "Teka-teki orang yang selalu jujur dan yang selalu berbohong.",
+  "skills": [
+    "logika-pernyataan",
+    "coba-kemungkinan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Di sebuah pulau, orang jujur selalu berkata benar dan pembohong selalu berkata salah. Cara menyelesaikannya: misalkan seseorang jujur, lalu periksa apakah ada pertentangan.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Andi berkata, \"Budi pembohong.\" Budi berkata, \"Kami berdua jujur.\" Siapa yang jujur?",
+      "visual": null,
+      "solution": [
+        "Misalkan Budi jujur. Maka keduanya jujur, sehingga Andi juga jujur. Tetapi Andi bilang Budi pembohong. Bertentangan.",
+        "Jadi Budi pembohong. Maka kalimat Andi benar, sehingga Andi jujur.",
+        "Andi jujur, Budi pembohong."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Petunjuk penting: tidak ada penduduk pulau itu yang bisa berkata \"Saya pembohong.\" Orang jujur tidak akan mengatakannya, dan bagi pembohong kalimat itu justru benar.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Satu dari Siti, Rina, dan Dewi memecahkan vas. Siti: \"Bukan saya.\" Rina: \"Bukan saya.\" Dewi: \"Siti pelakunya.\" Hanya satu yang jujur. Siapa pelakunya?",
+      "visual": null,
+      "solution": [
+        "Coba setiap anak sebagai pelaku, lalu hitung yang jujur.",
+        "Siti pelaku: Rina dan Dewi jujur (2 orang). Tidak cocok.",
+        "Rina pelaku: hanya Siti yang jujur (1 orang). Cocok.",
+        "Dewi pelaku: Siti dan Rina jujur (2 orang). Tidak cocok.",
+        "Jadi pelakunya Rina."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jujur-dan-bohong-c1",
+        "prompt": "Seseorang dari pulau itu berkata, \"Saya jujur.\" Apa yang bisa kita simpulkan?",
+        "visual": null,
+        "answer": {
+          "type": "choice",
+          "options": [
+            "Dia pasti jujur",
+            "Dia pasti pembohong",
+            "Belum bisa dipastikan"
+          ],
+          "correct": 2
+        },
+        "hints": [
+          "Apakah pembohong juga bisa mengatakan kalimat itu?"
+        ],
+        "explanation": "Orang jujur dan pembohong sama-sama bisa berkata \"Saya jujur\", jadi belum bisa dipastikan.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jujur-dan-bohong-p01",
+      "prompt": "Ani berkata, \"Saya pembohong.\" Mungkinkah Ani penduduk pulau jujur-bohong?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Mungkin",
+          "Tidak mungkin"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Coba jika Ani jujur, lalu jika Ani pembohong."
+      ],
+      "explanation": "Jika Ani jujur, kalimatnya salah. Jika Ani pembohong, kalimatnya benar. Keduanya bertentangan, jadi tidak mungkin.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jujur-dan-bohong-p02",
+      "prompt": "Dari Budi dan Andi, tepat satu yang jujur. Budi berkata, \"Andi jujur.\" Siapa yang jujur?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Budi",
+          "Andi"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Jika Budi jujur, ada berapa orang jujur?"
+      ],
+      "explanation": "Jika Budi jujur, Andi juga jujur: dua orang jujur, bertentangan. Jadi Budi pembohong dan Andi jujur.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jujur-dan-bohong-p03",
+      "prompt": "A berkata, \"B jujur.\" B berkata, \"Kami berdua berbeda jenis.\" Siapa A dan B?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Keduanya jujur",
+          "A jujur, B pembohong",
+          "A pembohong, B jujur",
+          "Keduanya pembohong"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Misalkan A jujur, lalu periksa kalimat B."
+      ],
+      "explanation": "Jika A jujur, B jujur, sehingga keduanya sejenis dan kalimat B salah: bertentangan. Jadi A pembohong dan B pembohong. Periksa: kalimat B (\"berbeda jenis\") memang salah.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jujur-dan-bohong-p04",
+      "prompt": "P berkata, \"Kami berdua pembohong.\" Siapa P dan Q?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Keduanya jujur",
+          "P jujur, Q pembohong",
+          "P pembohong, Q jujur",
+          "Keduanya pembohong"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Bisakah P jujur?"
+      ],
+      "explanation": "P tidak mungkin jujur (kalimatnya akan salah). Jadi P pembohong dan kalimatnya salah: tidak benar keduanya pembohong. Maka Q jujur.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jujur-dan-bohong-p05",
+      "prompt": "Satu di antara Rudi, Siti, dan Dewi makan kue. Rudi: \"Siti yang makan.\" Siti: \"Bukan saya.\" Dewi: \"Bukan saya.\" Hanya satu yang jujur. Siapa yang makan kue?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Rudi",
+          "Siti",
+          "Dewi"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Coba setiap anak sebagai pemakan kue, lalu hitung yang jujur."
+      ],
+      "explanation": "Jika Dewi pemakannya: Rudi salah, Siti benar, Dewi salah. Tepat satu jujur. Kemungkinan lain tidak cocok.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jujur-dan-bohong-p06",
+      "prompt": "Satu dari empat anak memecahkan kaca. A: \"B pelakunya.\" B: \"D pelakunya.\" C: \"Bukan saya.\" D: \"B berbohong.\" Hanya satu yang jujur. Siapa pelakunya?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "B dan D berkata berlawanan, jadi tepat satu dari mereka jujur.",
+        "Berarti A dan C sama-sama berbohong."
+      ],
+      "explanation": "C berbohong, jadi C pelakunya. Periksa: A salah, B salah, C salah, D benar. Tepat satu jujur.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jujur-dan-bohong-p07",
+      "prompt": "A berkata, \"B pembohong.\" B berkata, \"C pembohong.\" C berkata, \"A dan B pembohong.\" Berapa banyak yang jujur?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1
+      },
+      "hints": [
+        "Coba C jujur, lalu C pembohong."
+      ],
+      "explanation": "Jika C jujur, A dan B pembohong. Tetapi kalimat A (\"B pembohong\") jadi benar: bertentangan. Jadi C pembohong, maka B jujur, lalu A pembohong. Periksa C: \"A dan B pembohong\" memang salah. Hanya B yang jujur.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jujur-dan-bohong-p08",
+      "prompt": "Salah satu dari lima anak mendapat nilai tertinggi. A: \"Saya.\" B: \"Bukan C.\" C: \"E.\" D: \"A.\" E: \"C berbohong.\" Tepat satu yang jujur. Siapa yang mendapat nilai tertinggi?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Coba setiap anak sebagai yang tertinggi, lalu hitung yang jujur."
+      ],
+      "explanation": "Jika C tertinggi: A, B, C, dan D salah, hanya E benar. Tepat satu jujur. Kemungkinan lain memberi dua orang jujur atau lebih.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jujur-dan-bohong-p09",
+      "prompt": "Di persimpangan ada dua penduduk pulau, satu jujur dan satu pembohong, tetapi kamu tidak tahu yang mana. Kamu bertanya kepada salah satunya, \"Jika saya bertanya kepada temanmu jalan mana ke desa, jalan mana yang akan dia tunjuk?\" Dia menunjuk jalan kiri. Ke mana kamu harus pergi?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Kiri",
+          "Kanan"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Jawaban itu melewati satu orang jujur dan satu pembohong."
+      ],
+      "explanation": "Jawabannya selalu melewati tepat satu pembohong, jadi selalu salah. Jalan yang benar adalah kanan.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

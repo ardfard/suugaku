@@ -1,0 +1,227 @@
+{
+  "id": "jumlah-deret",
+  "unit": "pola-l4-suku-dan-deret",
+  "title": "Jumlah Deret",
+  "summary": "Cara cepat menjumlahkan banyak bilangan berurutan.",
+  "skills": [
+    "deret-aritmetika",
+    "jumlah-gauss"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Untuk menjumlahkan 1 + 2 + ... + 10, pasangkan yang pertama dengan yang terakhir: 1 + 10, 2 + 9, 3 + 8, ... Setiap pasangan berjumlah 11.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pasangan",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "1 + 10",
+            "11"
+          ],
+          [
+            "2 + 9",
+            "11"
+          ],
+          [
+            "3 + 8",
+            "11"
+          ],
+          [
+            "4 + 7",
+            "11"
+          ],
+          [
+            "5 + 6",
+            "11"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Ada 5 pasangan, jadi jumlahnya 5 × 11 = 55. Rumus umumnya: jumlah = banyak suku × (suku pertama + suku terakhir) : 2.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Hitung 1 + 2 + 3 + ... + 100.",
+      "visual": null,
+      "solution": [
+        "Banyak suku 100.",
+        "Suku pertama + suku terakhir = 101.",
+        "Jumlah = 100 × 101 : 2 = 5.050."
+      ]
+    },
+    {
+      "type": "example",
+      "problem": "Hitung 3 + 7 + 11 + ... + 39.",
+      "visual": null,
+      "solution": [
+        "Banyak suku = (39 − 3) : 4 + 1 = 10.",
+        "Jumlah = 10 × (3 + 39) : 2 = 210."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jumlah-deret-c1",
+        "prompt": "Berapa 1 + 2 + 3 + ... + 20?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 210
+        },
+        "hints": [
+          "20 × 21 : 2"
+        ],
+        "explanation": "20 × 21 : 2 = 210.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jumlah-deret-p01",
+      "prompt": "Berapa 1 + 2 + 3 + ... + 10?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 55
+      },
+      "hints": [
+        "Pasangkan 1 + 10, 2 + 9, ..."
+      ],
+      "explanation": "5 pasangan × 11 = 55.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-deret-p02",
+      "prompt": "Berapa 2 + 4 + 6 + ... + 20?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 110
+      },
+      "hints": [
+        "Ada 10 suku."
+      ],
+      "explanation": "10 × (2 + 20) : 2 = 110.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-deret-p03",
+      "prompt": "Berapa 1 + 3 + 5 + 7 + 9?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 25
+      },
+      "hints": [
+        "Jumlahkan atau pakai rumus."
+      ],
+      "explanation": "5 × (1 + 9) : 2 = 25.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-deret-p04",
+      "prompt": "Berapa 1 + 2 + 3 + ... + 50?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1275
+      },
+      "hints": [
+        "50 × 51 : 2"
+      ],
+      "explanation": "50 × 51 : 2 = 1.275.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-deret-p05",
+      "prompt": "Berapa 5 + 10 + 15 + ... + 100?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1050
+      },
+      "hints": [
+        "Ada 20 suku.",
+        "Atau: 5 × (1 + 2 + ... + 20)."
+      ],
+      "explanation": "20 × (5 + 100) : 2 = 1.050.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-deret-p06",
+      "prompt": "Berapa 1 + 3 + 5 + ... + 19?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 100
+      },
+      "hints": [
+        "Ada 10 bilangan ganjil.",
+        "Jumlah n bilangan ganjil pertama = n × n."
+      ],
+      "explanation": "10 × (1 + 19) : 2 = 100 = 10 × 10.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-deret-p07",
+      "prompt": "Berapa 11 + 12 + 13 + ... + 30?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 410
+      },
+      "hints": [
+        "Banyak suku = 30 − 11 + 1."
+      ],
+      "explanation": "20 × (11 + 30) : 2 = 410.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jumlah-deret-p08",
+      "prompt": "Tumpukan kaleng: baris paling atas 1 kaleng, baris berikutnya 2, lalu 3, dan seterusnya. Ada 12 baris. Berapa kaleng seluruhnya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 78,
+        "unit": "kaleng"
+      },
+      "hints": [
+        "1 + 2 + ... + 12"
+      ],
+      "explanation": "12 × 13 : 2 = 78 kaleng.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jumlah-deret-p09",
+      "prompt": "Berapa 100 − 99 + 98 − 97 + ... + 2 − 1?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 50
+      },
+      "hints": [
+        "Kelompokkan (100 − 99) + (98 − 97) + ..."
+      ],
+      "explanation": "Ada 50 pasangan yang masing-masing bernilai 1, jadi hasilnya 50.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "kriptaritma",
+  "unit": "logika-l4-jujur-kriptaritma",
+  "title": "Kriptaritma",
+  "summary": "Soal hitung yang angkanya diganti huruf atau kotak.",
+  "skills": [
+    "kriptaritma",
+    "nilai-tempat"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Pada kriptaritma, huruf yang sama berarti angka yang sama, dan huruf yang berbeda berarti angka yang berbeda. Angka pertama sebuah bilangan tidak boleh 0. AB berarti bilangan dua angka dengan puluhan A dan satuan B, jadi AB = 10 × A + B.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "AB + AB = 58. Berapa AB?",
+      "visual": null,
+      "solution": [
+        "AB + AB = 2 × AB = 58.",
+        "AB = 29. Periksa: 29 + 29 = 58."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Mulai dari petunjuk paling kuat. Jumlah dua bilangan dua angka paling besar 99 + 98 = 197, jadi jika hasilnya tiga angka, angka pertamanya pasti 1.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "AB + BA = 121 dan A − B = 5. Berapa AB?",
+      "visual": null,
+      "solution": [
+        "AB + BA = 10A + B + 10B + A = 11 × (A + B).",
+        "11 × (A + B) = 121, jadi A + B = 11.",
+        "A − B = 5, jadi A = 8 dan B = 3. AB = 83."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "kriptaritma-c1",
+        "prompt": "A + A + A = 1A. (1A artinya bilangan dengan puluhan 1 dan satuan A.) Berapa A?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 5
+        },
+        "hints": [
+          "3 × A = 10 + A."
+        ],
+        "explanation": "2 × A = 10, jadi A = 5. Periksa: 5 + 5 + 5 = 15.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "kriptaritma-p01",
+      "prompt": "AB + AB = 86. Berapa AB?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 43
+      },
+      "hints": [
+        "2 × AB = 86."
+      ],
+      "explanation": "AB = 86 : 2 = 43.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kriptaritma-p02",
+      "prompt": "□4 + 3□ = 82. Berapa jumlah kedua angka di kotak? (Kedua kotak boleh berbeda.)",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12
+      },
+      "hints": [
+        "Lihat satuan dulu: 4 + □ berakhiran 2.",
+        "Jangan lupa simpanan 1 ke puluhan."
+      ],
+      "explanation": "Satuan: 4 + 8 = 12, jadi kotak kedua 8, simpan 1. Puluhan: □ + 3 + 1 = 8, jadi kotak pertama 4. 44 + 38 = 82. Jumlah 4 + 8 = 12.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kriptaritma-p03",
+      "prompt": "AA + A = 36. Berapa A?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3
+      },
+      "hints": [
+        "AA = 11 × A."
+      ],
+      "explanation": "11A + A = 12A = 36, jadi A = 3. Periksa: 33 + 3 = 36.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "kriptaritma-p04",
+      "prompt": "AB + BA = 132 dan A − B = 2. Berapa AB?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 75
+      },
+      "hints": [
+        "AB + BA = 11 × (A + B)."
+      ],
+      "explanation": "A + B = 12 dan A − B = 2, jadi A = 7, B = 5. AB = 75.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kriptaritma-p05",
+      "prompt": "AB − BA = 27 dan A + B = 11. Berapa AB?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 74
+      },
+      "hints": [
+        "AB − BA = 9 × (A − B)."
+      ],
+      "explanation": "9 × (A − B) = 27, jadi A − B = 3. Dengan A + B = 11: A = 7, B = 4. AB = 74.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kriptaritma-p06",
+      "prompt": "AB + B = 6A. Berapa AB?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 63
+      },
+      "hints": [
+        "Tulis: 10A + B + B = 60 + A.",
+        "9A + 2B = 60."
+      ],
+      "explanation": "9A + 2B = 60. A harus genap supaya 60 − 9A genap. A = 6 memberi B = 3. Periksa: 63 + 3 = 66.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "kriptaritma-p07",
+      "prompt": "AB × 3 = 1AB. Berapa AB?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 50
+      },
+      "hints": [
+        "3 × AB = 100 + AB."
+      ],
+      "explanation": "2 × AB = 100, jadi AB = 50. Periksa: 50 × 3 = 150.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kriptaritma-p08",
+      "prompt": "Sebuah bilangan dua angka sama dengan 4 kali jumlah angka-angkanya. Jika kedua angkanya ditukar, bilangan itu bertambah 27. Berapa bilangan itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 36
+      },
+      "hints": [
+        "10a + b = 4 × (a + b), jadi b = 2a.",
+        "Ditukar bertambah 27 berarti b − a = 3."
+      ],
+      "explanation": "b = 2a dan b − a = 3, jadi a = 3, b = 6. Bilangannya 36. Periksa: 4 × 9 = 36 dan 63 − 36 = 27.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "kriptaritma-p09",
+      "prompt": "ABC adalah bilangan tiga angka dengan A + B + C = 12, B = 2 × A, dan C = 3 × A. Berapa ABC?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 246
+      },
+      "hints": [
+        "A + 2A + 3A = 6A."
+      ],
+      "explanation": "6A = 12, jadi A = 2, B = 4, C = 6. ABC = 246.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

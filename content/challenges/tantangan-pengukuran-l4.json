@@ -1,0 +1,194 @@
+{
+  "id": "tantangan-pengukuran-l4",
+  "unit": "pengukuran-l4-kecepatan-satuan",
+  "level": 4,
+  "title": "Tantangan Kecepatan & Satuan (gaya OSN SD)",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-pengukuran-l4-p01",
+      "prompt": "3 km 40 m = ... m",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3040,
+        "unit": "m"
+      },
+      "hints": [
+        "3 km = 3.000 m."
+      ],
+      "explanation": "3.000 + 40 = 3.040 m.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p02",
+      "prompt": "Sebuah mobil menempuh 225 km dalam 3 jam. Berapa km/jam kecepatannya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 75,
+        "unit": "km/jam"
+      },
+      "hints": [
+        "225 : 3"
+      ],
+      "explanation": "225 : 3 = 75 km/jam.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p03",
+      "prompt": "1,25 kg + 350 g = ... g",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1600,
+        "unit": "g"
+      },
+      "hints": [
+        "1,25 kg = 1.250 g."
+      ],
+      "explanation": "1.250 + 350 = 1.600 g.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p04",
+      "prompt": "Rina bersepeda 18 km/jam selama 40 menit. Berapa km jaraknya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "km"
+      },
+      "hints": [
+        "40 menit = 2/3 jam."
+      ],
+      "explanation": "18 × 2/3 = 12 km.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p05",
+      "prompt": "Kecepatan 72 km/jam sama dengan berapa m/detik?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 20,
+        "unit": "m/detik"
+      },
+      "hints": [
+        "72 km = 72.000 m, 1 jam = 3.600 detik."
+      ],
+      "explanation": "72.000 : 3.600 = 20 m/detik.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p06",
+      "prompt": "Bak mandi berukuran 80 cm × 50 cm × 60 cm diisi air dari keran dengan debit 6 liter per menit. Berapa menit sampai bak penuh?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 40,
+        "unit": "menit"
+      },
+      "hints": [
+        "Volume bak dalam liter.",
+        "80 × 50 × 60 cm³ = 240.000 cm³."
+      ],
+      "explanation": "240.000 cm³ = 240 liter. 240 : 6 = 40 menit.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p07",
+      "prompt": "Dua kota berjarak 210 km. Bus A berangkat pukul 08.00 dengan 40 km/jam, bus B berangkat pukul 08.00 dari kota lain dengan 30 km/jam, saling mendekat. Pukul berapa mereka bertemu?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "09.30",
+          "10.00",
+          "10.30",
+          "11.00",
+          "11.30"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Jarak berkurang 70 km tiap jam."
+      ],
+      "explanation": "210 : 70 = 3 jam. Mereka bertemu pukul 11.00.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p08",
+      "prompt": "Doni berjalan dari rumah ke sekolah dengan 5 km/jam dan tiba dalam 36 menit. Jika ia bersepeda 12 km/jam, berapa menit waktunya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15,
+        "unit": "menit"
+      },
+      "hints": [
+        "Hitung jarak rumah-sekolah dulu."
+      ],
+      "explanation": "Jarak = 5 × 36/60 = 3 km. Dengan sepeda: 3 : 12 = 1/4 jam = 15 menit.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p09",
+      "prompt": "Sebuah kereta sepanjang 150 m melaju 54 km/jam melewati tiang listrik. Berapa detik kereta itu melewati tiang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "detik"
+      },
+      "hints": [
+        "Ubah 54 km/jam ke m/detik.",
+        "54 km/jam = 15 m/detik."
+      ],
+      "explanation": "Kereta menempuh panjangnya sendiri, 150 m. 150 : 15 = 10 detik.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-pengukuran-l4-p10",
+      "prompt": "Kakak berangkat pukul 06.00 bersepeda 10 km/jam. Pukul 06.30 adik menyusul dengan sepeda motor 30 km/jam dari tempat yang sama. Pukul berapa adik menyusul kakak?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "06.45",
+          "06.50",
+          "07.00",
+          "07.15",
+          "07.30"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Saat adik berangkat, kakak sudah 5 km di depan.",
+        "Adik mendekat 20 km tiap jam."
+      ],
+      "explanation": "5 : 20 = 1/4 jam = 15 menit. Adik menyusul pukul 06.45.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    }
+  ]
+}

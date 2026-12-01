@@ -1,0 +1,20 @@
+{
+  "id": "aljabar-l4-campuran-selisih",
+  "domain": "aljabar",
+  "level": 4,
+  "title": "Hitung Campuran & Jumlah-Selisih",
+  "description": "Urutan operasi, sifat distributif, soal jumlah-selisih, soal umur, dan soal ayam-kambing ala OSN SD.",
+  "competitions": [
+    "osn-sd",
+    "kmnr",
+    "kangaroo-ecolier",
+    "sasmo"
+  ],
+  "lessons": [
+    "urutan-operasi",
+    "jumlah-dan-selisih"
+  ],
+  "challenges": [
+    "tantangan-aljabar-l4"
+  ]
+}

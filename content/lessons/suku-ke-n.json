@@ -1,0 +1,216 @@
+{
+  "id": "suku-ke-n",
+  "unit": "pola-l4-suku-dan-deret",
+  "title": "Suku ke-n",
+  "summary": "Menemukan suku jauh tanpa menulis semuanya.",
+  "skills": [
+    "barisan-aritmetika",
+    "suku-ke-n"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Barisan 3, 7, 11, 15, ... selalu bertambah 4. Bilangan yang selalu ditambahkan disebut beda.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Suku ke-",
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "Nilai",
+            "3",
+            "7",
+            "11",
+            "15"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Dari suku pertama ke suku ke-n, beda ditambahkan sebanyak (n − 1) kali. Jadi suku ke-n = suku pertama + (n − 1) × beda.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Berapa suku ke-10 dari 3, 7, 11, 15, ...?",
+      "visual": null,
+      "solution": [
+        "Suku pertama 3, beda 4.",
+        "Dari suku ke-1 ke suku ke-10 ada 9 lompatan.",
+        "Suku ke-10 = 3 + 9 × 4 = 39."
+      ]
+    },
+    {
+      "type": "example",
+      "problem": "Bilangan 99 adalah suku ke berapa dari 3, 7, 11, ...?",
+      "visual": null,
+      "solution": [
+        "99 − 3 = 96. Berarti ada 96 : 4 = 24 lompatan.",
+        "24 lompatan dari suku ke-1 adalah suku ke-25."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "suku-ke-n-c1",
+        "prompt": "Berapa suku ke-20 dari 5, 10, 15, 20, ...?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 100
+        },
+        "hints": [
+          "Setiap suku = 5 × urutannya."
+        ],
+        "explanation": "Suku ke-20 = 5 + 19 × 5 = 100.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "suku-ke-n-p01",
+      "prompt": "Berapa beda barisan 4, 11, 18, 25, ...?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Kurangkan dua suku yang berurutan."
+      ],
+      "explanation": "11 − 4 = 7.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "suku-ke-n-p02",
+      "prompt": "Berapa suku ke-8 dari 2, 5, 8, 11, ...?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 23
+      },
+      "hints": [
+        "Ada 7 lompatan sebesar 3."
+      ],
+      "explanation": "2 + 7 × 3 = 23.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "suku-ke-n-p03",
+      "prompt": "Berapa suku ke-15 dari 1, 3, 5, 7, ...?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 29
+      },
+      "hints": [
+        "Beda 2, ada 14 lompatan."
+      ],
+      "explanation": "1 + 14 × 2 = 29.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "suku-ke-n-p04",
+      "prompt": "Berapa suku ke-50 dari 6, 10, 14, 18, ...?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 202
+      },
+      "hints": [
+        "Beda 4, ada 49 lompatan."
+      ],
+      "explanation": "6 + 49 × 4 = 202.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "suku-ke-n-p05",
+      "prompt": "Bilangan 61 adalah suku ke berapa dari 5, 9, 13, 17, ...?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15
+      },
+      "hints": [
+        "61 − 5 = 56. Ada berapa lompatan sebesar 4?"
+      ],
+      "explanation": "56 : 4 = 14 lompatan, jadi 61 suku ke-15.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "suku-ke-n-p06",
+      "prompt": "Barisan 100, 93, 86, 79, ... terus berkurang 7. Berapa suku ke-12?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 23
+      },
+      "hints": [
+        "Ada 11 langkah mundur sebesar 7."
+      ],
+      "explanation": "100 − 11 × 7 = 23.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "suku-ke-n-p07",
+      "prompt": "Suku ke-3 sebuah barisan aritmetika adalah 14 dan suku ke-7 adalah 30. Berapa suku pertamanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6
+      },
+      "hints": [
+        "Dari suku ke-3 ke suku ke-7 ada 4 lompatan.",
+        "Beda = (30 − 14) : 4."
+      ],
+      "explanation": "Beda = 16 : 4 = 4. Suku pertama = 14 − 2 × 4 = 6.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "suku-ke-n-p08",
+      "prompt": "Berapa banyak suku pada barisan 7, 12, 17, ..., 152?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30
+      },
+      "hints": [
+        "(152 − 7) : 5 lompatan, lalu tambah 1."
+      ],
+      "explanation": "(152 − 7) : 5 = 29 lompatan, jadi ada 30 suku.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "suku-ke-n-p09",
+      "prompt": "Berapa banyak bilangan antara 1 dan 100 yang bersisa 3 jika dibagi 7?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 14
+      },
+      "hints": [
+        "Bilangannya 3, 10, 17, ...",
+        "Cari suku terbesar yang tidak lebih dari 100."
+      ],
+      "explanation": "Barisannya 3, 10, 17, ..., 94 (karena 94 = 3 + 13 × 7). Ada 13 + 1 = 14 bilangan.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

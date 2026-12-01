@@ -1,0 +1,174 @@
+{
+  "id": "tantangan-aljabar-l4",
+  "unit": "aljabar-l4-campuran-selisih",
+  "level": 4,
+  "title": "Tantangan Hitung Campuran (gaya OSN SD)",
+  "time_limit_minutes": null,
+  "problems": [
+    {
+      "id": "tantangan-aljabar-l4-p01",
+      "prompt": "Berapa hasil 72 : 8 × 3 − 4 × 5?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 7
+      },
+      "hints": [
+        "Kali dan bagi dari kiri ke kanan dulu."
+      ],
+      "explanation": "72 : 8 = 9, 9 × 3 = 27, 4 × 5 = 20, lalu 27 − 20 = 7.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p02",
+      "prompt": "Berapa hasil 45 × 12 − 45 × 2?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 450
+      },
+      "hints": [
+        "45 × (12 − 2)."
+      ],
+      "explanation": "45 × 10 = 450.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p03",
+      "prompt": "Jumlah dua bilangan 75 dan selisihnya 15. Berapa hasil kali kedua bilangan itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 1350
+      },
+      "hints": [
+        "Cari dulu kedua bilangannya."
+      ],
+      "explanation": "Bilangannya (75 + 15) : 2 = 45 dan 30. 45 × 30 = 1.350.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p04",
+      "prompt": "Berapa hasil 4 × 25 × 7 × 4?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2800
+      },
+      "hints": [
+        "Pasangkan 4 × 25 = 100."
+      ],
+      "explanation": "4 × 25 = 100, 7 × 4 = 28, lalu 100 × 28 = 2.800.",
+      "difficulty": 1,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p05",
+      "prompt": "Uang Siti dan Rina berjumlah Rp50.000. Jika Siti memberi Rina Rp5.000, uang mereka menjadi sama. Berapa rupiah uang Siti mula-mula?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "Setelah memberi, masing-masing punya Rp25.000.",
+        "Sebelum memberi, Siti punya Rp5.000 lebih banyak dari Rp25.000."
+      ],
+      "explanation": "Setelah memberi, masing-masing Rp25.000. Jadi uang Siti mula-mula 25.000 + 5.000 = Rp30.000.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p06",
+      "prompt": "Berapa hasil 2 + 4 + 6 + 8 + 10 − 1 − 3 − 5 − 7 − 9?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5
+      },
+      "hints": [
+        "Pasangkan (2 − 1) + (4 − 3) + ..."
+      ],
+      "explanation": "Ada 5 pasangan yang masing-masing bernilai 1, jadi hasilnya 5.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p07",
+      "prompt": "Umur kakek sekarang 66 tahun dan umur cucunya 6 tahun. Berapa tahun lagi umur kakek tepat 6 kali umur cucunya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6,
+        "unit": "tahun"
+      },
+      "hints": [
+        "Selisih umur tetap 60 tahun = 5 kali umur cucu saat itu."
+      ],
+      "explanation": "5 × umur cucu = 60, jadi umur cucu 12 tahun. 12 − 6 = 6 tahun lagi. Periksa: 72 = 6 × 12.",
+      "difficulty": 2,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p08",
+      "prompt": "Di parkiran ada motor dan mobil, seluruhnya 30 kendaraan dengan 84 roda. Berapa banyak mobil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "mobil"
+      },
+      "hints": [
+        "Anggap semua motor: 60 roda."
+      ],
+      "explanation": "Kurang 84 − 60 = 24 roda. Setiap mobil menambah 2 roda, jadi ada 12 mobil dan 18 motor.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p09",
+      "prompt": "Berapa hasil 123 × 99 + 123?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12300
+      },
+      "hints": [
+        "123 × 99 + 123 × 1."
+      ],
+      "explanation": "123 × (99 + 1) = 12.300.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    },
+    {
+      "id": "tantangan-aljabar-l4-p10",
+      "prompt": "Tiga bilangan berjumlah 110. Bilangan kedua 10 lebih besar dari bilangan pertama, dan bilangan ketiga 2 kali bilangan pertama. Berapa bilangan ketiga?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 50
+      },
+      "hints": [
+        "Misalkan bilangan pertama 1 bagian.",
+        "1 bagian + (1 bagian + 10) + 2 bagian = 110."
+      ],
+      "explanation": "4 bagian + 10 = 110, jadi 1 bagian = 25. Bilangan ketiga = 2 × 25 = 50. Periksa: 25 + 35 + 50 = 110.",
+      "difficulty": 3,
+      "source": null,
+      "points": 1
+    }
+  ]
+}

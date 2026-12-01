@@ -1,0 +1,232 @@
+{
+  "id": "jarak-waktu-kecepatan",
+  "unit": "pengukuran-l4-kecepatan-satuan",
+  "title": "Jarak, Waktu, dan Kecepatan",
+  "summary": "Hubungan jarak = kecepatan × waktu.",
+  "skills": [
+    "kecepatan",
+    "jarak-waktu"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Kecepatan 60 km/jam artinya dalam 1 jam menempuh 60 km. Jarak = kecepatan × waktu.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Waktu",
+          "Jarak (60 km/jam)"
+        ],
+        "rows": [
+          [
+            "1 jam",
+            "60 km"
+          ],
+          [
+            "2 jam",
+            "120 km"
+          ],
+          [
+            "3 jam",
+            "180 km"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Dari rumus itu kita dapat dua rumus lain: waktu = jarak : kecepatan, dan kecepatan = jarak : waktu.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Sebuah mobil menempuh 150 km dalam 3 jam. Berapa kecepatannya?",
+      "visual": null,
+      "solution": [
+        "Kecepatan = jarak : waktu.",
+        "150 : 3 = 50 km/jam."
+      ]
+    },
+    {
+      "type": "example",
+      "problem": "Andi bersepeda 12 km/jam. Berapa lama ia menempuh 18 km?",
+      "visual": null,
+      "solution": [
+        "Waktu = 18 : 12 = 1,5 jam.",
+        "1,5 jam = 1 jam 30 menit = 90 menit."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jarak-waktu-kecepatan-c1",
+        "prompt": "Sebuah bus melaju 40 km/jam selama 3 jam. Berapa km jarak yang ditempuh?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 120,
+          "unit": "km"
+        },
+        "hints": [
+          "jarak = kecepatan × waktu"
+        ],
+        "explanation": "40 × 3 = 120 km.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jarak-waktu-kecepatan-p01",
+      "prompt": "Sebuah sepeda motor melaju 50 km/jam selama 4 jam. Berapa km jaraknya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 200,
+        "unit": "km"
+      },
+      "hints": [
+        "50 × 4"
+      ],
+      "explanation": "50 × 4 = 200 km.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jarak-waktu-kecepatan-p02",
+      "prompt": "Sebuah kereta menempuh 240 km dalam 3 jam. Berapa km/jam kecepatannya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 80,
+        "unit": "km/jam"
+      },
+      "hints": [
+        "240 : 3"
+      ],
+      "explanation": "240 : 3 = 80 km/jam.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jarak-waktu-kecepatan-p03",
+      "prompt": "Siti berjalan 4 km/jam. Berapa jam ia menempuh 12 km?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3,
+        "unit": "jam"
+      },
+      "hints": [
+        "12 : 4"
+      ],
+      "explanation": "12 : 4 = 3 jam.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jarak-waktu-kecepatan-p04",
+      "prompt": "Sebuah mobil melaju 60 km/jam. Berapa km jarak yang ditempuh dalam 20 menit?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 20,
+        "unit": "km"
+      },
+      "hints": [
+        "20 menit = 1/3 jam."
+      ],
+      "explanation": "60 km/jam berarti 1 km per menit. Dalam 20 menit: 20 km.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jarak-waktu-kecepatan-p05",
+      "prompt": "Budi berangkat pukul 07.15 dan bersepeda 15 km/jam ke rumah nenek yang jaraknya 10 km. Pukul berapa ia tiba?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "07.45",
+          "07.55",
+          "08.05",
+          "08.15"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "10 km dengan 15 km/jam butuh 10/15 jam.",
+        "2/3 jam = 40 menit."
+      ],
+      "explanation": "10 : 15 = 2/3 jam = 40 menit. 07.15 + 40 menit = 07.55.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jarak-waktu-kecepatan-p06",
+      "prompt": "Dua kota berjarak 180 km. Mobil A melaju 50 km/jam dan mobil B 40 km/jam. Keduanya berangkat bersamaan dari kota masing-masing dan saling mendekat. Setelah berapa jam mereka bertemu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2,
+        "unit": "jam"
+      },
+      "hints": [
+        "Setiap jam jarak keduanya berkurang 50 + 40 km."
+      ],
+      "explanation": "Jarak berkurang 90 km tiap jam. 180 : 90 = 2 jam.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jarak-waktu-kecepatan-p07",
+      "prompt": "Andi berlari 6 km/jam. Lima belas menit kemudian Budi menyusul dari tempat yang sama dengan sepeda 12 km/jam. Berapa menit setelah Budi berangkat ia menyusul Andi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15,
+        "unit": "menit"
+      },
+      "hints": [
+        "Saat Budi berangkat, Andi sudah 1,5 km di depan.",
+        "Setiap jam Budi mendekat 12 − 6 = 6 km."
+      ],
+      "explanation": "Andi unggul 6 × 1/4 = 1,5 km. Budi mendekat 6 km/jam, jadi butuh 1,5 : 6 = 1/4 jam = 15 menit.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jarak-waktu-kecepatan-p08",
+      "prompt": "Ayah pergi ke kantor dengan kecepatan 60 km/jam dan pulang dengan 40 km/jam. Jarak rumah ke kantor 24 km. Berapa menit total waktu perjalanan pergi-pulang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 60,
+        "unit": "menit"
+      },
+      "hints": [
+        "Hitung waktu pergi dan waktu pulang terpisah."
+      ],
+      "explanation": "Pergi 24 : 60 = 0,4 jam = 24 menit. Pulang 24 : 40 = 0,6 jam = 36 menit. Total 60 menit.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jarak-waktu-kecepatan-p09",
+      "prompt": "Kereta sepanjang 200 m melaju 20 m/detik melewati sebuah terowongan sepanjang 400 m. Berapa detik sejak kepala kereta masuk sampai ekor kereta keluar terowongan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "detik"
+      },
+      "hints": [
+        "Kereta harus menempuh panjang terowongan ditambah panjang kereta."
+      ],
+      "explanation": "Jarak 400 + 200 = 600 m. 600 : 20 = 30 detik.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

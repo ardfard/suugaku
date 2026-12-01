@@ -1,0 +1,206 @@
+{
+  "id": "jumlah-dan-selisih",
+  "unit": "aljabar-l4-campuran-selisih",
+  "title": "Jumlah dan Selisih",
+  "summary": "Mencari dua bilangan dari jumlah dan selisihnya.",
+  "skills": [
+    "jumlah-selisih",
+    "soal-umur"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Jika jumlah dua bilangan dan selisihnya diketahui: bilangan besar = (jumlah + selisih) : 2 dan bilangan kecil = (jumlah − selisih) : 2.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Jumlah dua bilangan 30 dan selisihnya 8. Tentukan kedua bilangan itu.",
+      "visual": null,
+      "solution": [
+        "Bilangan besar = (30 + 8) : 2 = 19.",
+        "Bilangan kecil = (30 − 8) : 2 = 11.",
+        "Periksa: 19 + 11 = 30 dan 19 − 11 = 8."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Pada soal umur, selisih umur dua orang selalu tetap. Jika ayah 30 tahun lebih tua dari anaknya sekarang, sepuluh tahun lagi ayah tetap 30 tahun lebih tua.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Umur Siti dan kakaknya berjumlah 24 tahun. Kakak 4 tahun lebih tua. Berapa umur Siti?",
+      "visual": null,
+      "solution": [
+        "Siti yang lebih muda.",
+        "Umur Siti = (24 − 4) : 2 = 10 tahun."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jumlah-dan-selisih-c1",
+        "prompt": "Jumlah dua bilangan 50, selisihnya 10. Berapa bilangan yang lebih besar?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 30
+        },
+        "hints": [
+          "(jumlah + selisih) : 2"
+        ],
+        "explanation": "(50 + 10) : 2 = 30. Bilangan lainnya 20.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jumlah-dan-selisih-p01",
+      "prompt": "Jumlah dua bilangan 40 dan selisihnya 6. Berapa bilangan yang lebih kecil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 17
+      },
+      "hints": [
+        "(jumlah − selisih) : 2"
+      ],
+      "explanation": "(40 − 6) : 2 = 17. Bilangan lainnya 23.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-dan-selisih-p02",
+      "prompt": "Andi dan Budi punya 36 kelereng. Kelereng Andi 8 lebih banyak. Berapa kelereng Andi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 22,
+        "unit": "kelereng"
+      },
+      "hints": [
+        "Andi punya lebih banyak, jadi pakai (jumlah + selisih) : 2."
+      ],
+      "explanation": "(36 + 8) : 2 = 22. Budi punya 14.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-dan-selisih-p03",
+      "prompt": "Umur ayah sekarang 38 tahun dan umur Rina 10 tahun. Berapa selisih umur mereka 5 tahun lagi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 28,
+        "unit": "tahun"
+      },
+      "hints": [
+        "Selisih umur tidak berubah."
+      ],
+      "explanation": "Selisihnya selalu 38 − 10 = 28 tahun.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jumlah-dan-selisih-p04",
+      "prompt": "Harga sebuah buku dan sebuah pensil Rp12.000. Buku Rp8.000 lebih mahal daripada pensil. Berapa rupiah harga pensil?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2000,
+        "unit": "rupiah"
+      },
+      "hints": [
+        "(jumlah − selisih) : 2"
+      ],
+      "explanation": "(12.000 − 8.000) : 2 = 2.000. Buku Rp10.000.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-dan-selisih-p05",
+      "prompt": "Sebuah kelas punya 32 siswa. Siswa perempuan 4 lebih banyak daripada siswa laki-laki. Berapa siswa laki-laki?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 14,
+        "unit": "siswa"
+      },
+      "hints": [
+        "Laki-laki lebih sedikit."
+      ],
+      "explanation": "(32 − 4) : 2 = 14. Perempuan 18.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-dan-selisih-p06",
+      "prompt": "Umur ibu sekarang 3 kali umur Dewi. Selisih umur mereka 24 tahun. Berapa umur Dewi sekarang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "tahun"
+      },
+      "hints": [
+        "Jika umur Dewi 1 bagian, umur ibu 3 bagian.",
+        "Selisihnya 2 bagian = 24 tahun."
+      ],
+      "explanation": "2 bagian = 24 tahun, jadi 1 bagian = 12 tahun. Dewi 12 tahun, ibu 36 tahun.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jumlah-dan-selisih-p07",
+      "prompt": "Jumlah tiga bilangan asli berurutan adalah 51. Berapa bilangan yang terbesar?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 18
+      },
+      "hints": [
+        "Bilangan tengah = 51 : 3."
+      ],
+      "explanation": "Bilangan tengah 17, jadi ketiganya 16, 17, 18. Yang terbesar 18.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jumlah-dan-selisih-p08",
+      "prompt": "Umur ayah 40 tahun dan umur Andi 10 tahun. Berapa tahun lagi umur ayah tepat 3 kali umur Andi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5,
+        "unit": "tahun"
+      },
+      "hints": [
+        "Selisih umur selalu 30 tahun.",
+        "Saat umur ayah 3 kali umur Andi, selisihnya 2 kali umur Andi."
+      ],
+      "explanation": "2 × umur Andi = 30, jadi umur Andi saat itu 15 tahun. 15 − 10 = 5 tahun lagi. Periksa: 45 = 3 × 15.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jumlah-dan-selisih-p09",
+      "prompt": "Di kandang ada ayam dan kambing, seluruhnya 20 ekor dengan 56 kaki. Berapa ekor kambing?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "ekor"
+      },
+      "hints": [
+        "Bayangkan semuanya ayam: 20 × 2 = 40 kaki.",
+        "Setiap kambing menambah 2 kaki."
+      ],
+      "explanation": "Jika semua ayam, ada 40 kaki. Kurang 56 − 40 = 16 kaki. Setiap kambing menambah 2 kaki, jadi ada 16 : 2 = 8 kambing dan 12 ayam.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

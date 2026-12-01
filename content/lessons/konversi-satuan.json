@@ -1,0 +1,229 @@
+{
+  "id": "konversi-satuan",
+  "unit": "pengukuran-l4-kecepatan-satuan",
+  "title": "Tangga Satuan",
+  "summary": "Mengubah satuan panjang, berat, dan isi.",
+  "skills": [
+    "satuan-panjang",
+    "satuan-berat",
+    "satuan-isi"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Satuan panjang seperti tangga. Turun satu anak tangga dikali 10, naik satu anak tangga dibagi 10.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "km",
+          "hm",
+          "dam",
+          "m",
+          "dm",
+          "cm",
+          "mm"
+        ],
+        "rows": [
+          [
+            "1",
+            "10",
+            "100",
+            "1.000",
+            "10.000",
+            "100.000",
+            "1.000.000"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Berat memakai tangga yang sama: kg, hg, dag, g, dg, cg, mg. Juga 1 ton = 1.000 kg, 1 kuintal = 100 kg. Untuk isi: 1 liter = 1 dm³ = 1.000 ml = 1.000 cm³.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Ubah 3 km 250 m menjadi meter.",
+      "visual": null,
+      "solution": [
+        "3 km = 3.000 m.",
+        "3.000 + 250 = 3.250 m."
+      ]
+    },
+    {
+      "type": "example",
+      "problem": "2,5 kg + 700 g = ... g",
+      "visual": null,
+      "solution": [
+        "2,5 kg = 2.500 g.",
+        "2.500 + 700 = 3.200 g."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "konversi-satuan-c1",
+        "prompt": "Berapa cm dalam 4 m?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 400,
+          "unit": "cm"
+        },
+        "hints": [
+          "1 m = 100 cm."
+        ],
+        "explanation": "4 × 100 = 400 cm.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "konversi-satuan-p01",
+      "prompt": "5 km = ... m",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 5000,
+        "unit": "m"
+      },
+      "hints": [
+        "1 km = 1.000 m."
+      ],
+      "explanation": "5 × 1.000 = 5.000 m.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "konversi-satuan-p02",
+      "prompt": "3.000 g = ... kg",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3,
+        "unit": "kg"
+      },
+      "hints": [
+        "1 kg = 1.000 g."
+      ],
+      "explanation": "3.000 : 1.000 = 3 kg.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "konversi-satuan-p03",
+      "prompt": "2 liter = ... ml",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2000,
+        "unit": "ml"
+      },
+      "hints": [
+        "1 liter = 1.000 ml."
+      ],
+      "explanation": "2 × 1.000 = 2.000 ml.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "konversi-satuan-p04",
+      "prompt": "4 hm + 30 dam + 25 m = ... m",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 725,
+        "unit": "m"
+      },
+      "hints": [
+        "1 hm = 100 m dan 1 dam = 10 m."
+      ],
+      "explanation": "400 + 300 + 25 = 725 m.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "konversi-satuan-p05",
+      "prompt": "2 ton + 5 kuintal = ... kg",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2500,
+        "unit": "kg"
+      },
+      "hints": [
+        "1 ton = 1.000 kg, 1 kuintal = 100 kg."
+      ],
+      "explanation": "2.000 + 500 = 2.500 kg.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "konversi-satuan-p06",
+      "prompt": "Ibu membeli 1,5 liter minyak dan memakai 750 ml. Berapa ml sisanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 750,
+        "unit": "ml"
+      },
+      "hints": [
+        "1,5 liter = 1.500 ml."
+      ],
+      "explanation": "1.500 − 750 = 750 ml.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "konversi-satuan-p07",
+      "prompt": "Sebuah botol berisi 600 ml. Berapa botol yang diperlukan untuk menampung 9 liter air?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15,
+        "unit": "botol"
+      },
+      "hints": [
+        "Ubah 9 liter ke ml."
+      ],
+      "explanation": "9.000 : 600 = 15 botol.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "konversi-satuan-p08",
+      "prompt": "Sebuah akuarium berukuran 50 cm × 30 cm × 40 cm. Berapa liter air yang bisa ditampung jika penuh?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 60,
+        "unit": "liter"
+      },
+      "hints": [
+        "Volume = panjang × lebar × tinggi dalam cm³.",
+        "1 liter = 1.000 cm³."
+      ],
+      "explanation": "50 × 30 × 40 = 60.000 cm³ = 60 liter.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "konversi-satuan-p09",
+      "prompt": "Seutas pita 3 m dipotong menjadi potongan-potongan 25 cm. Berapa potongan yang didapat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "potongan"
+      },
+      "hints": [
+        "3 m = 300 cm."
+      ],
+      "explanation": "300 : 25 = 12 potongan.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

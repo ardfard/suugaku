@@ -1,0 +1,20 @@
+{
+  "id": "logika-l4-jujur-kriptaritma",
+  "domain": "logika",
+  "level": 4,
+  "title": "Jujur-Bohong & Kriptaritma",
+  "description": "Teka-teki penduduk jujur dan pembohong, mencari pelaku dari pernyataan, serta kriptaritma ala OSN SD.",
+  "competitions": [
+    "osn-sd",
+    "kmnr",
+    "kangaroo-ecolier",
+    "sasmo"
+  ],
+  "lessons": [
+    "jujur-dan-bohong",
+    "kriptaritma"
+  ],
+  "challenges": [
+    "tantangan-logika-l4"
+  ]
+}

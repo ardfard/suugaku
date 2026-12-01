@@ -1,0 +1,223 @@
+{
+  "id": "urutan-operasi",
+  "unit": "aljabar-l4-campuran-selisih",
+  "title": "Urutan Operasi Hitung",
+  "summary": "Kurung dulu, lalu kali-bagi, lalu tambah-kurang.",
+  "skills": [
+    "operasi-campuran",
+    "tanda-kurung"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Dalam hitung campuran, kerjakan dengan urutan ini: (1) yang di dalam kurung, (2) perkalian dan pembagian dari kiri ke kanan, (3) penjumlahan dan pengurangan dari kiri ke kanan.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Urutan",
+          "Operasi"
+        ],
+        "rows": [
+          [
+            "1",
+            "( )"
+          ],
+          [
+            "2",
+            "× dan :"
+          ],
+          [
+            "3",
+            "+ dan −"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Hitung 20 − 4 × 3.",
+      "visual": null,
+      "solution": [
+        "Perkalian dulu: 4 × 3 = 12.",
+        "Lalu 20 − 12 = 8.",
+        "Jadi hasilnya 8, bukan 48."
+      ]
+    },
+    {
+      "type": "example",
+      "problem": "Hitung (20 − 4) × 3.",
+      "visual": null,
+      "solution": [
+        "Kurung dulu: 20 − 4 = 16.",
+        "Lalu 16 × 3 = 48."
+      ]
+    },
+    {
+      "type": "explain",
+      "text": "Perkalian dan pembagian setara, jadi dikerjakan dari kiri ke kanan. Contoh: 24 : 4 × 2 = 6 × 2 = 12.",
+      "visual": null
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "urutan-operasi-c1",
+        "prompt": "Berapa hasil 5 + 3 × 4?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 17
+        },
+        "hints": [
+          "Perkalian dulu."
+        ],
+        "explanation": "3 × 4 = 12, lalu 5 + 12 = 17.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "urutan-operasi-p01",
+      "prompt": "Berapa hasil 30 − 2 × 5?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 20
+      },
+      "hints": [
+        "Kerjakan 2 × 5 dulu."
+      ],
+      "explanation": "2 × 5 = 10. 30 − 10 = 20.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "urutan-operasi-p02",
+      "prompt": "Berapa hasil 48 : 6 + 2?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10
+      },
+      "hints": [
+        "Pembagian dulu."
+      ],
+      "explanation": "48 : 6 = 8. 8 + 2 = 10.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "urutan-operasi-p03",
+      "prompt": "Berapa hasil (7 + 5) × 3?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 36
+      },
+      "hints": [
+        "Kurung dulu."
+      ],
+      "explanation": "7 + 5 = 12. 12 × 3 = 36.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "urutan-operasi-p04",
+      "prompt": "Berapa hasil 100 − 36 : 4 × 3?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 73
+      },
+      "hints": [
+        "Kerjakan 36 : 4 × 3 dari kiri ke kanan.",
+        "36 : 4 = 9, lalu 9 × 3."
+      ],
+      "explanation": "36 : 4 = 9, 9 × 3 = 27, lalu 100 − 27 = 73.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "urutan-operasi-p05",
+      "prompt": "Berapa hasil 125 × 8 − 125 × 6?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 250
+      },
+      "hints": [
+        "Ada 125 di kedua perkalian. 125 × 8 − 125 × 6 = 125 × (8 − 6)."
+      ],
+      "explanation": "125 × (8 − 6) = 125 × 2 = 250.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "urutan-operasi-p06",
+      "prompt": "Tanda kurung harus dipasang di mana supaya hasilnya 40?  4 + 6 × 5 − 1",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "(4 + 6) × 5 − 1",
+          "4 + 6 × (5 − 1)",
+          "(4 + 6) × (5 − 1)",
+          "4 + (6 × 5) − 1"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Hitung setiap pilihan."
+      ],
+      "explanation": "(4 + 6) × (5 − 1) = 10 × 4 = 40. Pilihan lain menghasilkan 49, 28, dan 33.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "urutan-operasi-p07",
+      "prompt": "Berapa hasil 37 × 25 + 63 × 25?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2500
+      },
+      "hints": [
+        "37 + 63 = 100."
+      ],
+      "explanation": "37 × 25 + 63 × 25 = (37 + 63) × 25 = 100 × 25 = 2.500.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "urutan-operasi-p08",
+      "prompt": "Berapa hasil 1 + 2 × 3 + 4 × 5 + 6?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 33
+      },
+      "hints": [
+        "Kerjakan semua perkalian dulu."
+      ],
+      "explanation": "2 × 3 = 6 dan 4 × 5 = 20. 1 + 6 + 20 + 6 = 33.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "urutan-operasi-p09",
+      "prompt": "Berapa hasil 99 × 99 + 99?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 9900
+      },
+      "hints": [
+        "99 × 99 + 99 × 1 = 99 × (99 + 1)."
+      ],
+      "explanation": "99 × (99 + 1) = 99 × 100 = 9.900.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}
