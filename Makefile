@@ -5,7 +5,7 @@ ifneq ($(KACHE),)
 export RUSTC_WRAPPER ?= kache
 endif
 
-.PHONY: dev frontend build release deploy test clippy check validate-content run docker clean
+.PHONY: dev frontend build release deploy test clippy check validate-content run docker cache-stats cache-doctor clean
 
 # Backend on :8080 reading content/ from disk. Run the Vite dev server
 # separately (cd frontend && bun run dev → :5173, proxies /api to :8080).
@@ -49,6 +49,12 @@ run: build
 
 docker:
 	docker build -t $(IMAGE) .
+
+cache-stats:
+	@if [ -n "$(KACHE)" ]; then kache stats; else echo "kache not installed (install via: cargo install kache --locked)"; fi
+
+cache-doctor:
+	@if [ -n "$(KACHE)" ]; then kache doctor; else echo "kache not installed (install via: cargo install kache --locked)"; fi
 
 clean:
 	cargo clean

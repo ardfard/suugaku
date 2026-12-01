@@ -56,6 +56,20 @@ make check     # clippy -D warnings + cargo test
 
 The integration tests use `TEST_DATABASE_URL` (default `postgres://ardfard@127.0.0.1:5432/suugaku_test`). Each test runs in its own temporary schema, so tests can run in parallel. They use the fixture content in `tests/fixtures/content/`. When `content/` exists, it is validated too.
 
+## Build caching (`kache`)
+
+[`kache`](https://github.com/kunobi-ninja/kache) caches Rust compilation artifacts. The Makefile sets `RUSTC_WRAPPER=kache` when `kache` is on `PATH`, and builds work without it.
+
+```sh
+cargo install kache --locked   # one-time
+kache init
+
+make cache-stats    # hit rate
+make cache-doctor   # verify setup
+```
+
+CI uses `kunobi-ninja/kache-action@v1`. The deploy workflow keeps `Swatinem/rust-cache`.
+
 ## Release
 
 ```sh
