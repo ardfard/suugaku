@@ -2,6 +2,7 @@
 import { AUTH_PATHS, loginPath } from './lib/auth'
 import type {
   AttemptBody,
+  AttemptResponse,
   AuthConfig,
   AuthMe,
   Challenge,
@@ -11,6 +12,7 @@ import type {
   Lesson,
   Me,
   ParentStatus,
+  ProblemReport,
   Profile,
   Report,
   UnitDetail,
@@ -122,6 +124,8 @@ export const api = {
   challenge: (id: string) => request<Challenge>('GET', `/api/challenges/${encodeURIComponent(id)}`),
   daily: () => request<Daily>('GET', '/api/daily'),
   attempt: (a: AttemptBody) => request<unknown>('POST', '/api/attempts', a),
+  reportProblem: (body: { problem_id: string; attempt_id?: number; response?: AttemptResponse | null; note?: string }) =>
+    request<ProblemReport>('POST', '/api/reports', body),
   completeLesson: (id: string, correct: number, total: number) =>
     request<CompleteResult>('POST', `/api/lessons/${encodeURIComponent(id)}/complete`, { correct, total }),
   completeChallenge: (id: string, score: number, max_score: number) =>
@@ -134,4 +138,13 @@ export const api = {
   unlock: (pin: string) => request<ParentStatus>('POST', '/api/parent/unlock', { pin }),
   lock: () => request<ParentStatus>('POST', '/api/parent/lock'),
   report: (profileId: string) => request<Report>('GET', `/api/parent/report/${encodeURIComponent(profileId)}`),
+  parentReports: () => request<ProblemReport[]>('GET', '/api/parent/reports'),
+  createParentReport: (body: {
+    problem_id: string
+    profile_id?: string
+    attempt_id?: number
+    response?: AttemptResponse | null
+    note?: string
+  }) => request<ProblemReport>('POST', '/api/parent/reports', body),
+  deleteParentReport: (id: number) => request<void>('DELETE', `/api/parent/reports/${encodeURIComponent(String(id))}`),
 }

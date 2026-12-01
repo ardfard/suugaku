@@ -34,8 +34,8 @@ JSON over HTTP. Everything is under `/api` except `/healthz` and `/readyz`. Any 
   - `suugaku_parent`: HMAC-signed parent session (12 hours), bound to the account. It becomes invalid when the PIN changes.
 - **Accounts**: one account per family (the parent). Profiles, progress, reports and the parent PIN all belong to an account; nothing from another account is visible.
 - **CSRF**: SameSite=Lax cookies, JSON-only bodies, and in production (`APP_ENV=production`) non-GET requests with an `Origin` header outside `ALLOWED_ORIGINS` are rejected.
-- **Student endpoints** need a session and `suugaku_profile`: `/me`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/daily`, `/attempts`.
-- **Parent endpoints** (`POST/PATCH/DELETE /profiles`, `/parent/report/*`) are open while no PIN is set. Once a PIN is set, they need an unlocked parent session.
+- **Student endpoints** need a session and `suugaku_profile`: `/me`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/daily`, `/attempts`, `/reports`.
+- **Parent endpoints** (`POST/PATCH/DELETE /profiles`, `/parent/report/*`, `/parent/reports*`) are open while no PIN is set. Once a PIN is set, they need an unlocked parent session.
 - **Dates** are `"YYYY-MM-DD"` in local time (`TZ_OFFSET_MINUTES`, default WIB +07:00). Timestamps are RFC 3339 UTC.
 - `stage` is one of `"sd-awal" | "sd-akhir"` and is derived from level or grade (1–3, 4–6).
 - `mastery` is a float from 0 to 1 rounded to 3 decimals: the mean of stars/3 over the lessons involved, where unstarted lessons count as 0.
@@ -184,7 +184,8 @@ Body:
 {"problem_id": "...", "lesson_id"?: "...", "unit_id"?: "...",
  "source": "lesson"|"practice"|"daily"|"challenge",
  "result": "correct"|"incorrect",
- "first_try": bool, "hints_used"?: int, "duration_ms"?: int}
+ "first_try": bool, "hints_used"?: int, "duration_ms"?: int,
+ "response"?: {"tries": [StoredResponse, ...]}}
 ```
 → `201`
 ```json
@@ -193,12 +194,19 @@ Body:
  "graduated": false}
 ```
 - Send **one attempt per problem shown**, with the final result. If the first answer was wrong and the retry was right, send `result: "correct", first_try: false`.
+- `response` is an optional JSON object (or `null`) matching `{"tries": [StoredResponse, ...]}` (1–5 tries, each string ≤ 128 chars, serialized ≤ 2048 bytes), e.g. `{"tries": [{"type": "number", "value": "31"}, {"type": "number", "value": "13"}]}`. If `response` is malformed or oversized, the server logs a warning and stores `NULL` rather than rejecting the attempt.
 - The server takes `lesson_id` and `unit_id` from the content. The client values are only used when the content has none.
 - **Leitner:** a *success* is `correct` with `first_try: true`. Everything else is a *failure*.
   - failure → box 1, due tomorrow.
   - success on an item that is due → box + 1, due in 3, 7, or 14 days (boxes 2, 3, 4). A success in box 4 removes the item (`review: null, graduated: true`).
   - success on an item not yet due, or on a problem that has no item → no change. `review` then shows the current item, or `null`.
 - `400` for an unknown `problem_id`, `source`, or `result`.
+
+### `POST /api/reports`
+Student-side problem report (SD Akhir only, `stage == "sd-akhir"`).
+Body `{"problem_id": "...", "attempt_id"?: int, "response"?: {"tries": [...]} | null, "note"?: string (<= 500 chars)}` → `201 ProblemReport` (or `200 ProblemReport` if an identical open report already exists).
+- `response` follows the same typed validation as `POST /api/attempts` (invalid/oversized payloads are logged and stored as `NULL`). When `attempt_id` is omitted, the snapshot in `response` is returned as `attempt_response` on `GET /api/parent/reports`.
+- Errors: `400 bad_request` (unknown `problem_id`, SD Awal problem, `note` > 500 chars, `attempt_id` does not match `problem_id`, or 500 open reports cap reached), `404 not_found` (`attempt_id` not owned by the active profile).
 
 ### `POST /api/lessons/{id}/complete`
 Body `{"correct": int, "total": int}`, where `correct` = practice problems right on the first try.
@@ -235,9 +243,16 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
     "accuracy": float|null, "lesson_count", "lessons_completed", "unit_ids": [string]
   }],
   "weak_problems": [{
-    "problem_id", "prompt", "lesson_id": string|null, "lesson_title": string|null,
+    "problem_id", "prompt", "answer": Answer, "lesson_id": string|null, "lesson_title": string|null,
     "challenge_id": string|null, "unit_id", "domain", "level",
-    "attempts", "misses", "last_attempt_at", "box": int|null
+    "attempts", "misses", "last_attempt_at", "last_attempt_id": int|null,
+    "last_response": object|null, "box": int|null
+  }],
+  "recent_attempts": [{
+    "id", "problem_id", "prompt", "answer": Answer, "lesson_id": string|null,
+    "lesson_title": string|null, "challenge_id": string|null, "unit_id", "domain", "level",
+    "source", "result", "first_try", "hints_used", "duration_ms",
+    "response": object|null, "created_at"
   }],
   "recent_days": [{"day": "YYYY-MM-DD", "active": bool, "attempts", "correct", "duration_ms"}],
   "lessons": [{"lesson_id", "title", "unit_id", "unit_title", "domain", "level",
@@ -247,6 +262,27 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
 }
 ```
 - `skill_map` has one cell for every (domain, level) that has units in the content. Cells are sorted by domain in `curriculum.json` order, then by level. `correct` counts first-try correct answers.
-- `weak_problems` lists up to 10 problems with at least one miss, most misses first.
+- `weak_problems` lists up to 10 problems with at least one miss, most misses first, enriched with `answer`, `last_attempt_id`, and `last_response` from the child's latest missed (non-first-try-correct) attempt.
+- `recent_attempts` lists up to 30 of the most recent attempts (newest first, sampled from the latest 60 rows and filtered to problems present in the current content; may return fewer than 30 after content removals).
 - `recent_days` covers exactly the last 14 days, oldest first, ending today.
 - `lessons` and `challenges` list completed items only, most recent first.
+
+### `GET /api/parent/reports` (parent)
+`200 [ProblemReport, ...]` — up to 100 reports for this account, newest first. `attempt_response` returns the linked attempt's response if present, falling back to the report's own response snapshot (so child-filed reports and reports whose profile/attempt was deleted still preserve the child's answer).
+```json
+{
+  "id": 1, "profile_id": uuid|null, "profile_name": string|null,
+  "problem_id": "...", "attempt_id": int|null, "attempt_response": object|null,
+  "note": "...", "created_at": "...", "resolved_at": null,
+  "prompt": string|null, "answer": Answer|null, "domain": string|null,
+  "level": int|null, "lesson_id": string|null, "lesson_title": string|null
+}
+```
+
+### `POST /api/parent/reports` (parent)
+Body `{"problem_id": "...", "profile_id"?: uuid, "attempt_id"?: int, "response"?: {"tries": [...]} | null, "note"?: string (<= 500 chars)}` → `201 ProblemReport` (or `200 ProblemReport` if an identical open report already exists).
+- Validates `problem_id` exists in content, `profile_id` (if given) belongs to this account, and `attempt_id` (if given) belongs to a profile of this account and matches `problem_id` (and `profile_id` when both are provided). If `profile_id` is omitted while `attempt_id` is given, `profile_id` is populated from the attempt.
+- Errors: `400 bad_request` (unknown `problem_id`, `note` > 500 chars, `attempt_id` mismatch with `problem_id`/`profile_id`, or 500 open reports cap reached), `403 parent_locked`, `404 not_found` (`profile_id` or `attempt_id` unknown or owned by another account).
+
+### `DELETE /api/parent/reports/{id}` (parent)
+→ `204`, `403 parent_locked`, or `404` if unknown, non-numeric, or owned by another account.

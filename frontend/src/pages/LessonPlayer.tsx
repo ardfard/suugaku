@@ -152,6 +152,7 @@ function LessonFlow({ lesson, startInPractice }: { lesson: Lesson; startInPracti
             first_try: o.firstTry,
             hints_used: o.hintsUsed,
             duration_ms: o.durationMs,
+            response: o.response,
           })
           .catch(() => undefined)
         void step

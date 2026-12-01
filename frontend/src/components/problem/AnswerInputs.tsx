@@ -254,6 +254,7 @@ export function TextAnswer({
       autoComplete="off"
       autoCapitalize="off"
       spellCheck={false}
+      maxLength={64}
       aria-label="Jawabanmu"
       autoFocus
       disabled={disabled}

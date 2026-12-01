@@ -1,11 +1,7 @@
 // Client-side answer checking (DESIGN.md §6: "Penilaian jawaban di klien").
-import type { Answer } from '../types'
+import type { Answer, AttemptResponse, StoredResponse } from '../types'
 
-export type Response =
-  | { type: 'choice'; index: number }
-  | { type: 'number'; value: string }
-  | { type: 'fraction'; numerator: string; denominator: string }
-  | { type: 'text'; value: string }
+export type Response = StoredResponse
 
 /** Lowercase, strip all whitespace and math delimiters, unify unicode forms. */
 export function normalizeText(s: string): string {
@@ -129,6 +125,73 @@ export function correctAnswerText(answer: Answer): string | null {
     case 'text':
       return answer.accept[0] ?? null
   }
+}
+
+/** Answer key label for parent reports, including `choice_visual` fallback. */
+export function answerKeyLabel(answer: Answer): string | null {
+  const base = correctAnswerText(answer)
+  if (base !== null) return base
+  if (answer.type === 'choice_visual' && Number.isInteger(answer.correct) && answer.correct >= 0) {
+    return `Pilihan ${answer.correct + 1}`
+  }
+  return null
+}
+
+function escapeMathDollars(s: string): string {
+  return s.replace(/\$/g, '\\$')
+}
+
+function formatNumberTry(raw: string): string {
+  const v = raw.trim()
+  if (!v) return ''
+  // Normalize a single decimal dot (e.g. "2.5" -> "2,5") while preserving Indonesian thousands ("1.000").
+  if (!v.includes(',') && (v.match(/\./g) ?? []).length === 1 && !/^-?[1-9]\d{0,2}\.\d{3}$/.test(v)) {
+    return v.replace('.', ',')
+  }
+  return v
+}
+
+function formatSingleResponse(raw: unknown, answer: Answer): string | null {
+  if (!raw || typeof raw !== 'object') return null
+  const r = raw as Record<string, unknown>
+  switch (r.type) {
+    case 'choice': {
+      if (typeof r.index !== 'number' || !Number.isInteger(r.index) || r.index < 0) return null
+      if (answer.type === 'choice' && r.index < answer.options.length) {
+        return answer.options[r.index]
+      }
+      return `Pilihan ${r.index + 1}`
+    }
+    case 'number': {
+      if (typeof r.value !== 'string') return null
+      const v = escapeMathDollars(formatNumberTry(r.value))
+      if (!v) return null
+      return answer.type === 'number' && answer.unit ? `${v} ${answer.unit}` : v
+    }
+    case 'fraction': {
+      if (typeof r.numerator !== 'string' || typeof r.denominator !== 'string') return null
+      const n = escapeMathDollars(r.numerator.trim())
+      const d = escapeMathDollars(r.denominator.trim())
+      if (!n && !d) return null
+      return d ? `${n}/${d}` : n
+    }
+    case 'text': {
+      if (typeof r.value !== 'string') return null
+      const v = escapeMathDollars(r.value.trim())
+      return v || null
+    }
+    default:
+      return null
+  }
+}
+
+/** Human-readable rendering of a child's submitted tries (e.g. `31 → 13`). */
+export function formatAttemptResponse(response: AttemptResponse | null | undefined, answer: Answer): string | null {
+  if (!response || typeof response !== 'object' || !Array.isArray(response.tries) || response.tries.length === 0) return null
+  const parts = (response.tries as unknown[])
+    .map((t) => formatSingleResponse(t, answer))
+    .filter((s): s is string => Boolean(s))
+  return parts.length > 0 ? parts.join(' → ') : null
 }
 
 /** DESIGN.md §6: ≥90% first-try correct = 3, ≥70% = 2, finished = 1. */

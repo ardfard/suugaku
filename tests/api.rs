@@ -919,3 +919,467 @@ async fn parent_report_skill_map() {
     assert_eq!(r.status, StatusCode::NOT_FOUND);
     app.cleanup().await;
 }
+
+#[tokio::test]
+async fn attempt_response_validation_and_parent_report_enrichment() {
+    let app = TestApp::spawn().await;
+    let pid = app.login_new_profile("Budi", 2).await;
+
+    // Malformed, non-object, empty-tries, and >2048-byte responses never drop the attempt:
+    // they succeed with 201, preserve Leitner updates, and store NULL for `response`.
+    for bad_resp in [
+        json!([1, 2, 3]),
+        json!({ "tries": [{ "type": "number", "value": 5 }] }),
+        json!({ "tries": [] }),
+        json!({ "tries": [{ "type": "text", "value": "a".repeat(2100) }] }),
+        Value::Null,
+    ] {
+        let r = app
+            .post(
+                "/api/attempts",
+                json!({
+                    "problem_id": "pola-gambar-berulang-p02",
+                    "source": "practice",
+                    "result": "incorrect",
+                    "first_try": true,
+                    "response": bad_resp
+                }),
+            )
+            .await;
+        assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+        assert_eq!(r.body["review"]["box"], 1);
+        let id = r.body["id"].as_i64().unwrap();
+        let stored: Option<Value> =
+            sqlx::query_scalar("SELECT response FROM attempts WHERE id = $1")
+                .bind(id)
+                .fetch_one(&app.pool)
+                .await
+                .unwrap();
+        assert_eq!(stored, None);
+    }
+
+    // Valid object responses on a weak problem:
+    // 1) miss #1, 2) miss #2 (latest miss), 3) later first-try correct.
+    // weak_problems must surface miss #2 (latest miss), NOT the later correct attempt.
+    let miss1 = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "pola-gambar-berulang-p01",
+                "source": "practice",
+                "result": "incorrect",
+                "first_try": false,
+                "response": { "tries": [{ "type": "choice", "index": 0 }, { "type": "choice", "index": 2 }] }
+            }),
+        )
+        .await;
+    assert_eq!(miss1.status, StatusCode::CREATED);
+
+    let miss2 = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "pola-gambar-berulang-p01",
+                "source": "daily",
+                "result": "correct",
+                "first_try": false,
+                "response": { "tries": [{ "type": "choice", "index": 0 }, { "type": "choice", "index": 1 }] }
+            }),
+        )
+        .await;
+    assert_eq!(miss2.status, StatusCode::CREATED);
+    let latest_miss_id = miss2.body["id"].as_i64().unwrap();
+
+    let later_correct = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "pola-gambar-berulang-p01",
+                "source": "daily",
+                "result": "correct",
+                "first_try": true,
+                "response": { "tries": [{ "type": "choice", "index": 1 }] }
+            }),
+        )
+        .await;
+    assert_eq!(later_correct.status, StatusCode::CREATED);
+    let latest_id = later_correct.body["id"].as_i64().unwrap();
+
+    let rep = app.get(&format!("/api/parent/report/{pid}")).await;
+    assert_eq!(rep.status, StatusCode::OK, "{:?}", rep.body);
+
+    // weak_problems surfaces the latest MISS (miss2), not the subsequent first-try correct.
+    let weak = rep.body["weak_problems"].as_array().unwrap();
+    let p01 = weak
+        .iter()
+        .find(|w| w["problem_id"] == "pola-gambar-berulang-p01")
+        .unwrap();
+    assert_eq!(p01["last_attempt_id"], latest_miss_id);
+    assert_eq!(
+        p01["last_response"],
+        json!({ "tries": [{ "type": "choice", "index": 0 }, { "type": "choice", "index": 1 }] })
+    );
+    assert_eq!(p01["answer"]["type"], "choice");
+
+    // recent_attempts ordered newest first with response and answer
+    let recent = rep.body["recent_attempts"].as_array().unwrap();
+    assert_eq!(recent.len(), 8);
+    assert_eq!(recent[0]["id"], latest_id);
+    assert_eq!(recent[0]["problem_id"], "pola-gambar-berulang-p01");
+    assert_eq!(recent[0]["source"], "daily");
+    assert_eq!(recent[0]["result"], "correct");
+    assert_eq!(recent[0]["first_try"], true);
+    assert_eq!(recent[0]["answer"]["type"], "choice");
+    assert_eq!(
+        recent[0]["response"],
+        json!({ "tries": [{ "type": "choice", "index": 1 }] })
+    );
+    assert_eq!(recent[1]["id"], latest_miss_id);
+    assert_eq!(recent[7]["problem_id"], "pola-gambar-berulang-p02");
+    assert_eq!(recent[7]["response"], Value::Null);
+
+    app.cleanup().await;
+}
+
+#[tokio::test]
+async fn problem_reports_parent_and_student_flows() {
+    let app = TestApp::spawn().await;
+    let sibling_id = app.login_new_profile("Andi", 5).await;
+    let sibling_attempt = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "luas-persegi-panjang-p01",
+                "source": "practice",
+                "result": "incorrect",
+                "first_try": false,
+                "response": { "tries": [{ "type": "fraction", "numerator": "1", "denominator": "2" }] }
+            }),
+        )
+        .await;
+    assert_eq!(sibling_attempt.status, StatusCode::CREATED);
+    let sibling_aid = sibling_attempt.body["id"].as_i64().unwrap();
+
+    let pid = app.login_new_profile("Siti", 5).await;
+
+    // Record an attempt with a response for Siti
+    let attempt_resp = json!({ "tries": [{ "type": "number", "value": "31" }, { "type": "number", "value": "13" }] });
+    let a = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "luas-persegi-panjang-p02",
+                "source": "practice",
+                "result": "incorrect",
+                "first_try": false,
+                "response": attempt_resp
+            }),
+        )
+        .await;
+    assert_eq!(a.status, StatusCode::CREATED);
+    let aid = a.body["id"].as_i64().unwrap();
+
+    // Parent report happy path (with attempt_id filling profile_id automatically)
+    let created = app
+        .post(
+            "/api/parent/reports",
+            json!({
+                "problem_id": "luas-persegi-panjang-p02",
+                "attempt_id": aid,
+                "note": "  Kunci terasa kurang jelas  "
+            }),
+        )
+        .await;
+    assert_eq!(created.status, StatusCode::CREATED, "{:?}", created.body);
+    let report_id = created.body["id"].as_i64().unwrap();
+    assert_eq!(created.body["profile_id"], pid.as_str());
+    assert_eq!(created.body["profile_name"], "Siti");
+    assert_eq!(created.body["attempt_id"], aid);
+    assert_eq!(created.body["attempt_response"], attempt_resp);
+    assert_eq!(created.body["note"], "Kunci terasa kurang jelas");
+    assert_eq!(created.body["lesson_title"], "Luas Persegi Panjang");
+    assert_eq!(created.body["level"], 4);
+    assert!(created.body["prompt"].is_string());
+    assert_eq!(created.body["answer"]["type"], "number");
+
+    // Duplicate parent report is idempotent (200 OK with the same id, no duplicate row)
+    let dup_parent = app
+        .post(
+            "/api/parent/reports",
+            json!({
+                "problem_id": "luas-persegi-panjang-p02",
+                "attempt_id": aid,
+                "note": "duplikat"
+            }),
+        )
+        .await;
+    assert_eq!(dup_parent.status, StatusCode::OK, "{:?}", dup_parent.body);
+    assert_eq!(dup_parent.body["id"], report_id);
+
+    // Validation: unknown problem_id, attempt_id/problem_id mismatch, note too long
+    let bad = app
+        .post(
+            "/api/parent/reports",
+            json!({ "problem_id": "no-such-prob" }),
+        )
+        .await;
+    assert_eq!(bad.status, StatusCode::BAD_REQUEST);
+
+    let mismatch = app
+        .post(
+            "/api/parent/reports",
+            json!({
+                "problem_id": "pola-gambar-berulang-p01",
+                "attempt_id": aid
+            }),
+        )
+        .await;
+    assert_eq!(mismatch.status, StatusCode::BAD_REQUEST);
+
+    let long_note = app
+        .post(
+            "/api/parent/reports",
+            json!({
+                "problem_id": "luas-persegi-panjang-p02",
+                "note": "x".repeat(501)
+            }),
+        )
+        .await;
+    assert_eq!(long_note.status, StatusCode::BAD_REQUEST);
+
+    // Child-side POST /api/reports:
+    // - unknown problem_id -> 400
+    assert_eq!(
+        app.post("/api/reports", json!({ "problem_id": "no-such-prob" }))
+            .await
+            .status,
+        StatusCode::BAD_REQUEST
+    );
+    // - rejects SD Awal (L1-L3) -> 400
+    assert_eq!(
+        app.post(
+            "/api/reports",
+            json!({ "problem_id": "pola-gambar-berulang-p01" }),
+        )
+        .await
+        .status,
+        StatusCode::BAD_REQUEST
+    );
+    // - rejects sibling profile's attempt_id -> 404
+    assert_eq!(
+        app.post(
+            "/api/reports",
+            json!({
+                "problem_id": "luas-persegi-panjang-p01",
+                "attempt_id": sibling_aid
+            }),
+        )
+        .await
+        .status,
+        StatusCode::NOT_FOUND
+    );
+    // - rejects mismatched problem_id for own attempt_id -> 400
+    assert_eq!(
+        app.post(
+            "/api/reports",
+            json!({
+                "problem_id": "luas-persegi-panjang-p01",
+                "attempt_id": aid
+            }),
+        )
+        .await
+        .status,
+        StatusCode::BAD_REQUEST
+    );
+
+    // - succeeds for SD Akhir with response snapshot (before attempt exists)
+    let child_snap =
+        json!({ "tries": [{ "type": "fraction", "numerator": "2", "denominator": "4" }] });
+    let child_akhir = app
+        .post(
+            "/api/reports",
+            json!({
+                "problem_id": "luas-persegi-panjang-p01",
+                "response": child_snap
+            }),
+        )
+        .await;
+    assert_eq!(
+        child_akhir.status,
+        StatusCode::CREATED,
+        "{:?}",
+        child_akhir.body
+    );
+    let child_report_id = child_akhir.body["id"].as_i64().unwrap();
+    assert_eq!(child_akhir.body["profile_id"], pid.as_str());
+    assert_eq!(child_akhir.body["attempt_id"], Value::Null);
+    assert_eq!(child_akhir.body["attempt_response"], child_snap);
+    assert_eq!(child_akhir.body["note"], "");
+
+    // - duplicate child report is idempotent (200 OK, same id)
+    let child_dup = app
+        .post(
+            "/api/reports",
+            json!({
+                "problem_id": "luas-persegi-panjang-p01",
+                "response": child_snap
+            }),
+        )
+        .await;
+    assert_eq!(child_dup.status, StatusCode::OK, "{:?}", child_dup.body);
+    assert_eq!(child_dup.body["id"], child_report_id);
+
+    // - succeeds for SD Akhir with own valid attempt_id (for a distinct problem/attempt)
+    let siti_c01 = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "luas-persegi-panjang-c01",
+                "source": "lesson",
+                "result": "incorrect",
+                "first_try": false,
+                "response": { "tries": [{ "type": "number", "value": "35" }] }
+            }),
+        )
+        .await;
+    assert_eq!(siti_c01.status, StatusCode::CREATED);
+    let siti_c01_aid = siti_c01.body["id"].as_i64().unwrap();
+    let child_with_attempt = app
+        .post(
+            "/api/reports",
+            json!({
+                "problem_id": "luas-persegi-panjang-c01",
+                "attempt_id": siti_c01_aid
+            }),
+        )
+        .await;
+    assert_eq!(
+        child_with_attempt.status,
+        StatusCode::CREATED,
+        "{:?}",
+        child_with_attempt.body
+    );
+    assert_eq!(child_with_attempt.body["attempt_id"], siti_c01_aid);
+    assert_eq!(
+        child_with_attempt.body["attempt_response"],
+        json!({ "tries": [{ "type": "number", "value": "35" }] })
+    );
+
+    // GET /api/parent/reports lists all three newest first, including child snapshot response
+    let list = app.get("/api/parent/reports").await;
+    assert_eq!(list.status, StatusCode::OK);
+    let items = list.body.as_array().unwrap();
+    assert_eq!(items.len(), 3);
+    assert_eq!(items[1]["id"], child_report_id);
+    assert_eq!(items[1]["attempt_response"], child_snap);
+    assert_eq!(items[2]["id"], report_id);
+    assert_eq!(items[2]["attempt_response"], attempt_resp);
+
+    // Non-numeric report id on DELETE -> 404
+    assert_eq!(
+        app.delete("/api/parent/reports/abc").await.status,
+        StatusCode::NOT_FOUND
+    );
+
+    // Parent PIN lock enforcement on GET/POST/DELETE /api/parent/reports
+    app.post("/api/parent/pin", json!({ "pin": "1234" })).await;
+    let locked = app.logged_in_client().await;
+    assert_eq!(
+        app.req_with(&locked, Method::GET, "/api/parent/reports", None)
+            .await
+            .status,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        app.req_with(
+            &locked,
+            Method::POST,
+            "/api/parent/reports",
+            Some(json!({ "problem_id": "luas-persegi-panjang-p01" }))
+        )
+        .await
+        .status,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        app.req_with(
+            &locked,
+            Method::DELETE,
+            &format!("/api/parent/reports/{report_id}"),
+            None
+        )
+        .await
+        .status,
+        StatusCode::FORBIDDEN
+    );
+
+    // Cross-user isolation: another account cannot see, reference, or delete our reports/attempts
+    let other = TestApp::new_client();
+    let reg = app
+        .register(&other, "tetangga@example.com", "rahasia-tetangga")
+        .await;
+    assert_eq!(reg.status, StatusCode::CREATED);
+    let other_list = app
+        .req_with(&other, Method::GET, "/api/parent/reports", None)
+        .await;
+    assert_eq!(other_list.status, StatusCode::OK);
+    assert_eq!(other_list.body, json!([]));
+    let other_ref_attempt = app
+        .req_with(
+            &other,
+            Method::POST,
+            "/api/parent/reports",
+            Some(json!({
+                "problem_id": "luas-persegi-panjang-p02",
+                "attempt_id": aid
+            })),
+        )
+        .await;
+    assert_eq!(other_ref_attempt.status, StatusCode::NOT_FOUND);
+    let other_del = app
+        .req_with(
+            &other,
+            Method::DELETE,
+            &format!("/api/parent/reports/{report_id}"),
+            None,
+        )
+        .await;
+    assert_eq!(other_del.status, StatusCode::NOT_FOUND);
+
+    // Deleting the profile keeps its reports with profile_id/profile_name/attempt_id = null,
+    // while preserving the snapshot response in attempt_response!
+    assert_eq!(
+        app.delete(&format!("/api/profiles/{pid}")).await.status,
+        StatusCode::NO_CONTENT
+    );
+    let after_del = app.get("/api/parent/reports").await;
+    assert_eq!(after_del.status, StatusCode::OK);
+    let after_items = after_del.body.as_array().unwrap();
+    let surviving_parent = after_items.iter().find(|r| r["id"] == report_id).unwrap();
+    assert_eq!(surviving_parent["profile_id"], Value::Null);
+    assert_eq!(surviving_parent["profile_name"], Value::Null);
+    assert_eq!(surviving_parent["attempt_id"], Value::Null);
+    assert_eq!(surviving_parent["attempt_response"], attempt_resp);
+    let surviving_child = after_items
+        .iter()
+        .find(|r| r["id"] == child_report_id)
+        .unwrap();
+    assert_eq!(surviving_child["profile_id"], Value::Null);
+    assert_eq!(surviving_child["profile_name"], Value::Null);
+    assert_eq!(surviving_child["attempt_response"], child_snap);
+
+    // Owner deletes report -> 204, second delete -> 404
+    let del = app
+        .delete(&format!("/api/parent/reports/{report_id}"))
+        .await;
+    assert_eq!(del.status, StatusCode::NO_CONTENT);
+    let del_again = app
+        .delete(&format!("/api/parent/reports/{report_id}"))
+        .await;
+    assert_eq!(del_again.status, StatusCode::NOT_FOUND);
+
+    // Keep sibling_id used to silence unused warning
+    assert!(!sibling_id.is_empty());
+
+    app.cleanup().await;
+}

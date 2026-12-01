@@ -1,6 +1,15 @@
 import { describe, expect, test } from 'bun:test'
-import { checkAnswer, fractionsEqual, normalizeText, parseNumber, simplifyFraction, starsFor } from './answer'
-import type { Answer } from '../types'
+import {
+  answerKeyLabel,
+  checkAnswer,
+  formatAttemptResponse,
+  fractionsEqual,
+  normalizeText,
+  parseNumber,
+  simplifyFraction,
+  starsFor,
+} from './answer'
+import type { Answer, AttemptResponse } from '../types'
 
 describe('normalizeText', () => {
   test('ignores case and whitespace', () => {
@@ -80,5 +89,96 @@ describe('choice, stars', () => {
     expect(starsFor(7, 10)).toBe(2)
     expect(starsFor(6, 10)).toBe(1)
     expect(starsFor(0, 0)).toBe(1)
+  })
+})
+
+describe('formatAttemptResponse', () => {
+  test('returns null for missing or empty response', () => {
+    const a: Answer = { type: 'number', value: 10 }
+    expect(formatAttemptResponse(null, a)).toBeNull()
+    expect(formatAttemptResponse(undefined, a)).toBeNull()
+    expect(formatAttemptResponse({ tries: [] }, a)).toBeNull()
+  })
+
+  test('formats choice option text or falls back to Pilihan N', () => {
+    const choice: Answer = { type: 'choice', options: ['Merah', 'Biru', 'Hijau'], correct: 1 }
+    expect(formatAttemptResponse({ tries: [{ type: 'choice', index: 0 }, { type: 'choice', index: 1 }] }, choice)).toBe(
+      'Merah → Biru',
+    )
+    expect(formatAttemptResponse({ tries: [{ type: 'choice', index: 5 }] }, choice)).toBe('Pilihan 6')
+
+    const visual: Answer = {
+      type: 'choice_visual',
+      options: [
+        { kind: 'emoji_row', items: ['⭐'] },
+        { kind: 'emoji_row', items: ['🌙'] },
+      ],
+      correct: 0,
+    }
+    expect(formatAttemptResponse({ tries: [{ type: 'choice', index: 1 }] }, visual)).toBe('Pilihan 2')
+  })
+
+  test('formats numbers with optional unit and multiple tries', () => {
+    const plain: Answer = { type: 'number', value: 13 }
+    expect(
+      formatAttemptResponse({ tries: [{ type: 'number', value: '31' }, { type: 'number', value: '13' }] }, plain),
+    ).toBe('31 → 13')
+
+    const withUnit: Answer = { type: 'number', value: 4, unit: 'cm' }
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '6' }] }, withUnit)).toBe('6 cm')
+  })
+
+  test('formats fractions and text answers', () => {
+    const frac: Answer = { type: 'fraction', numerator: 3, denominator: 4 }
+    expect(
+      formatAttemptResponse(
+        { tries: [{ type: 'fraction', numerator: '2', denominator: '4' }, { type: 'fraction', numerator: '3', denominator: '4' }] },
+        frac,
+      ),
+    ).toBe('2/4 → 3/4')
+    expect(formatAttemptResponse({ tries: [{ type: 'fraction', numerator: '3', denominator: '' }] }, frac)).toBe('3')
+
+    const txt: Answer = { type: 'text', accept: ['Segitiga'] }
+    expect(formatAttemptResponse({ tries: [{ type: 'text', value: '  segi empat ' }] }, txt)).toBe('segi empat')
+    expect(formatAttemptResponse({ tries: [{ type: 'text', value: '$x+1$' }] }, txt)).toBe('\\$x+1\\$')
+  })
+
+  test('normalizes decimal dots and preserves KaTeX choice options', () => {
+    const num: Answer = { type: 'number', value: 2.5 }
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '2.5' }, { type: 'number', value: '2,5' }] }, num)).toBe(
+      '2,5 → 2,5',
+    )
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '1.000' }] }, num)).toBe('1.000')
+
+    const katexChoice: Answer = { type: 'choice', options: ['$\\frac{1}{2}$', '$\\frac{3}{4}$'], correct: 1 }
+    expect(formatAttemptResponse({ tries: [{ type: 'choice', index: 0 }] }, katexChoice)).toBe('$\\frac{1}{2}$')
+  })
+
+  test('handles malformed JSONB payloads defensively without throwing', () => {
+    const num: Answer = { type: 'number', value: 5 }
+    const choice: Answer = { type: 'choice', options: ['A', 'B'], correct: 0 }
+    expect(formatAttemptResponse({ tries: [null] } as unknown as AttemptResponse, num)).toBeNull()
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: 5 }] } as unknown as AttemptResponse, num)).toBeNull()
+    expect(formatAttemptResponse({ tries: [{ type: 'choice', index: 'x' }] } as unknown as AttemptResponse, choice)).toBeNull()
+    expect(formatAttemptResponse({ tries: [{ type: 'choice', index: -1 }] }, choice)).toBeNull()
+    expect(formatAttemptResponse({ tries: [{ type: 'unknown', value: 'hi' }] } as unknown as AttemptResponse, num)).toBeNull()
+    expect(
+      formatAttemptResponse(
+        { tries: [null, { type: 'number', value: '7' }, { type: 'number', value: 9 }] } as unknown as AttemptResponse,
+        num,
+      ),
+    ).toBe('7')
+  })
+
+  test('answerKeyLabel includes choice_visual fallback', () => {
+    const visual: Answer = {
+      type: 'choice_visual',
+      options: [
+        { kind: 'emoji_row', items: ['⭐'] },
+        { kind: 'emoji_row', items: ['🌙'] },
+      ],
+      correct: 1,
+    }
+    expect(answerKeyLabel(visual)).toBe('Pilihan 2')
   })
 })

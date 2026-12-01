@@ -14,11 +14,11 @@ use axum::{
     extract::{Path, State},
     http::StatusCode,
     response::IntoResponse,
-    routing::{get, post},
+    routing::{delete, get, post},
 };
 use axum_extra::extract::CookieJar;
 use chrono::{DateTime, Duration, NaiveDate, Utc};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use sqlx::{FromRow, PgPool};
 use std::collections::{HashMap, HashSet};
@@ -44,11 +44,17 @@ pub fn api_router(state: AppState) -> Router<AppState> {
         .route("/challenges/{id}/complete", post(complete_challenge))
         .route("/daily", get(daily))
         .route("/attempts", post(create_attempt))
+        .route("/reports", post(create_student_report))
         .route("/parent/status", get(parent_status))
         .route("/parent/pin", post(set_pin))
         .route("/parent/unlock", post(unlock))
         .route("/parent/lock", post(lock))
         .route("/parent/report/{profile_id}", get(report))
+        .route(
+            "/parent/reports",
+            get(list_parent_reports).post(create_parent_report),
+        )
+        .route("/parent/reports/{id}", delete(delete_parent_report))
         .route_layer(axum::middleware::from_fn_with_state(
             state.clone(),
             auth::require_session,
@@ -748,6 +754,104 @@ async fn daily(
     })))
 }
 
+const MAX_RESPONSE_BYTES: usize = 2048;
+const MAX_RESPONSE_TRIES: usize = 5;
+const MAX_RESPONSE_STR_CHARS: usize = 128;
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct AttemptResponsePayload {
+    tries: Vec<StoredResponsePayload>,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+enum StoredResponsePayload {
+    Choice {
+        index: usize,
+    },
+    Number {
+        value: String,
+    },
+    Fraction {
+        numerator: String,
+        denominator: String,
+    },
+    Text {
+        value: String,
+    },
+}
+
+impl StoredResponsePayload {
+    fn strings_within_limit(&self) -> bool {
+        match self {
+            StoredResponsePayload::Choice { .. } => true,
+            StoredResponsePayload::Number { value } | StoredResponsePayload::Text { value } => {
+                value.chars().count() <= MAX_RESPONSE_STR_CHARS
+            }
+            StoredResponsePayload::Fraction {
+                numerator,
+                denominator,
+            } => {
+                numerator.chars().count() <= MAX_RESPONSE_STR_CHARS
+                    && denominator.chars().count() <= MAX_RESPONSE_STR_CHARS
+            }
+        }
+    }
+}
+
+/// Validate and normalize an optional `response` JSON payload.
+/// Malformed or oversized payloads are logged and dropped (`None`) so an
+/// optional diagnostic field never causes an attempt or report to be lost.
+fn sanitize_attempt_response(raw: Option<Value>, context: &'static str) -> Option<Value> {
+    let val = match raw {
+        None | Some(Value::Null) => return None,
+        Some(v) => v,
+    };
+    let parsed: AttemptResponsePayload = match serde_json::from_value(val) {
+        Ok(p) => p,
+        Err(error) => {
+            tracing::warn!(context, %error, "dropping malformed attempt response");
+            return None;
+        }
+    };
+    if parsed.tries.is_empty() || parsed.tries.len() > MAX_RESPONSE_TRIES {
+        tracing::warn!(
+            context,
+            tries = parsed.tries.len(),
+            "dropping attempt response with out-of-range tries count"
+        );
+        return None;
+    }
+    if !parsed
+        .tries
+        .iter()
+        .all(StoredResponsePayload::strings_within_limit)
+    {
+        tracing::warn!(
+            context,
+            "dropping attempt response with field exceeding {MAX_RESPONSE_STR_CHARS} chars"
+        );
+        return None;
+    }
+    let encoded = match serde_json::to_vec(&parsed) {
+        Ok(b) => b,
+        Err(error) => {
+            tracing::warn!(context, %error, "failed to encode attempt response");
+            return None;
+        }
+    };
+    if encoded.len() > MAX_RESPONSE_BYTES {
+        tracing::warn!(
+            context,
+            bytes = encoded.len(),
+            "dropping oversized attempt response"
+        );
+        return None;
+    }
+    serde_json::to_value(&parsed).ok()
+}
+
 #[derive(Deserialize)]
 struct AttemptBody {
     problem_id: String,
@@ -762,6 +866,8 @@ struct AttemptBody {
     hints_used: i32,
     #[serde(default)]
     duration_ms: i64,
+    #[serde(default)]
+    response: Option<Value>,
 }
 
 async fn create_attempt(
@@ -793,6 +899,7 @@ async fn create_attempt(
             "hints_used dan duration_ms tidak boleh negatif.",
         ));
     }
+    let response = sanitize_attempt_response(body.response, "create_attempt");
     let hints_used = body.hints_used.min(10);
     let duration_ms = body.duration_ms.min(i32::MAX as i64) as i32;
     // Content is authoritative for where a problem lives; the client's values
@@ -804,8 +911,8 @@ async fn create_attempt(
     let mut tx = state.pool.begin().await?;
     let id = sqlx::query_scalar::<_, i64>(
         "INSERT INTO attempts (profile_id, problem_id, lesson_id, unit_id, source, result,
-                               first_try, hints_used, duration_ms)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id",
+                               first_try, hints_used, duration_ms, response)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id",
     )
     .bind(profile.id)
     .bind(&body.problem_id)
@@ -816,6 +923,7 @@ async fn create_attempt(
     .bind(body.first_try)
     .bind(hints_used)
     .bind(duration_ms)
+    .bind(&response)
     .fetch_one(&mut *tx)
     .await?;
     record_activity(&mut *tx, profile.id, today).await?;
@@ -1109,6 +1217,26 @@ struct WeakRow {
 }
 
 #[derive(FromRow)]
+struct LatestAttemptRow {
+    problem_id: String,
+    id: i64,
+    response: Option<Value>,
+}
+
+#[derive(FromRow)]
+struct RecentAttemptRow {
+    id: i64,
+    problem_id: String,
+    source: String,
+    result: String,
+    first_try: bool,
+    hints_used: i32,
+    duration_ms: i32,
+    response: Option<Value>,
+    created_at: DateTime<Utc>,
+}
+
+#[derive(FromRow)]
 struct DayRow {
     day: NaiveDate,
     attempts: i64,
@@ -1210,14 +1338,40 @@ async fn report(
     .await?
     .into_iter()
     .collect();
-    let weak_problems: Vec<Value> = weak_rows
+    let weak_selected: Vec<(&WeakRow, &ProblemEntry)> = weak_rows
         .iter()
         .filter_map(|r| content.problems.get(&r.problem_id).map(|e| (r, e)))
         .take(10)
+        .collect();
+    let weak_ids: Vec<String> = weak_selected
+        .iter()
+        .map(|(r, _)| r.problem_id.clone())
+        .collect();
+    let latest_for_weak: HashMap<String, (i64, Option<Value>)> = if weak_ids.is_empty() {
+        HashMap::new()
+    } else {
+        sqlx::query_as::<_, LatestAttemptRow>(&format!(
+            "SELECT DISTINCT ON (problem_id) problem_id, id, response
+             FROM attempts
+             WHERE profile_id = $1 AND problem_id = ANY($2) AND NOT {SUCCESS_SQL}
+             ORDER BY problem_id, created_at DESC, id DESC"
+        ))
+        .bind(pid)
+        .bind(&weak_ids)
+        .fetch_all(pool)
+        .await?
+        .into_iter()
+        .map(|r| (r.problem_id, (r.id, r.response)))
+        .collect()
+    };
+    let weak_problems: Vec<Value> = weak_selected
+        .into_iter()
         .map(|(r, e)| {
+            let latest = latest_for_weak.get(&r.problem_id);
             json!({
                 "problem_id": r.problem_id,
                 "prompt": e.problem.prompt,
+                "answer": e.problem.answer,
                 "lesson_id": e.lesson_id,
                 "lesson_title": e.lesson_id.as_ref().and_then(|l| content.lessons.get(l)).map(|l| l.title.clone()),
                 "challenge_id": e.challenge_id,
@@ -1227,7 +1381,47 @@ async fn report(
                 "attempts": r.attempts,
                 "misses": r.misses,
                 "last_attempt_at": r.last_attempt_at,
+                "last_attempt_id": latest.map(|(id, _)| *id),
+                "last_response": latest.and_then(|(_, resp)| resp.clone()),
                 "box": boxes.get(&r.problem_id),
+            })
+        })
+        .collect();
+
+    // Recent attempts: last 30 attempts present in content, newest first.
+    let recent_rows = sqlx::query_as::<_, RecentAttemptRow>(
+        "SELECT id, problem_id, source, result, first_try, hints_used, duration_ms, response, created_at
+         FROM attempts
+         WHERE profile_id = $1
+         ORDER BY created_at DESC, id DESC
+         LIMIT 60",
+    )
+    .bind(pid)
+    .fetch_all(pool)
+    .await?;
+    let recent_attempts: Vec<Value> = recent_rows
+        .into_iter()
+        .filter_map(|r| content.problems.get(&r.problem_id).map(|e| (r, e)))
+        .take(30)
+        .map(|(r, e)| {
+            json!({
+                "id": r.id,
+                "problem_id": r.problem_id,
+                "prompt": e.problem.prompt,
+                "answer": e.problem.answer,
+                "lesson_id": e.lesson_id,
+                "lesson_title": e.lesson_id.as_ref().and_then(|l| content.lessons.get(l)).map(|l| l.title.clone()),
+                "challenge_id": e.challenge_id,
+                "unit_id": e.unit_id,
+                "domain": e.domain,
+                "level": e.level,
+                "source": r.source,
+                "result": r.result,
+                "first_try": r.first_try,
+                "hints_used": r.hints_used,
+                "duration_ms": r.duration_ms,
+                "response": r.response,
+                "created_at": r.created_at,
             })
         })
         .collect();
@@ -1327,10 +1521,384 @@ async fn report(
         "stars_total": stars_total(content, &lp, &cp),
         "skill_map": skill_map,
         "weak_problems": weak_problems,
+        "recent_attempts": recent_attempts,
         "recent_days": recent_days,
         "lessons": lessons,
         "challenges": challenges,
     })))
+}
+
+// ---------------------------------------------------------------------------
+// Problem reports
+// ---------------------------------------------------------------------------
+
+const MAX_REPORT_NOTE_CHARS: usize = 500;
+const MAX_OPEN_REPORTS_PER_USER: i64 = 500;
+
+fn validate_report_note(raw: Option<String>) -> ApiResult<String> {
+    let note = raw.unwrap_or_default().trim().to_string();
+    if note.chars().count() > MAX_REPORT_NOTE_CHARS {
+        return Err(ApiError::bad_request(format!(
+            "Catatan maksimal {MAX_REPORT_NOTE_CHARS} karakter."
+        )));
+    }
+    Ok(note)
+}
+
+#[derive(FromRow)]
+struct ProblemReportRow {
+    id: i64,
+    profile_id: Option<Uuid>,
+    profile_name: Option<String>,
+    problem_id: String,
+    attempt_id: Option<i64>,
+    attempt_response: Option<Value>,
+    note: String,
+    created_at: DateTime<Utc>,
+    resolved_at: Option<DateTime<Utc>>,
+}
+
+fn problem_report_json(row: ProblemReportRow, content: &Content) -> Value {
+    let entry = content.problems.get(&row.problem_id);
+    let lesson_title = entry
+        .and_then(|e| e.lesson_id.as_ref())
+        .and_then(|l| content.lessons.get(l))
+        .map(|l| l.title.clone());
+    json!({
+        "id": row.id,
+        "profile_id": row.profile_id,
+        "profile_name": row.profile_name,
+        "problem_id": row.problem_id,
+        "attempt_id": row.attempt_id,
+        "attempt_response": row.attempt_response,
+        "note": row.note,
+        "created_at": row.created_at,
+        "resolved_at": row.resolved_at,
+        "prompt": entry.map(|e| &e.problem.prompt),
+        "answer": entry.map(|e| &e.problem.answer),
+        "domain": entry.map(|e| &e.domain),
+        "level": entry.map(|e| e.level),
+        "lesson_id": entry.and_then(|e| e.lesson_id.as_ref()),
+        "lesson_title": lesson_title,
+    })
+}
+
+async fn find_open_report(
+    pool: &PgPool,
+    user_id: Uuid,
+    problem_id: &str,
+    attempt_id: Option<i64>,
+    profile_id: Option<Uuid>,
+) -> Result<Option<ProblemReportRow>, sqlx::Error> {
+    sqlx::query_as::<_, ProblemReportRow>(
+        "SELECT r.id, r.profile_id, p.name AS profile_name, r.problem_id,
+                r.attempt_id, COALESCE(a.response, r.response) AS attempt_response,
+                r.note, r.created_at, r.resolved_at
+         FROM problem_reports r
+         LEFT JOIN profiles p ON p.id = r.profile_id
+         LEFT JOIN attempts a ON a.id = r.attempt_id
+         WHERE r.user_id = $1
+           AND r.problem_id = $2
+           AND COALESCE(r.attempt_id, 0) = COALESCE($3, 0)
+           AND COALESCE(r.profile_id, '00000000-0000-0000-0000-000000000000'::uuid)
+               = COALESCE($4, '00000000-0000-0000-0000-000000000000'::uuid)
+           AND r.resolved_at IS NULL
+         LIMIT 1",
+    )
+    .bind(user_id)
+    .bind(problem_id)
+    .bind(attempt_id)
+    .bind(profile_id)
+    .fetch_optional(pool)
+    .await
+}
+
+struct NewReportParams {
+    user_id: Uuid,
+    profile_id: Option<Uuid>,
+    profile_name: Option<String>,
+    problem_id: String,
+    attempt_id: Option<i64>,
+    response: Option<Value>,
+    note: String,
+}
+
+async fn insert_or_get_report(
+    state: &AppState,
+    params: NewReportParams,
+) -> ApiResult<(StatusCode, Json<Value>)> {
+    if let Some(existing) = find_open_report(
+        &state.pool,
+        params.user_id,
+        &params.problem_id,
+        params.attempt_id,
+        params.profile_id,
+    )
+    .await?
+    {
+        return Ok((
+            StatusCode::OK,
+            Json(problem_report_json(existing, &state.content)),
+        ));
+    }
+
+    let open_count: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM problem_reports WHERE user_id = $1 AND resolved_at IS NULL",
+    )
+    .bind(params.user_id)
+    .fetch_one(&state.pool)
+    .await?;
+    if open_count >= MAX_OPEN_REPORTS_PER_USER {
+        return Err(ApiError::bad_request(
+            "Batas laporan terbuka tercapai. Hapus beberapa laporan lama terlebih dahulu.",
+        ));
+    }
+
+    let inserted = sqlx::query_as::<_, (i64, DateTime<Utc>, Option<DateTime<Utc>>)>(
+        "INSERT INTO problem_reports (user_id, profile_id, problem_id, attempt_id, response, note)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         ON CONFLICT DO NOTHING
+         RETURNING id, created_at, resolved_at",
+    )
+    .bind(params.user_id)
+    .bind(params.profile_id)
+    .bind(&params.problem_id)
+    .bind(params.attempt_id)
+    .bind(&params.response)
+    .bind(&params.note)
+    .fetch_optional(&state.pool)
+    .await?;
+
+    if let Some((id, created_at, resolved_at)) = inserted {
+        let report = ProblemReportRow {
+            id,
+            profile_id: params.profile_id,
+            profile_name: params.profile_name,
+            problem_id: params.problem_id,
+            attempt_id: params.attempt_id,
+            attempt_response: params.response,
+            note: params.note,
+            created_at,
+            resolved_at,
+        };
+        return Ok((
+            StatusCode::CREATED,
+            Json(problem_report_json(report, &state.content)),
+        ));
+    }
+
+    // Concurrent duplicate hit ON CONFLICT DO NOTHING: return the existing open report.
+    let existing = find_open_report(
+        &state.pool,
+        params.user_id,
+        &params.problem_id,
+        params.attempt_id,
+        params.profile_id,
+    )
+    .await?
+    .ok_or_else(ApiError::internal)?;
+
+    Ok((
+        StatusCode::OK,
+        Json(problem_report_json(existing, &state.content)),
+    ))
+}
+
+#[derive(Deserialize)]
+struct CreateParentReportBody {
+    problem_id: String,
+    #[serde(default)]
+    profile_id: Option<Uuid>,
+    #[serde(default)]
+    attempt_id: Option<i64>,
+    #[serde(default)]
+    response: Option<Value>,
+    #[serde(default)]
+    note: Option<String>,
+}
+
+async fn create_parent_report(
+    State(state): State<AppState>,
+    current: CurrentUser,
+    _parent: ParentAccess,
+    ApiJson(body): ApiJson<CreateParentReportBody>,
+) -> ApiResult<(StatusCode, Json<Value>)> {
+    if !state.content.problems.contains_key(&body.problem_id) {
+        return Err(ApiError::bad_request(format!(
+            "Soal `{}` tidak dikenal.",
+            body.problem_id
+        )));
+    }
+    let note = validate_report_note(body.note)?;
+    let body_response = sanitize_attempt_response(body.response, "create_parent_report");
+
+    let mut profile_id = body.profile_id;
+    let mut profile_name: Option<String> = None;
+    let mut attempt_response: Option<Value> = None;
+
+    if let Some(pid) = profile_id {
+        let p = find_profile(&state.pool, current.user.id, pid)
+            .await?
+            .ok_or_else(|| ApiError::not_found("Profil tidak ditemukan."))?;
+        profile_name = Some(p.name);
+    }
+
+    if let Some(aid) = body.attempt_id {
+        let row = sqlx::query_as::<_, (Uuid, String, Option<Value>, String)>(
+            "SELECT a.profile_id, a.problem_id, a.response, p.name
+             FROM attempts a
+             JOIN profiles p ON p.id = a.profile_id
+             WHERE a.id = $1 AND p.user_id = $2",
+        )
+        .bind(aid)
+        .bind(current.user.id)
+        .fetch_optional(&state.pool)
+        .await?
+        .ok_or_else(|| ApiError::not_found("Riwayat jawaban tidak ditemukan."))?;
+
+        if row.1 != body.problem_id {
+            return Err(ApiError::bad_request(
+                "Riwayat jawaban tidak cocok dengan soal yang dilaporkan.",
+            ));
+        }
+        if let Some(pid) = profile_id {
+            if pid != row.0 {
+                return Err(ApiError::bad_request(
+                    "Riwayat jawaban tidak cocok dengan profil ini.",
+                ));
+            }
+        } else {
+            profile_id = Some(row.0);
+            profile_name = Some(row.3);
+        }
+        attempt_response = row.2;
+    }
+
+    insert_or_get_report(
+        &state,
+        NewReportParams {
+            user_id: current.user.id,
+            profile_id,
+            profile_name,
+            problem_id: body.problem_id,
+            attempt_id: body.attempt_id,
+            response: attempt_response.or(body_response),
+            note,
+        },
+    )
+    .await
+}
+
+async fn list_parent_reports(
+    State(state): State<AppState>,
+    current: CurrentUser,
+    _parent: ParentAccess,
+) -> ApiResult<Json<Value>> {
+    let rows = sqlx::query_as::<_, ProblemReportRow>(
+        "SELECT r.id, r.profile_id, p.name AS profile_name, r.problem_id,
+                r.attempt_id, COALESCE(a.response, r.response) AS attempt_response,
+                r.note, r.created_at, r.resolved_at
+         FROM problem_reports r
+         LEFT JOIN profiles p ON p.id = r.profile_id
+         LEFT JOIN attempts a ON a.id = r.attempt_id
+         WHERE r.user_id = $1
+         ORDER BY r.created_at DESC, r.id DESC
+         LIMIT 100",
+    )
+    .bind(current.user.id)
+    .fetch_all(&state.pool)
+    .await?;
+
+    let items: Vec<Value> = rows
+        .into_iter()
+        .map(|row| problem_report_json(row, &state.content))
+        .collect();
+    Ok(Json(Value::Array(items)))
+}
+
+async fn delete_parent_report(
+    State(state): State<AppState>,
+    current: CurrentUser,
+    _parent: ParentAccess,
+    Path(id): Path<String>,
+) -> ApiResult<StatusCode> {
+    let report_id = id
+        .parse::<i64>()
+        .map_err(|_| ApiError::not_found("Laporan tidak ditemukan."))?;
+    let res = sqlx::query("DELETE FROM problem_reports WHERE id = $1 AND user_id = $2")
+        .bind(report_id)
+        .bind(current.user.id)
+        .execute(&state.pool)
+        .await?;
+    if res.rows_affected() == 0 {
+        return Err(ApiError::not_found("Laporan tidak ditemukan."));
+    }
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize)]
+struct CreateStudentReportBody {
+    problem_id: String,
+    #[serde(default)]
+    attempt_id: Option<i64>,
+    #[serde(default)]
+    response: Option<Value>,
+    #[serde(default)]
+    note: Option<String>,
+}
+
+async fn create_student_report(
+    State(state): State<AppState>,
+    current: CurrentUser,
+    CurrentProfile(profile): CurrentProfile,
+    ApiJson(body): ApiJson<CreateStudentReportBody>,
+) -> ApiResult<(StatusCode, Json<Value>)> {
+    let entry = state
+        .content
+        .problems
+        .get(&body.problem_id)
+        .ok_or_else(|| {
+            ApiError::bad_request(format!("Soal `{}` tidak dikenal.", body.problem_id))
+        })?;
+    if stage_for_level(entry.level) != "sd-akhir" {
+        return Err(ApiError::bad_request(
+            "Laporan soal dari halaman latihan hanya tersedia untuk level SD Akhir.",
+        ));
+    }
+    let note = validate_report_note(body.note)?;
+    let body_response = sanitize_attempt_response(body.response, "create_student_report");
+
+    let mut attempt_response: Option<Value> = None;
+    if let Some(aid) = body.attempt_id {
+        let row = sqlx::query_as::<_, (String, Option<Value>)>(
+            "SELECT problem_id, response FROM attempts WHERE id = $1 AND profile_id = $2",
+        )
+        .bind(aid)
+        .bind(profile.id)
+        .fetch_optional(&state.pool)
+        .await?
+        .ok_or_else(|| ApiError::not_found("Riwayat jawaban tidak ditemukan."))?;
+        if row.0 != body.problem_id {
+            return Err(ApiError::bad_request(
+                "Riwayat jawaban tidak cocok dengan soal yang dilaporkan.",
+            ));
+        }
+        attempt_response = row.1;
+    }
+
+    insert_or_get_report(
+        &state,
+        NewReportParams {
+            user_id: current.user.id,
+            profile_id: Some(profile.id),
+            profile_name: Some(profile.name),
+            problem_id: body.problem_id,
+            attempt_id: body.attempt_id,
+            response: attempt_response.or(body_response),
+            note,
+        },
+    )
+    .await
 }
 
 async fn api_method_not_allowed() -> ApiError {

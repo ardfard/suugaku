@@ -200,6 +200,16 @@ export interface Daily {
 export type AttemptSource = 'lesson' | 'practice' | 'daily' | 'challenge'
 export type AttemptResult = 'correct' | 'incorrect'
 
+export type StoredResponse =
+  | { type: 'choice'; index: number }
+  | { type: 'number'; value: string }
+  | { type: 'fraction'; numerator: string; denominator: string }
+  | { type: 'text'; value: string }
+
+export interface AttemptResponse {
+  tries: StoredResponse[]
+}
+
 export interface AttemptBody {
   problem_id: string
   lesson_id?: string | null
@@ -209,6 +219,7 @@ export interface AttemptBody {
   first_try: boolean
   hints_used: number
   duration_ms: number
+  response?: AttemptResponse | null
 }
 
 export interface CompleteResult {
@@ -239,6 +250,7 @@ export interface SkillCell {
 export interface WeakProblem {
   problem_id: string
   prompt: string
+  answer?: Answer
   lesson_id?: string | null
   lesson_title?: string | null
   challenge_id?: string | null
@@ -248,7 +260,47 @@ export interface WeakProblem {
   attempts: number
   misses: number
   last_attempt_at?: string
+  last_attempt_id?: number | null
+  last_response?: AttemptResponse | null
   box?: number | null
+}
+
+export interface RecentAttempt {
+  id: number
+  problem_id: string
+  prompt: string
+  answer: Answer
+  lesson_id?: string | null
+  lesson_title?: string | null
+  challenge_id?: string | null
+  unit_id?: string | null
+  domain?: string | null
+  level?: number | null
+  source: AttemptSource
+  result: AttemptResult | 'self_full' | 'self_partial' | 'self_none'
+  first_try: boolean
+  hints_used: number
+  duration_ms: number
+  response?: AttemptResponse | null
+  created_at: string
+}
+
+export interface ProblemReport {
+  id: number
+  profile_id?: string | null
+  profile_name?: string | null
+  problem_id: string
+  attempt_id?: number | null
+  attempt_response?: AttemptResponse | null
+  note: string
+  created_at: string
+  resolved_at?: string | null
+  prompt?: string | null
+  answer?: Answer | null
+  domain?: string | null
+  level?: number | null
+  lesson_id?: string | null
+  lesson_title?: string | null
 }
 
 export interface RecentDay {
@@ -279,6 +331,7 @@ export interface Report {
   stars_total?: number
   skill_map: SkillCell[]
   weak_problems: WeakProblem[]
+  recent_attempts: RecentAttempt[]
   recent_days: RecentDay[]
   lessons: ReportLesson[]
   challenges?: unknown[]

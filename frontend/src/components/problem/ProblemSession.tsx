@@ -71,6 +71,7 @@ export function ProblemSession({
         first_try: o.firstTry,
         hints_used: o.hintsUsed,
         duration_ms: o.durationMs,
+        response: o.response,
       }
       const p = api
         .attempt(body)

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, Check, Keyboard, Lightbulb, Pencil, RotateCcw } from 'lucide-react'
-import type { AttemptResult, Problem } from '../../types'
+import { ArrowRight, Check, Flag, Keyboard, Lightbulb, Pencil, RotateCcw } from 'lucide-react'
+import { api } from '../../api'
+import type { AttemptResponse, AttemptResult, Problem, StoredResponse } from '../../types'
 import { checkAnswer, correctAnswerText, isComplete, type Response } from '../../lib/answer'
 import type { InkStroke } from '../../lib/ink'
 import { stageFromLevel } from '../../lib/stage'
@@ -24,6 +25,7 @@ export interface ProblemOutcome {
   correct: boolean
   hintsUsed: number
   durationMs: number
+  response: AttemptResponse
 }
 
 type Phase = 'answer' | 'retry' | 'correct' | 'reveal'
@@ -61,9 +63,12 @@ export function ProblemCard({
   const [message, setMessage] = useState('')
   const [drawing, setDrawing] = useState(false)
   const [strokes, setStrokes] = useState<InkStroke[]>([])
+  const [reportState, setReportState] = useState<'idle' | 'confirm' | 'sending' | 'sent' | 'error'>('idle')
   const start = useRef(performance.now())
   const outcome = useRef<ProblemOutcome | null>(null)
   const triedOnce = useRef(false)
+  const triesRef = useRef<StoredResponse[]>([])
+  const reportSendingRef = useRef(false)
   const stage = stageFromLevel(meta.level)
   const akhir = stage === 'sd-akhir'
   const speechSupported = useSpeechSupported()
@@ -73,10 +78,13 @@ export function ProblemCard({
   const maxHints = Math.min(3, problem.hints.length)
   const finished = phase === 'correct' || phase === 'reveal'
 
-  // Guards callers that swap `problem` without remounting via a changing `key`.
+  // Reset per-problem scratchpad/report state (callers also remount with `key`).
   useEffect(() => {
     setDrawing(false)
     setStrokes([])
+    setReportState('idle')
+    triesRef.current = []
+    reportSendingRef.current = false
   }, [problem.id])
 
   const complete = isComplete(answer, response)
@@ -90,6 +98,7 @@ export function ProblemCard({
         correct,
         hintsUsed: hints,
         durationMs: Math.round(performance.now() - start.current),
+        response: { tries: [...triesRef.current] },
       }
       outcome.current = o
       onResolved?.(o)
@@ -99,6 +108,7 @@ export function ProblemCard({
 
   const check = useCallback(() => {
     if (phase !== 'answer' || !response || !complete) return
+    triesRef.current.push({ ...response })
     const ok = checkAnswer(answer, response)
     const firstTry = !triedOnce.current
     if (ok) {
@@ -462,10 +472,28 @@ export function ProblemCard({
     </div>
   )
 
+  const submitReport = useCallback(async () => {
+    if (reportSendingRef.current || reportState === 'sent') return
+    reportSendingRef.current = true
+    setReportState('sending')
+    try {
+      await api.reportProblem({
+        problem_id: problem.id,
+        response: outcome.current?.response,
+      })
+      setReportState('sent')
+    } catch {
+      setReportState('error')
+    } finally {
+      reportSendingRef.current = false
+    }
+  }, [problem.id, reportState])
+
   // ------------------------------------------------------------ layouts
   if (akhir) {
     // SD Akhir (design/screens/15): problem on the left, answer panel on the right from lg.
     const keypad = answer.type === 'number' || answer.type === 'fraction'
+    const showReportControl = phase === 'reveal'
     return (
       <>
         <div ref={rootRef} className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-4 pb-8 pt-3 anim-question-in sm:px-10 lg:flex-row lg:items-start lg:gap-10">
@@ -489,7 +517,62 @@ export function ProblemCard({
               </div>
               {problem.visual && <Visual visual={problem.visual} />}
             </InkOverlay>
-            {problem.source && <p className="m-0 font-body text-sm text-ink-3">{problem.source}</p>}
+            {(problem.source || showReportControl) && (
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-ink-3">
+                {problem.source ? <p className="m-0 font-body">{problem.source}</p> : <span />}
+                {showReportControl && (
+                  <div className="flex flex-wrap items-center gap-2 font-body text-xs text-ink-3">
+                    {reportState === 'idle' && (
+                      <button
+                        type="button"
+                        onClick={() => setReportState('confirm')}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-transparent px-3 text-ink-3 transition hover:bg-surface-2 hover:text-ink-2"
+                      >
+                        <Flag aria-hidden className="h-3.5 w-3.5" /> Laporkan soal?
+                      </button>
+                    )}
+                    {(reportState === 'confirm' || reportState === 'sending') && (
+                      <span className="inline-flex min-h-11 flex-wrap items-center gap-2 rounded-lg bg-surface-2 px-3 py-1 text-ink-2">
+                        <span>Laporkan soal ini?</span>
+                        <button
+                          type="button"
+                          disabled={reportState === 'sending'}
+                          onClick={() => void submitReport()}
+                          className="min-h-9 rounded bg-ink px-3 text-xs font-semibold text-white transition hover:brightness-125 disabled:opacity-50"
+                        >
+                          {reportState === 'sending' ? 'Mengirim…' : 'Ya, laporkan'}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={reportState === 'sending'}
+                          onClick={() => setReportState('idle')}
+                          className="min-h-9 rounded bg-transparent px-2.5 text-xs font-medium text-ink-2 transition hover:bg-surface disabled:opacity-50"
+                        >
+                          Batal
+                        </button>
+                      </span>
+                    )}
+                    {reportState === 'sent' && (
+                      <span role="status" className="inline-flex min-h-11 items-center gap-1.5 px-2 text-ink-2">
+                        <Check aria-hidden className="h-3.5 w-3.5 text-success" /> Laporan terkirim
+                      </span>
+                    )}
+                    {reportState === 'error' && (
+                      <span role="alert" className="inline-flex min-h-11 items-center gap-2 px-2 text-warn-ink">
+                        Gagal mengirim.
+                        <button
+                          type="button"
+                          onClick={() => void submitReport()}
+                          className="min-h-9 px-1.5 underline underline-offset-2"
+                        >
+                          Coba lagi
+                        </button>
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
             {hintBox}
           </div>
           <div className="flex w-full shrink-0 flex-col items-center gap-3 lg:sticky lg:top-6 lg:w-[340px]" aria-label="Jawaban">

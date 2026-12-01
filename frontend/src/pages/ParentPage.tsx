@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { ArrowLeft, KeyRound, Lock, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react'
+import { ArrowLeft, Flag, KeyRound, Lock, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react'
 import { api, isParentLocked } from '../api'
-import type { Domain, Profile, Report } from '../types'
+import type { Answer, AttemptResponse, Domain, ProblemReport, Profile, Report } from '../types'
 import { errorMessage, useAsync } from '../lib/useAsync'
+import { answerKeyLabel, formatAttemptResponse } from '../lib/answer'
 import { domainSwatch } from '../lib/colors'
 import { dayMonth, minutesLabel, pct, shortDay } from '../lib/format'
 import { STAGES } from '../lib/stage'
@@ -178,13 +179,36 @@ function Dashboard({ pinSet, onLocked, onBack }: { pinSet: boolean; onLocked: ()
 
 // ------------------------------------------------------------------ report
 
+interface ReportDraft {
+  problemId: string
+  prompt: string
+  answer?: Answer | null
+  attemptId?: number | null
+  profileId: string
+  childResponse?: AttemptResponse | null
+}
+
+function formatDateTime(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso
+  return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+}
+
+function promptSnippet(s: string): string {
+  const plain = s.replace(/\$/g, '').replace(/\s+/g, ' ').trim()
+  return plain.length > 40 ? `${plain.slice(0, 40)}…` : plain
+}
+
 function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => void }) {
   const report = useAsync(() => api.report(profile.id), [profile.id])
+  const reports = useAsync(() => api.parentReports(), [])
   const curriculum = useAsync(() => api.curriculum().catch(() => null), [])
+  const [reportDraft, setReportDraft] = useState<ReportDraft | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
 
   useEffect(() => {
-    if (report.error && isParentLocked(report.error)) onLocked()
-  }, [report.error, onLocked])
+    if ((report.error && isParentLocked(report.error)) || (reports.error && isParentLocked(reports.error))) onLocked()
+  }, [report.error, reports.error, onLocked])
 
   if (report.loading)
     return (
@@ -206,8 +230,23 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
   const correct = days.reduce((s, d) => s + d.correct, 0)
   const minutes = days.reduce((s, d) => s + d.duration_ms, 0)
 
+  const scopedReports = reports.data?.filter((rep) => rep.profile_id === profile.id || rep.profile_id == null)
+
   return (
     <div className="flex flex-col gap-6">
+      {notice && (
+        <div role="status" className="flex items-center justify-between gap-3 rounded-card bg-success-tint px-4 py-3 text-sm font-medium text-success-ink">
+          <span>{notice}</span>
+          <button
+            type="button"
+            onClick={() => setNotice(null)}
+            className="rounded bg-transparent px-2 py-0.5 text-xs font-semibold text-success-ink hover:bg-surface/50"
+          >
+            Tutup
+          </button>
+        </div>
+      )}
+
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Ringkasan 14 hari">
         <Kpi label="Hari aktif (14 hari)" value={String(activeDays)} note={activeDays >= 10 ? 'rutin sekali' : activeDays >= 5 ? 'cukup teratur' : 'ayo ajak belajar sedikit tiap hari'} tone={activeDays >= 5 ? 'success' : 'warn'} />
         <Kpi label="Soal dikerjakan (14 hari)" value={String(attempts)} note={attempts ? `${pct(correct / attempts)} benar di percobaan pertama` : 'belum ada soal'} />
@@ -218,10 +257,36 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
       <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
         <SkillMap report={r} domains={domains} />
         <div className="flex flex-col gap-6 xl:w-[420px]">
-          <WeakList report={r} domains={domains} />
+          <WeakList report={r} domains={domains} profileId={profile.id} onReport={setReportDraft} />
           <ActivityBars report={r} />
         </div>
       </div>
+
+      <RecentAttemptsList report={r} domains={domains} profileId={profile.id} onReport={setReportDraft} />
+
+      <ReportedProblemsList
+        reports={scopedReports}
+        loading={reports.loading}
+        error={reports.error}
+        domains={domains}
+        onRetry={reports.reload}
+        onDeleted={() => {
+          setNotice('Laporan soal dihapus.')
+          reports.reload()
+        }}
+        onLocked={onLocked}
+      />
+
+      <ReportProblemDialog
+        draft={reportDraft}
+        onClose={() => setReportDraft(null)}
+        onSubmitted={() => {
+          setReportDraft(null)
+          setNotice('Laporan soal berhasil disimpan.')
+          reports.reload()
+        }}
+        onLocked={onLocked}
+      />
     </div>
   )
 }
@@ -313,7 +378,17 @@ function SkillMap({ report, domains }: { report: Report; domains: Domain[] }) {
   )
 }
 
-function WeakList({ report, domains }: { report: Report; domains: Domain[] }) {
+function WeakList({
+  report,
+  domains,
+  profileId,
+  onReport,
+}: {
+  report: Report
+  domains: Domain[]
+  profileId: string
+  onReport: (draft: ReportDraft) => void
+}) {
   const items = report.weak_problems.slice(0, 6)
   return (
     <section className="flex flex-col gap-3 rounded-card bg-surface p-6 ring-line" aria-labelledby="weak">
@@ -327,22 +402,411 @@ function WeakList({ report, domains }: { report: Report; domains: Domain[] }) {
           {items.map((w) => {
             const sw = domainSwatch(domains, w.domain)
             const dt = domains.find((d) => d.id === w.domain)?.title ?? w.domain
+            const childAns = w.answer ? formatAttemptResponse(w.last_response, w.answer) : null
+            const keyAns = w.answer ? answerKeyLabel(w.answer) : null
             return (
-              <li key={w.problem_id} className="flex items-center gap-3 border-b border-line py-3 last:border-b-0">
+              <li key={w.problem_id} className="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
                 <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
                   <MathText className="line-clamp-2 text-[15px] font-medium text-ink" text={w.prompt} />
                   <span className="text-xs text-ink-3">
                     {[dt, w.level ? `L${w.level}` : null, w.lesson_title].filter(Boolean).join(' · ')}
                   </span>
+                  {(childAns || keyAns) && (
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-2">
+                      {childAns && (
+                        <span>
+                          Jawaban anak: <strong className="font-semibold text-ink"><MathText text={childAns} /></strong>
+                        </span>
+                      )}
+                      {childAns && keyAns && <span aria-hidden className="text-ink-3">·</span>}
+                      {keyAns && (
+                        <span>
+                          Kunci: <strong className="font-semibold text-ink"><MathText text={keyAns} /></strong>
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
-                <span className="shrink-0 text-xs font-semibold text-warn">{w.misses}× salah</span>
+                <div className="flex shrink-0 flex-col items-end gap-1.5">
+                  <span className="text-xs font-semibold text-warn">{w.misses}× salah</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onReport({
+                        problemId: w.problem_id,
+                        prompt: w.prompt,
+                        answer: w.answer,
+                        attemptId: w.last_attempt_id,
+                        profileId,
+                        childResponse: w.last_response,
+                      })
+                    }
+                    className="inline-flex items-center gap-1 rounded-[6px] bg-transparent px-2 py-1 text-xs font-medium text-ink-3 transition hover:bg-surface-2 hover:text-ink"
+                    aria-label={`Laporkan soal: ${promptSnippet(w.prompt)}`}
+                  >
+                    <Flag aria-hidden className="h-3.5 w-3.5" /> Lapor
+                  </button>
+                </div>
               </li>
             )
           })}
         </ul>
       )}
     </section>
+  )
+}
+
+function RecentAttemptsList({
+  report,
+  domains,
+  profileId,
+  onReport,
+}: {
+  report: Report
+  domains: Domain[]
+  profileId: string
+  onReport: (draft: ReportDraft) => void
+}) {
+  const [expanded, setExpanded] = useState(false)
+  const items = report.recent_attempts ?? []
+  const visible = expanded ? items : items.slice(0, 10)
+  return (
+    <section className="flex flex-col gap-3 rounded-card bg-surface p-6 ring-line" aria-labelledby="recent-attempts">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-col gap-0.5">
+          <h2 id="recent-attempts" className="m-0 text-lg font-bold text-ink">
+            Soal terakhir
+          </h2>
+          <p className="m-0 text-[13px] text-ink-2">Riwayat jawaban terbaru anak</p>
+        </div>
+        {items.length > 10 && (
+          <button
+            type="button"
+            onClick={() => setExpanded((e) => !e)}
+            className="rounded-[8px] bg-surface-2 px-3 py-1.5 text-xs font-semibold text-ink-2 transition hover:text-ink"
+          >
+            {expanded ? 'Ringkas' : `Lihat semua (${items.length})`}
+          </button>
+        )}
+      </div>
+      {items.length === 0 ? (
+        <p className="m-0 text-sm text-ink-2">Belum ada soal yang dikerjakan.</p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col p-0">
+          {visible.map((a) => {
+            const sw = domainSwatch(domains, a.domain)
+            const dt = domains.find((d) => d.id === a.domain)?.title ?? a.domain
+            const childAns = formatAttemptResponse(a.response, a.answer)
+            const keyAns = answerKeyLabel(a.answer)
+            const statusPill =
+              a.result === 'correct' && a.first_try
+                ? { label: 'Benar', bg: 'var(--success-tint)', color: 'var(--success-ink)' }
+                : a.result === 'correct'
+                  ? { label: 'Benar (coba 2)', bg: 'var(--star-tint)', color: 'var(--star-ink)' }
+                  : a.result.startsWith('self_')
+                    ? { label: 'Dinilai sendiri', bg: 'var(--sky-tint)', color: 'var(--ink)' }
+                    : { label: 'Salah', bg: 'var(--warn-tint)', color: 'var(--warn-ink)' }
+            return (
+              <li key={a.id} className="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
+                <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <MathText className="line-clamp-2 text-[15px] font-medium text-ink" text={a.prompt} />
+                  <span className="text-xs text-ink-3">
+                    {[dt, a.level ? `L${a.level}` : null, a.lesson_title, formatDateTime(a.created_at)].filter(Boolean).join(' · ')}
+                  </span>
+                  {(childAns || keyAns) && (
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-2">
+                      {childAns && (
+                        <span>
+                          Jawaban anak: <strong className="font-semibold text-ink"><MathText text={childAns} /></strong>
+                        </span>
+                      )}
+                      {childAns && keyAns && <span aria-hidden className="text-ink-3">·</span>}
+                      {keyAns && (
+                        <span>
+                          Kunci: <strong className="font-semibold text-ink"><MathText text={keyAns} /></strong>
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+                <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-2.5">
+                  <span
+                    className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                    style={{ background: statusPill.bg, color: statusPill.color }}
+                  >
+                    {statusPill.label}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onReport({
+                        problemId: a.problem_id,
+                        prompt: a.prompt,
+                        answer: a.answer,
+                        attemptId: a.id,
+                        profileId,
+                        childResponse: a.response,
+                      })
+                    }
+                    className="inline-flex items-center gap-1 rounded-[6px] bg-transparent px-2 py-1 text-xs font-medium text-ink-3 transition hover:bg-surface-2 hover:text-ink"
+                    aria-label={`Laporkan soal: ${promptSnippet(a.prompt)}`}
+                  >
+                    <Flag aria-hidden className="h-3.5 w-3.5" /> Lapor
+                  </button>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function ReportedProblemsList({
+  reports,
+  loading,
+  error,
+  domains,
+  onRetry,
+  onDeleted,
+  onLocked,
+}: {
+  reports: ProblemReport[] | undefined
+  loading: boolean
+  error: unknown
+  domains: Domain[]
+  onRetry: () => void
+  onDeleted: () => void
+  onLocked: () => void
+}) {
+  const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null)
+  const [deletingId, setDeletingId] = useState<number | null>(null)
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+
+  const handleDelete = async (id: number) => {
+    setDeletingId(id)
+    setDeleteError(null)
+    try {
+      await api.deleteParentReport(id)
+      setConfirmDeleteId(null)
+      onDeleted()
+    } catch (e) {
+      if (isParentLocked(e)) {
+        onLocked()
+        return
+      }
+      setDeleteError(errorMessage(e))
+    } finally {
+      setDeletingId(null)
+    }
+  }
+
+  return (
+    <section className="flex flex-col gap-3 rounded-card bg-surface p-6 ring-line" aria-labelledby="reported-problems">
+      <div className="flex flex-col gap-0.5">
+        <h2 id="reported-problems" className="m-0 text-lg font-bold text-ink">
+          Soal dilaporkan
+        </h2>
+        <p className="m-0 text-[13px] text-ink-2">Daftar soal yang ditandai untuk diperiksa ulang</p>
+      </div>
+      {deleteError && (
+        <p role="alert" className="m-0 rounded-card bg-warn-tint px-3.5 py-2.5 text-sm text-warn-ink">
+          {deleteError}
+        </p>
+      )}
+      {loading && !reports ? (
+        <SkeletonBlock className="h-[88px]" />
+      ) : error ? (
+        <ErrorState full={false} message={errorMessage(error)} onRetry={onRetry} />
+      ) : !reports || reports.length === 0 ? (
+        <p className="m-0 text-sm text-ink-2">Belum ada soal yang dilaporkan.</p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col p-0">
+          {reports.map((rep) => {
+            const sw = domainSwatch(domains, rep.domain)
+            const dt = domains.find((d) => d.id === rep.domain)?.title ?? rep.domain
+            const childAns = rep.answer ? formatAttemptResponse(rep.attempt_response, rep.answer) : null
+            const keyAns = rep.answer ? answerKeyLabel(rep.answer) : null
+            const labelText = rep.prompt ?? rep.problem_id
+            const confirming = confirmDeleteId === rep.id
+            const busyRow = deletingId === rep.id
+            return (
+              <li key={rep.id} className="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
+                <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <MathText className="text-[15px] font-medium text-ink" text={labelText} />
+                  <span className="text-xs text-ink-3">
+                    {[rep.profile_name, dt, rep.level ? `L${rep.level}` : null, rep.lesson_title, formatDateTime(rep.created_at)]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </span>
+                  {(childAns || keyAns) && (
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-2">
+                      {childAns && (
+                        <span>
+                          Jawaban anak: <strong className="font-semibold text-ink"><MathText text={childAns} /></strong>
+                        </span>
+                      )}
+                      {childAns && keyAns && <span aria-hidden className="text-ink-3">·</span>}
+                      {keyAns && (
+                        <span>
+                          Kunci: <strong className="font-semibold text-ink"><MathText text={keyAns} /></strong>
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {rep.note && (
+                    <p className="m-0 rounded-[8px] bg-surface-2 px-3 py-2 text-sm text-ink-2">{rep.note}</p>
+                  )}
+                </div>
+                {confirming ? (
+                  <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+                    <Button
+                      variant="warn"
+                      size="sm"
+                      disabled={busyRow}
+                      onClick={() => void handleDelete(rep.id)}
+                      aria-label={`Konfirmasi hapus laporan: ${promptSnippet(labelText)}`}
+                    >
+                      {busyRow ? 'Menghapus…' : 'Ya, hapus'}
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      disabled={busyRow}
+                      onClick={() => setConfirmDeleteId(null)}
+                    >
+                      Batal
+                    </Button>
+                  </div>
+                ) : (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={deletingId !== null}
+                    onClick={() => setConfirmDeleteId(rep.id)}
+                    className="shrink-0 text-warn-ink max-sm:px-2.5"
+                    aria-label={`Hapus laporan: ${promptSnippet(labelText)}`}
+                  >
+                    <Trash2 aria-hidden className="h-4 w-4" />
+                    <span className="hidden sm:inline">Hapus</span>
+                  </Button>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function ReportProblemDialog({
+  draft,
+  onClose,
+  onSubmitted,
+  onLocked,
+}: {
+  draft: ReportDraft | null
+  onClose: () => void
+  onSubmitted: () => void
+  onLocked: () => void
+}) {
+  const [note, setNote] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    setNote('')
+    setError(null)
+    setBusy(false)
+  }, [draft])
+
+  const childAns = draft?.answer ? formatAttemptResponse(draft.childResponse, draft.answer) : null
+  const keyAns = draft?.answer ? answerKeyLabel(draft.answer) : null
+
+  const submit = async () => {
+    if (!draft) return
+    setBusy(true)
+    setError(null)
+    try {
+      await api.createParentReport({
+        problem_id: draft.problemId,
+        profile_id: draft.profileId,
+        attempt_id: draft.attemptId ?? undefined,
+        note: note.trim() || undefined,
+      })
+      onSubmitted()
+    } catch (e) {
+      if (isParentLocked(e)) {
+        onLocked()
+        return
+      }
+      setError(errorMessage(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Dialog
+      open={draft !== null}
+      onClose={() => {
+        if (!busy) onClose()
+      }}
+      title="Laporkan soal"
+    >
+      {draft && (
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2 rounded-[10px] bg-surface-2 p-3.5 text-sm">
+            <MathText className="font-medium text-ink" text={draft.prompt} />
+            {(childAns || keyAns) && (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-2">
+                {childAns && (
+                  <span>
+                    Jawaban anak: <strong className="font-semibold text-ink"><MathText text={childAns} /></strong>
+                  </span>
+                )}
+                {childAns && keyAns && <span aria-hidden className="text-ink-3">·</span>}
+                {keyAns && (
+                  <span>
+                    Kunci: <strong className="font-semibold text-ink"><MathText text={keyAns} /></strong>
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+            <span>Catatan (opsional)</span>
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              maxLength={500}
+              rows={3}
+              placeholder="Misal: kunci jawaban salah, kalimat membingungkan..."
+              className="w-full resize-y rounded-[10px] border border-line bg-surface px-3.5 py-2.5 font-body text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none"
+            />
+            <span className="self-end text-xs font-normal text-ink-3">{note.length}/500</span>
+          </label>
+          {error && (
+            <p role="alert" className="m-0 rounded-card bg-warn-tint px-3.5 py-2.5 text-sm text-warn-ink">
+              {error}
+            </p>
+          )}
+          <div className="flex flex-wrap justify-end gap-3">
+            <Button variant="secondary" size="md" type="button" onClick={onClose} disabled={busy}>
+              Batal
+            </Button>
+            <Button variant="primary" size="md" type="button" onClick={() => void submit()} disabled={busy}>
+              <Flag aria-hidden className="h-4 w-4" /> {busy ? 'Mengirim…' : 'Kirim laporan'}
+            </Button>
+          </div>
+        </div>
+      )}
+    </Dialog>
   )
 }
 
