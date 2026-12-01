@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "suugaku",
+  "project_id": "87b4ecd8-ffe7-4da8-90e4-8374bda0a5bb"
+}

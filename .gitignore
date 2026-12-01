@@ -6,3 +6,9 @@
 /design/exports
 *.tsbuildinfo
 /jar
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
