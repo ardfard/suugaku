@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router'
 import { ArrowLeft, ArrowRight, BookOpen, CircleHelp, Eye, X } from 'lucide-react'
 import { api, ApiError } from '../api'
@@ -8,10 +8,11 @@ import { errorMessage, useAsync } from '../lib/useAsync'
 import { domainSwatch, type Swatch } from '../lib/colors'
 import { starsFor } from '../lib/answer'
 import { sfx } from '../lib/sound'
+import { speakAuto, stopSpeaking, useAutoReadEnabled, useSpeechSupported } from '../lib/speech'
 import { SoundToggle } from '../components/Effects'
 import { MathText } from '../components/MathText'
 import { Visual } from '../components/Visual'
-import { ReadAloud } from '../components/ReadAloud'
+import { AutoReadToggle, ReadAloud } from '../components/ReadAloud'
 import { Button, ErrorState, IconButton, Loading, ThemeScope } from '../components/ui'
 import { ProblemCard, type ProblemOutcome } from '../components/problem/ProblemCard'
 import { ProblemSession, type SessionSummary } from '../components/problem/ProblemSession'
@@ -188,6 +189,36 @@ function StepPlayer({
   const steps = lesson.steps
   const step = steps[i]
   const last = i === steps.length - 1
+  const autoRead = useAutoReadEnabled()
+  const speechSupported = useSpeechSupported()
+  const canAutoRead = autoRead && lesson.stage === 'sd-awal' && speechSupported
+  const lastSpokenStep = useRef<string | null>(null)
+
+  useEffect(() => {
+    return () => {
+      lastSpokenStep.current = null
+      stopSpeaking()
+    }
+  }, [i])
+
+  useEffect(() => {
+    if (!canAutoRead || !step || step.type === 'check') return
+    const key = `${i}:${revealed}`
+    if (lastSpokenStep.current === key) return
+    lastSpokenStep.current = key
+    const stepOwner = `step:${i}`
+    if (step.type === 'explain') {
+      speakAuto(step.text, stepOwner, 150)
+    } else if (step.type === 'example') {
+      if (revealed <= 1) {
+        const first = step.solution[0]
+        speakAuto(first ? `${step.problem}. ${first}` : step.problem, stepOwner, 150)
+      } else {
+        const line = step.solution[revealed - 1]
+        if (line) speakAuto(line, stepOwner, 150)
+      }
+    }
+  }, [canAutoRead, i, revealed, step])
 
   const go = useCallback(
     (to: number) => {
@@ -252,11 +283,11 @@ function StepPlayer({
 
   return (
     <ThemeScope stage={lesson.stage} className="flex min-h-dvh flex-col">
-      <header className="flex items-center gap-3 px-4 py-4 sm:gap-5 sm:px-10 sm:py-5">
-        <IconButton label="Keluar dari pelajaran" onClick={onExit} size={56}>
-          <X aria-hidden className="h-[26px] w-[26px]" />
+      <header className="flex items-center gap-2 px-4 py-4 sm:gap-5 sm:px-10 sm:py-5">
+        <IconButton label="Keluar dari pelajaran" onClick={onExit} size={56} mobileSize={44}>
+          <X aria-hidden className="h-[24px] w-[24px] sm:h-[26px] sm:w-[26px]" />
         </IconButton>
-        <div className="flex flex-1 gap-2" role="progressbar" aria-label={`Langkah ${i + 1} dari ${steps.length}`} aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={i + 1}>
+        <div className="flex min-w-0 flex-1 gap-1 sm:gap-2" role="progressbar" aria-label={`Langkah ${i + 1} dari ${steps.length}`} aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={i + 1}>
           {steps.map((_, k) => (
             <span
               key={k}
@@ -265,9 +296,10 @@ function StepPlayer({
             />
           ))}
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          {step.type !== 'check' && <ReadAloud text={readText} size={52} />}
-          <SoundToggle size={52} />
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          {step.type !== 'check' && <ReadAloud text={readText} size={52} mobileSize={44} ownerId={`step:${i}`} />}
+          {lesson.stage === 'sd-awal' && <AutoReadToggle size={52} mobileSize={44} />}
+          <SoundToggle size={52} mobileSize={44} />
         </div>
       </header>
 

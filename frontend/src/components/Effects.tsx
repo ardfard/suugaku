@@ -20,7 +20,15 @@ function prefersReducedMotion(): boolean {
  * Uses a musical note (with a slash when muted) so kids can easily tell it apart
  * from the sky-blue speaker button used for "Bacakan" (ReadAloud).
  */
-export function SoundToggle({ size = 48, className = '' }: { size?: number; className?: string }) {
+export function SoundToggle({
+  size = 48,
+  mobileSize,
+  className = '',
+}: {
+  size?: number
+  mobileSize?: number
+  className?: string
+}) {
   const [enabled, toggle] = useSoundEnabled()
   return (
     <button
@@ -29,12 +37,15 @@ export function SoundToggle({ size = 48, className = '' }: { size?: number; clas
       aria-label="Efek suara"
       aria-pressed={enabled}
       title={enabled ? 'Efek suara aktif' : 'Efek suara mati'}
-      style={{ width: size, height: size }}
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-full bg-surface ring-line transition-transform duration-150 hover:bg-surface-2 active:scale-90 ${
+      style={{
+        ['--sz' as string]: `${size}px`,
+        ['--sz-sm' as string]: `${mobileSize ?? size}px`,
+      }}
+      className={`relative inline-flex h-[var(--sz-sm)] w-[var(--sz-sm)] shrink-0 items-center justify-center rounded-full bg-surface ring-line transition-transform duration-150 hover:bg-surface-2 active:scale-90 sm:h-[var(--sz)] sm:w-[var(--sz)] ${
         enabled ? 'text-ink' : 'text-ink-3'
       } ${className}`}
     >
-      <Music aria-hidden width={size * 0.46} height={size * 0.46} className={enabled ? 'anim-pop-sm' : ''} />
+      <Music aria-hidden className={`h-[46%] w-[46%] ${enabled ? 'anim-pop-sm' : ''}`} />
       {!enabled && (
         <span
           aria-hidden

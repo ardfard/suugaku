@@ -59,16 +59,20 @@ export function IconButton({
   children,
   className = '',
   size = 56,
+  mobileSize,
   tone = 'plain',
   ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; size?: number; tone?: 'plain' | 'sky' }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & { label: string; size?: number; mobileSize?: number; tone?: 'plain' | 'sky' }) {
   return (
     <button
       {...rest}
       aria-label={label}
       title={label}
-      style={{ width: size, height: size }}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full transition duration-150 active:scale-90 ${
+      style={{
+        ['--sz' as string]: `${size}px`,
+        ['--sz-sm' as string]: `${mobileSize ?? size}px`,
+      }}
+      className={`inline-flex h-[var(--sz-sm)] w-[var(--sz-sm)] shrink-0 items-center justify-center rounded-full transition duration-150 active:scale-90 sm:h-[var(--sz)] sm:w-[var(--sz)] ${
         tone === 'sky' ? 'bg-sky-tint text-ink hover:brightness-95' : 'bg-surface text-ink ring-line hover:bg-surface-2'
       } ${className}`}
     >

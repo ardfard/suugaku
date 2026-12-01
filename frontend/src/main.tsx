@@ -8,7 +8,10 @@ import '@fontsource/andika/latin-400.css'
 import '@fontsource/andika/latin-700.css'
 import 'katex/dist/katex.min.css'
 import './index.css'
+import { installSpeechUnlock } from './lib/speech'
 import { App } from './App'
+
+installSpeechUnlock()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

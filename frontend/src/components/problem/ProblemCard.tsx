@@ -4,7 +4,7 @@ import type { AttemptResult, Problem } from '../../types'
 import { checkAnswer, correctAnswerText, isComplete, type Response } from '../../lib/answer'
 import type { InkStroke } from '../../lib/ink'
 import { stageFromLevel } from '../../lib/stage'
-import { useSpeechSupported } from '../../lib/speech'
+import { buildFeedbackReadText, speakAuto, stopSpeaking, useAutoReadEnabled, useSpeechSupported } from '../../lib/speech'
 import type { Swatch } from '../../lib/colors'
 import { PRAISE_CORRECT, PRAISE_CORRECT_RETRY, PRAISE_RETRY, PRAISE_REVEAL, pick } from '../../lib/format'
 import { sfx } from '../../lib/sound'
@@ -64,8 +64,11 @@ export function ProblemCard({
   const start = useRef(performance.now())
   const outcome = useRef<ProblemOutcome | null>(null)
   const triedOnce = useRef(false)
-  const akhir = stageFromLevel(meta.level) === 'sd-akhir'
+  const stage = stageFromLevel(meta.level)
+  const akhir = stage === 'sd-akhir'
   const speechSupported = useSpeechSupported()
+  const autoRead = useAutoReadEnabled()
+  const canAutoRead = autoRead && stage === 'sd-awal' && speechSupported
   const hasVisual = Boolean(problem.visual)
   const maxHints = Math.min(3, problem.hints.length)
   const finished = phase === 'correct' || phase === 'reveal'
@@ -248,6 +251,57 @@ export function ProblemCard({
     return t
   }, [problem.prompt, answer])
 
+  const correctText = phase === 'reveal' ? correctAnswerText(answer) : null
+  const feedbackExplanation = finished ? problem.explanation ?? null : null
+  const feedbackReadText = useMemo(
+    () => buildFeedbackReadText(message, correctText, feedbackExplanation),
+    [message, correctText, feedbackExplanation],
+  )
+
+  const promptOwner = `prompt:${problem.id}`
+  const feedbackOwner = `feedback:${problem.id}`
+
+  // ------------------------------------------------------------ auto-read (SD Awal opt-in)
+  const autoReadPromptId = useRef<string | null>(null)
+  const prevHints = useRef(hints)
+  const prevPhase = useRef<Phase>(phase)
+
+  useEffect(
+    () => () => {
+      autoReadPromptId.current = null
+      stopSpeaking()
+    },
+    [],
+  )
+
+  useEffect(() => {
+    if (!canAutoRead || phase !== 'answer') return
+    if (autoReadPromptId.current === problem.id) return
+    autoReadPromptId.current = problem.id
+    speakAuto(readText, promptOwner, 150)
+  }, [canAutoRead, phase, problem.id, promptOwner, readText])
+
+  useEffect(() => {
+    if (hints > prevHints.current && hints > 0 && canAutoRead) {
+      const idx = hints - 1
+      const h = problem.hints[idx]
+      if (h) speakAuto(h, `hint:${problem.id}:${idx}`, 300)
+    }
+    prevHints.current = hints
+  }, [hints, canAutoRead, problem.hints, problem.id])
+
+  useEffect(() => {
+    if (prevPhase.current === 'retry' && phase === 'answer') {
+      stopSpeaking(feedbackOwner)
+    }
+    const enteredFeedback =
+      phase !== prevPhase.current && (phase === 'retry' || phase === 'correct' || phase === 'reveal')
+    prevPhase.current = phase
+    if (enteredFeedback && canAutoRead && feedbackReadText) {
+      speakAuto(feedbackReadText, feedbackOwner, 450)
+    }
+  }, [phase, canAutoRead, feedbackReadText, feedbackOwner])
+
   const status: 'none' | 'correct' | 'wrong' = phase === 'correct' ? 'correct' : phase === 'retry' || phase === 'reveal' ? 'wrong' : 'none'
 
   const editResponse = (r: Response) => {
@@ -314,13 +368,22 @@ export function ProblemCard({
 
   const hintBox =
     hints > 0 ? (
-      <div className="flex w-full flex-col gap-2.5 rounded-card bg-star-tint p-5 anim-rise" aria-live="polite">
+      <div className="flex w-full flex-col gap-2.5 rounded-card bg-star-tint p-5 anim-rise">
         {problem.hints.slice(0, hints).map((h, i) => (
-          <div key={i} className="flex flex-col gap-1 anim-rise">
-            <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--hint-ink)]">
-              <Lightbulb aria-hidden className="h-[18px] w-[18px] text-star anim-wiggle" /> Petunjuk {i + 1} dari {maxHints}
+          <div key={i} className="flex items-start justify-between gap-3 anim-rise">
+            <div className="flex min-w-0 flex-1 flex-col gap-1" aria-live="polite">
+              <div className="flex items-center gap-2 text-[15px] font-bold text-[var(--hint-ink)]">
+                <Lightbulb aria-hidden className="h-[18px] w-[18px] text-star anim-wiggle" /> Petunjuk {i + 1} dari {maxHints}
+              </div>
+              <MathText as="p" className="m-0 text-(length:--body-size) leading-normal text-[var(--hint-ink-2)]" text={h} />
             </div>
-            <MathText as="p" className="m-0 text-(length:--body-size) leading-normal text-[var(--hint-ink-2)]" text={h} />
+            <ReadAloud
+              text={h}
+              size={44}
+              tone="hint"
+              ownerId={`hint:${problem.id}:${i}`}
+              label={`Bacakan petunjuk ${i + 1}`}
+            />
           </div>
         ))}
       </div>
@@ -343,13 +406,13 @@ export function ProblemCard({
     </div>
   )
 
-  const correctText = phase === 'reveal' ? correctAnswerText(answer) : null
   const feedback = (finished || phase === 'retry') && (
     <Feedback
       kind={phase === 'correct' ? 'correct' : phase === 'retry' ? 'retry' : 'reveal'}
       title={message}
-      explanation={finished ? problem.explanation ?? null : null}
+      explanation={feedbackExplanation}
       correctText={correctText}
+      ownerId={feedbackOwner}
       hintAvailable={phase === 'retry' && hints < maxHints}
       onHint={showHint}
       onAction={phase === 'retry' ? retry : next}
@@ -421,7 +484,7 @@ export function ProblemCard({
               <div className="flex items-start gap-4">
                 <MathText as="h1" className="m-0 min-w-0 flex-1 font-display text-(length:--prompt-size) font-semibold leading-snug text-ink" text={problem.prompt} />
                 <span data-ink-ignore className="relative z-20 shrink-0">
-                  <ReadAloud text={readText} />
+                  <ReadAloud text={readText} ownerId={promptOwner} label="Bacakan soal" />
                 </span>
               </div>
               {problem.visual && <Visual visual={problem.visual} />}
@@ -459,7 +522,7 @@ export function ProblemCard({
           <div className="flex max-w-full items-center justify-center gap-4">
             <MathText as="h1" className="m-0 text-center font-display text-(length:--prompt-size) font-semibold leading-tight text-ink" text={problem.prompt} />
             <span data-ink-ignore className="relative z-20 shrink-0">
-              <ReadAloud text={readText} />
+              <ReadAloud text={readText} ownerId={promptOwner} label="Bacakan soal" />
             </span>
           </div>
           {problem.visual && <Visual visual={problem.visual} />}
@@ -477,6 +540,7 @@ function Feedback({
   title,
   explanation,
   correctText,
+  ownerId,
   hintAvailable,
   onHint,
   onAction,
@@ -486,40 +550,52 @@ function Feedback({
   title: string
   explanation: string | null
   correctText: string | null
+  ownerId: string
   hintAvailable: boolean
   onHint: () => void
   onAction: () => void
   actionLabel: string
 }) {
   const ok = kind === 'correct'
+  const feedbackReadText = buildFeedbackReadText(title, correctText, explanation)
   const colors = ok
     ? { bg: 'var(--success-tint)', line: 'var(--success)', title: 'var(--success-ink)', body: 'var(--success-ink-2)' }
     : { bg: 'var(--warn-tint)', line: 'var(--warn)', title: 'var(--warn-ink)', body: 'var(--warn-ink-2)' }
   const Icon = ok ? Check : kind === 'retry' ? RotateCcw : Lightbulb
-  const button = (
-    <Button variant={ok ? 'success' : 'warn'} size="lg" onClick={onAction} autoFocus className="min-w-[160px] sm:min-w-[220px]">
-      {actionLabel} {kind === 'retry' ? <RotateCcw aria-hidden className="h-5 w-5" /> : <ArrowRight aria-hidden className="h-5 w-5" />}
-    </Button>
+  const actions = (
+    <div className="flex items-center gap-3 sm:shrink-0">
+      <ReadAloud
+        text={feedbackReadText}
+        size={48}
+        mobileSize={44}
+        tone={ok ? 'success' : 'warn'}
+        ownerId={ownerId}
+        label={ok ? 'Bacakan umpan balik' : 'Bacakan penjelasan'}
+      />
+      <Button variant={ok ? 'success' : 'warn'} size="lg" onClick={onAction} autoFocus className="min-w-[160px] flex-1 sm:min-w-[220px] sm:flex-none">
+        {actionLabel} {kind === 'retry' ? <RotateCcw aria-hidden className="h-5 w-5" /> : <ArrowRight aria-hidden className="h-5 w-5" />}
+      </Button>
+    </div>
   )
   const body = (
-    <>
-      <div className="flex min-w-0 flex-1 items-center gap-4">
-        <span
-          aria-hidden
-          className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full text-white anim-pop sm:h-16 sm:w-16"
-          style={{ background: colors.line }}
-        >
-          {ok && (
-            <>
-              <span className="ring-ripple pointer-events-none absolute inset-0 rounded-full" style={{ border: `4px solid ${colors.line}` }} />
-              <SparkleBurst spread={1.15} />
-            </>
-          )}
-          <Icon className={`h-8 w-8 ${ok ? '' : 'anim-wiggle'}`} strokeWidth={3} />
-        </span>
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+    <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+      <span
+        aria-hidden
+        className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white anim-pop sm:h-16 sm:w-16"
+        style={{ background: colors.line }}
+      >
+        {ok && (
+          <>
+            <span className="ring-ripple pointer-events-none absolute inset-0 rounded-full" style={{ border: `4px solid ${colors.line}` }} />
+            <SparkleBurst spread={1.15} />
+          </>
+        )}
+        <Icon className={`h-7 w-7 sm:h-8 sm:w-8 ${ok ? '' : 'anim-wiggle'}`} strokeWidth={3} />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div role="status" aria-live="polite" className="flex min-w-0 flex-col gap-1">
           <p className="m-0 font-display text-[22px] font-semibold sm:text-[26px]" style={{ color: colors.title }}>
-            <span className="sr-only">{ok ? 'Benar. ' : kind === 'retry' ? 'Belum tepat. ' : 'Belum tepat. '}</span>
+            <span className="sr-only">{ok ? 'Benar. ' : 'Belum tepat. '}</span>
             {title}
           </p>
           {correctText && (
@@ -528,24 +604,22 @@ function Feedback({
             </p>
           )}
           {explanation && <MathText as="p" className="m-0 font-body text-lg sm:text-xl" text={explanation} />}
-          {hintAvailable && (
-            <button type="button" onClick={onHint} className="w-fit p-0 text-left font-body text-base font-bold underline underline-offset-4" style={{ color: colors.body, background: 'none', border: 0 }}>
-              Mau lihat petunjuk?
-            </button>
-          )}
         </div>
+        {hintAvailable && (
+          <button type="button" onClick={onHint} className="w-fit p-0 text-left font-body text-base font-bold underline underline-offset-4" style={{ color: colors.body, background: 'none', border: 0 }}>
+            Mau lihat petunjuk?
+          </button>
+        )}
       </div>
-    </>
+    </div>
   )
   return (
     <div
-      role="status"
-      aria-live="polite"
       className="flex flex-col gap-4 px-4 py-5 anim-sheet-up sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-10 sm:py-6"
       style={{ background: colors.bg, borderTop: `3px solid ${colors.line}`, color: colors.body }}
     >
       {body}
-      {button}
+      {actions}
     </div>
   )
 }
