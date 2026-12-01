@@ -5,3 +5,4 @@
 *.db
 /design/exports
 *.tsbuildinfo
+/jar
