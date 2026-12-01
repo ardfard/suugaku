@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ArrowRight, Check, Keyboard, Lightbulb, RotateCcw } from 'lucide-react'
+import { ArrowRight, Check, Keyboard, Lightbulb, Pencil, RotateCcw } from 'lucide-react'
 import type { AttemptResult, Problem } from '../../types'
 import { checkAnswer, correctAnswerText, isComplete, type Response } from '../../lib/answer'
+import type { InkStroke } from '../../lib/ink'
 import { stageFromLevel } from '../../lib/stage'
+import { useSpeechSupported } from '../../lib/speech'
 import type { Swatch } from '../../lib/colors'
 import { PRAISE_CORRECT, PRAISE_CORRECT_RETRY, PRAISE_RETRY, PRAISE_REVEAL, pick } from '../../lib/format'
 import { sfx } from '../../lib/sound'
@@ -12,6 +14,7 @@ import { Visual } from '../Visual'
 import { ReadAloud } from '../ReadAloud'
 import { Button, DomainPill, Pill, Stars } from '../ui'
 import { ChoiceOptions, FractionAnswer, NumberAnswer, TextAnswer, applyKey, emptyResponse, type Mark } from './AnswerInputs'
+import { InkOverlay } from './InkOverlay'
 
 export interface ProblemOutcome {
   problemId: string
@@ -56,13 +59,22 @@ export function ProblemCard({
   const [hints, setHints] = useState(0)
   const [fracActive, setFracActive] = useState<'n' | 'd'>('n')
   const [message, setMessage] = useState('')
+  const [drawing, setDrawing] = useState(false)
+  const [strokes, setStrokes] = useState<InkStroke[]>([])
   const start = useRef(performance.now())
   const outcome = useRef<ProblemOutcome | null>(null)
   const triedOnce = useRef(false)
   const akhir = stageFromLevel(meta.level) === 'sd-akhir'
+  const speechSupported = useSpeechSupported()
+  const hasVisual = Boolean(problem.visual)
   const maxHints = Math.min(3, problem.hints.length)
   const finished = phase === 'correct' || phase === 'reveal'
-  const locked = finished || phase === 'retry'
+
+  // Guards callers that swap `problem` without remounting via a changing `key`.
+  useEffect(() => {
+    setDrawing(false)
+    setStrokes([])
+  }, [problem.id])
 
   const complete = isComplete(answer, response)
 
@@ -120,6 +132,16 @@ export function ProblemCard({
     setHints((h) => Math.min(maxHints, h + 1))
   }, [finished, hints, maxHints])
 
+  const toggleDrawing = useCallback(() => {
+    if (finished) return
+    sfx.tap()
+    setDrawing((d) => !d)
+  }, [finished])
+
+  const activatePen = useCallback(() => {
+    if (!finished) setDrawing(true)
+  }, [finished])
+
   const sent = useRef(false)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -173,6 +195,11 @@ export function ProblemCard({
         showHint()
         return
       }
+      if ((e.key === 'c' || e.key === 'C') && (!inField || numericField)) {
+        e.preventDefault()
+        toggleDrawing()
+        return
+      }
       if (inField) return
       if (isChoice && /^[1-5]$/.test(e.key)) {
         const i = Number(e.key) - 1
@@ -212,7 +239,7 @@ export function ProblemCard({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [phase, check, retry, finished, next, showHint, isChoice, answer, selectChoice, response, fracActive])
+  }, [phase, check, retry, finished, next, showHint, toggleDrawing, isChoice, answer, selectChoice, response, fracActive])
 
   // ------------------------------------------------------------ pieces
   const readText = useMemo(() => {
@@ -333,16 +360,37 @@ export function ProblemCard({
   const bottomBar = (
     <div className="sticky bottom-0 z-10 w-full">
       {feedback || (
-        <div className="flex items-center justify-between gap-3 border-t-2 border-line bg-surface px-4 py-4 sm:px-10 sm:py-5">
-          <Button variant="secondary" size="md" onClick={showHint} disabled={hints >= maxHints || locked} aria-label={`Petunjuk, ${hints} dari ${maxHints} sudah dibuka`}>
-            <Lightbulb aria-hidden className="h-5 w-5 text-star" />
-            Petunjuk{hints > 0 ? ` ${hints}/${maxHints}` : ''}
-          </Button>
+        <div className="flex items-center justify-between gap-2 border-t-2 border-line bg-surface px-4 py-4 sm:gap-3 sm:px-10 sm:py-5">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Button
+              variant="secondary"
+              size="md"
+              onClick={showHint}
+              disabled={hints >= maxHints}
+              aria-label={`Petunjuk, ${hints} dari ${maxHints} sudah dibuka`}
+              className="max-sm:px-3.5"
+            >
+              <Lightbulb aria-hidden className="h-5 w-5 shrink-0 text-star" />
+              <span className="hidden sm:inline">Petunjuk</span>
+              {hints > 0 && <span>{hints}/{maxHints}</span>}
+            </Button>
+            <Button
+              variant={drawing ? 'primary' : 'secondary'}
+              size="md"
+              onClick={toggleDrawing}
+              aria-label="Coret"
+              aria-pressed={drawing}
+              className="max-sm:px-3.5"
+            >
+              <Pencil aria-hidden className="h-5 w-5 shrink-0" />
+              <span className="hidden sm:inline">Coret</span>
+            </Button>
+          </div>
           <Button
             variant="success"
             onClick={check}
             disabled={!complete || phase !== 'answer'}
-            className={`min-w-[180px] sm:min-w-[260px] ${complete && phase === 'answer' ? 'anim-ready-pulse' : ''}`}
+            className={`shrink-0 min-w-[120px] sm:min-w-[260px] ${complete && phase === 'answer' ? 'anim-ready-pulse' : ''}`}
           >
             Periksa <Check aria-hidden className="h-[22px] w-[22px]" />
           </Button>
@@ -360,11 +408,24 @@ export function ProblemCard({
         <div ref={rootRef} className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col gap-6 px-4 pb-8 pt-3 anim-question-in sm:px-10 lg:flex-row lg:items-start lg:gap-10">
           <div className="flex min-w-0 flex-1 flex-col gap-5">
             {metaRow}
-            <div className="flex items-start gap-4">
-              <MathText as="h1" className="m-0 min-w-0 flex-1 font-display text-(length:--prompt-size) font-semibold leading-snug text-ink" text={problem.prompt} />
-              <ReadAloud text={readText} />
-            </div>
-            {problem.visual && <Visual visual={problem.visual} />}
+            <InkOverlay
+              active={drawing}
+              strokes={strokes}
+              onStrokesChange={setStrokes}
+              onPenActivate={activatePen}
+              hasVisual={hasVisual}
+              disabled={finished}
+              toolbarTopClass={speechSupported ? 'top-14' : 'top-2'}
+              className="flex flex-col gap-5"
+            >
+              <div className="flex items-start gap-4">
+                <MathText as="h1" className="m-0 min-w-0 flex-1 font-display text-(length:--prompt-size) font-semibold leading-snug text-ink" text={problem.prompt} />
+                <span data-ink-ignore className="relative z-20 shrink-0">
+                  <ReadAloud text={readText} />
+                </span>
+              </div>
+              {problem.visual && <Visual visual={problem.visual} />}
+            </InkOverlay>
             {problem.source && <p className="m-0 font-body text-sm text-ink-3">{problem.source}</p>}
             {hintBox}
           </div>
@@ -386,11 +447,23 @@ export function ProblemCard({
     <>
       <div ref={rootRef} className="flex w-full flex-1 flex-col items-center gap-6 px-4 pb-8 pt-3 anim-question-in sm:gap-7 sm:px-10 lg:px-[120px]">
         {metaRow}
-        <div className="flex max-w-[900px] items-center gap-4">
-          <MathText as="h1" className="m-0 text-center font-display text-(length:--prompt-size) font-semibold leading-tight text-ink" text={problem.prompt} />
-          <ReadAloud text={readText} />
-        </div>
-        {problem.visual && <Visual visual={problem.visual} />}
+        <InkOverlay
+          active={drawing}
+          strokes={strokes}
+          onStrokesChange={setStrokes}
+          onPenActivate={activatePen}
+          hasVisual={hasVisual}
+          disabled={finished}
+          className="flex w-full max-w-[900px] flex-col items-center gap-6 sm:gap-7"
+        >
+          <div className="flex max-w-full items-center justify-center gap-4">
+            <MathText as="h1" className="m-0 text-center font-display text-(length:--prompt-size) font-semibold leading-tight text-ink" text={problem.prompt} />
+            <span data-ink-ignore className="relative z-20 shrink-0">
+              <ReadAloud text={readText} />
+            </span>
+          </div>
+          {problem.visual && <Visual visual={problem.visual} />}
+        </InkOverlay>
         {hintBox && <div className="w-full max-w-[640px]">{hintBox}</div>}
         {answerArea}
       </div>
