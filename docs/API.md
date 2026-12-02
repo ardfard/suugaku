@@ -211,7 +211,7 @@ Body `{"problem_id": "...", "attempt_id"?: int, "response"?: {"tries": [...]} | 
 ### `POST /api/lessons/{id}/complete`
 Body `{"correct": int, "total": int}`, where `correct` = practice problems right on the first try.
 → `200 {"stars": 1..3, "best_stars": 1..3, "previous_stars": int|null, "new_best": bool}`.
-`stars` is for this run (≥90% → 3, ≥70% → 2, otherwise 1). The stored value is the best so far.
+`stars` is for this run (≥90% → 3, ≥70% → 2, otherwise 1); hints do not affect stars (`hints_used` is tracked per attempt and returned in `GET /api/parent/report/{profile_id}` `recent_attempts`). The stored value is the best so far.
 
 ### `POST /api/challenges/{id}/complete`
 Body `{"score": int, "max_score": int}` → the same shape as lesson completion, with the same thresholds applied to score/max_score.

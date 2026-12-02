@@ -35,11 +35,11 @@ Status: v0.4, 29 November 2026.
 | **Pelajaran pendek + latihan** | Pelajaran berisi 3–8 langkah, latihan 8–10 soal. |
 | **Contoh berpandu sebelum latihan** | Efek *worked example*: paling efektif untuk pemula. |
 | **Cek pemahaman di dalam pelajaran** | Latihan mengingat kembali (*retrieval practice*). |
-| **Petunjuk bertingkat (maks. 3)** | Siswa tidak buntu. Pemakaian petunjuk tercatat dan memengaruhi bintang. |
+| **Petunjuk bertingkat (maks. 3)** | Siswa tidak buntu dan anak kecil tidak dihukum karena meminta bantuan. Pemakaian petunjuk tidak mengurangi bintang, tetapi tetap dicatat di `attempts` (`hints_used`) dan disertakan di laporan orang tua. |
 | **Penjelasan setelah salah** | Satu kesempatan mencoba lagi, lalu muncul penjelasan. |
 | **Ulangan berjarak (kotak Leitner)** | Soal yang salah muncul lagi 1, 3, 7, lalu 14 hari kemudian di "Latihan Harian". |
 | **Timer opsional, hanya di mode Tantangan/Simulasi** | Timer memicu kecemasan pada anak kecil. Siswa SD Akhir yang ikut OSN SD nantinya perlu latihan waktu. |
-| **Bintang per pelajaran (0–3), tanpa papan peringkat** | Motivasi tanpa perbandingan sosial. |
+| **Bintang per pelajaran (0–3), tanpa papan peringkat** | Motivasi tanpa perbandingan sosial. Dihitung hanya dari ketepatan percobaan pertama, tanpa penalti petunjuk (lihat §6). |
 | **Pujian untuk usaha** | Pola pikir bertumbuh. |
 | **Tingkat kesulitan 1–3 di setiap pelajaran** | Setara poin Kangaroo 3/4/5. Kesulitan absolut ditentukan oleh **level** pelajaran (lihat §3). |
 | **Boleh maju melampaui kelas** | Anak olimpiade sering belajar di atas kelasnya. Kelas di profil hanya untuk **rekomendasi**, bukan kunci. |
@@ -253,7 +253,7 @@ review_items(profile_id, problem_id, lesson_id, box int, due_on date, pk(profile
 activity_days(profile_id, day date, pk(profile_id, day))
 settings(key text pk, value text)   -- parent_pin_hash, hmac_secret
 ```
-Leitner: salah → box 1, jatuh tempo besok. Benar saat ulangan → box+1, interval [1, 3, 7, 14] hari; lewat box 4 = keluar. Bintang: ≥90% benar di percobaan pertama = 3, ≥70% = 2, selesai = 1. Penguasaan unit = rata-rata (bintang/3) pelajaran di unit itu.
+Leitner: salah → box 1, jatuh tempo besok. Benar saat ulangan → box+1, interval [1, 3, 7, 14] hari; lewat box 4 = keluar. Bintang: ≥90% benar di percobaan pertama = 3, ≥70% = 2, selesai = 1 (tanpa penalti petunjuk; `hints_used` tetap dicatat di `attempts` dan dikembalikan di `recent_attempts` pada laporan orang tua). Penguasaan unit = rata-rata (bintang/3) pelajaran di unit itu.
 
 ### API (JSON, prefix `/api`)
 ```
@@ -277,7 +277,7 @@ GET    /api/parent/status                   -> {pin_set, unlocked}
 POST   /api/parent/pin {pin, current_pin?}
 POST   /api/parent/unlock {pin}
 POST   /api/parent/lock
-GET    /api/parent/report/:profile_id       -> {profile, skill_map:[{domain,level,mastery,attempts}], weak_problems, recent_days, lessons}
+GET    /api/parent/report/:profile_id       -> {profile, skill_map:[{domain,level,mastery,attempts}], weak_problems, recent_attempts, recent_days, lessons}
 ```
 Endpoint siswa mengembalikan 401 `{"error": "..."}` jika belum memilih profil.
 
@@ -382,3 +382,4 @@ Mengikuti pola bunamateur:
 | 2026-11-29 | **Cakupan dipersempit ke SD (kelas 1–6).** SMP/SMA akan menjadi situs terpisah. Level 1–6, `grade` 1–6, tema `remaja` dan jenis jawaban `proof` dihapus. Konten L7/L10 dihapus, level 3 ditambahkan. |
 | 2026-11-29 | Lisensi: Apache-2.0. Repo publik di GitHub dengan CI/CD ke dalang. |
 | 2026-11-30 | Kode klaim data lama (profil tanpa akun + PIN di `settings`) dihapus: data produksi sudah dimiliki akun. |
+| 2026-12-02 | **Bintang bebas penalti petunjuk:** bintang dihitung murni dari ketepatan percobaan pertama agar anak kecil tidak dihukum karena meminta bantuan; `hints_used` tetap dicatat di `attempts` dan disertakan di laporan orang tua (§2, §6). |
