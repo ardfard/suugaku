@@ -249,12 +249,14 @@ export function Dialog({
   title,
   children,
   labelledBy = 'dialog-title',
+  size = 'md',
 }: {
   open: boolean
   onClose: () => void
   title: string
   children: ReactNode
   labelledBy?: string
+  size?: 'md' | 'lg'
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -263,6 +265,7 @@ export function Dialog({
     if (open && !d.open) d.showModal()
     if (!open && d.open) d.close()
   }, [open])
+  const widthClass = size === 'lg' ? 'w-[min(94vw,640px)]' : 'w-[min(92vw,480px)]'
   return (
     <dialog
       ref={ref}
@@ -275,11 +278,11 @@ export function Dialog({
       onClick={(e) => {
         if (e.target === ref.current) onClose()
       }}
-      className="m-auto w-[min(92vw,480px)] rounded-card-lg bg-surface p-0 text-ink shadow-2xl backdrop:bg-ink/40"
+      className={`m-auto max-h-[90dvh] overflow-y-auto rounded-card-lg bg-surface p-0 text-ink shadow-2xl backdrop:bg-ink/40 ${widthClass}`}
     >
       {open && (
         <div className="flex flex-col gap-5 p-6 anim-dialog-pop sm:p-8">
-          <h2 id={labelledBy} className="font-display text-2xl font-semibold">
+          <h2 id={labelledBy} className="m-0 font-display text-2xl font-semibold">
             {title}
           </h2>
           {children}

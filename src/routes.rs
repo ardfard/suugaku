@@ -1220,7 +1220,25 @@ struct WeakRow {
 struct LatestAttemptRow {
     problem_id: String,
     id: i64,
+    source: String,
+    result: String,
+    first_try: bool,
+    hints_used: i32,
+    duration_ms: i32,
     response: Option<Value>,
+    created_at: DateTime<Utc>,
+}
+
+#[derive(FromRow)]
+struct LessonSignalRow {
+    lesson_id: String,
+    attempts: i64,
+    hint_attempts: i64,
+    total_hints: i64,
+    timed_attempts: i64,
+    median_duration_ms: Option<i64>,
+    avg_duration_ms: Option<i64>,
+    last_attempt_at: DateTime<Utc>,
 }
 
 #[derive(FromRow)]
@@ -1347,11 +1365,12 @@ async fn report(
         .iter()
         .map(|(r, _)| r.problem_id.clone())
         .collect();
-    let latest_for_weak: HashMap<String, (i64, Option<Value>)> = if weak_ids.is_empty() {
+    let latest_for_weak: HashMap<String, LatestAttemptRow> = if weak_ids.is_empty() {
         HashMap::new()
     } else {
         sqlx::query_as::<_, LatestAttemptRow>(&format!(
-            "SELECT DISTINCT ON (problem_id) problem_id, id, response
+            "SELECT DISTINCT ON (problem_id)
+                    problem_id, id, source, result, first_try, hints_used, duration_ms, response, created_at
              FROM attempts
              WHERE profile_id = $1 AND problem_id = ANY($2) AND NOT {SUCCESS_SQL}
              ORDER BY problem_id, created_at DESC, id DESC"
@@ -1361,7 +1380,7 @@ async fn report(
         .fetch_all(pool)
         .await?
         .into_iter()
-        .map(|r| (r.problem_id, (r.id, r.response)))
+        .map(|r| (r.problem_id.clone(), r))
         .collect()
     };
     let weak_problems: Vec<Value> = weak_selected
@@ -1371,7 +1390,9 @@ async fn report(
             json!({
                 "problem_id": r.problem_id,
                 "prompt": e.problem.prompt,
+                "visual": e.problem.visual,
                 "answer": e.problem.answer,
+                "explanation": e.problem.explanation,
                 "lesson_id": e.lesson_id,
                 "lesson_title": e.lesson_id.as_ref().and_then(|l| content.lessons.get(l)).map(|l| l.title.clone()),
                 "challenge_id": e.challenge_id,
@@ -1381,8 +1402,14 @@ async fn report(
                 "attempts": r.attempts,
                 "misses": r.misses,
                 "last_attempt_at": r.last_attempt_at,
-                "last_attempt_id": latest.map(|(id, _)| *id),
-                "last_response": latest.and_then(|(_, resp)| resp.clone()),
+                "last_attempt_id": latest.map(|l| l.id),
+                "last_response": latest.and_then(|l| l.response.clone()),
+                "last_source": latest.map(|l| l.source.as_str()),
+                "last_result": latest.map(|l| l.result.as_str()),
+                "last_first_try": latest.map(|l| l.first_try),
+                "last_hints_used": latest.map(|l| l.hints_used),
+                "last_duration_ms": latest.map(|l| l.duration_ms),
+                "last_miss_at": latest.map(|l| l.created_at),
                 "box": boxes.get(&r.problem_id),
             })
         })
@@ -1408,7 +1435,9 @@ async fn report(
                 "id": r.id,
                 "problem_id": r.problem_id,
                 "prompt": e.problem.prompt,
+                "visual": e.problem.visual,
                 "answer": e.problem.answer,
+                "explanation": e.problem.explanation,
                 "lesson_id": e.lesson_id,
                 "lesson_title": e.lesson_id.as_ref().and_then(|l| content.lessons.get(l)).map(|l| l.title.clone()),
                 "challenge_id": e.challenge_id,
@@ -1425,6 +1454,79 @@ async fn report(
             })
         })
         .collect();
+
+    // Per-lesson hint & duration signals across all recorded attempts for this profile.
+    let signal_rows = sqlx::query_as::<_, LessonSignalRow>(
+        "SELECT lesson_id,
+                COUNT(*)::bigint AS attempts,
+                COUNT(*) FILTER (WHERE hints_used > 0)::bigint AS hint_attempts,
+                COALESCE(SUM(hints_used), 0)::bigint AS total_hints,
+                COUNT(*) FILTER (WHERE duration_ms > 0 AND duration_ms <= $2)::bigint AS timed_attempts,
+                ROUND(
+                    (
+                        percentile_cont(0.5) WITHIN GROUP (ORDER BY duration_ms)
+                        FILTER (WHERE duration_ms > 0 AND duration_ms <= $2)
+                    )::numeric
+                )::bigint AS median_duration_ms,
+                ROUND(
+                    AVG(duration_ms) FILTER (WHERE duration_ms > 0 AND duration_ms <= $2)
+                )::bigint AS avg_duration_ms,
+                MAX(created_at) AS last_attempt_at
+         FROM attempts
+         WHERE profile_id = $1 AND lesson_id IS NOT NULL
+         GROUP BY lesson_id",
+    )
+    .bind(pid)
+    .bind(progress::MAX_VALID_DURATION_MS)
+    .fetch_all(pool)
+    .await?;
+    let mut signal_entries: Vec<(u8, DateTime<Utc>, String, Value)> = signal_rows
+        .into_iter()
+        .filter_map(|r| {
+            let l = content.lessons.get(&r.lesson_id)?;
+            let unit = content.units.get(&l.unit);
+            let avg_hints = if r.attempts > 0 {
+                progress::round3(r.total_hints as f64 / r.attempts as f64)
+            } else {
+                0.0
+            };
+            let hint_heavy = progress::is_lesson_hint_heavy(r.attempts, r.total_hints);
+            let slow = progress::is_lesson_slow(
+                r.timed_attempts,
+                r.median_duration_ms,
+                unit.map(|u| u.level),
+            );
+            let prog = lp.get(&r.lesson_id);
+            let flag_count = (hint_heavy as u8) + (slow as u8);
+            let item = json!({
+                "lesson_id": l.id,
+                "title": l.title,
+                "unit_id": l.unit,
+                "unit_title": unit.map(|u| u.title.clone()),
+                "domain": unit.map(|u| u.domain.clone()),
+                "level": unit.map(|u| u.level),
+                "attempts": r.attempts,
+                "hint_attempts": r.hint_attempts,
+                "total_hints": r.total_hints,
+                "avg_hints": avg_hints,
+                "timed_attempts": r.timed_attempts,
+                "median_duration_ms": r.median_duration_ms,
+                "avg_duration_ms": r.avg_duration_ms,
+                "hint_heavy": hint_heavy,
+                "slow": slow,
+                "completed": prog.is_some(),
+                "stars": prog.map(|p| p.stars).unwrap_or(0),
+                "last_attempt_at": r.last_attempt_at,
+            });
+            Some((flag_count, r.last_attempt_at, r.lesson_id, item))
+        })
+        .collect();
+    signal_entries.sort_by(|a, b| {
+        b.0.cmp(&a.0)
+            .then_with(|| b.1.cmp(&a.1))
+            .then_with(|| a.2.cmp(&b.2))
+    });
+    let lesson_signals: Vec<Value> = signal_entries.into_iter().map(|(_, _, _, v)| v).collect();
 
     // Recent days: last REPORT_DAYS calendar days, oldest first.
     let today = state.today();
@@ -1522,6 +1624,7 @@ async fn report(
         "skill_map": skill_map,
         "weak_problems": weak_problems,
         "recent_attempts": recent_attempts,
+        "lesson_signals": lesson_signals,
         "recent_days": recent_days,
         "lessons": lessons,
         "challenges": challenges,

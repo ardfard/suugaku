@@ -3,6 +3,23 @@ export function minutesLabel(ms: number): string {
   return m < 1 ? '< 1 menit' : `${m} menit`
 }
 
+export function durationLabel(ms: number): string {
+  if (!Number.isFinite(ms) || ms <= 0) return '0 dtk'
+  if (ms < 1000) return '< 1 dtk'
+  const totalSec = Math.round(ms / 1000)
+  if (totalSec < 60) return `${totalSec} dtk`
+  const m = Math.floor(totalSec / 60)
+  const s = totalSec % 60
+  return s === 0 ? `${m} mnt` : `${m} mnt ${s} dtk`
+}
+
+/** Mirrors `progress::slow_threshold_ms_for_level`: L1–L2 → 60 s, L3–L4 → 90 s, L5–L6 → 150 s. */
+export function slowThresholdMsForLevel(level: number | null | undefined): number {
+  if (level != null && level >= 5) return 150_000
+  if (level != null && level >= 3) return 90_000
+  return 60_000
+}
+
 export function pct(x: number): string {
   return `${Math.round(Math.max(0, Math.min(1, x)) * 100)}%`
 }

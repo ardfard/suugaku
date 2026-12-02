@@ -250,7 +250,9 @@ export interface SkillCell {
 export interface WeakProblem {
   problem_id: string
   prompt: string
+  visual?: Visual | null
   answer?: Answer
+  explanation?: string | null
   lesson_id?: string | null
   lesson_title?: string | null
   challenge_id?: string | null
@@ -262,6 +264,12 @@ export interface WeakProblem {
   last_attempt_at?: string
   last_attempt_id?: number | null
   last_response?: AttemptResponse | null
+  last_source?: AttemptSource | null
+  last_result?: AttemptResult | 'self_full' | 'self_partial' | 'self_none' | null
+  last_first_try?: boolean | null
+  last_hints_used?: number | null
+  last_duration_ms?: number | null
+  last_miss_at?: string | null
   box?: number | null
 }
 
@@ -269,7 +277,9 @@ export interface RecentAttempt {
   id: number
   problem_id: string
   prompt: string
+  visual?: Visual | null
   answer: Answer
+  explanation?: string | null
   lesson_id?: string | null
   lesson_title?: string | null
   challenge_id?: string | null
@@ -283,6 +293,27 @@ export interface RecentAttempt {
   duration_ms: number
   response?: AttemptResponse | null
   created_at: string
+}
+
+export interface LessonSignal {
+  lesson_id: string
+  title: string
+  unit_id: string
+  unit_title?: string | null
+  domain?: string | null
+  level?: number | null
+  attempts: number
+  hint_attempts: number
+  total_hints: number
+  avg_hints: number
+  timed_attempts: number
+  median_duration_ms?: number | null
+  avg_duration_ms?: number | null
+  hint_heavy: boolean
+  slow: boolean
+  completed: boolean
+  stars: number
+  last_attempt_at: string
 }
 
 export interface ProblemReport {
@@ -332,6 +363,7 @@ export interface Report {
   skill_map: SkillCell[]
   weak_problems: WeakProblem[]
   recent_attempts: RecentAttempt[]
+  lesson_signals?: LessonSignal[]
   recent_days: RecentDay[]
   lessons: ReportLesson[]
   challenges?: unknown[]

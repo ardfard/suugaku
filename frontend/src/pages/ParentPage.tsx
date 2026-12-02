@@ -1,18 +1,19 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
-import { ArrowLeft, Flag, KeyRound, Lock, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, Clock, Flag, KeyRound, Lightbulb, Lock, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react'
 import { api, isParentLocked } from '../api'
-import type { Answer, AttemptResponse, Domain, ProblemReport, Profile, Report } from '../types'
+import type { Answer, AttemptResponse, AttemptSource, Domain, ProblemReport, Profile, RecentAttempt, Report, Visual as VisualData } from '../types'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { answerKeyLabel, formatAttemptResponse } from '../lib/answer'
 import { domainSwatch } from '../lib/colors'
-import { dayMonth, minutesLabel, pct, shortDay } from '../lib/format'
+import { dayMonth, durationLabel, minutesLabel, pct, shortDay, slowThresholdMsForLevel } from '../lib/format'
 import { STAGES } from '../lib/stage'
-import { Avatar, Button, ConfirmDialog, Dialog, EmptyState, ErrorState, IconButton, Loading, SkeletonBlock, ThemeScope } from '../components/ui'
+import { Avatar, Button, ConfirmDialog, Dialog, EmptyState, ErrorState, IconButton, Loading, SkeletonBlock, Stars, ThemeScope } from '../components/ui'
 import { SetPin, UnlockPin } from '../components/PinGate'
 import { PinPad } from '../components/PinPad'
 import { ProfileForm } from '../components/ProfileForm'
 import { MathText } from '../components/MathText'
+import { Visual } from '../components/Visual'
 import { AccountSettings } from '../components/AccountSettings'
 
 export function ParentPage() {
@@ -188,6 +189,53 @@ interface ReportDraft {
   childResponse?: AttemptResponse | null
 }
 
+interface ProblemPreview {
+  origin: 'weak' | 'recent'
+  problemId: string
+  prompt: string
+  visual?: VisualData | null
+  answer?: Answer | null
+  explanation?: string | null
+  domain?: string | null
+  level?: number | null
+  lessonTitle?: string | null
+  attemptId?: number | null
+  response?: AttemptResponse | null
+  result?: RecentAttempt['result'] | null
+  firstTry?: boolean | null
+  hintsUsed?: number | null
+  durationMs?: number | null
+  source?: AttemptSource | null
+  timestamp?: string | null
+  attempts?: number
+  misses?: number
+  box?: number | null
+}
+
+const SOURCE_LABELS: Record<AttemptSource, string> = {
+  lesson: 'Pelajaran',
+  practice: 'Latihan',
+  daily: 'Latihan harian',
+  challenge: 'Tantangan',
+}
+
+function attemptStatusPill(
+  result: RecentAttempt['result'] | null | undefined,
+  firstTry: boolean | null | undefined,
+): { label: string; bg: string; color: string } | null {
+  if (!result) return null
+  if (result === 'correct' && firstTry) {
+    return { label: 'Benar', bg: 'var(--success-tint)', color: 'var(--success-ink)' }
+  }
+  if (result === 'correct') {
+    return { label: 'Benar (coba 2)', bg: 'var(--star-tint)', color: 'var(--star-ink)' }
+  }
+  if (result.startsWith('self_')) {
+    return { label: 'Dinilai sendiri', bg: 'var(--sky-tint)', color: 'var(--ink)' }
+  }
+  return { label: 'Salah', bg: 'var(--warn-tint)', color: 'var(--warn-ink)' }
+}
+
 function formatDateTime(iso: string): string {
   const d = new Date(iso)
   if (Number.isNaN(d.getTime())) return iso
@@ -203,6 +251,7 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
   const report = useAsync(() => api.report(profile.id), [profile.id])
   const reports = useAsync(() => api.parentReports(), [])
   const curriculum = useAsync(() => api.curriculum().catch(() => null), [])
+  const [preview, setPreview] = useState<ProblemPreview | null>(null)
   const [reportDraft, setReportDraft] = useState<ReportDraft | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
 
@@ -257,12 +306,14 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
       <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
         <SkillMap report={r} domains={domains} />
         <div className="flex flex-col gap-6 xl:w-[420px]">
-          <WeakList report={r} domains={domains} profileId={profile.id} onReport={setReportDraft} />
+          <WeakList report={r} domains={domains} profileId={profile.id} onPreview={setPreview} onReport={setReportDraft} />
           <ActivityBars report={r} />
         </div>
       </div>
 
-      <RecentAttemptsList report={r} domains={domains} profileId={profile.id} onReport={setReportDraft} />
+      <LessonSignalsList report={r} domains={domains} />
+
+      <RecentAttemptsList report={r} domains={domains} profileId={profile.id} onPreview={setPreview} onReport={setReportDraft} />
 
       <ReportedProblemsList
         reports={scopedReports}
@@ -275,6 +326,17 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
           reports.reload()
         }}
         onLocked={onLocked}
+      />
+
+      <ProblemPreviewDialog
+        preview={preview}
+        domains={domains}
+        profileId={profile.id}
+        onClose={() => setPreview(null)}
+        onReport={(draft) => {
+          setPreview(null)
+          setReportDraft(draft)
+        }}
       />
 
       <ReportProblemDialog
@@ -382,19 +444,26 @@ function WeakList({
   report,
   domains,
   profileId,
+  onPreview,
   onReport,
 }: {
   report: Report
   domains: Domain[]
   profileId: string
+  onPreview: (preview: ProblemPreview) => void
   onReport: (draft: ReportDraft) => void
 }) {
   const items = report.weak_problems.slice(0, 6)
   return (
     <section className="flex flex-col gap-3 rounded-card bg-surface p-6 ring-line" aria-labelledby="weak">
-      <h2 id="weak" className="m-0 text-lg font-bold text-ink">
-        Perlu perhatian
-      </h2>
+      <div className="flex flex-col gap-0.5">
+        <h2 id="weak" className="m-0 text-lg font-bold text-ink">
+          Perlu perhatian
+        </h2>
+        {items.length > 0 && (
+          <p className="m-0 text-[13px] text-ink-2">Ketuk soal untuk melihat gambar, jawaban, dan pembahasan</p>
+        )}
+      </div>
       {items.length === 0 ? (
         <p className="m-0 text-sm text-ink-2">Belum ada soal yang sering salah. Bagus!</p>
       ) : (
@@ -405,49 +474,188 @@ function WeakList({
             const childAns = w.answer ? formatAttemptResponse(w.last_response, w.answer) : null
             const keyAns = w.answer ? answerKeyLabel(w.answer) : null
             return (
-              <li key={w.problem_id} className="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
-                <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <MathText className="line-clamp-2 text-[15px] font-medium text-ink" text={w.prompt} />
-                  <span className="text-xs text-ink-3">
-                    {[dt, w.level ? `L${w.level}` : null, w.lesson_title].filter(Boolean).join(' · ')}
+              <li key={w.problem_id} className="flex items-start gap-2 border-b border-line py-2 last:border-b-0">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onPreview({
+                      origin: 'weak',
+                      problemId: w.problem_id,
+                      prompt: w.prompt,
+                      visual: w.visual,
+                      answer: w.answer,
+                      explanation: w.explanation,
+                      domain: w.domain,
+                      level: w.level,
+                      lessonTitle: w.lesson_title,
+                      attemptId: w.last_attempt_id,
+                      response: w.last_response,
+                      result: w.last_result,
+                      firstTry: w.last_first_try,
+                      hintsUsed: w.last_hints_used,
+                      durationMs: w.last_duration_ms,
+                      source: w.last_source,
+                      timestamp: w.last_miss_at ?? w.last_attempt_at,
+                      attempts: w.attempts,
+                      misses: w.misses,
+                      box: w.box,
+                    })
+                  }
+                  className="group flex min-w-0 flex-1 items-start gap-3 rounded-[10px] bg-transparent p-2 text-left transition hover:bg-surface-2"
+                >
+                  <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <MathText className="line-clamp-2 text-[15px] font-medium text-ink" text={w.prompt} />
+                    <span className="text-xs text-ink-3">
+                      {[dt, w.level ? `L${w.level}` : null, w.lesson_title].filter(Boolean).join(' · ')}
+                    </span>
+                    {(childAns || keyAns) && (
+                      <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-2">
+                        {childAns && (
+                          <span>
+                            Jawaban anak: <strong className="font-semibold text-ink"><MathText text={childAns} /></strong>
+                          </span>
+                        )}
+                        {childAns && keyAns && <span aria-hidden className="text-ink-3">·</span>}
+                        {keyAns && (
+                          <span>
+                            Kunci: <strong className="font-semibold text-ink"><MathText text={keyAns} /></strong>
+                          </span>
+                        )}
+                      </span>
+                    )}
                   </span>
-                  {(childAns || keyAns) && (
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-2">
-                      {childAns && (
-                        <span>
-                          Jawaban anak: <strong className="font-semibold text-ink"><MathText text={childAns} /></strong>
-                        </span>
-                      )}
-                      {childAns && keyAns && <span aria-hidden className="text-ink-3">·</span>}
-                      {keyAns && (
-                        <span>
-                          Kunci: <strong className="font-semibold text-ink"><MathText text={keyAns} /></strong>
+                  <span className="flex shrink-0 items-center gap-1 pt-0.5">
+                    <span className="whitespace-nowrap text-xs font-semibold text-warn">{w.misses}× salah</span>
+                    <ChevronRight aria-hidden className="h-4 w-4 text-ink-3 transition group-hover:translate-x-0.5 group-hover:text-ink" />
+                  </span>
+                  <span className="sr-only"> — Lihat detail</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onReport({
+                      problemId: w.problem_id,
+                      prompt: w.prompt,
+                      answer: w.answer,
+                      attemptId: w.last_attempt_id,
+                      profileId,
+                      childResponse: w.last_response,
+                    })
+                  }
+                  className="mt-2 inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-transparent px-2 py-1 text-xs font-medium text-ink-3 transition hover:bg-surface-2 hover:text-ink"
+                  aria-label={`Laporkan soal: ${promptSnippet(w.prompt)}`}
+                >
+                  <Flag aria-hidden className="h-3.5 w-3.5" /> Lapor
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function LessonSignalsList({ report, domains }: { report: Report; domains: Domain[] }) {
+  const [expanded, setExpanded] = useState(false)
+  const items = report.lesson_signals ?? []
+  const flaggedCount = items.filter((s) => s.hint_heavy || s.slow).length
+  const visible = expanded ? items : items.slice(0, 6)
+
+  return (
+    <section className="flex flex-col gap-3 rounded-card bg-surface p-6 ring-line" aria-labelledby="lesson-signals">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-col gap-0.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 id="lesson-signals" className="m-0 text-lg font-bold text-ink">
+              Catatan per pelajaran
+            </h2>
+            {flaggedCount > 0 && (
+              <span
+                className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                style={{ background: 'var(--star-tint)', color: 'var(--star-ink)' }}
+              >
+                {flaggedCount} perlu pendampingan
+              </span>
+            )}
+          </div>
+          <p className="m-0 text-[13px] text-ink-2">
+            Pemakaian petunjuk dan tempo pengerjaan tiap pelajaran (ditandai setelah minimal 3 soal)
+          </p>
+        </div>
+        {items.length > 6 && (
+          <button
+            type="button"
+            onClick={() => setExpanded((e) => !e)}
+            className="rounded-[8px] bg-surface-2 px-3 py-1.5 text-xs font-semibold text-ink-2 transition hover:text-ink"
+          >
+            {expanded ? 'Ringkas' : `Lihat semua (${items.length})`}
+          </button>
+        )}
+      </div>
+      {items.length === 0 ? (
+        <p className="m-0 text-sm text-ink-2">Belum ada pelajaran yang dikerjakan.</p>
+      ) : (
+        <ul className="m-0 flex list-none flex-col p-0">
+          {visible.map((s) => {
+            const sw = domainSwatch(domains, s.domain)
+            const dt = domains.find((d) => d.id === s.domain)?.title ?? s.domain
+            const avgHintsLabel = s.avg_hints.toLocaleString('id-ID', { maximumFractionDigits: 1 })
+            return (
+              <li
+                key={s.lesson_id}
+                className="flex flex-col gap-2 border-b border-line py-3 last:border-b-0 sm:flex-row sm:items-center sm:gap-3"
+              >
+                <div className="flex min-w-0 flex-1 items-start gap-3">
+                  <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[15px] font-semibold text-ink">{s.title}</span>
+                      {s.completed ? (
+                        <Stars value={s.stars} size={14} label={`${s.stars} dari 3 bintang`} />
+                      ) : (
+                        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+                          Sedang dikerjakan
                         </span>
                       )}
                     </div>
-                  )}
+                    <span className="text-xs text-ink-3">
+                      {[dt, s.level ? `L${s.level}` : null, s.unit_title].filter(Boolean).join(' · ')}
+                    </span>
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-ink-2">
+                      <span>
+                        {s.hint_attempts} dari {s.attempts} soal pakai petunjuk (rata-rata {avgHintsLabel})
+                      </span>
+                      {s.median_duration_ms != null && (
+                        <>
+                          <span aria-hidden className="text-ink-3">·</span>
+                          <span>Median {durationLabel(s.median_duration_ms)}</span>
+                        </>
+                      )}
+                    </div>
+                  </div>
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-1.5">
-                  <span className="text-xs font-semibold text-warn">{w.misses}× salah</span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onReport({
-                        problemId: w.problem_id,
-                        prompt: w.prompt,
-                        answer: w.answer,
-                        attemptId: w.last_attempt_id,
-                        profileId,
-                        childResponse: w.last_response,
-                      })
-                    }
-                    className="inline-flex items-center gap-1 rounded-[6px] bg-transparent px-2 py-1 text-xs font-medium text-ink-3 transition hover:bg-surface-2 hover:text-ink"
-                    aria-label={`Laporkan soal: ${promptSnippet(w.prompt)}`}
-                  >
-                    <Flag aria-hidden className="h-3.5 w-3.5" /> Lapor
-                  </button>
-                </div>
+                {(s.hint_heavy || s.slow) && (
+                  <div className="flex shrink-0 flex-wrap items-center gap-1.5 pl-4 sm:justify-end sm:pl-0">
+                    {s.hint_heavy && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                        style={{ background: 'var(--star-tint)', color: 'var(--star-ink)' }}
+                      >
+                        <Lightbulb aria-hidden className="h-3.5 w-3.5" /> Sering pakai petunjuk
+                      </span>
+                    )}
+                    {s.slow && (
+                      <span
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                        style={{ background: 'var(--warn-tint)', color: 'var(--warn-ink)' }}
+                      >
+                        <Clock aria-hidden className="h-3.5 w-3.5" /> Butuh waktu lama
+                      </span>
+                    )}
+                  </div>
+                )}
               </li>
             )
           })}
@@ -461,11 +669,13 @@ function RecentAttemptsList({
   report,
   domains,
   profileId,
+  onPreview,
   onReport,
 }: {
   report: Report
   domains: Domain[]
   profileId: string
+  onPreview: (preview: ProblemPreview) => void
   onReport: (draft: ReportDraft) => void
 }) {
   const [expanded, setExpanded] = useState(false)
@@ -478,7 +688,7 @@ function RecentAttemptsList({
           <h2 id="recent-attempts" className="m-0 text-lg font-bold text-ink">
             Soal terakhir
           </h2>
-          <p className="m-0 text-[13px] text-ink-2">Riwayat jawaban terbaru anak</p>
+          <p className="m-0 text-[13px] text-ink-2">Riwayat jawaban terbaru anak · ketuk soal untuk melihat pembahasan</p>
         </div>
         {items.length > 10 && (
           <button
@@ -499,69 +709,397 @@ function RecentAttemptsList({
             const dt = domains.find((d) => d.id === a.domain)?.title ?? a.domain
             const childAns = formatAttemptResponse(a.response, a.answer)
             const keyAns = answerKeyLabel(a.answer)
-            const statusPill =
-              a.result === 'correct' && a.first_try
-                ? { label: 'Benar', bg: 'var(--success-tint)', color: 'var(--success-ink)' }
-                : a.result === 'correct'
-                  ? { label: 'Benar (coba 2)', bg: 'var(--star-tint)', color: 'var(--star-ink)' }
-                  : a.result.startsWith('self_')
-                    ? { label: 'Dinilai sendiri', bg: 'var(--sky-tint)', color: 'var(--ink)' }
-                    : { label: 'Salah', bg: 'var(--warn-tint)', color: 'var(--warn-ink)' }
+            const statusPill = attemptStatusPill(a.result, a.first_try)
+            const slowAttempt = a.duration_ms >= slowThresholdMsForLevel(a.level)
             return (
-              <li key={a.id} className="flex items-start gap-3 border-b border-line py-3 last:border-b-0">
-                <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <MathText className="line-clamp-2 text-[15px] font-medium text-ink" text={a.prompt} />
-                  <span className="text-xs text-ink-3">
-                    {[dt, a.level ? `L${a.level}` : null, a.lesson_title, formatDateTime(a.created_at)].filter(Boolean).join(' · ')}
+              <li key={a.id} className="flex items-start gap-2 border-b border-line py-2 last:border-b-0">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onPreview({
+                      origin: 'recent',
+                      problemId: a.problem_id,
+                      prompt: a.prompt,
+                      visual: a.visual,
+                      answer: a.answer,
+                      explanation: a.explanation,
+                      domain: a.domain,
+                      level: a.level,
+                      lessonTitle: a.lesson_title,
+                      attemptId: a.id,
+                      response: a.response,
+                      result: a.result,
+                      firstTry: a.first_try,
+                      hintsUsed: a.hints_used,
+                      durationMs: a.duration_ms,
+                      source: a.source,
+                      timestamp: a.created_at,
+                    })
+                  }
+                  className="group flex min-w-0 flex-1 items-start gap-3 rounded-[10px] bg-transparent p-2 text-left transition hover:bg-surface-2"
+                >
+                  <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
+                    <MathText className="line-clamp-2 text-[15px] font-medium text-ink" text={a.prompt} />
+                    <span className="text-xs text-ink-3">
+                      {[dt, a.level ? `L${a.level}` : null, a.lesson_title, formatDateTime(a.created_at)].filter(Boolean).join(' · ')}
+                    </span>
+                    {(childAns || keyAns || a.hints_used > 0 || a.duration_ms > 0) && (
+                      <span className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-ink-2">
+                        {childAns && (
+                          <span>
+                            Jawaban anak: <strong className="font-semibold text-ink"><MathText text={childAns} /></strong>
+                          </span>
+                        )}
+                        {childAns && keyAns && <span aria-hidden className="text-ink-3">·</span>}
+                        {keyAns && (
+                          <span>
+                            Kunci: <strong className="font-semibold text-ink"><MathText text={keyAns} /></strong>
+                          </span>
+                        )}
+                        {a.hints_used > 0 && (
+                          <span className="inline-flex items-center gap-1 font-medium text-star-ink">
+                            <Lightbulb aria-hidden className="h-3 w-3" /> {a.hints_used} petunjuk
+                          </span>
+                        )}
+                        {a.duration_ms > 0 && (
+                          <span className={`inline-flex items-center gap-1 ${slowAttempt ? 'font-medium text-warn-ink' : 'text-ink-3'}`}>
+                            <Clock aria-hidden className="h-3 w-3" /> {durationLabel(a.duration_ms)}
+                          </span>
+                        )}
+                      </span>
+                    )}
                   </span>
-                  {(childAns || keyAns) && (
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-2">
-                      {childAns && (
-                        <span>
-                          Jawaban anak: <strong className="font-semibold text-ink"><MathText text={childAns} /></strong>
-                        </span>
-                      )}
-                      {childAns && keyAns && <span aria-hidden className="text-ink-3">·</span>}
-                      {keyAns && (
-                        <span>
-                          Kunci: <strong className="font-semibold text-ink"><MathText text={keyAns} /></strong>
-                        </span>
-                      )}
-                    </div>
-                  )}
-                </div>
-                <div className="flex shrink-0 flex-col items-end gap-1.5 sm:flex-row sm:items-center sm:gap-2.5">
-                  <span
-                    className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                    style={{ background: statusPill.bg, color: statusPill.color }}
-                  >
-                    {statusPill.label}
+                  <span className="flex shrink-0 items-center gap-1.5 pt-0.5">
+                    {statusPill && (
+                      <span
+                        className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                        style={{ background: statusPill.bg, color: statusPill.color }}
+                      >
+                        {statusPill.label}
+                      </span>
+                    )}
+                    <ChevronRight aria-hidden className="h-4 w-4 text-ink-3 transition group-hover:translate-x-0.5 group-hover:text-ink" />
                   </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onReport({
-                        problemId: a.problem_id,
-                        prompt: a.prompt,
-                        answer: a.answer,
-                        attemptId: a.id,
-                        profileId,
-                        childResponse: a.response,
-                      })
-                    }
-                    className="inline-flex items-center gap-1 rounded-[6px] bg-transparent px-2 py-1 text-xs font-medium text-ink-3 transition hover:bg-surface-2 hover:text-ink"
-                    aria-label={`Laporkan soal: ${promptSnippet(a.prompt)}`}
-                  >
-                    <Flag aria-hidden className="h-3.5 w-3.5" /> Lapor
-                  </button>
-                </div>
+                  <span className="sr-only"> — Lihat detail</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onReport({
+                      problemId: a.problem_id,
+                      prompt: a.prompt,
+                      answer: a.answer,
+                      attemptId: a.id,
+                      profileId,
+                      childResponse: a.response,
+                    })
+                  }
+                  className="mt-2 inline-flex shrink-0 items-center gap-1 rounded-[6px] bg-transparent px-2 py-1 text-xs font-medium text-ink-3 transition hover:bg-surface-2 hover:text-ink"
+                  aria-label={`Laporkan soal: ${promptSnippet(a.prompt)}`}
+                >
+                  <Flag aria-hidden className="h-3.5 w-3.5" /> Lapor
+                </button>
               </li>
             )
           })}
         </ul>
       )}
     </section>
+  )
+}
+
+function ProblemPreviewDialog({
+  preview,
+  domains,
+  profileId,
+  onClose,
+  onReport,
+}: {
+  preview: ProblemPreview | null
+  domains: Domain[]
+  profileId: string
+  onClose: () => void
+  onReport: (draft: ReportDraft) => void
+}) {
+  const sw = preview ? domainSwatch(domains, preview.domain) : null
+  const domainTitle = preview ? (domains.find((d) => d.id === preview.domain)?.title ?? preview.domain) : null
+  const childAns = preview?.answer ? formatAttemptResponse(preview.response, preview.answer) : null
+  const keyAns = preview?.answer ? answerKeyLabel(preview.answer) : null
+  const statusPill = preview ? attemptStatusPill(preview.result, preview.firstTry) : null
+  const tries = preview?.response?.tries ?? []
+
+  const choiceTriesByIndex = new Map<number, number[]>()
+  tries.forEach((t, idx) => {
+    if (t.type === 'choice' && Number.isInteger(t.index) && t.index >= 0) {
+      const arr = choiceTriesByIndex.get(t.index) ?? []
+      arr.push(idx + 1)
+      choiceTriesByIndex.set(t.index, arr)
+    }
+  })
+
+  const tryBadgeLabel = (tryNums: number[]) =>
+    tries.length > 1 ? `Coba ${tryNums.join(', ')}` : 'Jawaban anak'
+
+  return (
+    <Dialog open={preview !== null} onClose={onClose} title="Detail soal" size="lg" labelledBy="problem-preview-title">
+      {preview && sw && (
+        <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-ink-2">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: sw.main }} />
+                {[domainTitle, preview.level ? `L${preview.level}` : null].filter(Boolean).join(' · ')}
+              </span>
+              {preview.lessonTitle && (
+                <>
+                  <span aria-hidden className="text-ink-3">·</span>
+                  <span>{preview.lessonTitle}</span>
+                </>
+              )}
+              {preview.source && (
+                <>
+                  <span aria-hidden className="text-ink-3">·</span>
+                  <span>{SOURCE_LABELS[preview.source]}</span>
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {statusPill && (
+                <span
+                  className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  style={{ background: statusPill.bg, color: statusPill.color }}
+                >
+                  {statusPill.label}
+                </span>
+              )}
+              {preview.origin === 'weak' && preview.misses != null && preview.attempts != null && (
+                <span
+                  className="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  style={{ background: 'var(--warn-tint)', color: 'var(--warn-ink)' }}
+                >
+                  {preview.misses}× salah dari {preview.attempts}× coba
+                </span>
+              )}
+              {preview.origin === 'weak' && preview.box != null && (
+                <span className="inline-flex items-center rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-medium text-ink-2">
+                  Kotak ulasan {preview.box}
+                </span>
+              )}
+              {preview.hintsUsed != null && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  style={
+                    preview.hintsUsed > 0
+                      ? { background: 'var(--star-tint)', color: 'var(--star-ink)' }
+                      : { background: 'var(--surface-2)', color: 'var(--ink-2)' }
+                  }
+                >
+                  <Lightbulb aria-hidden className="h-3.5 w-3.5" />
+                  {preview.hintsUsed > 0 ? `${preview.hintsUsed} petunjuk` : 'Tanpa petunjuk'}
+                </span>
+              )}
+              {preview.durationMs != null && preview.durationMs > 0 && (
+                <span
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                  style={
+                    preview.durationMs >= slowThresholdMsForLevel(preview.level)
+                      ? { background: 'var(--warn-tint)', color: 'var(--warn-ink)' }
+                      : { background: 'var(--surface-2)', color: 'var(--ink-2)' }
+                  }
+                >
+                  <Clock aria-hidden className="h-3.5 w-3.5" />
+                  {durationLabel(preview.durationMs)}
+                </span>
+              )}
+              {preview.timestamp && (
+                <span className="text-xs text-ink-3">
+                  {preview.origin === 'weak' ? 'Salah terakhir: ' : ''}
+                  {formatDateTime(preview.timestamp)}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-4 rounded-card bg-surface-2/60 p-4 ring-line">
+            <MathText as="p" className="m-0 text-base font-medium leading-relaxed text-ink" text={preview.prompt} />
+            {preview.visual && (
+              <div className="flex justify-center">
+                <Visual visual={preview.visual} size="md" />
+              </div>
+            )}
+
+            {preview.answer?.type === 'choice' && (() => {
+              const ans = preview.answer
+              return (
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label="Pilihan jawaban">
+                  {ans.options.map((opt, idx) => {
+                    const isCorrect = idx === ans.correct
+                    const childTryNums = choiceTriesByIndex.get(idx) ?? []
+                    const isChosen = childTryNums.length > 0
+                    const borderStyle = isCorrect
+                      ? '2px solid var(--success)'
+                      : isChosen
+                        ? '2px solid var(--warn)'
+                        : '1px solid var(--line)'
+                    const bgStyle = isCorrect
+                      ? 'var(--success-tint)'
+                      : isChosen
+                        ? 'var(--warn-tint)'
+                        : 'var(--surface)'
+                    return (
+                      <div
+                        key={idx}
+                        className="flex flex-col gap-1.5 rounded-[12px] px-3.5 py-2.5 text-sm"
+                        style={{ background: bgStyle, border: borderStyle }}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <MathText className="font-medium text-ink" text={opt} />
+                          {isCorrect && <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-success" />}
+                        </div>
+                        {(isCorrect || isChosen) && (
+                          <div className="flex flex-wrap gap-1">
+                            {isCorrect && (
+                              <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-semibold text-success-ink">
+                                Kunci
+                              </span>
+                            )}
+                            {isChosen && (
+                              <span
+                                className={`rounded-full bg-surface px-2 py-0.5 text-[11px] font-semibold ${isCorrect ? 'text-success-ink' : 'text-warn-ink'}`}
+                              >
+                                {tryBadgeLabel(childTryNums)}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+              )
+            })()}
+
+            {preview.answer?.type === 'choice_visual' && (() => {
+              const ans = preview.answer
+              return (
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2" aria-label="Pilihan gambar">
+                  {ans.options.map((opt, idx) => {
+                    const isCorrect = idx === ans.correct
+                    const childTryNums = choiceTriesByIndex.get(idx) ?? []
+                    const isChosen = childTryNums.length > 0
+                    const borderStyle = isCorrect
+                      ? '2px solid var(--success)'
+                      : isChosen
+                        ? '2px solid var(--warn)'
+                        : '1px solid var(--line)'
+                    const bgStyle = isCorrect
+                      ? 'var(--success-tint)'
+                      : isChosen
+                        ? 'var(--warn-tint)'
+                        : 'var(--surface)'
+                    return (
+                      <div
+                        key={idx}
+                        className="flex flex-col items-center gap-2 overflow-x-auto rounded-[12px] p-3"
+                        style={{ background: bgStyle, border: borderStyle }}
+                      >
+                        <div className="flex w-full items-center justify-between gap-1 text-xs">
+                          <span className="font-semibold text-ink-2">Pilihan {idx + 1}</span>
+                          <div className="flex flex-wrap gap-1">
+                            {isCorrect && (
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-surface px-2 py-0.5 text-[11px] font-semibold text-success-ink">
+                                <Check aria-hidden className="h-3 w-3" /> Kunci
+                              </span>
+                            )}
+                            {isChosen && (
+                              <span
+                                className={`rounded-full bg-surface px-2 py-0.5 text-[11px] font-semibold ${isCorrect ? 'text-success-ink' : 'text-warn-ink'}`}
+                              >
+                                {tryBadgeLabel(childTryNums)}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <Visual visual={opt} size="sm" framed={false} />
+                      </div>
+                    )
+                  })}
+                </div>
+              )
+            })()}
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="flex flex-col gap-1 rounded-[12px] bg-surface-2 p-3.5">
+              <span className="text-xs font-semibold text-ink-2">
+                Jawaban anak
+                {preview.origin === 'weak' ? ' (salah terakhir)' : ''}
+              </span>
+              {childAns ? (
+                <div className="text-base font-semibold text-ink">
+                  <MathText text={childAns} />
+                </div>
+              ) : (
+                <span className="text-sm italic text-ink-3">Jawaban tidak tersimpan</span>
+              )}
+              {tries.length > 1 && (
+                <span className="text-xs text-ink-3">{tries.length} percobaan berurutan</span>
+              )}
+            </div>
+
+            <div className="flex flex-col gap-1 rounded-[12px] bg-success-tint/60 p-3.5">
+              <span className="text-xs font-semibold text-success-ink">Kunci jawaban</span>
+              {keyAns ? (
+                <div className="text-base font-semibold text-ink">
+                  <MathText text={keyAns} />
+                </div>
+              ) : (
+                <span className="text-sm text-ink-3">—</span>
+              )}
+              {preview.answer?.type === 'text' && preview.answer.accept.length > 1 && (
+                <span className="text-xs text-ink-2">
+                  Juga diterima: {preview.answer.accept.slice(1).join(', ')}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {preview.explanation ? (
+            <div className="flex flex-col gap-1.5 rounded-[12px] bg-sky-tint/50 p-4">
+              <span className="text-xs font-bold uppercase tracking-wide text-ink-2">Pembahasan</span>
+              <MathText as="p" className="m-0 text-sm leading-relaxed text-ink" text={preview.explanation} />
+            </div>
+          ) : (
+            <p className="m-0 text-xs italic text-ink-3">Pembahasan tertulis belum tersedia untuk soal ini.</p>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <Button
+              variant="ghost"
+              size="sm"
+              type="button"
+              onClick={() =>
+                onReport({
+                  problemId: preview.problemId,
+                  prompt: preview.prompt,
+                  answer: preview.answer,
+                  attemptId: preview.attemptId,
+                  profileId,
+                  childResponse: preview.response,
+                })
+              }
+            >
+              <Flag aria-hidden className="h-4 w-4" /> Laporkan soal
+            </Button>
+            <Button variant="primary" size="md" type="button" onClick={onClose} autoFocus>
+              Tutup
+            </Button>
+          </div>
+        </div>
+      )}
+    </Dialog>
   )
 }
 

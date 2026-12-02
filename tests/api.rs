@@ -983,6 +983,8 @@ async fn attempt_response_validation_and_parent_report_enrichment() {
                 "source": "daily",
                 "result": "correct",
                 "first_try": false,
+                "hints_used": 2,
+                "duration_ms": 42000,
                 "response": { "tries": [{ "type": "choice", "index": 0 }, { "type": "choice", "index": 1 }] }
             }),
         )
@@ -998,6 +1000,8 @@ async fn attempt_response_validation_and_parent_report_enrichment() {
                 "source": "daily",
                 "result": "correct",
                 "first_try": true,
+                "hints_used": 0,
+                "duration_ms": 12000,
                 "response": { "tries": [{ "type": "choice", "index": 1 }] }
             }),
         )
@@ -1008,7 +1012,8 @@ async fn attempt_response_validation_and_parent_report_enrichment() {
     let rep = app.get(&format!("/api/parent/report/{pid}")).await;
     assert_eq!(rep.status, StatusCode::OK, "{:?}", rep.body);
 
-    // weak_problems surfaces the latest MISS (miss2), not the subsequent first-try correct.
+    // weak_problems surfaces the latest MISS (miss2), not the subsequent first-try correct,
+    // along with full drilldown fields (visual, explanation, attempt metadata).
     let weak = rep.body["weak_problems"].as_array().unwrap();
     let p01 = weak
         .iter()
@@ -1020,8 +1025,19 @@ async fn attempt_response_validation_and_parent_report_enrichment() {
         json!({ "tries": [{ "type": "choice", "index": 0 }, { "type": "choice", "index": 1 }] })
     );
     assert_eq!(p01["answer"]["type"], "choice");
+    assert_eq!(p01["visual"]["kind"], "emoji_row");
+    assert_eq!(
+        p01["explanation"],
+        "Polanya 🍎🍌 berulang. Setelah 🍎 datang 🍌."
+    );
+    assert_eq!(p01["last_source"], "daily");
+    assert_eq!(p01["last_result"], "correct");
+    assert_eq!(p01["last_first_try"], false);
+    assert_eq!(p01["last_hints_used"], 2);
+    assert_eq!(p01["last_duration_ms"], 42000);
+    assert!(p01["last_miss_at"].is_string());
 
-    // recent_attempts ordered newest first with response and answer
+    // recent_attempts ordered newest first with response, answer, visual, and explanation
     let recent = rep.body["recent_attempts"].as_array().unwrap();
     assert_eq!(recent.len(), 8);
     assert_eq!(recent[0]["id"], latest_id);
@@ -1030,13 +1046,199 @@ async fn attempt_response_validation_and_parent_report_enrichment() {
     assert_eq!(recent[0]["result"], "correct");
     assert_eq!(recent[0]["first_try"], true);
     assert_eq!(recent[0]["answer"]["type"], "choice");
+    assert_eq!(recent[0]["visual"]["kind"], "emoji_row");
+    assert_eq!(
+        recent[0]["explanation"],
+        "Polanya 🍎🍌 berulang. Setelah 🍎 datang 🍌."
+    );
     assert_eq!(
         recent[0]["response"],
         json!({ "tries": [{ "type": "choice", "index": 1 }] })
     );
     assert_eq!(recent[1]["id"], latest_miss_id);
     assert_eq!(recent[7]["problem_id"], "pola-gambar-berulang-p02");
+    assert_eq!(recent[7]["visual"], Value::Null);
+    assert!(recent[7]["explanation"].is_string());
     assert_eq!(recent[7]["response"], Value::Null);
+
+    app.cleanup().await;
+}
+
+#[tokio::test]
+async fn parent_report_lesson_signals() {
+    let app = TestApp::spawn().await;
+    let pid = app.login_new_profile("Dina", 1).await;
+
+    // Lesson 1 (pola-gambar-berulang): 5 attempts (3 valid durations [60_000, 70_000, 80_000] -> median 70_000,
+    // plus one 0ms and one >30min idle outlier that must be excluded), total hints = 6 (avg 1.2).
+    // -> both hint_heavy and slow!
+    for (problem_id, hints_used, duration_ms) in [
+        ("pola-gambar-berulang-p01", 2, 60_000),
+        ("pola-gambar-berulang-p02", 1, 70_000),
+        ("pola-gambar-berulang-p03", 1, 80_000),
+        ("pola-gambar-berulang-p04", 1, 0),
+        ("pola-gambar-berulang-p05", 1, 2_000_000),
+    ] {
+        let r = app
+            .post(
+                "/api/attempts",
+                json!({
+                    "problem_id": problem_id,
+                    "source": "practice",
+                    "result": "correct",
+                    "first_try": true,
+                    "hints_used": hints_used,
+                    "duration_ms": duration_ms,
+                }),
+            )
+            .await;
+        assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+    }
+    app.post(
+        "/api/lessons/pola-gambar-berulang/complete",
+        json!({ "correct": 4, "total": 5 }),
+    )
+    .await;
+
+    // Lesson 2 (pola-gambar-tumbuh): only 2 attempts with heavy hints & slow duration -> below
+    // minimum sample size (3), so NOT flagged.
+    for (problem_id, hints_used, duration_ms) in [
+        ("pola-gambar-tumbuh-p01", 3, 95_000),
+        ("pola-gambar-tumbuh-p02", 2, 110_000),
+    ] {
+        let r = app
+            .post(
+                "/api/attempts",
+                json!({
+                    "problem_id": problem_id,
+                    "source": "practice",
+                    "result": "correct",
+                    "first_try": true,
+                    "hints_used": hints_used,
+                    "duration_ms": duration_ms,
+                }),
+            )
+            .await;
+        assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+    }
+
+    // Lesson 3 (membilang-sampai-20): 3 attempts, 1 hint total (avg 0.333), fast median (15_000 ms),
+    // not completed yet -> neither flag, completed: false.
+    for (problem_id, hints_used, duration_ms) in [
+        ("membilang-sampai-20-p01", 0, 10_000),
+        ("membilang-sampai-20-p02", 1, 15_000),
+        ("membilang-sampai-20-p01", 0, 20_000),
+    ] {
+        let r = app
+            .post(
+                "/api/attempts",
+                json!({
+                    "problem_id": problem_id,
+                    "source": "practice",
+                    "result": "correct",
+                    "first_try": true,
+                    "hints_used": hints_used,
+                    "duration_ms": duration_ms,
+                }),
+            )
+            .await;
+        assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+    }
+
+    // Lesson 4 (luas-persegi-panjang, level 4): median 75_000 ms is >= 60_000 ms (L1-L2 threshold)
+    // but < 90_000 ms (L3-L4 threshold), so slow must be false.
+    for (problem_id, duration_ms) in [
+        ("luas-persegi-panjang-p01", 70_000),
+        ("luas-persegi-panjang-p02", 75_000),
+        ("luas-persegi-panjang-c01", 80_000),
+    ] {
+        let r = app
+            .post(
+                "/api/attempts",
+                json!({
+                    "problem_id": problem_id,
+                    "source": "practice",
+                    "result": "correct",
+                    "first_try": true,
+                    "hints_used": 0,
+                    "duration_ms": duration_ms,
+                }),
+            )
+            .await;
+        assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+    }
+
+    // Orphaned lesson (no longer present in content/) must be excluded from lesson_signals.
+    let profile_uuid = uuid::Uuid::parse_str(&pid).unwrap();
+    for _ in 0..4 {
+        sqlx::query(
+            "INSERT INTO attempts (profile_id, problem_id, lesson_id, unit_id, source, result, first_try, hints_used, duration_ms)
+             VALUES ($1, 'deleted-lesson-p01', 'deleted-lesson-gone', 'deleted-unit', 'practice', 'incorrect', false, 3, 120000)",
+        )
+        .bind(profile_uuid)
+        .execute(&app.pool)
+        .await
+        .unwrap();
+    }
+
+    let rep = app.get(&format!("/api/parent/report/{pid}")).await;
+    assert_eq!(rep.status, StatusCode::OK, "{:?}", rep.body);
+    let signals = rep.body["lesson_signals"].as_array().unwrap();
+    assert_eq!(signals.len(), 4);
+    assert!(
+        signals
+            .iter()
+            .all(|s| s["lesson_id"] != "deleted-lesson-gone"),
+        "removed lessons must not appear in lesson_signals"
+    );
+
+    // Flagged lesson sorts first despite being attempted earlier than the others,
+    // and excludes both 0ms and >1_800_000ms idle outliers from timed_attempts/median.
+    assert_eq!(signals[0]["lesson_id"], "pola-gambar-berulang");
+    assert_eq!(signals[0]["attempts"], 5);
+    assert_eq!(signals[0]["hint_attempts"], 5);
+    assert_eq!(signals[0]["total_hints"], 6);
+    assert_eq!(signals[0]["avg_hints"], 1.2);
+    assert_eq!(signals[0]["timed_attempts"], 3);
+    assert_eq!(signals[0]["median_duration_ms"], 70_000);
+    assert_eq!(signals[0]["avg_duration_ms"], 70_000);
+    assert_eq!(signals[0]["hint_heavy"], true);
+    assert_eq!(signals[0]["slow"], true);
+    assert_eq!(signals[0]["completed"], true);
+    assert_eq!(signals[0]["stars"], 2);
+
+    // Unflagged lessons follow (most recently attempted first).
+    let luas = signals
+        .iter()
+        .find(|s| s["lesson_id"] == "luas-persegi-panjang")
+        .unwrap();
+    assert_eq!(luas["level"], 4);
+    assert_eq!(luas["timed_attempts"], 3);
+    assert_eq!(luas["median_duration_ms"], 75_000);
+    assert_eq!(luas["slow"], false);
+    assert_eq!(luas["hint_heavy"], false);
+
+    let tumbuh = signals
+        .iter()
+        .find(|s| s["lesson_id"] == "pola-gambar-tumbuh")
+        .unwrap();
+    assert_eq!(tumbuh["attempts"], 2);
+    assert_eq!(tumbuh["hint_heavy"], false);
+    assert_eq!(tumbuh["slow"], false);
+    assert_eq!(tumbuh["completed"], false);
+    assert_eq!(tumbuh["stars"], 0);
+
+    let membilang = signals
+        .iter()
+        .find(|s| s["lesson_id"] == "membilang-sampai-20")
+        .unwrap();
+    assert_eq!(membilang["attempts"], 3);
+    assert_eq!(membilang["total_hints"], 1);
+    assert_eq!(membilang["avg_hints"], 0.333);
+    assert_eq!(membilang["median_duration_ms"], 15_000);
+    assert_eq!(membilang["hint_heavy"], false);
+    assert_eq!(membilang["slow"], false);
+    assert_eq!(membilang["completed"], false);
 
     app.cleanup().await;
 }

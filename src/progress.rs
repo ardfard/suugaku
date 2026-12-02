@@ -118,6 +118,37 @@ pub fn streak(days: &[NaiveDate], today: NaiveDate) -> i32 {
     n
 }
 
+/// Minimum attempts before a lesson is flagged as hint-heavy or slow (avoids single-attempt noise).
+pub const MIN_LESSON_SIGNAL_ATTEMPTS: i64 = 3;
+/// Maximum plausible attempt duration (ms) included in per-lesson duration stats (30 minutes).
+pub const MAX_VALID_DURATION_MS: i32 = 1_800_000;
+
+/// Level-scaled median duration threshold (ms) for flagging a lesson as slow:
+/// L1–L2 → 60 s, L3–L4 → 90 s, L5–L6 → 150 s (defaults to 60 s if level is unknown).
+pub fn slow_threshold_ms_for_level(level: Option<i32>) -> i64 {
+    match level {
+        Some(l) if l >= 5 => 150_000,
+        Some(l) if l >= 3 => 90_000,
+        _ => 60_000,
+    }
+}
+
+/// True when a lesson has enough attempts and averages at least 1 hint per attempt.
+pub fn is_lesson_hint_heavy(attempts: i64, total_hints: i64) -> bool {
+    attempts >= MIN_LESSON_SIGNAL_ATTEMPTS && total_hints >= attempts
+}
+
+/// True when a lesson has enough timed attempts and median duration meets its level threshold.
+pub fn is_lesson_slow(
+    timed_attempts: i64,
+    median_duration_ms: Option<i64>,
+    level: Option<i32>,
+) -> bool {
+    let threshold = slow_threshold_ms_for_level(level);
+    timed_attempts >= MIN_LESSON_SIGNAL_ATTEMPTS
+        && median_duration_ms.is_some_and(|ms| ms >= threshold)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -213,5 +244,40 @@ mod tests {
     fn mastery_mean() {
         assert_eq!(mastery(&[3, 0]), 0.5);
         assert_eq!(mastery(&[]), 0.0);
+    }
+
+    #[test]
+    fn lesson_signal_thresholds() {
+        // Level-scaled slow thresholds
+        assert_eq!(slow_threshold_ms_for_level(None), 60_000);
+        assert_eq!(slow_threshold_ms_for_level(Some(1)), 60_000);
+        assert_eq!(slow_threshold_ms_for_level(Some(2)), 60_000);
+        assert_eq!(slow_threshold_ms_for_level(Some(3)), 90_000);
+        assert_eq!(slow_threshold_ms_for_level(Some(4)), 90_000);
+        assert_eq!(slow_threshold_ms_for_level(Some(5)), 150_000);
+        assert_eq!(slow_threshold_ms_for_level(Some(6)), 150_000);
+
+        // Below minimum attempt count -> never flagged
+        assert!(!is_lesson_hint_heavy(0, 0));
+        assert!(!is_lesson_hint_heavy(2, 6));
+        assert!(!is_lesson_slow(0, Some(90_000), Some(1)));
+        assert!(!is_lesson_slow(2, Some(200_000), Some(1)));
+
+        // Hint-heavy requires avg_hints >= 1.0 (total_hints >= attempts)
+        assert!(!is_lesson_hint_heavy(3, 2));
+        assert!(is_lesson_hint_heavy(3, 3));
+        assert!(is_lesson_hint_heavy(4, 5));
+
+        // Slow requires timed_attempts >= 3 and median >= level threshold
+        assert!(!is_lesson_slow(3, None, Some(1)));
+        assert!(!is_lesson_slow(3, Some(59_999), Some(1)));
+        assert!(is_lesson_slow(3, Some(60_000), Some(1)));
+        assert!(is_lesson_slow(3, Some(60_000), None));
+
+        assert!(!is_lesson_slow(3, Some(89_999), Some(4)));
+        assert!(is_lesson_slow(3, Some(90_000), Some(4)));
+
+        assert!(!is_lesson_slow(3, Some(149_999), Some(6)));
+        assert!(is_lesson_slow(5, Some(150_000), Some(6)));
     }
 }

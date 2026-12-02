@@ -243,16 +243,27 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
     "accuracy": float|null, "lesson_count", "lessons_completed", "unit_ids": [string]
   }],
   "weak_problems": [{
-    "problem_id", "prompt", "answer": Answer, "lesson_id": string|null, "lesson_title": string|null,
+    "problem_id", "prompt", "visual": Visual|null, "answer": Answer,
+    "explanation": string|null, "lesson_id": string|null, "lesson_title": string|null,
     "challenge_id": string|null, "unit_id", "domain", "level",
     "attempts", "misses", "last_attempt_at", "last_attempt_id": int|null,
-    "last_response": object|null, "box": int|null
+    "last_response": object|null, "last_source": string|null, "last_result": string|null,
+    "last_first_try": bool|null, "last_hints_used": int|null, "last_duration_ms": int|null,
+    "last_miss_at": string|null, "box": int|null
   }],
   "recent_attempts": [{
-    "id", "problem_id", "prompt", "answer": Answer, "lesson_id": string|null,
+    "id", "problem_id", "prompt", "visual": Visual|null, "answer": Answer,
+    "explanation": string|null, "lesson_id": string|null,
     "lesson_title": string|null, "challenge_id": string|null, "unit_id", "domain", "level",
     "source", "result", "first_try", "hints_used", "duration_ms",
     "response": object|null, "created_at"
+  }],
+  "lesson_signals": [{
+    "lesson_id", "title", "unit_id", "unit_title": string|null, "domain": string|null,
+    "level": int|null, "attempts", "hint_attempts", "total_hints", "avg_hints": float,
+    "timed_attempts", "median_duration_ms": int|null, "avg_duration_ms": int|null,
+    "hint_heavy": bool, "slow": bool, "completed": bool, "stars": 0..3,
+    "last_attempt_at"
   }],
   "recent_days": [{"day": "YYYY-MM-DD", "active": bool, "attempts", "correct", "duration_ms"}],
   "lessons": [{"lesson_id", "title", "unit_id", "unit_title", "domain", "level",
@@ -262,8 +273,9 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
 }
 ```
 - `skill_map` has one cell for every (domain, level) that has units in the content. Cells are sorted by domain in `curriculum.json` order, then by level. `correct` counts first-try correct answers.
-- `weak_problems` lists up to 10 problems with at least one miss, most misses first, enriched with `answer`, `last_attempt_id`, and `last_response` from the child's latest missed (non-first-try-correct) attempt.
-- `recent_attempts` lists up to 30 of the most recent attempts (newest first, sampled from the latest 60 rows and filtered to problems present in the current content; may return fewer than 30 after content removals).
+- `weak_problems` lists up to 10 problems with at least one miss, most misses first, enriched with `visual`, `answer`, `explanation`, and details (`last_attempt_id`, `last_response`, `last_source`, `last_result`, `last_first_try`, `last_hints_used`, `last_duration_ms`, `last_miss_at`) from the child's latest missed (non-first-try-correct) attempt.
+- `recent_attempts` lists up to 30 of the most recent attempts (newest first, sampled from the latest 60 rows and filtered to problems present in the current content; may return fewer than 30 after content removals), enriched with `visual`, `answer`, and `explanation`.
+- `lesson_signals` aggregates all attempts per lesson present in the current content (both completed and in-progress), sorted with flagged lessons first, then most recently attempted. Duration stats (`timed_attempts`, `median_duration_ms`, `avg_duration_ms`) exclude `duration_ms = 0` and idle outliers `> 1_800_000` ms (30 minutes). `hint_heavy` is `true` when `attempts >= 3` and `avg_hints >= 1.0` (`total_hints >= attempts`); `slow` is `true` when `timed_attempts >= 3` and `median_duration_ms` meets the level-scaled threshold (`60_000` ms for L1–L2, `90_000` ms for L3–L4, `150_000` ms for L5–L6; defaults to `60_000` ms if level is unknown).
 - `recent_days` covers exactly the last 14 days, oldest first, ending today.
 - `lessons` and `challenges` list completed items only, most recent first.
 
