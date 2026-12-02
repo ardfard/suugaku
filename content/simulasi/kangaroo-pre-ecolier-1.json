@@ -1,0 +1,45 @@
+{
+  "id": "kangaroo-pre-ecolier-1",
+  "title": "Simulasi Kangaroo Pre-Ecolier 1",
+  "description": "18 soal pilihan dari Tantangan Kelas 1–2 lintas 7 bidang dengan skor gaya Kangaroo (3, 4, dan 5 poin untuk jawaban benar di percobaan pertama). Tanpa batas waktu.",
+  "levels": [1, 2],
+  "time_limit_minutes": null,
+  "sections": [
+    {
+      "title": "Bagian A · 3 Poin",
+      "points": 3,
+      "problem_ids": [
+        "tantangan-pola-l1-p01",
+        "tantangan-bilangan-l1-p02",
+        "tantangan-pengukuran-l1-p01",
+        "tantangan-geometri-l2-p04",
+        "tantangan-logika-l2-p01",
+        "tantangan-kombinatorika-l2-p03"
+      ]
+    },
+    {
+      "title": "Bagian B · 4 Poin",
+      "points": 4,
+      "problem_ids": [
+        "tantangan-aljabar-l1-p07",
+        "tantangan-geometri-l1-p05",
+        "tantangan-kombinatorika-l1-p05",
+        "tantangan-pengukuran-l2-p05",
+        "tantangan-bilangan-l2-p05",
+        "tantangan-logika-l2-p05"
+      ]
+    },
+    {
+      "title": "Bagian C · 5 Poin",
+      "points": 5,
+      "problem_ids": [
+        "tantangan-pola-l1-p09",
+        "tantangan-bilangan-l1-p08",
+        "tantangan-kombinatorika-l1-p09",
+        "tantangan-aljabar-l2-p09",
+        "tantangan-geometri-l2-p08",
+        "tantangan-logika-l2-p09"
+      ]
+    }
+  ]
+}

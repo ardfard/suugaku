@@ -19,7 +19,7 @@ JSON over HTTP. Everything is under `/api` except `/healthz` and `/readyz`. Any 
   | 403 | `bad_origin` | production only: non-GET request whose `Origin` is not in `ALLOWED_ORIGINS` |
   | 403 | `parent_locked` | parent endpoint called while a PIN is set and the parent session is not unlocked |
   | 403 | `wrong_pin` | wrong PIN on unlock or PIN change |
-  | 404 | `not_found` | unknown profile (or one owned by another account), unit, lesson, challenge, or endpoint |
+  | 404 | `not_found` | unknown profile (or one owned by another account), unit, lesson, challenge, simulasi, or endpoint |
   | 405 | `method_not_allowed` | |
   | 409 | `email_taken` | register: email already has an account |
   | 415 | `bad_request` | body is not `Content-Type: application/json` |
@@ -34,7 +34,7 @@ JSON over HTTP. Everything is under `/api` except `/healthz` and `/readyz`. Any 
   - `suugaku_parent`: HMAC-signed parent session (12 hours), bound to the account. It becomes invalid when the PIN changes.
 - **Accounts**: one account per family (the parent). Profiles, progress, reports and the parent PIN all belong to an account; nothing from another account is visible.
 - **CSRF**: SameSite=Lax cookies, JSON-only bodies, and in production (`APP_ENV=production`) non-GET requests with an `Origin` header outside `ALLOWED_ORIGINS` are rejected.
-- **Student endpoints** need a session and `suugaku_profile`: `/me`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/daily`, `/attempts`, `/reports`.
+- **Student endpoints** need a session and `suugaku_profile`: `/me`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/simulasi*`, `/daily`, `/attempts`, `/reports`.
 - **Parent endpoints** (`POST/PATCH/DELETE /profiles`, `/parent/report/*`, `/parent/reports*`) are open while no PIN is set. Once a PIN is set, they need an unlocked parent session.
 - **Dates** are `"YYYY-MM-DD"` in local time (`TZ_OFFSET_MINUTES`, default WIB +07:00). Timestamps are RFC 3339 UTC.
 - `stage` is one of `"sd-awal" | "sd-akhir"` and is derived from level or grade (1–3, 4–6).
@@ -120,7 +120,7 @@ Body `{"profile_id": uuid}` → `200 Profile` and sets `suugaku_profile`. Return
 }
 ```
 - `streak` counts consecutive active days. It ends today, or yesterday if there is no activity yet today.
-- `stars_total` = lesson stars + challenge stars.
+- `stars_total` = lesson stars + challenge stars + simulasi stars.
 - `last_lesson` is the lesson with the most recent attempt or completion.
 
 ### `GET /api/curriculum`
@@ -160,6 +160,40 @@ This is the full lesson JSON from §5 (`id, unit, title, summary, skills, discus
 This is the full challenge JSON (`id, unit, level, title, time_limit_minutes, problems: [Problem + "points"]`), plus these fields:
 `"stage", "domain", "unit_title", "max_score" (sum of points), "stars", "completed", "best_score": int|null`.
 
+### `GET /api/simulasi`
+`200 [SimulasiSummary, ...]` ordered by level range then `id`:
+```json
+[{
+  "id": "kangaroo-pre-ecolier-1",
+  "title": "Simulasi Kangaroo Pre-Ecolier 1",
+  "description": "...",
+  "levels": [1, 2],
+  "stage": "sd-awal",
+  "time_limit_minutes": null,
+  "problem_count": 18,
+  "max_points": 72,
+  "sections": [{"title": "Bagian A · 3 Poin", "points": 3, "problem_count": 6}],
+  "stars": 0, "completed": false, "best_score": null, "best_total": null, "completed_at": null
+}]
+```
+
+### `GET /api/simulasi/{id}`
+Returns the simulasi metadata + progress (`stars`, `completed`, `best_score`, `best_total`, `completed_at`) and `sections`:
+```json
+{
+  "id", "title", "description", "levels", "stage", "time_limit_minutes",
+  "problem_count", "max_points", "stars", "completed", "best_score", "best_total", "completed_at",
+  "sections": [{
+    "title", "points",
+    "problems": [ Problem + {
+      "points", "lesson_id": string|null, "challenge_id": string|null,
+      "unit_id", "domain", "level", "stage"
+    } ]
+  }]
+}
+```
+Problems are resolved from the canonical `ProblemEntry` index so unit ownership, mastery attribution, and Leitner reviews stay intact.
+
 ### `GET /api/daily`
 ```json
 {
@@ -182,7 +216,7 @@ Check-step problems are never offered as new or refresh. They only appear as rev
 Body:
 ```json
 {"problem_id": "...", "lesson_id"?: "...", "unit_id"?: "...",
- "source": "lesson"|"practice"|"daily"|"challenge",
+ "source": "lesson"|"practice"|"daily"|"challenge"|"simulasi",
  "result": "correct"|"incorrect",
  "first_try": bool, "hints_used"?: int, "duration_ms"?: int,
  "response"?: {"tries": [StoredResponse, ...]}}
@@ -215,6 +249,9 @@ Body `{"correct": int, "total": int}`, where `correct` = practice problems right
 
 ### `POST /api/challenges/{id}/complete`
 Body `{"score": int, "max_score": int}` → the same shape as lesson completion, with the same thresholds applied to score/max_score.
+
+### `POST /api/simulasi/{id}/complete`
+Body `{"score": int, "max_score": int}` (alias `"total"` accepted for `max_score`; `max_score` must equal the simulasi's `max_points` and `0 <= score <= max_score`) → the same shape as lesson/challenge completion (`{"stars", "best_stars", "previous_stars", "new_best"}`), persisted in `challenge_progress` (simulasi ids are validated not to collide with challenge ids).
 
 ## Parent
 
@@ -269,7 +306,9 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
   "lessons": [{"lesson_id", "title", "unit_id", "unit_title", "domain", "level",
                "stars", "best_correct", "total", "completed_at"}],
   "challenges": [{"challenge_id", "title", "unit_id", "level", "stars",
-                  "best_score", "max_score", "completed_at"}]
+                  "best_score", "max_score", "completed_at"}],
+  "simulasi": [{"id", "title", "levels": [int], "stars",
+                "best_score", "max_score", "completed_at"}]
 }
 ```
 - `skill_map` has one cell for every (domain, level) that has units in the content. Cells are sorted by domain in `curriculum.json` order, then by level. `correct` counts first-try correct answers.
@@ -277,7 +316,7 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
 - `recent_attempts` lists up to 30 of the most recent attempts (newest first, sampled from the latest 60 rows and filtered to problems present in the current content; may return fewer than 30 after content removals), enriched with `visual`, `answer`, and `explanation`.
 - `lesson_signals` aggregates all attempts per lesson present in the current content (both completed and in-progress), sorted with flagged lessons first, then most recently attempted. Duration stats (`timed_attempts`, `median_duration_ms`, `avg_duration_ms`) exclude `duration_ms = 0` and idle outliers `> 1_800_000` ms (30 minutes). `hint_heavy` is `true` when `attempts >= 3` and `avg_hints >= 1.0` (`total_hints >= attempts`); `slow` is `true` when `timed_attempts >= 3` and `median_duration_ms` meets the level-scaled threshold (`60_000` ms for L1–L2, `90_000` ms for L3–L4, `150_000` ms for L5–L6; defaults to `60_000` ms if level is unknown). `discussion_prompt` carries the lesson's optional parent co-solving prompt ("Ayo diskusi", `null` when absent).
 - `recent_days` covers exactly the last 14 days, oldest first, ending today.
-- `lessons` and `challenges` list completed items only, most recent first.
+- `lessons`, `challenges`, and `simulasi` list completed items only, most recent first. Simulasi scores are clamped on read to `simulasi.max_points` so re-curation never produces `best_score > max_score`.
 
 ### `GET /api/parent/reports` (parent)
 `200 [ProblemReport, ...]` — up to 100 reports for this account, newest first. `attempt_response` returns the linked attempt's response if present, falling back to the report's own response snapshot (so child-filed reports and reports whose profile/attempt was deleted still preserve the child's answer).

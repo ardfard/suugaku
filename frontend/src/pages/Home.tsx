@@ -1,13 +1,22 @@
 import { Link, useNavigate } from 'react-router'
-import { ArrowRight, Map, Play, Sun } from 'lucide-react'
+import { ArrowRight, Map, Play, Sun, Trophy } from 'lucide-react'
 import { api } from '../api'
-import type { Domain, UnitSummary } from '../types'
+import type { Domain, SimulasiSummary, UnitSummary } from '../types'
 import { useSession } from '../lib/session'
 import { useAsync } from '../lib/useAsync'
 import { domainSwatch } from '../lib/colors'
 import { sfx } from '../lib/sound'
 import { TopBar } from '../components/TopBar'
-import { Button, EmptyState, ProgressBar, SkeletonBlock, ThemeScope } from '../components/ui'
+import { Button, EmptyState, ProgressBar, SkeletonBlock, Stars, ThemeScope } from '../components/ui'
+import { levelsLabel } from '../lib/format'
+
+/** Pick a simulasi relevant to the child's grade (never push L1–L2 sets onto much older grades). */
+export function pickFeaturedSimulasi(simList: SimulasiSummary[], grade: number): SimulasiSummary | null {
+  const exact = simList.find((s) => s.levels.includes(grade))
+  if (exact) return exact
+  const nearby = simList.find((s) => s.levels.length > 0 && grade <= Math.max(...s.levels) + 1)
+  return nearby ?? null
+}
 
 /** Units for the "Untukmu" row: level = grade (and one above), unfinished first. */
 export function recommendUnits(units: UnitSummary[], grade: number, n = 4): UnitSummary[] {
@@ -23,9 +32,12 @@ export function Home() {
   const { me, curriculum } = useSession()
   const navigate = useNavigate()
   const daily = useAsync(() => api.daily(), [])
+  const simulasi = useAsync(() => api.simulasiList().catch(() => [] as SimulasiSummary[]), [])
   const grade = me.profile.grade
   const domains = curriculum?.domains ?? []
   const recs = curriculum ? recommendUnits(curriculum.units, grade) : []
+  const simList = simulasi.data ?? []
+  const featuredSim = pickFeaturedSimulasi(simList, grade)
   const last = me.last_lesson
   const lastUnit = curriculum?.units.find((u) => u.id === last?.unit_id)
   const lastSw = domainSwatch(domains, last?.domain)
@@ -157,6 +169,79 @@ export function Home() {
             </div>
           )}
         </section>
+
+        {featuredSim ? (
+          <section className="flex flex-col gap-4" aria-labelledby="simulasi-heading">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div className="flex flex-col gap-1">
+                <h2 id="simulasi-heading" className="m-0 font-display text-[26px] font-semibold text-ink">
+                  Simulasi Campuran
+                </h2>
+                <p className="m-0 font-body text-[17px] text-ink-2">
+                  Uji semua bidang sekaligus dengan bobot poin gaya lomba
+                </p>
+              </div>
+              <Link
+                to="/simulasi"
+                onClick={() => sfx.tap()}
+                className="flex min-h-11 items-center gap-1.5 font-display text-lg font-medium text-violet no-underline hover:underline"
+              >
+                Lihat semua simulasi <ArrowRight aria-hidden className="h-5 w-5" />
+              </Link>
+            </div>
+            <Link
+              to={`/simulasi/${featuredSim.id}`}
+              onClick={() => sfx.whoosh()}
+              className="group flex flex-col justify-between gap-4 rounded-[24px] bg-violet-tint p-6 no-underline transition duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] sm:flex-row sm:items-center sm:p-7"
+            >
+              <div className="flex items-start gap-4">
+                <span
+                  aria-hidden
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-surface text-violet shadow-xs transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-105"
+                >
+                  <Trophy className="h-7 w-7" />
+                </span>
+                <div className="flex flex-col gap-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-body text-sm font-bold uppercase tracking-[1.2px] text-violet">
+                      {levelsLabel(featuredSim.levels)} · {featuredSim.problem_count} soal · {featuredSim.max_points} poin
+                    </span>
+                    {featuredSim.completed && <Stars value={featuredSim.stars} size={18} />}
+                  </div>
+                  <span className="font-display text-[24px] font-semibold leading-snug text-ink">
+                    {featuredSim.title}
+                  </span>
+                  <span className="font-body text-base text-ink-2">
+                    {featuredSim.sections.map((sec) => sec.title).join(' · ')}
+                    {featuredSim.completed && featuredSim.best_score != null
+                      ? ` · Skor terbaik ${featuredSim.best_score}/${featuredSim.best_total ?? featuredSim.max_points}`
+                      : ''}
+                  </span>
+                </div>
+              </div>
+              <span
+                aria-hidden
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 self-start rounded-full bg-violet px-5 font-display text-base font-semibold text-white transition group-hover:translate-x-0.5 sm:self-center"
+              >
+                {featuredSim.completed ? 'Coba lagi' : 'Mulai'} <ArrowRight className="h-5 w-5" />
+              </span>
+            </Link>
+          </section>
+        ) : simList.length > 0 ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-surface px-5 py-4 ring-line">
+            <span className="flex items-center gap-2.5 font-body text-base text-ink-2">
+              <Trophy aria-hidden className="h-5 w-5 shrink-0 text-violet" />
+              Simulasi campuran untuk kelas lain tersedia di halaman simulasi.
+            </span>
+            <Link
+              to="/simulasi"
+              onClick={() => sfx.tap()}
+              className="flex min-h-10 items-center gap-1.5 font-display text-base font-medium text-violet no-underline hover:underline"
+            >
+              Lihat simulasi <ArrowRight aria-hidden className="h-4 w-4" />
+            </Link>
+          </div>
+        ) : null}
       </main>
     </ThemeScope>
   )

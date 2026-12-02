@@ -1,0 +1,31 @@
+{
+  "id": "simulasi-l1-dasar",
+  "title": "Simulasi Dasar L1",
+  "description": "Latihan campuran bilangan dan pola dengan bobot 3, 4, dan 5 poin.",
+  "levels": [1],
+  "time_limit_minutes": null,
+  "sections": [
+    {
+      "title": "Bagian 3 Poin",
+      "points": 3,
+      "problem_ids": [
+        "membilang-sampai-20-p01",
+        "pola-gambar-berulang-p01"
+      ]
+    },
+    {
+      "title": "Bagian 4 Poin",
+      "points": 4,
+      "problem_ids": [
+        "pola-gambar-tumbuh-p01"
+      ]
+    },
+    {
+      "title": "Bagian 5 Poin",
+      "points": 5,
+      "problem_ids": [
+        "tantangan-pola-l1-01"
+      ]
+    }
+  ]
+}

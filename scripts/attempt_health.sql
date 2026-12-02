@@ -3,7 +3,7 @@
 -- Computes first-try rate, eventual-correct rate, hint usage, median/p90
 -- duration (ms), and attempt counts over `attempts` at six granularities:
 --   - overall                : all attempts combined (system volume/health)
---   - source                 : all attempts grouped by source ('lesson'|'practice'|'daily'|'challenge')
+--   - source                 : all attempts grouped by source ('lesson'|'practice'|'daily'|'challenge'|'simulasi')
 --   - problem_source         : all attempts grouped by (problem_id, source)
 --   - first_exposure_overall : earliest attempt per (profile_id, problem_id) combined
 --   - first_exposure_lesson  : earliest attempt per (profile_id, problem_id) grouped by lesson_id

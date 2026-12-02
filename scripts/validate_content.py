@@ -27,6 +27,9 @@ UNIT_KEYS = {"id", "domain", "level", "title", "description", "competitions", "l
 LESSON_KEYS = {"id", "unit", "title", "summary", "skills", "steps", "practice"}
 LESSON_OPTIONAL = {"discussion_prompt"}
 CHALLENGE_KEYS = {"id", "unit", "level", "title", "time_limit_minutes", "problems"}
+SIMULASI_KEYS = {"id", "title", "description", "levels", "sections"}
+SIMULASI_OPTIONAL = {"time_limit_minutes"}
+SIMULASI_SECTION_KEYS = {"title", "points", "problem_ids"}
 PROBLEM_REQUIRED = {"id", "prompt", "visual", "answer", "hints", "difficulty"}
 PROBLEM_OPTIONAL = {"explanation", "source"}
 
@@ -93,7 +96,8 @@ class Ctx:
         self.errors = []
         self.warnings = []
         self.problem_ids = {}
-        self.stats = {"units": 0, "lessons": 0, "challenges": 0, "problems": 0}
+        self.problem_levels = {}
+        self.stats = {"units": 0, "lessons": 0, "challenges": 0, "simulasi": 0, "problems": 0}
 
     def err(self, where, msg):
         self.errors.append(f"{where}: {msg}")
@@ -393,7 +397,7 @@ def check_hint_spoilers(ctx, where, answer, hints):
                 break
 
 
-def check_problem(ctx, where, p, owner, in_challenge=False):
+def check_problem(ctx, where, p, owner, in_challenge=False, level=None):
     opt = PROBLEM_OPTIONAL | ({"points"} if in_challenge else set())
     req = PROBLEM_REQUIRED | ({"points"} if in_challenge else set())
     if not check_keys(ctx, where, p, req, opt):
@@ -405,6 +409,8 @@ def check_problem(ctx, where, p, owner, in_challenge=False):
         ctx.err(where, f"duplicate problem id {pid!r} (also in {ctx.problem_ids[pid]})")
     else:
         ctx.problem_ids[pid] = owner
+        if is_int(level):
+            ctx.problem_levels[pid] = level
     where = f"{where}<{pid}>"
     ctx.stats["problems"] += 1
     check_text(ctx, f"{where}.prompt", p["prompt"])
@@ -432,7 +438,7 @@ def check_discussion_prompt(ctx, where, value):
         ctx.err(where, f"must be at most {MAX_DISCUSSION_PROMPT_CHARS} characters")
 
 
-def check_step(ctx, where, s, owner):
+def check_step(ctx, where, s, owner, level=None):
     if not isinstance(s, dict) or "type" not in s:
         ctx.err(where, "step must be an object with 'type'")
         return
@@ -448,9 +454,74 @@ def check_step(ctx, where, s, owner):
             check_str_list(ctx, f"{where}.solution", s["solution"])
     elif t == "check":
         if check_keys(ctx, where, s, {"type", "problem"}):
-            check_problem(ctx, f"{where}.problem", s["problem"], owner)
+            check_problem(ctx, f"{where}.problem", s["problem"], owner, level=level)
     else:
         ctx.err(where, f"unknown step type {t!r}")
+
+
+def check_simulasi(ctx, where, stem, sim, seen_challenges):
+    if not check_keys(ctx, where, sim, SIMULASI_KEYS, SIMULASI_OPTIONAL):
+        return
+    ctx.stats["simulasi"] += 1
+    sid = sim["id"]
+    if sid != stem:
+        ctx.err(where, f"id {sid!r} does not match file name")
+    if not isinstance(sid, str) or not SLUG_RE.match(sid):
+        ctx.err(where, f"invalid simulasi id {sid!r}")
+    if sid in seen_challenges:
+        ctx.err(where, f"simulasi id {sid!r} collides with challenge {sid!r}")
+    check_text(ctx, f"{where}.title", sim["title"])
+    check_text(ctx, f"{where}.description", sim["description"])
+    levels = sim["levels"]
+    valid_level_set = None
+    if not isinstance(levels, list) or not levels:
+        ctx.err(f"{where}.levels", "must be a non-empty list of integers 1..6")
+    else:
+        valid_lvls = True
+        for i, lvl in enumerate(levels):
+            if not is_int(lvl) or not 1 <= lvl <= MAX_LEVEL:
+                ctx.err(f"{where}.levels[{i}]", f"level must be integer 1..{MAX_LEVEL}")
+                valid_lvls = False
+        if valid_lvls:
+            if any(levels[i] >= levels[i + 1] for i in range(len(levels) - 1)):
+                ctx.err(f"{where}.levels", "levels must be sorted and unique")
+            valid_level_set = set(levels)
+    tl = sim.get("time_limit_minutes")
+    if tl is not None and (not is_int(tl) or tl <= 0):
+        ctx.err(where, "time_limit_minutes must be null or a positive integer")
+    sections = sim["sections"]
+    if not isinstance(sections, list) or not sections:
+        ctx.err(f"{where}.sections", "sections must be a non-empty list")
+        return
+    seen_probs = set()
+    for si, sec in enumerate(sections):
+        sw = f"{where}.sections[{si}]"
+        if not check_keys(ctx, sw, sec, SIMULASI_SECTION_KEYS):
+            continue
+        check_text(ctx, f"{sw}.title", sec["title"])
+        pts = sec["points"]
+        if not is_int(pts) or pts <= 0:
+            ctx.err(f"{sw}.points", "points must be a positive integer")
+        pids = sec["problem_ids"]
+        if not isinstance(pids, list) or not pids:
+            ctx.err(f"{sw}.problem_ids", "problem_ids must be a non-empty list")
+            continue
+        for pi, pid in enumerate(pids):
+            pw = f"{sw}.problem_ids[{pi}]"
+            if not isinstance(pid, str):
+                ctx.err(pw, "problem id must be a string")
+            elif pid not in ctx.problem_ids:
+                ctx.err(pw, f"unknown problem id {pid!r}")
+            elif pid in seen_probs:
+                ctx.err(pw, f"duplicate problem id {pid!r} in simulasi")
+            else:
+                seen_probs.add(pid)
+                prob_level = ctx.problem_levels.get(pid)
+                if valid_level_set is not None and prob_level is not None and prob_level not in valid_level_set:
+                    ctx.warn(
+                        pw,
+                        f"problem {pid!r} is level {prob_level}, outside simulasi levels {levels}",
+                    )
 
 
 def load(ctx, path):
@@ -552,13 +623,13 @@ def validate(root: Path) -> Ctx:
                 ctx.err(lw, "steps must be a list of 3..8 steps")
                 steps = steps if isinstance(steps, list) else []
             for i, s in enumerate(steps):
-                check_step(ctx, f"{lw}.steps[{i}]", s, lw)
+                check_step(ctx, f"{lw}.steps[{i}]", s, lw, level=lvl)
             practice = lesson["practice"]
             if not isinstance(practice, list) or not practice:
                 ctx.err(lw, "practice must be a non-empty list")
                 practice = []
             for i, p in enumerate(practice):
-                check_problem(ctx, f"{lw}.practice[{i}]", p, lw)
+                check_problem(ctx, f"{lw}.practice[{i}]", p, lw, level=lvl)
 
         for cid in u["challenges"]:
             cw = f"challenges/{cid}.json"
@@ -585,7 +656,21 @@ def validate(root: Path) -> Ctx:
                 ctx.err(cw, "problems must be a non-empty list")
                 probs = []
             for i, p in enumerate(probs):
-                check_problem(ctx, f"{cw}.problems[{i}]", p, cw, in_challenge=True)
+                check_problem(ctx, f"{cw}.problems[{i}]", p, cw, in_challenge=True, level=ch["level"])
+
+    # Simulasi (optional mixed-domain sets referencing existing problems).
+    all_challenge_ids = set(seen_challenges)
+    ch_dir = root / "challenges"
+    if ch_dir.is_dir():
+        for cf in ch_dir.glob("*.json"):
+            all_challenge_ids.add(cf.stem)
+    sim_dir = root / "simulasi"
+    if sim_dir.is_dir():
+        for f in sorted(sim_dir.glob("*.json")):
+            sw = f"simulasi/{f.name}"
+            sim = load(ctx, f)
+            if sim is not None:
+                check_simulasi(ctx, sw, f.stem, sim, all_challenge_ids)
 
     # Orphan files: present on disk but unreachable from curriculum.json.
     for sub, seen in (("units", set(unit_ids)), ("lessons", seen_lessons), ("challenges", seen_challenges)):
@@ -606,7 +691,8 @@ def main():
         print(f"ERROR {e}")
     s = ctx.stats
     print(f"{s['units']} units, {s['lessons']} lessons, {s['challenges']} challenges, "
-          f"{s['problems']} problems; {len(ctx.errors)} error(s), {len(ctx.warnings)} warning(s)")
+          f"{s['simulasi']} simulasi, {s['problems']} problems; "
+          f"{len(ctx.errors)} error(s), {len(ctx.warnings)} warning(s)")
     sys.exit(1 if ctx.errors else 0)
 
 

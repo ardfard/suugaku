@@ -246,7 +246,7 @@ Mengikuti stack yang biasa dipakai: **satu biner Rust** dengan frontend ter-*emb
 ```
 profiles(id uuid pk, name text, avatar text, grade int 1..6, created_at)
 attempts(id bigserial, profile_id, problem_id text, lesson_id text null, unit_id text null,
-         source text  -- 'lesson'|'practice'|'daily'|'challenge',
+         source text  -- 'lesson'|'practice'|'daily'|'challenge'|'simulasi',
          result text  -- 'correct'|'incorrect',
          first_try bool, hints_used int, duration_ms int, created_at)
 lesson_progress(profile_id, lesson_id, unit_id, stars int, best_correct int, total int, completed_at, pk(profile_id, lesson_id))
@@ -271,15 +271,18 @@ GET    /api/curriculum                      -> {domains, units:[{id,domain,level
 GET    /api/units/:id                       -> unit + [{lesson summary + stars}] + [{challenge summary + stars}]
 GET    /api/lessons/:id                     -> pelajaran lengkap + level + stage
 GET    /api/challenges/:id                  -> tantangan lengkap
+GET    /api/simulasi                        -> daftar simulasi campuran + skor terbaik
+GET    /api/simulasi/:id                    -> simulasi lengkap (bagian berbobot poin + soal teresolusi)
 GET    /api/daily                           -> {problems:[Problem + lesson_id + level]}
 POST   /api/attempts {problem_id, lesson_id?, unit_id?, source, result, first_try, hints_used, duration_ms}
 POST   /api/lessons/:id/complete {correct, total}            -> {stars}
 POST   /api/challenges/:id/complete {score, max_score}       -> {stars}
+POST   /api/simulasi/:id/complete {score, max_score}         -> {stars}
 GET    /api/parent/status                   -> {pin_set, unlocked}
 POST   /api/parent/pin {pin, current_pin?}
 POST   /api/parent/unlock {pin}
 POST   /api/parent/lock
-GET    /api/parent/report/:profile_id       -> {profile, skill_map:[{domain,level,mastery,attempts}], weak_problems, recent_attempts, lesson_signals, recent_days, lessons}
+GET    /api/parent/report/:profile_id       -> {profile, skill_map:[{domain,level,mastery,attempts}], weak_problems, recent_attempts, lesson_signals, recent_days, lessons, challenges, simulasi}
 ```
 Endpoint siswa mengembalikan 401 `{"error": "..."}` jika belum memilih profil.
 
@@ -290,6 +293,14 @@ Endpoint siswa mengembalikan 401 `{"error": "..."}` jika belum memilih profil.
   "problems": [ { "...": "Problem", "points": 3 } ] }
 ```
 `points` mengikuti gaya lomba: 3/4/5 (Kangaroo) atau 1 (OSN isian).
+
+### Simulasi Campuran (simulasi/<id>.json)
+```json
+{ "id": "kangaroo-pre-ecolier-1", "title": "Simulasi Kangaroo Pre-Ecolier 1",
+  "description": "...", "levels": [1, 2], "time_limit_minutes": null,
+  "sections": [ { "title": "Bagian A · 3 Poin", "points": 3, "problem_ids": ["..."] } ] }
+```
+Simulasi merujuk `problem_id` yang sudah ada di pelajaran/tantangan sehingga kepemilikan unit, penguasaan keterampilan, dan ulangan Leitner tetap utuh. ID simulasi divalidasi agar tidak bentrok dengan ID tantangan karena v1 berbagi tabel `challenge_progress`.
 
 ### Struktur repo
 ```
@@ -385,3 +396,4 @@ Mengikuti pola bunamateur:
 | 2026-11-29 | Lisensi: Apache-2.0. Repo publik di GitHub dengan CI/CD ke dalang. |
 | 2026-11-30 | Kode klaim data lama (profil tanpa akun + PIN di `settings`) dihapus: data produksi sudah dimiliki akun. |
 | 2026-12-02 | **Bintang bebas penalti petunjuk:** bintang dihitung murni dari ketepatan percobaan pertama agar anak kecil tidak dihukum karena meminta bantuan; `hints_used` tetap dicatat di `attempts` dan disertakan di laporan orang tua (§2, §6). |
+| 2026-12-02 | **Simulasi campuran (`content/simulasi/<id>.json`):** merujuk `problem_id` yang sudah ada dalam bagian berbobot poin (3/4/5) agar kepemilikan unit tunggal dan Leitner tetap utuh; v1 berbagi `challenge_progress` dengan validasi anti-bentrok ID dan `attempts.source = 'simulasi'`. |

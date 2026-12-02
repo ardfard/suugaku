@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Unit tests for spoiler detection and choice-option guideline checks in validate_content.py."""
 
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -210,6 +212,109 @@ class TestDiscussionPrompt(unittest.TestCase):
         )
         self.assertEqual(len(ctx.errors), 1)
         self.assertIn(f"at most {vc.MAX_DISCUSSION_PROMPT_CHARS}", ctx.errors[0])
+
+
+class TestSimulasiValidation(unittest.TestCase):
+    def _base_ctx(self):
+        ctx = vc.Ctx()
+        ctx.problem_ids = {
+            "p-one": "lessons/a.json",
+            "p-two": "lessons/b.json",
+            "p-three": "challenges/c.json",
+        }
+        ctx.problem_levels = {
+            "p-one": 1,
+            "p-two": 2,
+            "p-three": 2,
+        }
+        return ctx
+
+    def _valid_sim(self):
+        return {
+            "id": "sim-test-1",
+            "title": "Simulasi Uji",
+            "description": "Deskripsi simulasi.",
+            "levels": [1, 2],
+            "time_limit_minutes": None,
+            "sections": [
+                {"title": "Bagian 3 Poin", "points": 3, "problem_ids": ["p-one"]},
+                {"title": "Bagian 4 Poin", "points": 4, "problem_ids": ["p-two", "p-three"]},
+            ],
+        }
+
+    def test_valid_simulasi_passes(self):
+        ctx = self._base_ctx()
+        vc.check_simulasi(ctx, "simulasi/sim-test-1.json", "sim-test-1", self._valid_sim(), {"tantangan-a"})
+        self.assertEqual(ctx.errors, [])
+        self.assertEqual(ctx.stats["simulasi"], 1)
+
+    def test_unknown_and_duplicate_problem_ids_fail(self):
+        ctx = self._base_ctx()
+        sim = self._valid_sim()
+        sim["sections"][0]["problem_ids"] = ["p-one", "missing-id"]
+        sim["sections"][1]["problem_ids"] = ["p-one"]
+        vc.check_simulasi(ctx, "simulasi/sim-test-1.json", "sim-test-1", sim, set())
+        self.assertTrue(any("unknown problem id 'missing-id'" in e for e in ctx.errors), ctx.errors)
+        self.assertTrue(any("duplicate problem id 'p-one'" in e for e in ctx.errors), ctx.errors)
+
+    def test_challenge_id_collision_fails(self):
+        ctx = self._base_ctx()
+        sim = self._valid_sim()
+        sim["id"] = "tantangan-a"
+        vc.check_simulasi(ctx, "simulasi/tantangan-a.json", "tantangan-a", sim, {"tantangan-a"})
+        self.assertTrue(any("collides with challenge" in e for e in ctx.errors), ctx.errors)
+
+    def test_invalid_levels_points_and_time_limit_fail(self):
+        ctx = self._base_ctx()
+        sim = self._valid_sim()
+        sim["levels"] = [2, 1]
+        sim["time_limit_minutes"] = 0
+        sim["sections"][0]["points"] = 0
+        sim["sections"][1]["problem_ids"] = []
+        vc.check_simulasi(ctx, "simulasi/sim-test-1.json", "sim-test-1", sim, set())
+        self.assertTrue(any("sorted and unique" in e for e in ctx.errors), ctx.errors)
+        self.assertTrue(any("time_limit_minutes" in e for e in ctx.errors), ctx.errors)
+        self.assertTrue(any("points must be a positive integer" in e for e in ctx.errors), ctx.errors)
+        self.assertTrue(any("problem_ids must be a non-empty list" in e for e in ctx.errors), ctx.errors)
+
+    def test_problem_level_outside_simulasi_levels_warns(self):
+        ctx = self._base_ctx()
+        ctx.problem_levels["p-three"] = 4
+        vc.check_simulasi(ctx, "simulasi/sim-test-1.json", "sim-test-1", self._valid_sim(), set())
+        self.assertEqual(ctx.errors, [])
+        self.assertEqual(len(ctx.warnings), 1)
+        self.assertIn("level 4, outside simulasi levels [1, 2]", ctx.warnings[0])
+
+    def test_orphan_challenge_file_collision_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "units").mkdir()
+            (root / "lessons").mkdir()
+            (root / "challenges").mkdir()
+            (root / "simulasi").mkdir()
+            (root / "curriculum.json").write_text(
+                json.dumps({"domains": [], "units": []}),
+                encoding="utf-8",
+            )
+            (root / "challenges" / "orphan-chal.json").write_text("{}", encoding="utf-8")
+            (root / "simulasi" / "orphan-chal.json").write_text(
+                json.dumps(
+                    {
+                        "id": "orphan-chal",
+                        "title": "Simulasi Bentrok",
+                        "description": "Bentrok dengan file tantangan yatim.",
+                        "levels": [1],
+                        "time_limit_minutes": None,
+                        "sections": [{"title": "Bagian A", "points": 3, "problem_ids": ["p-missing"]}],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            ctx = vc.validate(root)
+            self.assertTrue(
+                any("collides with challenge 'orphan-chal'" in e for e in ctx.errors),
+                ctx.errors,
+            )
 
 
 if __name__ == "__main__":

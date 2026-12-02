@@ -39,7 +39,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONTENT_DIR = REPO_ROOT / "content"
 DEFAULT_SQL_PATH = Path(__file__).resolve().parent / "attempt_health.sql"
 
-SOURCE_ORDER = ("lesson", "practice", "daily", "challenge")
+SOURCE_ORDER = ("lesson", "practice", "daily", "challenge", "simulasi")
 DEFAULT_MIN_LESSON_ATTEMPTS = 10
 
 

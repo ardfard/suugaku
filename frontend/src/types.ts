@@ -198,7 +198,63 @@ export interface Daily {
   problems: DailyProblem[]
 }
 
-export type AttemptSource = 'lesson' | 'practice' | 'daily' | 'challenge'
+export interface SimulasiSectionSummary {
+  title: string
+  points: number
+  problem_count: number
+}
+
+export interface SimulasiSummary {
+  id: string
+  title: string
+  description: string
+  levels: number[]
+  stage: Stage
+  time_limit_minutes?: number | null
+  problem_count: number
+  max_points: number
+  sections: SimulasiSectionSummary[]
+  stars: number
+  completed: boolean
+  best_score?: number | null
+  best_total?: number | null
+  completed_at?: string | null
+}
+
+export interface SimulasiProblem extends Problem {
+  points: number
+  lesson_id?: string | null
+  challenge_id?: string | null
+  unit_id?: string | null
+  domain?: string | null
+  level: number
+  stage?: Stage
+}
+
+export interface SimulasiSection {
+  title: string
+  points: number
+  problems: SimulasiProblem[]
+}
+
+export interface SimulasiDetail {
+  id: string
+  title: string
+  description: string
+  levels: number[]
+  stage: Stage
+  time_limit_minutes?: number | null
+  problem_count: number
+  max_points: number
+  stars: number
+  completed: boolean
+  best_score?: number | null
+  best_total?: number | null
+  completed_at?: string | null
+  sections: SimulasiSection[]
+}
+
+export type AttemptSource = 'lesson' | 'practice' | 'daily' | 'challenge' | 'simulasi'
 export type AttemptResult = 'correct' | 'incorrect'
 
 export type StoredResponse =
@@ -357,6 +413,16 @@ export interface ReportLesson {
   completed_at: string
 }
 
+export interface ReportSimulasi {
+  id: string
+  title: string
+  levels: number[]
+  stars: number
+  best_score: number
+  max_score: number
+  completed_at: string
+}
+
 export interface Report {
   profile: Profile
   stage?: Stage
@@ -369,6 +435,7 @@ export interface Report {
   recent_days: RecentDay[]
   lessons: ReportLesson[]
   challenges?: unknown[]
+  simulasi?: ReportSimulasi[]
 }
 
 // ---- Account (DESIGN.md §6b) ----

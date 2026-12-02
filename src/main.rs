@@ -38,12 +38,13 @@ fn validate(dir: Option<&String>) -> anyhow::Result<()> {
         println!("warning: {w}");
     }
     println!(
-        "content OK ({}): {} domains, {} units, {} lessons, {} challenges, {} problems",
+        "content OK ({}): {} domains, {} units, {} lessons, {} challenges, {} simulasi, {} problems",
         source.describe(),
         content.domains.len(),
         content.units.len(),
         content.lessons.len(),
         content.challenges.len(),
+        content.simulasi.len(),
         content.problems.len()
     );
     Ok(())
@@ -126,6 +127,7 @@ async fn serve() -> anyhow::Result<()> {
         units = content.units.len(),
         lessons = content.lessons.len(),
         challenges = content.challenges.len(),
+        simulasi = content.simulasi.len(),
         problems = content.problems.len(),
         "content loaded and validated"
     );

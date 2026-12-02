@@ -254,6 +254,42 @@ struct RawChallenge {
     problems: Vec<serde_json::Map<String, serde_json::Value>>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Simulasi {
+    pub id: String,
+    pub title: String,
+    pub description: String,
+    pub levels: Vec<i32>,
+    #[serde(default)]
+    pub time_limit_minutes: Option<i32>,
+    pub sections: Vec<SimulasiSection>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SimulasiSection {
+    pub title: String,
+    pub points: i32,
+    pub problem_ids: Vec<String>,
+}
+
+impl Simulasi {
+    pub fn problem_count(&self) -> usize {
+        self.sections.iter().map(|s| s.problem_ids.len()).sum()
+    }
+
+    pub fn max_points(&self) -> i32 {
+        self.sections.iter().fold(0i32, |acc, s| {
+            acc.saturating_add(s.points.saturating_mul(s.problem_ids.len() as i32))
+        })
+    }
+
+    pub fn stage(&self) -> &'static str {
+        stage_for_level(self.levels.last().copied().unwrap_or(1))
+    }
+}
+
 // ---------------------------------------------------------------------------
 // Loaded content
 // ---------------------------------------------------------------------------
@@ -288,6 +324,9 @@ pub struct Content {
     pub units: HashMap<String, Unit>,
     pub lessons: HashMap<String, Lesson>,
     pub challenges: HashMap<String, Challenge>,
+    /// Simulasi ids in deterministic order (sorted by level range, then id).
+    pub simulasi_order: Vec<String>,
+    pub simulasi: HashMap<String, Simulasi>,
     pub problems: HashMap<String, ProblemEntry>,
     pub warnings: Vec<String>,
 }
@@ -301,6 +340,12 @@ impl Content {
 
     pub fn ordered_units(&self) -> impl Iterator<Item = &Unit> {
         self.unit_order.iter().filter_map(|id| self.units.get(id))
+    }
+
+    pub fn ordered_simulasi(&self) -> impl Iterator<Item = &Simulasi> {
+        self.simulasi_order
+            .iter()
+            .filter_map(|id| self.simulasi.get(id))
     }
 }
 
@@ -806,6 +851,7 @@ impl Content {
         let mut unit_files: BTreeMap<String, (String, &[u8])> = BTreeMap::new();
         let mut lesson_files: BTreeMap<String, (String, &[u8])> = BTreeMap::new();
         let mut challenge_files: BTreeMap<String, (String, &[u8])> = BTreeMap::new();
+        let mut simulasi_files: BTreeMap<String, (String, &[u8])> = BTreeMap::new();
         let mut curriculum_bytes: Option<&[u8]> = None;
 
         for (name, bytes) in files {
@@ -820,11 +866,13 @@ impl Content {
                 lesson_files.insert(stem.to_string(), (name.clone(), bytes));
             } else if let Some(stem) = file_stem(name, "challenges") {
                 challenge_files.insert(stem.to_string(), (name.clone(), bytes));
+            } else if let Some(stem) = file_stem(name, "simulasi") {
+                simulasi_files.insert(stem.to_string(), (name.clone(), bytes));
             } else {
                 ctx.err(
                     name,
                     "",
-                    "unexpected JSON file (expected curriculum.json, units/*.json, lessons/*.json or challenges/*.json)",
+                    "unexpected JSON file (expected curriculum.json, units/*.json, lessons/*.json, challenges/*.json or simulasi/*.json)",
                 );
             }
         }
@@ -1250,6 +1298,106 @@ impl Content {
             );
         }
 
+        // Simulasi (optional mixed-domain sets referencing existing problem_ids)
+        let mut simulasi: HashMap<String, Simulasi> = HashMap::new();
+        for (stem, (file, bytes)) in &simulasi_files {
+            let Some(sim) = parse::<Simulasi>(&mut ctx, file, bytes) else {
+                continue;
+            };
+            if sim.id != *stem {
+                ctx.err(
+                    file,
+                    "id",
+                    format!("`{}` does not match file name `{}`", sim.id, stem),
+                );
+            }
+            check_slug(&mut ctx, file, "id", &sim.id);
+            if challenge_owner.contains_key(&sim.id) || challenge_files.contains_key(&sim.id) {
+                ctx.err(
+                    file,
+                    "id",
+                    format!(
+                        "simulasi id `{}` collides with challenge `{}`",
+                        sim.id, sim.id
+                    ),
+                );
+            }
+            check_text(&mut ctx, file, "title", &sim.title);
+            check_text(&mut ctx, file, "description", &sim.description);
+            if sim.levels.is_empty() {
+                ctx.err(file, "levels", "must list at least one level");
+            } else {
+                for (li, lvl) in sim.levels.iter().enumerate() {
+                    if !(1..=6).contains(lvl) {
+                        ctx.err(file, &format!("levels[{li}]"), "must be 1..=6");
+                    }
+                }
+                if sim.levels.windows(2).any(|w| w[0] >= w[1]) {
+                    ctx.err(file, "levels", "must be sorted and unique");
+                }
+            }
+            if let Some(t) = sim.time_limit_minutes
+                && t <= 0
+            {
+                ctx.err(
+                    file,
+                    "time_limit_minutes",
+                    "must be null or a positive number of minutes",
+                );
+            }
+            if sim.sections.is_empty() {
+                ctx.err(file, "sections", "a simulasi needs at least one section");
+            }
+            let mut seen_problems: HashSet<String> = HashSet::new();
+            for (si, sec) in sim.sections.iter().enumerate() {
+                let spath = format!("sections[{si}]");
+                check_text(&mut ctx, file, &format!("{spath}.title"), &sec.title);
+                if sec.points <= 0 {
+                    ctx.err(
+                        file,
+                        &format!("{spath}.points"),
+                        "must be a positive integer",
+                    );
+                }
+                if sec.problem_ids.is_empty() {
+                    ctx.err(
+                        file,
+                        &format!("{spath}.problem_ids"),
+                        "must list at least one problem id",
+                    );
+                }
+                for (pi, pid) in sec.problem_ids.iter().enumerate() {
+                    let ppath = format!("{spath}.problem_ids[{pi}]");
+                    if !problems.contains_key(pid) {
+                        ctx.err(file, &ppath, format!("unknown problem id `{pid}`"));
+                    } else if !seen_problems.insert(pid.clone()) {
+                        ctx.err(
+                            file,
+                            &ppath,
+                            format!("duplicate problem id `{pid}` in simulasi"),
+                        );
+                    }
+                }
+            }
+            simulasi.insert(stem.clone(), sim);
+        }
+
+        let mut simulasi_order: Vec<String> = simulasi.keys().cloned().collect();
+        simulasi_order.sort_by(|a, b| {
+            let sa = &simulasi[a];
+            let sb = &simulasi[b];
+            (
+                sa.levels.first().copied().unwrap_or(0),
+                sa.levels.last().copied().unwrap_or(0),
+                sa.id.as_str(),
+            )
+                .cmp(&(
+                    sb.levels.first().copied().unwrap_or(0),
+                    sb.levels.last().copied().unwrap_or(0),
+                    sb.id.as_str(),
+                ))
+        });
+
         if !ctx.errors.is_empty() {
             return Err(ContentErrors(ctx.errors));
         }
@@ -1259,6 +1407,8 @@ impl Content {
             units,
             lessons,
             challenges,
+            simulasi_order,
+            simulasi,
             problems,
             warnings: ctx.warnings,
         })

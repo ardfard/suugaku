@@ -6,7 +6,7 @@ use chrono::{Duration, NaiveDate};
 pub const LEITNER_INTERVALS: [i64; 4] = [1, 3, 7, 14];
 pub const MAX_BOX: i32 = 4;
 
-pub const SOURCES: &[&str] = &["lesson", "practice", "daily", "challenge"];
+pub const SOURCES: &[&str] = &["lesson", "practice", "daily", "challenge", "simulasi"];
 pub const RESULTS: &[&str] = &["correct", "incorrect"];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

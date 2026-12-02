@@ -42,6 +42,9 @@ pub fn api_router(state: AppState) -> Router<AppState> {
         .route("/lessons/{id}/complete", post(complete_lesson))
         .route("/challenges/{id}", get(challenge_detail))
         .route("/challenges/{id}/complete", post(complete_challenge))
+        .route("/simulasi", get(simulasi_list))
+        .route("/simulasi/{id}", get(simulasi_detail))
+        .route("/simulasi/{id}/complete", post(complete_simulasi))
         .route("/daily", get(daily))
         .route("/attempts", post(create_attempt))
         .route("/reports", post(create_student_report))
@@ -194,7 +197,10 @@ fn stars_total(
         .sum();
     let c: i32 = cp
         .values()
-        .filter(|r| content.challenges.contains_key(&r.challenge_id))
+        .filter(|r| {
+            content.challenges.contains_key(&r.challenge_id)
+                || content.simulasi.contains_key(&r.challenge_id)
+        })
         .map(|r| r.stars)
         .sum();
     l + c
@@ -627,6 +633,125 @@ async fn challenge_detail(
     )))
 }
 
+fn simulasi_problem_item(entry: &ProblemEntry, points: i32) -> Value {
+    let v = serde_json::to_value(&entry.problem).unwrap_or(Value::Null);
+    with_fields(
+        v,
+        json!({
+            "points": points,
+            "lesson_id": entry.lesson_id,
+            "challenge_id": entry.challenge_id,
+            "unit_id": entry.unit_id,
+            "domain": entry.domain,
+            "level": entry.level,
+            "stage": stage_for_level(entry.level),
+        }),
+    )
+}
+
+async fn simulasi_list(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let cp = challenge_progress_map(&state.pool, profile.id).await?;
+    let items: Vec<Value> = content
+        .ordered_simulasi()
+        .map(|sim| {
+            let row = cp.get(&sim.id);
+            let sections: Vec<Value> = sim
+                .sections
+                .iter()
+                .map(|s| {
+                    json!({
+                        "title": s.title,
+                        "points": s.points,
+                        "problem_count": s.problem_ids.len(),
+                    })
+                })
+                .collect();
+            let max_points = sim.max_points();
+            let best_total = row.map(|r| r.max_score.min(max_points));
+            let best_score = row.map(|r| r.best_score.min(r.max_score.min(max_points)));
+            json!({
+                "id": sim.id,
+                "title": sim.title,
+                "description": sim.description,
+                "levels": sim.levels,
+                "stage": sim.stage(),
+                "time_limit_minutes": sim.time_limit_minutes,
+                "problem_count": sim.problem_count(),
+                "max_points": max_points,
+                "sections": sections,
+                "stars": row.map(|r| r.stars).unwrap_or(0),
+                "completed": row.is_some(),
+                "best_score": best_score,
+                "best_total": best_total,
+                "completed_at": row.map(|r| r.completed_at),
+            })
+        })
+        .collect();
+    Ok(Json(Value::Array(items)))
+}
+
+async fn simulasi_detail(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+    Path(id): Path<String>,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let sim = content
+        .simulasi
+        .get(&id)
+        .ok_or_else(|| ApiError::not_found("Simulasi tidak ditemukan."))?;
+    let row = sqlx::query_as::<_, ChallengeProgressRow>(
+        "SELECT challenge_id, stars, best_score, max_score, completed_at
+         FROM challenge_progress WHERE profile_id = $1 AND challenge_id = $2",
+    )
+    .bind(profile.id)
+    .bind(&sim.id)
+    .fetch_optional(&state.pool)
+    .await?;
+    let sections: Vec<Value> = sim
+        .sections
+        .iter()
+        .map(|s| {
+            let problems: Vec<Value> = s
+                .problem_ids
+                .iter()
+                .filter_map(|pid| content.problems.get(pid))
+                .map(|entry| simulasi_problem_item(entry, s.points))
+                .collect();
+            json!({
+                "title": s.title,
+                "points": s.points,
+                "problems": problems,
+            })
+        })
+        .collect();
+    let max_points = sim.max_points();
+    let best_total = row.as_ref().map(|r| r.max_score.min(max_points));
+    let best_score = row
+        .as_ref()
+        .map(|r| r.best_score.min(r.max_score.min(max_points)));
+    Ok(Json(json!({
+        "id": sim.id,
+        "title": sim.title,
+        "description": sim.description,
+        "levels": sim.levels,
+        "stage": sim.stage(),
+        "time_limit_minutes": sim.time_limit_minutes,
+        "problem_count": sim.problem_count(),
+        "max_points": max_points,
+        "stars": row.as_ref().map(|r| r.stars).unwrap_or(0),
+        "completed": row.is_some(),
+        "best_score": best_score,
+        "best_total": best_total,
+        "completed_at": row.as_ref().map(|r| r.completed_at),
+        "sections": sections,
+    })))
+}
+
 fn daily_item(entry: &ProblemEntry, reason: &str, review_box: Option<i32>) -> Value {
     let v = serde_json::to_value(&entry.problem).unwrap_or(Value::Null);
     with_fields(
@@ -1043,6 +1168,56 @@ struct CompleteChallengeBody {
     max_score: i32,
 }
 
+#[derive(Deserialize)]
+struct CompleteSimulasiBody {
+    score: i32,
+    #[serde(alias = "total")]
+    max_score: i32,
+}
+
+async fn upsert_challenge_progress(
+    state: &AppState,
+    profile_id: Uuid,
+    item_id: &str,
+    score: i32,
+    max_score: i32,
+) -> ApiResult<Json<Value>> {
+    let stars = progress::stars_for(score, max_score);
+    let mut tx = state.pool.begin().await?;
+    let previous = sqlx::query_scalar::<_, i32>(
+        "SELECT stars FROM challenge_progress WHERE profile_id = $1 AND challenge_id = $2 FOR UPDATE",
+    )
+    .bind(profile_id)
+    .bind(item_id)
+    .fetch_optional(&mut *tx)
+    .await?;
+    let best = sqlx::query_scalar::<_, i32>(
+        "INSERT INTO challenge_progress (profile_id, challenge_id, stars, best_score, max_score, completed_at)
+         VALUES ($1, $2, $3, $4, $5, now())
+         ON CONFLICT (profile_id, challenge_id) DO UPDATE SET
+             stars = GREATEST(challenge_progress.stars, EXCLUDED.stars),
+             best_score = GREATEST(challenge_progress.best_score, EXCLUDED.best_score),
+             max_score = EXCLUDED.max_score,
+             completed_at = now()
+         RETURNING stars",
+    )
+    .bind(profile_id)
+    .bind(item_id)
+    .bind(stars)
+    .bind(score)
+    .bind(max_score)
+    .fetch_one(&mut *tx)
+    .await?;
+    record_activity(&mut *tx, profile_id, state.today()).await?;
+    tx.commit().await?;
+    Ok(Json(json!({
+        "stars": stars,
+        "best_stars": best,
+        "previous_stars": previous,
+        "new_best": previous.is_none_or(|p| stars > p),
+    })))
+}
+
 async fn complete_challenge(
     State(state): State<AppState>,
     CurrentProfile(profile): CurrentProfile,
@@ -1059,40 +1234,31 @@ async fn complete_challenge(
             "score dan max_score harus 0 ≤ score ≤ max_score, max_score > 0.",
         ));
     }
-    let stars = progress::stars_for(body.score, body.max_score);
-    let mut tx = state.pool.begin().await?;
-    let previous = sqlx::query_scalar::<_, i32>(
-        "SELECT stars FROM challenge_progress WHERE profile_id = $1 AND challenge_id = $2 FOR UPDATE",
-    )
-    .bind(profile.id)
-    .bind(&ch.id)
-    .fetch_optional(&mut *tx)
-    .await?;
-    let best = sqlx::query_scalar::<_, i32>(
-        "INSERT INTO challenge_progress (profile_id, challenge_id, stars, best_score, max_score, completed_at)
-         VALUES ($1, $2, $3, $4, $5, now())
-         ON CONFLICT (profile_id, challenge_id) DO UPDATE SET
-             stars = GREATEST(challenge_progress.stars, EXCLUDED.stars),
-             best_score = GREATEST(challenge_progress.best_score, EXCLUDED.best_score),
-             max_score = EXCLUDED.max_score,
-             completed_at = now()
-         RETURNING stars",
-    )
-    .bind(profile.id)
-    .bind(&ch.id)
-    .bind(stars)
-    .bind(body.score)
-    .bind(body.max_score)
-    .fetch_one(&mut *tx)
-    .await?;
-    record_activity(&mut *tx, profile.id, state.today()).await?;
-    tx.commit().await?;
-    Ok(Json(json!({
-        "stars": stars,
-        "best_stars": best,
-        "previous_stars": previous,
-        "new_best": previous.is_none_or(|p| stars > p),
-    })))
+    upsert_challenge_progress(&state, profile.id, &ch.id, body.score, body.max_score).await
+}
+
+async fn complete_simulasi(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+    Path(id): Path<String>,
+    ApiJson(body): ApiJson<CompleteSimulasiBody>,
+) -> ApiResult<Json<Value>> {
+    let sim = state
+        .content
+        .simulasi
+        .get(&id)
+        .ok_or_else(|| ApiError::not_found("Simulasi tidak ditemukan."))?;
+    let max_points = sim.max_points();
+    if body.max_score <= 0
+        || body.score < 0
+        || body.score > body.max_score
+        || body.max_score != max_points
+    {
+        return Err(ApiError::bad_request(format!(
+            "score harus 0 ≤ score ≤ {max_points} dan max_score harus {max_points}."
+        )));
+    }
+    upsert_challenge_progress(&state, profile.id, &sim.id, body.score, body.max_score).await
 }
 
 // ---------------------------------------------------------------------------
@@ -1617,6 +1783,29 @@ async fn report(
         })
         .collect();
 
+    let mut sdone: Vec<&ChallengeProgressRow> = cp
+        .values()
+        .filter(|r| content.simulasi.contains_key(&r.challenge_id))
+        .collect();
+    sdone.sort_by_key(|a| std::cmp::Reverse(a.completed_at));
+    let simulasi: Vec<Value> = sdone
+        .into_iter()
+        .map(|r| {
+            let s = &content.simulasi[&r.challenge_id];
+            let max_score = r.max_score.min(s.max_points());
+            let best_score = r.best_score.min(max_score);
+            json!({
+                "id": s.id,
+                "title": s.title,
+                "levels": s.levels,
+                "stars": r.stars,
+                "best_score": best_score,
+                "max_score": max_score,
+                "completed_at": r.completed_at,
+            })
+        })
+        .collect();
+
     Ok(Json(json!({
         "profile": profile,
         "stage": stage_for_level(profile.grade),
@@ -1629,6 +1818,7 @@ async fn report(
         "recent_days": recent_days,
         "lessons": lessons,
         "challenges": challenges,
+        "simulasi": simulasi,
     })))
 }
 

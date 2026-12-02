@@ -37,9 +37,19 @@ fn fixture_content_is_valid() {
     assert_eq!(content.units.len(), 3);
     assert_eq!(content.lessons.len(), 4);
     assert_eq!(content.challenges.len(), 1);
+    assert_eq!(content.simulasi.len(), 1);
+    let sim = &content.simulasi["simulasi-l1-dasar"];
+    assert_eq!(sim.problem_count(), 4);
+    assert_eq!(sim.max_points(), 15);
     assert!(content.problems.contains_key("pola-gambar-berulang-c01"));
     assert!(content.problems.contains_key("tantangan-pola-l1-02"));
     assert!(content.warnings.is_empty(), "{:?}", content.warnings);
+
+    // simulasi/ directory is optional: removing all simulasi files still loads cleanly.
+    let mut no_sim = fixture_files();
+    no_sim.retain(|k, _| !k.starts_with("simulasi/"));
+    let content_no_sim = Content::from_files(&no_sim).unwrap();
+    assert!(content_no_sim.simulasi.is_empty());
 }
 
 /// Validates the real `content/` directory (the one embedded into the binary)
@@ -249,4 +259,82 @@ fn discussion_prompt_validation() {
         &errors,
         "lessons/membilang-sampai-20.json: discussion_prompt: must be at most",
     );
+}
+
+#[test]
+fn simulasi_validation() {
+    // Unknown problem_id, duplicate problem_id, invalid points, invalid levels, invalid time_limit.
+    let mut files = fixture_files();
+    edit(&mut files, "simulasi/simulasi-l1-dasar.json", |v| {
+        v["levels"] = json!([2, 1, 7]);
+        v["time_limit_minutes"] = json!(0);
+        v["sections"][0]["points"] = json!(0);
+        v["sections"][0]["problem_ids"] = json!(["membilang-sampai-20-p01", "soal-tidak-ada"]);
+        v["sections"][1]["problem_ids"] = json!(["membilang-sampai-20-p01"]);
+        v["sections"][2]["problem_ids"] = json!([]);
+    });
+    let errors = errors_of(&files);
+    assert_has(&errors, "simulasi/simulasi-l1-dasar.json: levels[2]: must be 1..=6");
+    assert_has(
+        &errors,
+        "simulasi/simulasi-l1-dasar.json: levels: must be sorted and unique",
+    );
+    assert_has(
+        &errors,
+        "simulasi/simulasi-l1-dasar.json: time_limit_minutes: must be null or a positive",
+    );
+    assert_has(
+        &errors,
+        "simulasi/simulasi-l1-dasar.json: sections[0].points: must be a positive integer",
+    );
+    assert_has(
+        &errors,
+        "simulasi/simulasi-l1-dasar.json: sections[0].problem_ids[1]: unknown problem id `soal-tidak-ada`",
+    );
+    assert_has(
+        &errors,
+        "simulasi/simulasi-l1-dasar.json: sections[1].problem_ids[0]: duplicate problem id `membilang-sampai-20-p01`",
+    );
+    assert_has(
+        &errors,
+        "simulasi/simulasi-l1-dasar.json: sections[2].problem_ids: must list at least one problem id",
+    );
+
+    // Colliding id with an existing challenge is rejected (both share challenge_progress in v1).
+    let mut files = fixture_files();
+    let colliding = json!({
+        "id": "tantangan-pola-l1",
+        "title": "Simulasi Bentrok",
+        "description": "ID bentrok dengan tantangan unit.",
+        "levels": [1],
+        "time_limit_minutes": null,
+        "sections": [
+            {
+                "title": "Bagian 3 Poin",
+                "points": 3,
+                "problem_ids": ["pola-gambar-berulang-p01"]
+            }
+        ]
+    });
+    files.insert(
+        "simulasi/tantangan-pola-l1.json".into(),
+        serde_json::to_vec(&colliding).unwrap(),
+    );
+    let errors = errors_of(&files);
+    assert_has(
+        &errors,
+        "simulasi/tantangan-pola-l1.json: id: simulasi id `tantangan-pola-l1` collides with challenge",
+    );
+
+    // Empty sections, empty levels, id mismatch with filename.
+    let mut files = fixture_files();
+    edit(&mut files, "simulasi/simulasi-l1-dasar.json", |v| {
+        v["id"] = json!("id-berbeda");
+        v["levels"] = json!([]);
+        v["sections"] = json!([]);
+    });
+    let errors = errors_of(&files);
+    assert_has(&errors, "does not match file name `simulasi-l1-dasar`");
+    assert_has(&errors, "levels: must list at least one level");
+    assert_has(&errors, "sections: a simulasi needs at least one section");
 }

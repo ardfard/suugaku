@@ -24,6 +24,14 @@ export function pct(x: number): string {
   return `${Math.round(Math.max(0, Math.min(1, x)) * 100)}%`
 }
 
+export function levelsLabel(levels: number[]): string {
+  if (levels.length === 0) return ''
+  if (levels.length === 1) return `Kelas ${levels[0]}`
+  const contiguous = levels.every((l, i) => i === 0 || l === levels[i - 1] + 1)
+  if (contiguous) return `Kelas ${levels[0]}–${levels[levels.length - 1]}`
+  return `Kelas ${levels.join(', ')}`
+}
+
 const DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab']
 export function shortDay(iso: string): string {
   const d = new Date(`${iso}T00:00:00`)

@@ -15,6 +15,8 @@ import type {
   ProblemReport,
   Profile,
   Report,
+  SimulasiDetail,
+  SimulasiSummary,
   UnitDetail,
   User,
 } from './types'
@@ -122,6 +124,8 @@ export const api = {
   unit: (id: string) => request<UnitDetail>('GET', `/api/units/${encodeURIComponent(id)}`),
   lesson: (id: string) => request<Lesson>('GET', `/api/lessons/${encodeURIComponent(id)}`),
   challenge: (id: string) => request<Challenge>('GET', `/api/challenges/${encodeURIComponent(id)}`),
+  simulasiList: () => request<SimulasiSummary[]>('GET', '/api/simulasi'),
+  simulasi: (id: string) => request<SimulasiDetail>('GET', `/api/simulasi/${encodeURIComponent(id)}`),
   daily: () => request<Daily>('GET', '/api/daily'),
   attempt: (a: AttemptBody) => request<unknown>('POST', '/api/attempts', a),
   reportProblem: (body: { problem_id: string; attempt_id?: number; response?: AttemptResponse | null; note?: string }) =>
@@ -130,6 +134,8 @@ export const api = {
     request<CompleteResult>('POST', `/api/lessons/${encodeURIComponent(id)}/complete`, { correct, total }),
   completeChallenge: (id: string, score: number, max_score: number) =>
     request<CompleteResult>('POST', `/api/challenges/${encodeURIComponent(id)}/complete`, { score, max_score }),
+  completeSimulasi: (id: string, score: number, max_score: number) =>
+    request<CompleteResult>('POST', `/api/simulasi/${encodeURIComponent(id)}/complete`, { score, max_score }),
 
   // Parent
   parentStatus: () => request<ParentStatus>('GET', '/api/parent/status'),

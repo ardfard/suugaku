@@ -9,6 +9,8 @@ import { CurriculumMap } from './pages/CurriculumMap'
 import { UnitPage } from './pages/UnitPage'
 import { LessonPlayer } from './pages/LessonPlayer'
 import { ChallengePage, DailyPage } from './pages/PracticePages'
+import { SimulasiList } from './pages/SimulasiList'
+import { SimulasiPlayer } from './pages/SimulasiPlayer'
 import { ParentPage } from './pages/ParentPage'
 import { EmptyState, ThemeScope } from './components/ui'
 
@@ -60,6 +62,8 @@ export function App() {
           <Route path="/pelajaran/:id" element={student(<LessonPlayer />)} />
           <Route path="/latihan-harian" element={student(<DailyPage />)} />
           <Route path="/tantangan/:id" element={student(<ChallengePage />)} />
+          <Route path="/simulasi" element={student(<SimulasiList />)} />
+          <Route path="/simulasi/:id" element={student(<SimulasiPlayer />)} />
           {DevGallery && (
             <Route
               path="/dev"

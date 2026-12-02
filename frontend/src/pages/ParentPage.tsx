@@ -6,7 +6,7 @@ import type { Answer, AttemptResponse, AttemptSource, Domain, ProblemReport, Pro
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { answerKeyLabel, formatAttemptResponse } from '../lib/answer'
 import { domainSwatch } from '../lib/colors'
-import { dayMonth, durationLabel, minutesLabel, pct, shortDay, slowThresholdMsForLevel } from '../lib/format'
+import { dayMonth, durationLabel, levelsLabel, minutesLabel, pct, shortDay, slowThresholdMsForLevel } from '../lib/format'
 import { STAGES } from '../lib/stage'
 import { Avatar, Button, ConfirmDialog, Dialog, EmptyState, ErrorState, IconButton, Loading, SkeletonBlock, Stars, ThemeScope } from '../components/ui'
 import { SetPin, UnlockPin } from '../components/PinGate'
@@ -218,6 +218,7 @@ const SOURCE_LABELS: Record<AttemptSource, string> = {
   practice: 'Latihan',
   daily: 'Latihan harian',
   challenge: 'Tantangan',
+  simulasi: 'Simulasi',
 }
 
 function attemptStatusPill(
@@ -301,7 +302,15 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
         <Kpi label="Hari aktif (14 hari)" value={String(activeDays)} note={activeDays >= 10 ? 'rutin sekali' : activeDays >= 5 ? 'cukup teratur' : 'ayo ajak belajar sedikit tiap hari'} tone={activeDays >= 5 ? 'success' : 'warn'} />
         <Kpi label="Soal dikerjakan (14 hari)" value={String(attempts)} note={attempts ? `${pct(correct / attempts)} benar di percobaan pertama` : 'belum ada soal'} />
         <Kpi label="Rentetan" value={`${r.streak ?? 0} hari`} note={`waktu belajar ${minutesLabel(minutes)}`} />
-        <Kpi label="Bintang terkumpul" value={String(r.stars_total ?? 0)} note={`${r.lessons.length} pelajaran selesai`} />
+        <Kpi
+          label="Bintang terkumpul"
+          value={String(r.stars_total ?? 0)}
+          note={
+            r.simulasi && r.simulasi.length > 0
+              ? `${r.lessons.length} pelajaran · ${r.simulasi.length} simulasi selesai`
+              : `${r.lessons.length} pelajaran selesai`
+          }
+        />
       </section>
 
       <div className="flex flex-col gap-6 xl:flex-row xl:items-start">
@@ -311,6 +320,8 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
           <ActivityBars report={r} />
         </div>
       </div>
+
+      {r.simulasi && r.simulasi.length > 0 && <SimulasiResultsList report={r} />}
 
       <LessonSignalsList report={r} domains={domains} />
 
@@ -357,6 +368,42 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
 function fallbackDomains(r: Report): Domain[] {
   const ids = [...new Set(r.skill_map.map((c) => c.domain))]
   return ids.map((id) => ({ id, title: id, color: 'sky', icon: '', description: '' }))
+}
+
+function SimulasiResultsList({ report }: { report: Report }) {
+  const items = report.simulasi ?? []
+  if (items.length === 0) return null
+  return (
+    <section className="flex flex-col gap-3.5 rounded-card bg-surface p-6 ring-line" aria-labelledby="simulasi-report">
+      <div className="flex flex-col gap-0.5">
+        <h2 id="simulasi-report" className="m-0 text-lg font-bold text-ink">
+          Simulasi campuran
+        </h2>
+        <p className="m-0 text-[13px] text-ink-2">Skor terbaik dan bintang dari simulasi gaya lomba</p>
+      </div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {items.map((s) => (
+          <div
+            key={s.id}
+            className="flex items-center justify-between gap-4 rounded-[12px] bg-surface-2 px-4 py-3"
+          >
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <span className="truncate text-sm font-semibold text-ink">{s.title}</span>
+              <span className="text-xs text-ink-2">
+                {levelsLabel(s.levels)} · {formatDateTime(s.completed_at)}
+              </span>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <Stars value={s.stars} size={16} />
+              <span className="text-xs font-bold text-ink">
+                {s.best_score} / {s.max_score} poin
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 function Kpi({ label, value, note, tone }: { label: string; value: string; note: string; tone?: 'success' | 'warn' }) {

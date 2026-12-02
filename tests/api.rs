@@ -1835,3 +1835,212 @@ async fn attempt_health_sql_executes_and_aggregates() {
 
     app.cleanup().await;
 }
+
+#[tokio::test]
+async fn simulasi_list_detail_attempts_and_complete() {
+    let app = TestApp::spawn().await;
+
+    // Student endpoints require a selected profile.
+    assert_eq!(
+        app.get("/api/simulasi").await.status,
+        StatusCode::UNAUTHORIZED
+    );
+    assert_eq!(
+        app.get("/api/simulasi/simulasi-l1-dasar").await.status,
+        StatusCode::UNAUTHORIZED
+    );
+
+    let pid = app.login_new_profile("Rina", 1).await;
+
+    // GET /api/simulasi returns ordered list with zero initial progress.
+    let list = app.get("/api/simulasi").await;
+    assert_eq!(list.status, StatusCode::OK);
+    let items = list.body.as_array().unwrap();
+    assert_eq!(items.len(), 1);
+    assert_eq!(items[0]["id"], "simulasi-l1-dasar");
+    assert_eq!(items[0]["levels"], json!([1]));
+    assert_eq!(items[0]["stage"], "sd-awal");
+    assert_eq!(items[0]["time_limit_minutes"], Value::Null);
+    assert_eq!(items[0]["problem_count"], 4);
+    assert_eq!(items[0]["max_points"], 15);
+    assert_eq!(items[0]["stars"], 0);
+    assert_eq!(items[0]["completed"], false);
+    assert_eq!(items[0]["best_score"], Value::Null);
+    assert_eq!(items[0]["best_total"], Value::Null);
+    assert_eq!(items[0]["completed_at"], Value::Null);
+    assert_eq!(items[0]["sections"].as_array().unwrap().len(), 3);
+    assert_eq!(items[0]["sections"][0]["points"], 3);
+    assert_eq!(items[0]["sections"][0]["problem_count"], 2);
+
+    // 404 on unknown simulasi id.
+    assert_eq!(
+        app.get("/api/simulasi/tidak-ada").await.status,
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        app.post(
+            "/api/simulasi/tidak-ada/complete",
+            json!({ "score": 10, "max_score": 15 })
+        )
+        .await
+        .status,
+        StatusCode::NOT_FOUND
+    );
+
+    // GET /api/simulasi/{id} resolves sections and canonical ProblemEntry ownership metadata.
+    let detail = app.get("/api/simulasi/simulasi-l1-dasar").await;
+    assert_eq!(detail.status, StatusCode::OK);
+    assert_eq!(detail.body["max_points"], 15);
+    let secs = detail.body["sections"].as_array().unwrap();
+    assert_eq!(secs.len(), 3);
+    assert_eq!(secs[0]["problems"][0]["id"], "membilang-sampai-20-p01");
+    assert_eq!(secs[0]["problems"][0]["points"], 3);
+    assert_eq!(secs[0]["problems"][0]["unit_id"], "bilangan-l1-membilang");
+    assert_eq!(secs[0]["problems"][0]["domain"], "bilangan");
+    assert_eq!(secs[0]["problems"][1]["id"], "pola-gambar-berulang-p01");
+    assert_eq!(secs[0]["problems"][1]["unit_id"], "pola-l1-pola-gambar");
+    assert_eq!(secs[2]["problems"][0]["id"], "tantangan-pola-l1-01");
+    assert_eq!(secs[2]["problems"][0]["points"], 5);
+    assert_eq!(secs[2]["problems"][0]["challenge_id"], "tantangan-pola-l1");
+
+    // POST /api/attempts with source: "simulasi" updates Leitner & owning unit stats.
+    let hit = app
+        .attempt("membilang-sampai-20-p01", "simulasi", "correct", true)
+        .await;
+    assert_eq!(hit.status, StatusCode::CREATED);
+    assert_eq!(hit.body["outcome"], "success");
+
+    let miss = app
+        .attempt("pola-gambar-berulang-p01", "simulasi", "incorrect", false)
+        .await;
+    assert_eq!(miss.status, StatusCode::CREATED);
+    assert_eq!(miss.body["outcome"], "failure");
+    assert_eq!(miss.body["review"]["box"], 1);
+    assert_eq!(
+        miss.body["review"]["due_on"],
+        day_str(app.today() + Duration::days(1))
+    );
+
+    // Parent report attributes simulasi attempts to their owning units/domains with source "simulasi".
+    let report = app.get(&format!("/api/parent/report/{pid}")).await;
+    assert_eq!(report.status, StatusCode::OK);
+    let recent = report.body["recent_attempts"].as_array().unwrap();
+    assert_eq!(recent.len(), 2);
+    assert!(recent.iter().all(|a| a["source"] == "simulasi"));
+    let bil_cell = report.body["skill_map"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["domain"] == "bilangan" && c["level"] == 1)
+        .unwrap();
+    assert_eq!(bil_cell["attempts"], 1);
+    assert_eq!(bil_cell["correct"], 1);
+    let pola_cell = report.body["skill_map"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["domain"] == "pola" && c["level"] == 1)
+        .unwrap();
+    assert_eq!(pola_cell["attempts"], 1);
+    assert_eq!(pola_cell["correct"], 0);
+
+    // POST /api/simulasi/{id}/complete validates score & max_score against max_points (15).
+    for bad in [
+        json!({ "score": -1, "max_score": 15 }),
+        json!({ "score": 16, "max_score": 15 }),
+        json!({ "score": 10, "max_score": 10 }),
+        json!({ "score": 0, "max_score": 0 }),
+    ] {
+        let r = app
+            .post("/api/simulasi/simulasi-l1-dasar/complete", bad)
+            .await;
+        assert_eq!(r.status, StatusCode::BAD_REQUEST, "{:?}", r.body);
+    }
+
+    // First completion: 11/15 (~73.3%) -> 2 stars.
+    let c1 = app
+        .post(
+            "/api/simulasi/simulasi-l1-dasar/complete",
+            json!({ "score": 11, "max_score": 15 }),
+        )
+        .await;
+    assert_eq!(c1.status, StatusCode::OK);
+    assert_eq!(c1.body["stars"], 2);
+    assert_eq!(c1.body["best_stars"], 2);
+    assert_eq!(c1.body["previous_stars"], Value::Null);
+    assert_eq!(c1.body["new_best"], true);
+
+    // Lower score later does not downgrade best_score or best_stars.
+    let c2 = app
+        .post(
+            "/api/simulasi/simulasi-l1-dasar/complete",
+            json!({ "score": 6, "max_score": 15 }),
+        )
+        .await;
+    assert_eq!(c2.status, StatusCode::OK);
+    assert_eq!(c2.body["stars"], 1);
+    assert_eq!(c2.body["best_stars"], 2);
+    assert_eq!(c2.body["previous_stars"], 2);
+    assert_eq!(c2.body["new_best"], false);
+
+    // Higher score upgrades best_score and best_stars (15/15 -> 3 stars).
+    let c3 = app
+        .post(
+            "/api/simulasi/simulasi-l1-dasar/complete",
+            json!({ "score": 15, "max_score": 15 }),
+        )
+        .await;
+    assert_eq!(c3.status, StatusCode::OK);
+    assert_eq!(c3.body["stars"], 3);
+    assert_eq!(c3.body["best_stars"], 3);
+    assert_eq!(c3.body["previous_stars"], 2);
+    assert_eq!(c3.body["new_best"], true);
+
+    // Persisted in challenge_progress, reflected in GET /api/simulasi, GET /api/simulasi/{id}, and /api/me stars_total.
+    let list_after = app.get("/api/simulasi").await;
+    assert_eq!(list_after.body[0]["completed"], true);
+    assert_eq!(list_after.body[0]["stars"], 3);
+    assert_eq!(list_after.body[0]["best_score"], 15);
+    assert_eq!(list_after.body[0]["best_total"], 15);
+    assert!(list_after.body[0]["completed_at"].is_string());
+
+    let detail_after = app.get("/api/simulasi/simulasi-l1-dasar").await;
+    assert_eq!(detail_after.body["stars"], 3);
+    assert_eq!(detail_after.body["best_score"], 15);
+
+    let me = app.get("/api/me").await;
+    assert_eq!(me.body["stars_total"], 3);
+
+    // Parent report surfaces completed simulasi alongside challenges (and reconciles stars_total).
+    let report_after = app.get(&format!("/api/parent/report/{pid}")).await;
+    assert_eq!(report_after.status, StatusCode::OK);
+    assert_eq!(report_after.body["stars_total"], 3);
+    assert_eq!(report_after.body["challenges"], json!([]));
+    let rep_sim = report_after.body["simulasi"].as_array().unwrap();
+    assert_eq!(rep_sim.len(), 1);
+    assert_eq!(rep_sim[0]["id"], "simulasi-l1-dasar");
+    assert_eq!(rep_sim[0]["title"], "Simulasi Dasar L1");
+    assert_eq!(rep_sim[0]["levels"], json!([1]));
+    assert_eq!(rep_sim[0]["stars"], 3);
+    assert_eq!(rep_sim[0]["best_score"], 15);
+    assert_eq!(rep_sim[0]["max_score"], 15);
+    assert!(rep_sim[0]["completed_at"].is_string());
+
+    // Clamping on read: if a stored row exceeds the simulasi's current max_points (e.g. after re-curation),
+    // best_score and max_score are clamped to max_points so responses never report "20/15".
+    sqlx::query(
+        "UPDATE challenge_progress SET best_score = 20, max_score = 20 WHERE challenge_id = $1",
+    )
+    .bind("simulasi-l1-dasar")
+    .execute(&app.pool)
+    .await
+    .unwrap();
+    let list_clamped = app.get("/api/simulasi").await;
+    assert_eq!(list_clamped.body[0]["best_score"], 15);
+    assert_eq!(list_clamped.body[0]["best_total"], 15);
+    let report_clamped = app.get(&format!("/api/parent/report/{pid}")).await;
+    assert_eq!(report_clamped.body["simulasi"][0]["best_score"], 15);
+    assert_eq!(report_clamped.body["simulasi"][0]["max_score"], 15);
+
+    app.cleanup().await;
+}
