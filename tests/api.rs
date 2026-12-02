@@ -1383,3 +1383,238 @@ async fn problem_reports_parent_and_student_flows() {
 
     app.cleanup().await;
 }
+
+#[tokio::test]
+async fn attempt_health_sql_executes_and_aggregates() {
+    #[derive(sqlx::FromRow, Debug)]
+    struct AttemptHealthRow {
+        row_type: String,
+        problem_id: String,
+        lesson_id: String,
+        unit_id: String,
+        source: String,
+        attempt_count: i64,
+        unique_profiles: i64,
+        first_try_count: i64,
+        first_try_rate: f64,
+        correct_count: i64,
+        correct_rate: f64,
+        total_hints: i64,
+        avg_hints: f64,
+        hint_used_count: i64,
+        hint_usage_rate: f64,
+        median_duration_ms: Option<f64>,
+        p90_duration_ms: Option<f64>,
+        first_attempt_at: chrono::DateTime<chrono::Utc>,
+        last_attempt_at: chrono::DateTime<chrono::Utc>,
+    }
+
+    const HEALTH_SQL: &str = include_str!("../scripts/attempt_health.sql");
+
+    let app = TestApp::spawn().await;
+
+    // Empty attempts table returns 0 rows cleanly inside a read-only transaction.
+    let mut ro_tx = app.pool.begin().await.unwrap();
+    sqlx::query("SET TRANSACTION READ ONLY")
+        .execute(&mut *ro_tx)
+        .await
+        .unwrap();
+    let empty_rows: Vec<AttemptHealthRow> = sqlx::query_as(HEALTH_SQL)
+        .fetch_all(&mut *ro_tx)
+        .await
+        .unwrap();
+    ro_tx.rollback().await.unwrap();
+    assert!(empty_rows.is_empty());
+
+    // Record attempts across 2 profiles, all 4 sources, and edge cases:
+    // - Siti's daily retry on pola-gambar-berulang-p01 must be excluded from
+    //   first_exposure_* rows while still counted in overall/source/problem_source.
+    // - duration_ms = 0 and idle outliers > 1_800_000 ms must be excluded from
+    //   median_duration_ms / p90_duration_ms.
+    // - result='incorrect' with first_try=true must NOT count as first-try success.
+    let _budi = app.login_new_profile("Budi", 1).await;
+    for payload in [
+        json!({
+            "problem_id": "pola-gambar-berulang-p01",
+            "source": "practice",
+            "result": "correct",
+            "first_try": true,
+            "hints_used": 0,
+            "duration_ms": 2000
+        }),
+        json!({
+            "problem_id": "pola-gambar-berulang-p02",
+            "source": "practice",
+            "result": "correct",
+            "first_try": false,
+            "hints_used": 2,
+            "duration_ms": 6000
+        }),
+        json!({
+            "problem_id": "tantangan-pola-l1-01",
+            "source": "challenge",
+            "result": "incorrect",
+            "first_try": false,
+            "hints_used": 1,
+            "duration_ms": 10000
+        }),
+    ] {
+        let r = app.post("/api/attempts", payload).await;
+        assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+    }
+
+    let _siti = app.login_new_profile("Siti", 2).await;
+    for payload in [
+        json!({
+            "problem_id": "pola-gambar-berulang-p01",
+            "source": "practice",
+            "result": "correct",
+            "first_try": true,
+            "hints_used": 0,
+            "duration_ms": 4000
+        }),
+        // Repeat attempt by Siti on the same problem via Leitner daily review.
+        json!({
+            "problem_id": "pola-gambar-berulang-p01",
+            "source": "daily",
+            "result": "incorrect",
+            "first_try": true,
+            "hints_used": 3,
+            "duration_ms": 8000
+        }),
+        // Zero-duration attempt: excluded from duration percentiles.
+        json!({
+            "problem_id": "pola-gambar-berulang-c01",
+            "source": "lesson",
+            "result": "correct",
+            "first_try": true,
+            "hints_used": 0,
+            "duration_ms": 0
+        }),
+        // Idle outlier (> 30 min) + incorrect with first_try=true.
+        json!({
+            "problem_id": "pola-gambar-berulang-p02",
+            "source": "practice",
+            "result": "incorrect",
+            "first_try": true,
+            "hints_used": 1,
+            "duration_ms": 2000000
+        }),
+    ] {
+        let r = app.post("/api/attempts", payload).await;
+        assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+    }
+
+    let mut ro_tx = app.pool.begin().await.unwrap();
+    sqlx::query("SET TRANSACTION READ ONLY")
+        .execute(&mut *ro_tx)
+        .await
+        .unwrap();
+    let rows: Vec<AttemptHealthRow> = sqlx::query_as(HEALTH_SQL)
+        .fetch_all(&mut *ro_tx)
+        .await
+        .unwrap();
+    ro_tx.rollback().await.unwrap();
+
+    // Overall (all 7 attempts): valid durations [2000, 4000, 6000, 8000, 10000] -> p50=6000, p90=9200.
+    let overall = rows.iter().find(|r| r.row_type == "overall").unwrap();
+    assert_eq!(overall.attempt_count, 7);
+    assert_eq!(overall.unique_profiles, 2);
+    assert_eq!(overall.first_try_count, 3);
+    assert!((overall.first_try_rate - 0.4286).abs() < 1e-4);
+    assert_eq!(overall.correct_count, 4);
+    assert!((overall.correct_rate - 0.5714).abs() < 1e-4);
+    assert_eq!(overall.total_hints, 7);
+    assert!((overall.avg_hints - 1.0).abs() < 1e-4);
+    assert_eq!(overall.hint_used_count, 4);
+    assert!((overall.hint_usage_rate - 0.5714).abs() < 1e-4);
+    assert!((overall.median_duration_ms.unwrap() - 6000.0).abs() < 0.1);
+    assert!((overall.p90_duration_ms.unwrap() - 9200.0).abs() < 0.1);
+    assert!(overall.first_attempt_at <= overall.last_attempt_at);
+
+    // First-exposure overall (6 attempts; excludes Siti's daily retry):
+    // valid durations [2000, 4000, 6000, 10000] -> p50=5000, p90=8800.
+    let fe_overall = rows
+        .iter()
+        .find(|r| r.row_type == "first_exposure_overall")
+        .unwrap();
+    assert_eq!(fe_overall.attempt_count, 6);
+    assert_eq!(fe_overall.unique_profiles, 2);
+    assert_eq!(fe_overall.first_try_count, 3);
+    assert!((fe_overall.first_try_rate - 0.5).abs() < 1e-4);
+    assert_eq!(fe_overall.total_hints, 4);
+    assert!((fe_overall.avg_hints - 0.6667).abs() < 1e-4);
+    assert!((fe_overall.median_duration_ms.unwrap() - 5000.0).abs() < 0.1);
+    assert!((fe_overall.p90_duration_ms.unwrap() - 8800.0).abs() < 0.1);
+
+    // Source breakdown includes Siti's daily retry; lesson source has only duration_ms=0 -> NULL median/p90.
+    let daily = rows
+        .iter()
+        .find(|r| r.row_type == "source" && r.source == "daily")
+        .unwrap();
+    assert_eq!(daily.attempt_count, 1);
+    assert_eq!(daily.first_try_count, 0);
+    assert_eq!(daily.total_hints, 3);
+    assert!((daily.median_duration_ms.unwrap() - 8000.0).abs() < 0.1);
+
+    let lesson_src = rows
+        .iter()
+        .find(|r| r.row_type == "source" && r.source == "lesson")
+        .unwrap();
+    assert_eq!(lesson_src.attempt_count, 1);
+    assert_eq!(lesson_src.median_duration_ms, None);
+    assert_eq!(lesson_src.p90_duration_ms, None);
+
+    // First-exposure lesson excludes NULL lesson_id (challenge) AND Siti's repeat daily attempt.
+    // Valid durations in lesson: [2000, 4000, 6000] -> median 4000.0.
+    let lesson_rows: Vec<&AttemptHealthRow> = rows
+        .iter()
+        .filter(|r| r.row_type == "first_exposure_lesson")
+        .collect();
+    assert_eq!(lesson_rows.len(), 1);
+    assert_eq!(lesson_rows[0].lesson_id, "pola-gambar-berulang");
+    assert_eq!(lesson_rows[0].unit_id, "pola-l1-pola-gambar");
+    assert_eq!(lesson_rows[0].attempt_count, 5);
+    assert_eq!(lesson_rows[0].unique_profiles, 2);
+    assert_eq!(lesson_rows[0].first_try_count, 3);
+    assert!((lesson_rows[0].first_try_rate - 0.6).abs() < 1e-4);
+    assert_eq!(lesson_rows[0].total_hints, 3);
+    assert!((lesson_rows[0].median_duration_ms.unwrap() - 4000.0).abs() < 0.1);
+
+    // First-exposure problem p01 excludes Siti's repeat daily attempt (2 exposures, both first-try correct).
+    let p01 = rows
+        .iter()
+        .find(|r| r.row_type == "first_exposure_problem" && r.problem_id == "pola-gambar-berulang-p01")
+        .unwrap();
+    assert_eq!(p01.attempt_count, 2);
+    assert_eq!(p01.unique_profiles, 2);
+    assert_eq!(p01.first_try_count, 2);
+    assert!((p01.first_try_rate - 1.0).abs() < 1e-4);
+    assert_eq!(p01.total_hints, 0);
+    assert!((p01.median_duration_ms.unwrap() - 3000.0).abs() < 0.1);
+
+    // First-exposure problem c01 has only duration_ms=0 -> NULL median/p90.
+    let c01 = rows
+        .iter()
+        .find(|r| r.row_type == "first_exposure_problem" && r.problem_id == "pola-gambar-berulang-c01")
+        .unwrap();
+    assert_eq!(c01.attempt_count, 1);
+    assert_eq!(c01.median_duration_ms, None);
+    assert_eq!(c01.p90_duration_ms, None);
+
+    // problem_source still captures all attempts including Siti's daily repeat.
+    let p01_daily = rows
+        .iter()
+        .find(|r| {
+            r.row_type == "problem_source"
+                && r.problem_id == "pola-gambar-berulang-p01"
+                && r.source == "daily"
+        })
+        .unwrap();
+    assert_eq!(p01_daily.attempt_count, 1);
+    assert_eq!(p01_daily.first_try_count, 0);
+    assert!((p01_daily.first_try_rate - 0.0).abs() < 1e-4);
+    assert!((p01_daily.median_duration_ms.unwrap() - 8000.0).abs() < 0.1);
+
+    app.cleanup().await;
+}
