@@ -6,6 +6,7 @@
   "skills": [
     "membandingkan-bilangan"
   ],
+  "discussion_prompt": "Tanyakan pada anak: \"Bagaimana cara cepat tahu 452 lebih besar dari 425 tanpa menghitung semuanya?\" Lalu ajak ia membandingkan dua nomor halaman buku.",
   "steps": [
     {
       "type": "explain",

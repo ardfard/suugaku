@@ -6,6 +6,7 @@
   "skills": [
     "genap-ganjil"
   ],
+  "discussion_prompt": "Ambil 7 atau 8 kaus kaki atau sendok, lalu minta anak memasangkannya berdua-berdua. Tanyakan bagaimana ia bisa langsung menebak 19 itu ganjil tanpa menghitung dari satu.",
   "steps": [
     {
       "type": "explain",

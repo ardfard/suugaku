@@ -173,6 +173,7 @@ Konvensi id unit: `<domain>-l<level>-<slug>`. Nilai `competitions` yang dikenal:
   "title": "Pola Berulang",
   "summary": "Gambar yang muncul lagi dan lagi.",
   "skills": ["pola-berulang"],
+  "discussion_prompt": "Ajak anak menyusun sendok dan garpu bergantian di meja makan, lalu minta ia menebak benda berikutnya.",
   "steps": [
     { "type": "explain", "text": "Lihat! Gambarnya berulang.", "visual": { "kind": "emoji_row", "items": ["🍎","🍌","🍎","🍌"] } },
     { "type": "example", "problem": "Apa berikutnya? 🍎🍌🍎🍌🍎 ...", "visual": null,
@@ -182,6 +183,7 @@ Konvensi id unit: `<domain>-l<level>-<slug>`. Nilai `competitions` yang dikenal:
   "practice": [ { "...": "Problem" } ]
 }
 ```
+- `discussion_prompt` (opsional, maksimal 300 karakter): ajakan diskusi singkat "Ayo diskusi" untuk orang tua & anak (utama pada level 1–2), ditampilkan di ringkasan selesai pelajaran dan laporan orang tua.
 
 ### Problem
 ```json

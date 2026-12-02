@@ -6,6 +6,7 @@
   "skills": [
     "membilang-sistematis"
   ],
+  "discussion_prompt": "Tantang anak mencari semua cara membayar tepat Rp500 memakai koin Rp100 dan Rp200. Tanyakan bagaimana cara mengurutkan daftarnya supaya yakin tidak ada yang terlewat.",
   "steps": [
     {
       "type": "explain",

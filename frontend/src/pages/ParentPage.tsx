@@ -15,6 +15,7 @@ import { ProfileForm } from '../components/ProfileForm'
 import { MathText } from '../components/MathText'
 import { Visual } from '../components/Visual'
 import { AccountSettings } from '../components/AccountSettings'
+import { DiscussionPromptCard } from '../components/DiscussionPromptCard'
 
 export function ParentPage() {
   const navigate = useNavigate()
@@ -605,57 +606,66 @@ function LessonSignalsList({ report, domains }: { report: Report; domains: Domai
             return (
               <li
                 key={s.lesson_id}
-                className="flex flex-col gap-2 border-b border-line py-3 last:border-b-0 sm:flex-row sm:items-center sm:gap-3"
+                className="flex items-stretch gap-3 border-b border-line py-3 last:border-b-0"
               >
-                <div className="flex min-w-0 flex-1 items-start gap-3">
-                  <span aria-hidden className="w-[3px] self-stretch rounded-full" style={{ background: sw.main }} />
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[15px] font-semibold text-ink">{s.title}</span>
-                      {s.completed ? (
-                        <Stars value={s.stars} size={14} label={`${s.stars} dari 3 bintang`} />
-                      ) : (
-                        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
-                          Sedang dikerjakan
+                <span aria-hidden className="w-[3px] shrink-0 self-stretch rounded-full" style={{ background: sw.main }} />
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                    <div className="flex min-w-0 flex-1 flex-col gap-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[15px] font-semibold text-ink">{s.title}</span>
+                        {s.completed ? (
+                          <Stars value={s.stars} size={14} label={`${s.stars} dari 3 bintang`} />
+                        ) : (
+                          <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
+                            Sedang dikerjakan
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs text-ink-3">
+                        {[dt, s.level ? `L${s.level}` : null, s.unit_title].filter(Boolean).join(' · ')}
+                      </span>
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-ink-2">
+                        <span>
+                          {s.hint_attempts} dari {s.attempts} soal pakai petunjuk (rata-rata {avgHintsLabel})
                         </span>
-                      )}
+                        {s.median_duration_ms != null && (
+                          <>
+                            <span aria-hidden className="text-ink-3">·</span>
+                            <span>Median {durationLabel(s.median_duration_ms)}</span>
+                          </>
+                        )}
+                      </div>
                     </div>
-                    <span className="text-xs text-ink-3">
-                      {[dt, s.level ? `L${s.level}` : null, s.unit_title].filter(Boolean).join(' · ')}
-                    </span>
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-ink-2">
-                      <span>
-                        {s.hint_attempts} dari {s.attempts} soal pakai petunjuk (rata-rata {avgHintsLabel})
-                      </span>
-                      {s.median_duration_ms != null && (
-                        <>
-                          <span aria-hidden className="text-ink-3">·</span>
-                          <span>Median {durationLabel(s.median_duration_ms)}</span>
-                        </>
-                      )}
-                    </div>
+                    {(s.hint_heavy || s.slow) && (
+                      <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:justify-end">
+                        {s.hint_heavy && (
+                          <span
+                            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                            style={{ background: 'var(--star-tint)', color: 'var(--star-ink)' }}
+                          >
+                            <Lightbulb aria-hidden className="h-3.5 w-3.5" /> Sering pakai petunjuk
+                          </span>
+                        )}
+                        {s.slow && (
+                          <span
+                            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                            style={{ background: 'var(--warn-tint)', color: 'var(--warn-ink)' }}
+                          >
+                            <Clock aria-hidden className="h-3.5 w-3.5" /> Butuh waktu lama
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
+                  {s.discussion_prompt && (
+                    <DiscussionPromptCard
+                      variant="compact"
+                      defaultOpen={s.hint_heavy || s.slow}
+                      prompt={s.discussion_prompt}
+                    />
+                  )}
                 </div>
-                {(s.hint_heavy || s.slow) && (
-                  <div className="flex shrink-0 flex-wrap items-center gap-1.5 pl-4 sm:justify-end sm:pl-0">
-                    {s.hint_heavy && (
-                      <span
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                        style={{ background: 'var(--star-tint)', color: 'var(--star-ink)' }}
-                      >
-                        <Lightbulb aria-hidden className="h-3.5 w-3.5" /> Sering pakai petunjuk
-                      </span>
-                    )}
-                    {s.slow && (
-                      <span
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold"
-                        style={{ background: 'var(--warn-tint)', color: 'var(--warn-ink)' }}
-                      >
-                        <Clock aria-hidden className="h-3.5 w-3.5" /> Butuh waktu lama
-                      </span>
-                    )}
-                  </div>
-                )}
               </li>
             )
           })}

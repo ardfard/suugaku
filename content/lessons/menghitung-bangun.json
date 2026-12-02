@@ -6,6 +6,7 @@
   "skills": [
     "menghitung-bangun"
   ],
+  "discussion_prompt": "Gambarlah sebuah persegi dengan kedua diagonalnya, lalu tanyakan: \"Ada berapa segitiga?\" Minta anak menunjukkan cara menghitung mulai dari yang kecil lalu gabungannya.",
   "steps": [
     {
       "type": "explain",

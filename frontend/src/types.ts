@@ -152,6 +152,7 @@ export interface Lesson {
   title: string
   summary: string
   skills: string[]
+  discussion_prompt?: string | null
   steps: Step[]
   practice: Problem[]
   level: number
@@ -313,6 +314,7 @@ export interface LessonSignal {
   slow: boolean
   completed: boolean
   stars: number
+  discussion_prompt?: string | null
   last_attempt_at: string
 }
 

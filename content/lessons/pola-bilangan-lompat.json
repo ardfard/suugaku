@@ -6,6 +6,7 @@
   "skills": [
     "membilang-loncat"
   ],
+  "discussion_prompt": "Ajak anak bermain lompat bilangan sambil berjalan atau menepuk tangan: lompat 2 sampai 20, lalu lompat 5 sampai 50. Minta ia menebak angka sebelum 30 saat lompat 5.",
   "steps": [
     {
       "type": "explain",

@@ -4,6 +4,7 @@
   "title": "Pola Berulang",
   "summary": "Gambar yang muncul lagi dan lagi.",
   "skills": ["pola-berulang"],
+  "discussion_prompt": "Ajak anak menyusun sendok dan garpu bergantian di meja makan, lalu minta ia menjelaskan inti polanya.",
   "steps": [
     { "type": "explain", "text": "Lihat! Gambarnya berulang.", "visual": { "kind": "emoji_row", "items": ["🍎","🍌","🍎","🍌"] } },
     { "type": "example", "problem": "Apa berikutnya? 🍎🍌🍎🍌🍎 ...", "visual": null,

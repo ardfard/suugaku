@@ -6,6 +6,7 @@
   "skills": [
     "perkalian"
   ],
+  "discussion_prompt": "Susun 12 kancing menjadi 3 baris isi 4, lalu putar mejanya agar tampak 4 baris isi 3. Minta anak menjelaskan mengapa hasil 3 × 4 sama dengan 4 × 3.",
   "steps": [
     {
       "type": "explain",

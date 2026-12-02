@@ -153,7 +153,7 @@ Units come in `curriculum.json` order.
 ```
 
 ### `GET /api/lessons/{id}`
-This is the full lesson JSON from §5 (`id, unit, title, summary, skills, steps, practice`), plus these fields:
+This is the full lesson JSON from §5 (`id, unit, title, summary, skills, discussion_prompt?, steps, practice` — `discussion_prompt` is omitted when not set), plus these fields:
 `"level", "stage", "domain", "unit_title", "stars": 0..3, "completed": bool`.
 
 ### `GET /api/challenges/{id}`
@@ -263,7 +263,7 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
     "level": int|null, "attempts", "hint_attempts", "total_hints", "avg_hints": float,
     "timed_attempts", "median_duration_ms": int|null, "avg_duration_ms": int|null,
     "hint_heavy": bool, "slow": bool, "completed": bool, "stars": 0..3,
-    "last_attempt_at"
+    "discussion_prompt": string|null, "last_attempt_at"
   }],
   "recent_days": [{"day": "YYYY-MM-DD", "active": bool, "attempts", "correct", "duration_ms"}],
   "lessons": [{"lesson_id", "title", "unit_id", "unit_title", "domain", "level",
@@ -275,7 +275,7 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
 - `skill_map` has one cell for every (domain, level) that has units in the content. Cells are sorted by domain in `curriculum.json` order, then by level. `correct` counts first-try correct answers.
 - `weak_problems` lists up to 10 problems with at least one miss, most misses first, enriched with `visual`, `answer`, `explanation`, and details (`last_attempt_id`, `last_response`, `last_source`, `last_result`, `last_first_try`, `last_hints_used`, `last_duration_ms`, `last_miss_at`) from the child's latest missed (non-first-try-correct) attempt.
 - `recent_attempts` lists up to 30 of the most recent attempts (newest first, sampled from the latest 60 rows and filtered to problems present in the current content; may return fewer than 30 after content removals), enriched with `visual`, `answer`, and `explanation`.
-- `lesson_signals` aggregates all attempts per lesson present in the current content (both completed and in-progress), sorted with flagged lessons first, then most recently attempted. Duration stats (`timed_attempts`, `median_duration_ms`, `avg_duration_ms`) exclude `duration_ms = 0` and idle outliers `> 1_800_000` ms (30 minutes). `hint_heavy` is `true` when `attempts >= 3` and `avg_hints >= 1.0` (`total_hints >= attempts`); `slow` is `true` when `timed_attempts >= 3` and `median_duration_ms` meets the level-scaled threshold (`60_000` ms for L1–L2, `90_000` ms for L3–L4, `150_000` ms for L5–L6; defaults to `60_000` ms if level is unknown).
+- `lesson_signals` aggregates all attempts per lesson present in the current content (both completed and in-progress), sorted with flagged lessons first, then most recently attempted. Duration stats (`timed_attempts`, `median_duration_ms`, `avg_duration_ms`) exclude `duration_ms = 0` and idle outliers `> 1_800_000` ms (30 minutes). `hint_heavy` is `true` when `attempts >= 3` and `avg_hints >= 1.0` (`total_hints >= attempts`); `slow` is `true` when `timed_attempts >= 3` and `median_duration_ms` meets the level-scaled threshold (`60_000` ms for L1–L2, `90_000` ms for L3–L4, `150_000` ms for L5–L6; defaults to `60_000` ms if level is unknown). `discussion_prompt` carries the lesson's optional parent co-solving prompt ("Ayo diskusi", `null` when absent).
 - `recent_days` covers exactly the last 14 days, oldest first, ending today.
 - `lessons` and `challenges` list completed items only, most recent first.
 

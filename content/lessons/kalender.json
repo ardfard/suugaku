@@ -6,6 +6,7 @@
   "skills": [
     "kalender"
   ],
+  "discussion_prompt": "Buka kalender dinding bulan ini dan tunjuk tanggal hari ini. Minta anak menebak tanggal berapa hari yang sama minggu depan, lalu jelaskan mengapa tinggal ditambah 7.",
   "steps": [
     {
       "type": "explain",

@@ -209,3 +209,44 @@ fn reference_errors_are_reported() {
     assert_has(&errors, "problems[0].points: missing field `points`");
     assert_has(&errors, "problems[1].extra: unknown field `extra`");
 }
+
+#[test]
+fn discussion_prompt_validation() {
+    // Fixture L1 lesson carries a valid discussion_prompt, L4 lesson omits it.
+    let content = ContentSource::Dir(common::fixture_dir()).load().unwrap();
+    assert!(
+        content.lessons["pola-gambar-berulang"]
+            .discussion_prompt
+            .is_some()
+    );
+    assert!(
+        content.lessons["luas-persegi-panjang"]
+            .discussion_prompt
+            .is_none()
+    );
+
+    // Blank, unbalanced KaTeX, and overly long discussion_prompt are rejected.
+    let mut files = fixture_files();
+    edit(&mut files, "lessons/pola-gambar-berulang.json", |v| {
+        v["discussion_prompt"] = json!("   ");
+    });
+    edit(&mut files, "lessons/pola-gambar-tumbuh.json", |v| {
+        v["discussion_prompt"] = json!("Tanya kenapa $x = 4.");
+    });
+    edit(&mut files, "lessons/membilang-sampai-20.json", |v| {
+        v["discussion_prompt"] = json!("a".repeat(suugaku::content::MAX_DISCUSSION_PROMPT_CHARS + 1));
+    });
+    let errors = errors_of(&files);
+    assert_has(
+        &errors,
+        "lessons/pola-gambar-berulang.json: discussion_prompt: must not be empty",
+    );
+    assert_has(
+        &errors,
+        "lessons/pola-gambar-tumbuh.json: discussion_prompt: unbalanced KaTeX",
+    );
+    assert_has(
+        &errors,
+        "lessons/membilang-sampai-20.json: discussion_prompt: must be at most",
+    );
+}

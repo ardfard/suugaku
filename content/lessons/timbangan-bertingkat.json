@@ -7,6 +7,7 @@
     "timbangan",
     "substitusi"
   ],
+  "discussion_prompt": "Minta anak menjelaskan mengapa timbangan tetap seimbang jika kita mengambil satu benda yang sama dari sisi kiri dan kanan. Coba buat teka-teki tukar benda seperti 1 🍉 = 3 🍍.",
   "steps": [
     {
       "type": "explain",

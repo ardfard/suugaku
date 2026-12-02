@@ -6,6 +6,7 @@
   "skills": [
     "membilang-sistematis"
   ],
+  "discussion_prompt": "Minta anak menjelaskan mengapa pita yang dipotong 4 kali menjadi 5 potong, bukan 4. Coba buktikan bersama dengan melipat atau memotong selembar kertas bekas.",
   "steps": [
     {
       "type": "explain",

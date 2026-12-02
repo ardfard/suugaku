@@ -6,6 +6,7 @@
   "skills": [
     "uang"
   ],
+  "discussion_prompt": "Keluarkan beberapa koin Rp100, Rp200, dan Rp500, lalu tantang anak menyusun tepat Rp1.000 dengan dua cara berbeda. Minta ia menghitung kembalian saat bermain warung-warungan.",
   "steps": [
     {
       "type": "explain",

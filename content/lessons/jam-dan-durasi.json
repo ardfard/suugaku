@@ -7,6 +7,7 @@
     "membaca-jam",
     "durasi"
   ],
+  "discussion_prompt": "Minta anak membaca jam dinding saat ini sampai ke menitnya (lompat 5). Tanyakan: \"Kalau kita mulai bermain 30 menit lagi, jarum panjangnya akan menunjuk angka berapa?\"",
   "steps": [
     {
       "type": "explain",

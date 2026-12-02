@@ -6,6 +6,7 @@
   "skills": [
     "pola-tumbuh"
   ],
+  "discussion_prompt": "Susun kancing atau balok menjadi barisan 1, 3, 5, lalu tanyakan: \"Baris keempat perlu berapa kancing, dan bagaimana kamu tahu polanya bertambah berapa?\"",
   "steps": [
     {
       "type": "explain",

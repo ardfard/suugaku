@@ -662,8 +662,18 @@ async fn lesson_and_challenge_completion_stars() {
     assert_eq!(lesson["level"], 1);
     assert_eq!(lesson["stage"], "sd-awal");
     assert_eq!(lesson["stars"], 3);
+    assert_eq!(
+        lesson["discussion_prompt"],
+        "Ajak anak menyusun sendok dan garpu bergantian di meja makan, lalu minta ia menjelaskan inti polanya."
+    );
     assert_eq!(lesson["steps"][2]["type"], "check");
     assert_eq!(lesson["practice"][0]["answer"]["correct"], 1);
+
+    let lesson_no_prompt = app.get("/api/lessons/luas-persegi-panjang").await.body;
+    assert!(
+        lesson_no_prompt.get("discussion_prompt").is_none(),
+        "discussion_prompt should be omitted when absent"
+    );
     assert_eq!(
         app.get("/api/lessons/nope").await.status,
         StatusCode::NOT_FOUND
@@ -1206,6 +1216,10 @@ async fn parent_report_lesson_signals() {
     assert_eq!(signals[0]["slow"], true);
     assert_eq!(signals[0]["completed"], true);
     assert_eq!(signals[0]["stars"], 2);
+    assert_eq!(
+        signals[0]["discussion_prompt"],
+        "Ajak anak menyusun sendok dan garpu bergantian di meja makan, lalu minta ia menjelaskan inti polanya."
+    );
 
     // Unflagged lessons follow (most recently attempted first).
     let luas = signals
@@ -1217,6 +1231,7 @@ async fn parent_report_lesson_signals() {
     assert_eq!(luas["median_duration_ms"], 75_000);
     assert_eq!(luas["slow"], false);
     assert_eq!(luas["hint_heavy"], false);
+    assert_eq!(luas["discussion_prompt"], Value::Null);
 
     let tumbuh = signals
         .iter()

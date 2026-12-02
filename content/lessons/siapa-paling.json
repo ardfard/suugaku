@@ -7,6 +7,7 @@
     "urutan",
     "perbandingan"
   ],
+  "discussion_prompt": "Ajak anak mengurutkan tinggi anggota keluarga atau 4 mainan dari yang paling tinggi, lalu buat teka-teki lisan memakai kata \"lebih tinggi dari\" dan \"di antara\".",
   "steps": [
     {
       "type": "explain",

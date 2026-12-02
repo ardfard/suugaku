@@ -6,6 +6,7 @@
   "skills": [
     "simetri"
   ],
+  "discussion_prompt": "Ambil selembar kertas persegi panjang dan kertas persegi, lalu lipat bersama anak untuk mencari semua sumbu simetrinya. Cek juga huruf nama anak mana yang simetris!",
   "steps": [
     {
       "type": "explain",

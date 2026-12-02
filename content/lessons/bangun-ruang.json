@@ -6,6 +6,7 @@
   "skills": [
     "bangun-ruang"
   ],
+  "discussion_prompt": "Ambil bola, kotak tisu, dan kaleng di rumah, lalu coba gelindingkan bersama. Tanyakan mengapa bola dan kaleng bisa menggelinding, sedangkan kotak hanya bisa digeser.",
   "steps": [
     {
       "type": "explain",

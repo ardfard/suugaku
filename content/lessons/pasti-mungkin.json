@@ -6,6 +6,7 @@
   "skills": [
     "kemungkinan"
   ],
+  "discussion_prompt": "Masukkan 3 kancing merah dan 1 kancing biru ke dalam gelas tertutup. Tanyakan warna apa yang lebih mudah terambil, dan apakah kancing hijau mungkin keluar?",
   "steps": [
     {
       "type": "explain",

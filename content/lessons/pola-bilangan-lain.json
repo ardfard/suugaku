@@ -6,6 +6,7 @@
   "skills": [
     "pola-bilangan"
   ],
+  "discussion_prompt": "Tulis 1, 2, 4, 8, ... dan 1, 2, 4, 7, ... berdampingan. Tanyakan pada anak mengapa bilangan keempatnya berbeda padahal tiga bilangan awalnya sama.",
   "steps": [
     {
       "type": "explain",

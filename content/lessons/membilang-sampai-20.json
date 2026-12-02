@@ -6,6 +6,7 @@
   "skills": [
     "membilang"
   ],
+  "discussion_prompt": "Ajak anak menghitung 13 sampai 18 benda kecil di rumah (seperti sendok atau kancing), lalu minta ia mengelompokkan 10 dulu agar lebih cepat tahu sisanya.",
   "steps": [
     {
       "type": "explain",

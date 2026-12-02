@@ -7,6 +7,7 @@
     "pasangan",
     "kombinasi-awal"
   ],
+  "discussion_prompt": "Ajak 3 atau 4 anggota keluarga berdiri melingkar dan saling bersalaman satu kali sambil dihitung. Tanyakan mengapa salaman A dengan B tidak dihitung lagi sebagai B dengan A.",
   "steps": [
     {
       "type": "explain",

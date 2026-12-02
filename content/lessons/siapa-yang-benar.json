@@ -7,6 +7,7 @@
     "deduksi",
     "benar-bohong"
   ],
+  "discussion_prompt": "Sembunyikan koin di salah satu dari 3 gelas, lalu beri dua petunjuk \"bukan di sini\". Minta anak menceritakan langkah mencoret kemungkinan sampai ketemu gelas yang benar.",
   "steps": [
     {
       "type": "explain",

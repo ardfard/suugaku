@@ -7,6 +7,7 @@
     "bilangan-hilang",
     "soal-cerita"
   ],
+  "discussion_prompt": "Minta anak menjelaskan bagaimana ia tahu 🍎 = 4 dari 🍎 + 🍎 = 8, lalu bergantian membuat teka-teki \"kotak rahasia\" seperti □ + 3 = 10 di meja makan.",
   "steps": [
     {
       "type": "explain",

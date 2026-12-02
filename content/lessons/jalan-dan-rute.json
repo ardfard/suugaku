@@ -7,6 +7,7 @@
     "aturan-perkalian",
     "lintasan"
   ],
+  "discussion_prompt": "Gambar 2 jalan dari rumah ke toko dan 3 jalan dari toko ke taman di kertas. Minta anak menelusuri semua rute dengan jari, lalu jelaskan mengapa hasilnya 2 × 3 = 6.",
   "steps": [
     {
       "type": "explain",

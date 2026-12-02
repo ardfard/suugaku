@@ -1516,6 +1516,7 @@ async fn report(
                 "slow": slow,
                 "completed": prog.is_some(),
                 "stars": prog.map(|p| p.stars).unwrap_or(0),
+                "discussion_prompt": l.discussion_prompt,
                 "last_attempt_at": r.last_attempt_at,
             });
             Some((flag_count, r.last_attempt_at, r.lesson_id, item))

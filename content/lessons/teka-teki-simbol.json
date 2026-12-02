@@ -6,6 +6,7 @@
   "skills": [
     "persamaan-gambar"
   ],
+  "discussion_prompt": "Minta anak menjelaskan langkahnya mencari nilai 🍎 dan 🍌 dari 🍎 + 🍎 + 🍎 = 12 dan 🍎 + 🍌 = 10, lalu ajak ia membuat teka-teki gambar sendiri untuk ditebak orang tua.",
   "steps": [
     {
       "type": "explain",

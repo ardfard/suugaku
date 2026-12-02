@@ -6,6 +6,7 @@
   "skills": [
     "nilai-tempat"
   ],
+  "discussion_prompt": "Tulis bilangan 307 dan 370 di kertas, lalu minta anak menjelaskan mengapa angka 0 itu penting dan berapa nilai angka 7 pada kedua bilangan tersebut.",
   "steps": [
     {
       "type": "explain",

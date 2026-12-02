@@ -7,6 +7,7 @@
     "penjumlahan",
     "membuat-sepuluh"
   ],
+  "discussion_prompt": "Tanyakan pada anak: \"Kalau menghitung 8 + 7, angka berapa yang kamu pinjam supaya jadi 10 dulu?\" Lalu main tebak cepat pasangan bilangan yang jumlahnya 10.",
   "steps": [
     {
       "type": "explain",

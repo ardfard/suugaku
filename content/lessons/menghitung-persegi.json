@@ -6,6 +6,7 @@
   "skills": [
     "menghitung-bangun"
   ],
+  "discussion_prompt": "Gambar petak 2 × 2 di kertas dan minta anak menunjuk kelima perseginya satu per satu. Tanyakan mengapa persegi besar juga ikut dihitung selain 4 persegi kecil.",
   "steps": [
     {
       "type": "explain",

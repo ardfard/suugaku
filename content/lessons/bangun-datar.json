@@ -6,6 +6,7 @@
   "skills": [
     "bangun-datar"
   ],
+  "discussion_prompt": "Ajak anak berburu benda berbentuk lingkaran, persegi, dan segitiga di ruang tamu. Hitung sisi dan sudutnya bersama, lalu tanyakan: \"Kalau lingkaran punya berapa sudut?\"",
   "steps": [
     {
       "type": "explain",

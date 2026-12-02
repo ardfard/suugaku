@@ -17,6 +17,7 @@ COMPETITIONS = {
     "hkimo", "seamo", "imso", "osn-sd",
 }
 MAX_LEVEL = 6
+MAX_DISCUSSION_PROMPT_CHARS = 300
 CHALLENGE_POINTS = {1, 3, 4, 5}
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 SLUG_RE = re.compile(rf"^{SLUG}$")
@@ -24,6 +25,7 @@ SLUG_RE = re.compile(rf"^{SLUG}$")
 DOMAIN_KEYS = {"id", "title", "color", "icon", "description"}
 UNIT_KEYS = {"id", "domain", "level", "title", "description", "competitions", "lessons", "challenges"}
 LESSON_KEYS = {"id", "unit", "title", "summary", "skills", "steps", "practice"}
+LESSON_OPTIONAL = {"discussion_prompt"}
 CHALLENGE_KEYS = {"id", "unit", "level", "title", "time_limit_minutes", "problems"}
 PROBLEM_REQUIRED = {"id", "prompt", "visual", "answer", "hints", "difficulty"}
 PROBLEM_OPTIONAL = {"explanation", "source"}
@@ -422,6 +424,14 @@ def check_problem(ctx, where, p, owner, in_challenge=False):
         ctx.err(where, f"points must be one of {sorted(CHALLENGE_POINTS)}")
 
 
+def check_discussion_prompt(ctx, where, value):
+    if value is None:
+        return
+    check_text(ctx, where, value)
+    if isinstance(value, str) and len(value.strip()) > MAX_DISCUSSION_PROMPT_CHARS:
+        ctx.err(where, f"must be at most {MAX_DISCUSSION_PROMPT_CHARS} characters")
+
+
 def check_step(ctx, where, s, owner):
     if not isinstance(s, dict) or "type" not in s:
         ctx.err(where, "step must be an object with 'type'")
@@ -523,7 +533,7 @@ def validate(root: Path) -> Ctx:
                 continue
             seen_lessons[lid] = uid
             lesson = load(ctx, root / "lessons" / f"{lid}.json")
-            if lesson is None or not check_keys(ctx, lw, lesson, LESSON_KEYS):
+            if lesson is None or not check_keys(ctx, lw, lesson, LESSON_KEYS, LESSON_OPTIONAL):
                 continue
             ctx.stats["lessons"] += 1
             if lesson["id"] != lid:
@@ -534,6 +544,8 @@ def validate(root: Path) -> Ctx:
                 ctx.err(lw, f"unit backref {lesson['unit']!r} != {uid!r}")
             check_text(ctx, f"{lw}.title", lesson["title"])
             check_text(ctx, f"{lw}.summary", lesson["summary"])
+            if "discussion_prompt" in lesson:
+                check_discussion_prompt(ctx, f"{lw}.discussion_prompt", lesson["discussion_prompt"])
             check_str_list(ctx, f"{lw}.skills", lesson["skills"])
             steps = lesson["steps"]
             if not isinstance(steps, list) or not 3 <= len(steps) <= 8:

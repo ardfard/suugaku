@@ -180,5 +180,37 @@ class TestChoiceOptionsGuideline(unittest.TestCase):
         self.assertEqual(ctx_ok.warnings, [])
 
 
+class TestDiscussionPrompt(unittest.TestCase):
+    def test_valid_and_none_pass(self):
+        for val in (None, "Minta anak menjelaskan kenapa 🍎 = 4, lalu buat teka-teki buah sendiri."):
+            ctx = vc.Ctx()
+            vc.check_discussion_prompt(ctx, "l.discussion_prompt", val)
+            self.assertEqual(ctx.errors, [])
+
+    def test_blank_and_non_string_fail(self):
+        for val in ("", "   ", 42):
+            with self.subTest(val=val):
+                ctx = vc.Ctx()
+                vc.check_discussion_prompt(ctx, "l.discussion_prompt", val)
+                self.assertEqual(len(ctx.errors), 1)
+                self.assertIn("non-empty string", ctx.errors[0])
+
+    def test_unbalanced_katex_fails(self):
+        ctx = vc.Ctx()
+        vc.check_discussion_prompt(ctx, "l.discussion_prompt", "Tanya kenapa $x = 4.")
+        self.assertEqual(len(ctx.errors), 1)
+        self.assertIn("unbalanced", ctx.errors[0])
+
+    def test_too_long_fails(self):
+        ctx = vc.Ctx()
+        vc.check_discussion_prompt(
+            ctx,
+            "l.discussion_prompt",
+            "a" * (vc.MAX_DISCUSSION_PROMPT_CHARS + 1),
+        )
+        self.assertEqual(len(ctx.errors), 1)
+        self.assertIn(f"at most {vc.MAX_DISCUSSION_PROMPT_CHARS}", ctx.errors[0])
+
+
 if __name__ == "__main__":
     unittest.main()

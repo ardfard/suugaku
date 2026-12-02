@@ -6,6 +6,7 @@
   "skills": [
     "nilai-tempat"
   ],
+  "discussion_prompt": "Minta anak menjelaskan bedanya angka 3 pada 35 dan 53. Coba susun bilangan 24 memakai lidi atau sedotan yang diikat sepuluh-sepuluh.",
   "steps": [
     {
       "type": "explain",

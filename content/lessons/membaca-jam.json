@@ -6,6 +6,7 @@
   "skills": [
     "membaca-jam"
   ],
+  "discussion_prompt": "Tunjuk jam dinding saat waktu makan atau tidur, lalu minta anak menyebutkan jarum mana yang menunjuk jam dan mengapa pukul 7.30 disebut \"setengah delapan\".",
   "steps": [
     {
       "type": "explain",

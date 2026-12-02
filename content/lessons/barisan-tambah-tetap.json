@@ -6,6 +6,7 @@
   "skills": [
     "barisan-aritmetika"
   ],
+  "discussion_prompt": "Minta anak melanjutkan barisan 4, 7, 10, 13, ... sambil menjelaskan berapa selisih setiap lompatan. Coba hitung tabungan Rp2.000 per minggu sampai minggu ke-5 bersama.",
   "steps": [
     {
       "type": "explain",

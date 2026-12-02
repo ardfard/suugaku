@@ -6,6 +6,7 @@
   "skills": [
     "pengurangan"
   ],
+  "discussion_prompt": "Minta anak menghitung 13 − 5 dengan menghitung mundur atau maju dari 5 ke 13 memakai jari, lalu cek hasilnya bersama dengan penjumlahan 8 + 5.",
   "steps": [
     {
       "type": "explain",

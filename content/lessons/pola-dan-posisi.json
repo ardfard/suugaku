@@ -7,6 +7,7 @@
     "pola-berulang",
     "posisi-ke-n"
   ],
+  "discussion_prompt": "Minta anak menjelaskan bagaimana ia bisa menemukan gambar ke-20 pada pola 🔴🔵🟢 tanpa menggambar semuanya. Coba tebak bersama: 10 hari lagi hari apa?",
   "steps": [
     {
       "type": "explain",

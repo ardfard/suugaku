@@ -7,6 +7,7 @@
     "sudoku",
     "penalaran"
   ],
+  "discussion_prompt": "Tanyakan pada anak trik apa yang ia pakai saat mengisi kotak ❓ di Sudoku 3 × 3. Coba buat papan 3 × 3 di kertas dengan 3 jenis kancing atau buah.",
   "steps": [
     {
       "type": "explain",

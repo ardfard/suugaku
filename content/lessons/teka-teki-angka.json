@@ -7,6 +7,7 @@
     "angka",
     "menyusun-bilangan"
   ],
+  "discussion_prompt": "Tulis tiga angka acak (misal 5, 0, 3) di sobekan kertas. Minta anak menyusun bilangan tiga angka terbesar dan terkecil, lalu jelaskan mengapa 0 tidak boleh di depan.",
   "steps": [
     {
       "type": "explain",

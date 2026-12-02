@@ -17,6 +17,7 @@ use std::path::Path;
 struct EmbeddedContent;
 
 pub const DOMAIN_COLORS: &[&str] = &["coral", "amber", "lime", "teal", "sky", "violet", "pink"];
+pub const MAX_DISCUSSION_PROMPT_CHARS: usize = 300;
 
 pub const KNOWN_COMPETITIONS: &[&str] = &[
     "kangaroo-pre-ecolier",
@@ -79,6 +80,8 @@ pub struct Lesson {
     pub title: String,
     pub summary: String,
     pub skills: Vec<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub discussion_prompt: Option<String>,
     pub steps: Vec<Step>,
     pub practice: Vec<Problem>,
 }
@@ -1029,6 +1032,16 @@ impl Content {
             }
             check_text(&mut ctx, file, "title", &lesson.title);
             check_text(&mut ctx, file, "summary", &lesson.summary);
+            if let Some(dp) = &lesson.discussion_prompt {
+                check_text(&mut ctx, file, "discussion_prompt", dp);
+                if dp.trim().chars().count() > MAX_DISCUSSION_PROMPT_CHARS {
+                    ctx.err(
+                        file,
+                        "discussion_prompt",
+                        format!("must be at most {MAX_DISCUSSION_PROMPT_CHARS} characters"),
+                    );
+                }
+            }
             if lesson.skills.is_empty() {
                 ctx.err(file, "skills", "at least one skill is required");
             }

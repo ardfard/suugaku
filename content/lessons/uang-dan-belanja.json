@@ -6,6 +6,7 @@
   "skills": [
     "uang"
   ],
+  "discussion_prompt": "Saat melihat struk belanja atau bermain kasir di rumah, minta anak menghitung kembalian dari Rp10.000 dengan cara menghitung maju (misal dari Rp7.500 ke Rp8.000 lalu ke Rp10.000).",
   "steps": [
     {
       "type": "explain",

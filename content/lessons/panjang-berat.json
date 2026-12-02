@@ -7,6 +7,7 @@
     "panjang",
     "berat"
   ],
+  "discussion_prompt": "Ukur panjang meja makan memakai jengkal tangan anak dan jengkal orang tua. Tanyakan: \"Mengapa jumlah jengkal kita berbeda padahal mejanya sama?\"",
   "steps": [
     {
       "type": "explain",

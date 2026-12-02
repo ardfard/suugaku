@@ -6,6 +6,7 @@
   "skills": [
     "penjumlahan-cerdas"
   ],
+  "discussion_prompt": "Tanyakan bagaimana cara cepat menghitung 46 + 9 di kepala tanpa bersusun. Coba tantang anak menghitung 38 + 9 dan 25 + 37 + 75 lalu dengarkan strateginya.",
   "steps": [
     {
       "type": "explain",

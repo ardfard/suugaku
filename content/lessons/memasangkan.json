@@ -6,6 +6,7 @@
   "skills": [
     "aturan-perkalian-awal"
   ],
+  "discussion_prompt": "Buka lemari dan pilih 2 baju serta 3 celana. Tanyakan pada anak berapa banyak setelan berbeda yang bisa dipakai, lalu minta ia mendaftarkannya secara teratur.",
   "steps": [
     {
       "type": "explain",

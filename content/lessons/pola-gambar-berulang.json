@@ -6,6 +6,7 @@
   "skills": [
     "pola-berulang"
   ],
+  "discussion_prompt": "Ajak anak membuat pola berulang memakai sendok, garpu, dan gelas di meja makan, lalu minta ia menunjuk bagian \"inti pola\" yang selalu diulang.",
   "steps": [
     {
       "type": "explain",

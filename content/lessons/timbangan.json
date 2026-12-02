@@ -6,6 +6,7 @@
   "skills": [
     "timbangan"
   ],
+  "discussion_prompt": "Minta anak menjelaskan bagaimana kita tahu benda mana yang lebih berat di timbangan. Coba timbang dua benda di tangan (seperti apel dan sendok) lalu bandingkan.",
   "steps": [
     {
       "type": "explain",

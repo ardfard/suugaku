@@ -17,6 +17,7 @@ import { Button, ErrorState, IconButton, Loading, ThemeScope } from '../componen
 import { ProblemCard, type ProblemOutcome } from '../components/problem/ProblemCard'
 import { ProblemSession, type SessionSummary } from '../components/problem/ProblemSession'
 import { SessionResult } from '../components/SessionResult'
+import { DiscussionPromptCard } from '../components/DiscussionPromptCard'
 
 export function LessonPlayer() {
   const { id = '' } = useParams()
@@ -124,6 +125,7 @@ function LessonFlow({ lesson, startInPractice }: { lesson: Lesson; startInPracti
         summary={phase.summary}
         stars={phase.stars}
         saving={phase.saving}
+        extra={lesson.discussion_prompt ? <DiscussionPromptCard prompt={lesson.discussion_prompt} /> : undefined}
         onRetry={lesson.practice.length > 0 ? () => setPhase({ kind: 'practice', run: Date.now() }) : undefined}
         primary={
           nextLesson
