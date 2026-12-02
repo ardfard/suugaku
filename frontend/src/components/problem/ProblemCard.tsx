@@ -608,7 +608,7 @@ export function ProblemCard({
               <ReadAloud text={readText} ownerId={promptOwner} label="Bacakan soal" />
             </span>
           </div>
-          {problem.visual && <Visual visual={problem.visual} />}
+          {problem.visual && <Visual visual={problem.visual} interactive resetKey={problem.id} />}
         </InkOverlay>
         {hintBox && <div className="w-full max-w-[640px]">{hintBox}</div>}
         {answerArea}

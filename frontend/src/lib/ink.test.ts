@@ -2,14 +2,17 @@ import { describe, expect, test } from 'bun:test'
 import {
   DEFAULT_INK_COLOR,
   DEFAULT_STROKE_WIDTH,
+  INTERACTIVE_SELECTOR,
   MAX_PEN_WIDTH,
   MIN_PEN_WIDTH,
+  PEN_THROUGH_SELECTOR,
   appendPoint,
   buildSmoothSegments,
   computeCanvasMetrics,
   createInkSessionState,
   drawStroke,
   drawStrokeIncremental,
+  isInkInteractiveTarget,
   midpoint,
   normalizeCoord,
   pointDistance,
@@ -18,6 +21,7 @@ import {
   resolvePenPressure,
   shouldAddPoint,
   strokeWidth,
+  type ClosestTarget,
   type InkCanvasContext,
   type InkPoint,
   type InkStroke,
@@ -622,5 +626,76 @@ describe('pointer state machine & palm rejection (reduceInkSession)', () => {
     })
     expect(realMove.effects.needsIncrementalDraw).toBe(true)
     expect(realMove.state.activeStroke?.points).toHaveLength(2)
+  })
+})
+
+describe('interactive target filtering & stylus pen-through (isInkInteractiveTarget)', () => {
+  const makeTarget = (matches: readonly string[]): ClosestTarget => ({
+    closest: (selector: string) => (matches.includes(selector) ? {} : null),
+  })
+
+  test('lets stylus pen pass through data-ink-pen-through buttons while keeping touch and mouse interactive', () => {
+    const countableBtn = makeTarget([INTERACTIVE_SELECTOR, PEN_THROUGH_SELECTOR])
+
+    expect(isInkInteractiveTarget(countableBtn, 'pen')).toBe(false)
+    expect(isInkInteractiveTarget(countableBtn, 'touch')).toBe(true)
+    expect(isInkInteractiveTarget(countableBtn, 'mouse')).toBe(true)
+
+    // End-to-end with reduceInkSession: inactive pen on countable tile auto-activates Coret ink
+    const penResult = reduceInkSession(createInkSessionState(), {
+      type: 'down',
+      pointerId: 7,
+      pointerType: 'pen',
+      button: 0,
+      x: 80,
+      y: 60,
+      pressure: 0.4,
+      cssWidth: 400,
+      active: false,
+      disabled: false,
+      isInteractiveTarget: isInkInteractiveTarget(countableBtn, 'pen'),
+      now: 1000,
+    })
+    expect(penResult.effects.activatePen).toBe(true)
+    expect(penResult.effects.capturePointerId).toBe(7)
+    expect(penResult.state.activeStroke?.isPen).toBe(true)
+
+    // Finger tap on the same tile while ink is inactive stays interactive (toggles cross-off)
+    const touchResult = reduceInkSession(createInkSessionState(), {
+      type: 'down',
+      pointerId: 8,
+      pointerType: 'touch',
+      button: 0,
+      x: 80,
+      y: 60,
+      pressure: 0,
+      cssWidth: 400,
+      active: false,
+      disabled: false,
+      isInteractiveTarget: isInkInteractiveTarget(countableBtn, 'touch'),
+      now: 1000,
+    })
+    expect(touchResult.effects.activatePen).toBe(false)
+    expect(touchResult.effects.capturePointerId).toBeNull()
+    expect(touchResult.state.activeStroke).toBeNull()
+  })
+
+  test('keeps regular buttons (e.g. Ulang tanda) and data-ink-ignore interactive even for stylus pen', () => {
+    const resetBtn = makeTarget([INTERACTIVE_SELECTOR])
+    expect(isInkInteractiveTarget(resetBtn, 'pen')).toBe(true)
+    expect(isInkInteractiveTarget(resetBtn, 'touch')).toBe(true)
+    expect(isInkInteractiveTarget(resetBtn, 'mouse')).toBe(true)
+
+    const ignoredControl = makeTarget([INTERACTIVE_SELECTOR, PEN_THROUGH_SELECTOR, '[data-ink-ignore]'])
+    expect(isInkInteractiveTarget(ignoredControl, 'pen')).toBe(true)
+  })
+
+  test('returns false for non-interactive elements and nullish/non-element targets', () => {
+    const plainDiv = makeTarget([])
+    expect(isInkInteractiveTarget(plainDiv, 'pen')).toBe(false)
+    expect(isInkInteractiveTarget(plainDiv, 'touch')).toBe(false)
+    expect(isInkInteractiveTarget(null, 'pen')).toBe(false)
+    expect(isInkInteractiveTarget(undefined, 'touch')).toBe(false)
+    expect(isInkInteractiveTarget({} as ClosestTarget, 'pen')).toBe(false)
   })
 })

@@ -1,22 +1,143 @@
-import { useMemo, type ReactNode } from 'react'
+import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { RotateCcw } from 'lucide-react'
 import type { Visual as V } from '../types'
+import {
+  dotKey,
+  emojiGridKey,
+  emojiRowKey,
+  isCountableCell,
+  isCountableVisual,
+  isMissingItem,
+  isNumberishItem,
+  toggleMarkedKey,
+  visualResetToken,
+} from '../lib/counting'
 import { sanitizeSvg } from '../lib/sanitize'
+import { sfx } from '../lib/sound'
 import { MathText } from './MathText'
 
 type Size = 'md' | 'sm'
-
-const isMissing = (s: string) => s === '❓' || s === '?' || s === '…' || s === '...' || s === '_'
-const isNumberish = (s: string) => /^[-+]?\d[\d.,]*$/.test(s.trim())
+type CountableV = Extract<V, { kind: 'emoji_row' | 'emoji_grid' | 'dots' }>
 
 /** Renders any `visual.kind` from DESIGN.md §5. */
-export function Visual({ visual, size = 'md', framed = true }: { visual: V | null | undefined; size?: Size; framed?: boolean }) {
+export function Visual({
+  visual,
+  size = 'md',
+  framed = true,
+  interactive = false,
+  resetKey,
+}: {
+  visual: V | null | undefined
+  size?: Size
+  framed?: boolean
+  interactive?: boolean
+  resetKey?: string | number
+}) {
   if (!visual) return null
-  const body = renderBody(visual, size)
+  const canCount = interactive && isCountableVisual(visual)
+  const body = canCount ? (
+    <CountableVisual key={visualResetToken(visual, resetKey)} visual={visual} size={size} />
+  ) : (
+    renderBody(visual, size)
+  )
   if (!framed) return body
   return (
-    <div className="max-w-full overflow-x-auto rounded-card-lg bg-surface px-5 py-5 ring-line sm:px-10 sm:py-7">
+    <div
+      className={`max-w-full overflow-x-auto rounded-card-lg bg-surface ring-line ${
+        canCount ? 'px-4 pb-3 pt-4 sm:px-9 sm:pb-4 sm:pt-6' : 'px-5 py-5 sm:px-10 sm:py-7'
+      }`}
+    >
       {body}
     </div>
+  )
+}
+
+function CountableVisual({ visual, size }: { visual: CountableV; size: Size }) {
+  const [marked, setMarked] = useState<ReadonlySet<string>>(() => new Set())
+  const markedRef = useRef<ReadonlySet<string>>(marked)
+
+  const handleToggle = (key: string) => {
+    const { next, markedNow } = toggleMarkedKey(markedRef.current, key)
+    markedRef.current = next
+    setMarked(next)
+    if (markedNow) sfx.tap()
+    else sfx.backspace()
+  }
+
+  const handleReset = () => {
+    const empty = new Set<string>()
+    markedRef.current = empty
+    setMarked(empty)
+    sfx.backspace()
+  }
+
+  const hasMarks = marked.size > 0
+  const hintLabel = visual.kind === 'dots' ? 'Ketuk titik untuk menandai' : 'Ketuk gambar untuk menandai'
+
+  let content: ReactNode
+  if (visual.kind === 'emoji_row') {
+    content = <EmojiRow items={visual.items} size={size} marked={marked} onToggle={handleToggle} />
+  } else if (visual.kind === 'emoji_grid') {
+    content = <EmojiGrid rows={visual.rows} size={size} marked={marked} onToggle={handleToggle} />
+  } else {
+    content = <Dots groups={visual.groups} size={size} marked={marked} onToggle={handleToggle} />
+  }
+
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div className="max-w-full overflow-x-auto p-1.5">{content}</div>
+      <div className="flex min-h-11 items-center justify-center">
+        {hasMarks ? (
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-0 bg-surface-2 px-4 py-1.5 font-body text-sm font-medium text-ink-2 transition hover:bg-line/70 hover:text-ink active:scale-95 anim-pop-sm touch-manipulation"
+          >
+            <RotateCcw aria-hidden className="h-4 w-4 shrink-0" />
+            Ulang tanda
+          </button>
+        ) : (
+          <span className="select-none font-body text-xs text-ink-3 sm:text-sm">{hintLabel}</span>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function CrossSlash({ compact = false }: { compact?: boolean }) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 36 36"
+      className={
+        compact
+          ? 'pointer-events-none absolute -inset-[3px] z-[2] h-[calc(100%+6px)] w-[calc(100%+6px)] overflow-visible'
+          : 'pointer-events-none absolute inset-0 m-auto h-[78%] w-[78%] overflow-visible'
+      }
+    >
+      <line
+        x1={6}
+        y1={30}
+        x2={30}
+        y2={6}
+        pathLength={1}
+        stroke="var(--surface)"
+        strokeWidth={8}
+        strokeLinecap="round"
+        className="anim-slash-draw"
+      />
+      <line
+        x1={6}
+        y1={30}
+        x2={30}
+        y2={6}
+        pathLength={1}
+        stroke="var(--coral)"
+        strokeWidth={4.5}
+        strokeLinecap="round"
+        className="anim-slash-draw"
+      />
+    </svg>
   )
 }
 
@@ -53,7 +174,7 @@ function renderBody(v: V, size: Size): ReactNode {
 
 function Item({ s, size }: { s: string; size: Size }) {
   const sm = size === 'sm'
-  if (isMissing(s)) {
+  if (isMissingItem(s)) {
     return (
       <span
         aria-label="yang dicari"
@@ -66,7 +187,7 @@ function Item({ s, size }: { s: string; size: Size }) {
       </span>
     )
   }
-  if (isNumberish(s)) {
+  if (isNumberishItem(s)) {
     return (
       <span
         className={`inline-flex shrink-0 items-center justify-center rounded-card bg-surface-2 font-fredoka font-semibold text-ink ${
@@ -84,48 +205,206 @@ function Item({ s, size }: { s: string; size: Size }) {
   )
 }
 
-function EmojiRow({ items, size }: { items: string[]; size: Size }) {
+function CountableItem({
+  s,
+  size,
+  marked,
+  label,
+  onToggle,
+}: {
+  s: string
+  size: Size
+  marked: boolean
+  label: string
+  onToggle: () => void
+}) {
+  const sm = size === 'sm'
   return (
-    <div role="img" aria-label={`Barisan: ${items.map((s) => (isMissing(s) ? 'tanda tanya' : s)).join(', ')}`} className={`flex flex-wrap items-center justify-center ${size === 'sm' ? 'gap-2' : 'gap-3 sm:gap-[18px]'}`}>
-      {items.map((s, i) => (
-        <Item key={i} s={s} size={size} />
-      ))}
+    <button
+      type="button"
+      data-ink-pen-through=""
+      onClick={onToggle}
+      aria-pressed={marked}
+      aria-label={label}
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-2xl border-0 p-1.5 select-none touch-manipulation transition duration-150 active:scale-90 ${
+        sm ? 'min-h-10 min-w-10' : 'min-h-[52px] min-w-[52px] sm:min-h-[64px] sm:min-w-[64px]'
+      } ${marked ? 'bg-surface-2/80' : 'bg-transparent hover:bg-surface-2/70'}`}
+    >
+      <span className={`inline-flex items-center justify-center transition duration-150 ${marked ? 'scale-90 opacity-35' : ''}`}>
+        <Item s={s} size={size} />
+      </span>
+      {marked && <CrossSlash />}
+    </button>
+  )
+}
+
+function EmojiRow({
+  items,
+  size,
+  marked,
+  onToggle,
+}: {
+  items: string[]
+  size: Size
+  marked?: ReadonlySet<string>
+  onToggle?: (key: string) => void
+}) {
+  const interactive = Boolean(marked && onToggle)
+  return (
+    <div
+      role={interactive ? 'group' : 'img'}
+      aria-label={
+        interactive
+          ? 'Barisan gambar, ketuk untuk menandai'
+          : `Barisan: ${items.map((s) => (isMissingItem(s) ? 'tanda tanya' : s)).join(', ')}`
+      }
+      className={`flex flex-wrap items-center justify-center ${
+        size === 'sm' ? 'gap-2' : interactive ? 'gap-1.5 sm:gap-2.5' : 'gap-3 sm:gap-[18px]'
+      }`}
+    >
+      {items.map((s, i) => {
+        if (interactive && isCountableCell(s)) {
+          const k = emojiRowKey(i)
+          return (
+            <CountableItem
+              key={i}
+              s={s}
+              size={size}
+              marked={marked!.has(k)}
+              label={`${s}, urutan ${i + 1}`}
+              onToggle={() => onToggle!(k)}
+            />
+          )
+        }
+        return <Item key={i} s={s} size={size} />
+      })}
     </div>
   )
 }
 
-function EmojiGrid({ rows, size }: { rows: string[][]; size: Size }) {
+function EmojiGrid({
+  rows,
+  size,
+  marked,
+  onToggle,
+}: {
+  rows: string[][]
+  size: Size
+  marked?: ReadonlySet<string>
+  onToggle?: (key: string) => void
+}) {
+  const interactive = Boolean(marked && onToggle)
   const cols = Math.max(1, ...rows.map((r) => r.length))
   return (
     <div
-      role="img"
-      aria-label={`Kisi ${rows.length} baris ${cols} kolom`}
-      className={`mx-auto grid w-fit ${size === 'sm' ? 'gap-1.5' : 'gap-2 sm:gap-3'}`}
+      role={interactive ? 'group' : 'img'}
+      aria-label={
+        interactive
+          ? `Kisi ${rows.length} baris ${cols} kolom, ketuk untuk menandai`
+          : `Kisi ${rows.length} baris ${cols} kolom`
+      }
+      className={`mx-auto grid w-fit ${size === 'sm' ? 'gap-1.5' : interactive ? 'gap-1 sm:gap-1.5' : 'gap-2 sm:gap-3'}`}
       style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, auto))` }}
     >
-      {rows.flatMap((r, ri) => Array.from({ length: cols }, (_, ci) => <span key={`${ri}-${ci}`} className="flex items-center justify-center">{r[ci] !== undefined && r[ci] !== '' ? <Item s={r[ci]} size={size} /> : null}</span>))}
+      {rows.flatMap((r, ri) =>
+        Array.from({ length: cols }, (_, ci) => {
+          const cell = r[ci]
+          const hasCell = cell !== undefined && cell !== ''
+          const k = emojiGridKey(ri, ci)
+          return (
+            <span key={`${ri}-${ci}`} className="flex items-center justify-center">
+              {hasCell ? (
+                interactive && isCountableCell(cell) ? (
+                  <CountableItem
+                    s={cell}
+                    size={size}
+                    marked={marked!.has(k)}
+                    label={`${cell}, baris ${ri + 1} kolom ${ci + 1}`}
+                    onToggle={() => onToggle!(k)}
+                  />
+                ) : (
+                  <Item s={cell} size={size} />
+                )
+              ) : null}
+            </span>
+          )
+        }),
+      )}
     </div>
   )
 }
 
 // ---------------------------------------------------------------- dots
 
-function Dots({ groups, size }: { groups: number[]; size: Size }) {
+function Dots({
+  groups,
+  size,
+  marked,
+  onToggle,
+}: {
+  groups: number[]
+  size: Size
+  marked?: ReadonlySet<string>
+  onToggle?: (key: string) => void
+}) {
+  const interactive = Boolean(marked && onToggle)
   const d = size === 'sm' ? 12 : 22
-  const gap = size === 'sm' ? 4 : 8
+  const gap = size === 'sm' ? 4 : interactive ? 10 : 8
   return (
-    <div role="img" aria-label={`Kelompok titik: ${groups.join(', ')}`} className={`flex flex-wrap items-center justify-center ${size === 'sm' ? 'gap-2' : 'gap-4'}`}>
-      {groups.map((n, gi) => {
+    <div
+      role={interactive ? 'group' : 'img'}
+      aria-label={interactive ? 'Kelompok titik, ketuk untuk menandai' : `Kelompok titik: ${groups.join(', ')}`}
+      className={`flex flex-wrap items-center justify-center ${size === 'sm' ? 'gap-2' : 'gap-4'}`}
+    >
+      {groups.map((rawN, gi) => {
+        const n = Math.max(0, Math.floor(rawN))
         const cols = n <= 4 ? 2 : n <= 9 ? 3 : 5
         return (
-          <div key={gi} className="rounded-card bg-surface-2 p-3" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(cols, Math.max(1, n))}, ${d}px)`, gap }}>
-            {Array.from({ length: n }, (_, i) => (
-              <span
-                key={i}
-                className="rounded-full anim-pop"
-                style={{ width: d, height: d, background: 'var(--ink)', animationDelay: `${Math.min(260, (gi * 4 + i) * 18)}ms` }}
-              />
-            ))}
+          <div
+            key={gi}
+            className="rounded-card bg-surface-2 p-3"
+            style={{
+              display: 'grid',
+              gridTemplateColumns: `repeat(${Math.min(cols, Math.max(1, n))}, ${d}px)`,
+              gap,
+            }}
+          >
+            {Array.from({ length: n }, (_, i) => {
+              const delay = `${Math.min(260, (gi * 4 + i) * 18)}ms`
+              if (!interactive) {
+                return (
+                  <span
+                    key={i}
+                    className="rounded-full anim-pop"
+                    style={{ width: d, height: d, background: 'var(--ink)', animationDelay: delay }}
+                  />
+                )
+              }
+              const k = dotKey(gi, i)
+              const isMarked = marked!.has(k)
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  data-ink-pen-through=""
+                  onClick={() => onToggle!(k)}
+                  aria-pressed={isMarked}
+                  aria-label={`Titik ${i + 1}, kelompok ${gi + 1}`}
+                  className={`relative flex items-center justify-center rounded-full border-0 bg-transparent p-0 select-none touch-manipulation transition duration-150 active:scale-90 before:content-[''] before:absolute before:rounded-full before:transition before:duration-150 ${
+                    size === 'sm' ? 'before:-inset-1' : 'before:-inset-[5px]'
+                  } ${isMarked ? 'before:bg-surface/65' : 'hover:before:bg-surface/65'}`}
+                  style={{ width: d, height: d }}
+                >
+                  <span className="relative z-[1] inline-flex items-center justify-center anim-pop" style={{ animationDelay: delay }}>
+                    <span
+                      className={`block rounded-full transition duration-150 ${isMarked ? 'scale-90 opacity-30' : ''}`}
+                      style={{ width: d, height: d, background: 'var(--ink)' }}
+                    />
+                  </span>
+                  {isMarked && <CrossSlash compact />}
+                </button>
+              )
+            })}
             {n === 0 && <span style={{ width: d, height: d }} />}
           </div>
         )

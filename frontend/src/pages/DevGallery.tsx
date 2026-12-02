@@ -79,7 +79,7 @@ export default function DevGallery() {
           {VISUALS.map((v) => (
             <div key={v.kind} className="flex flex-col gap-2">
               <code>{v.kind}</code>
-              <Visual visual={v} />
+              <Visual visual={v} interactive />
             </div>
           ))}
         </div>

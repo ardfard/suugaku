@@ -2,10 +2,12 @@ import { useCallback, useEffect, useRef, type PointerEvent as ReactPointerEvent,
 import { Eraser, Undo2 } from 'lucide-react'
 import {
   DEFAULT_INK_COLOR,
+  INTERACTIVE_SELECTOR,
   computeCanvasMetrics,
   createInkSessionState,
   drawStroke,
   drawStrokeIncremental,
+  isInkInteractiveTarget,
   reduceInkSession,
   resolveInkColor,
   type CanvasMetrics,
@@ -15,8 +17,7 @@ import {
 } from '../../lib/ink'
 import { sfx } from '../../lib/sound'
 
-export const INTERACTIVE_SELECTOR =
-  'button, a, input, textarea, select, label, summary, [role="button"], [tabindex]:not([tabindex="-1"]), [contenteditable], [data-ink-ignore]'
+export { INTERACTIVE_SELECTOR }
 
 export interface InkOverlayProps {
   active: boolean
@@ -240,12 +241,14 @@ export function InkOverlay({
     const el = wrapperRef.current
     if (!el) return
     const onTouch = (ev: TouchEvent) => {
-      const target = ev.target as Element | null
-      if (target?.closest(INTERACTIVE_SELECTOR)) return
+      const raw = ev.target as Node | null
+      const target = raw && 'closest' in raw ? (raw as Element) : raw?.parentElement ?? null
       const stylus = Array.from(ev.changedTouches).some(
         (t) => (t as Touch & { touchType?: string }).touchType === 'stylus',
       )
-      if (penDownRef.current || stylus) {
+      const isPenTouch = penDownRef.current || stylus
+      if (isInkInteractiveTarget(target, isPenTouch ? 'pen' : 'touch')) return
+      if (isPenTouch) {
         ev.preventDefault()
       }
     }
@@ -292,7 +295,7 @@ export function InkOverlay({
 
   const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     const target = e.target as Element | null
-    const isInteractiveTarget = Boolean(target?.closest(INTERACTIVE_SELECTOR))
+    const isInteractiveTarget = isInkInteractiveTarget(target, e.pointerType)
 
     if (metricsRef.current.pixelWidth <= 0 || metricsRef.current.pixelHeight <= 0) {
       syncSize()

@@ -119,6 +119,33 @@ export const MIN_PEN_POINT_DISTANCE = 1.5
 export const PALM_REJECTION_WINDOW_MS = 300
 export const MAX_DPR = 3
 
+export const INTERACTIVE_SELECTOR =
+  'button, a, input, textarea, select, label, summary, [role="button"], [tabindex]:not([tabindex="-1"]), [contenteditable], [data-ink-ignore]'
+
+export const PEN_THROUGH_SELECTOR = '[data-ink-pen-through]'
+
+export interface ClosestTarget {
+  closest(selector: string): unknown
+}
+
+/**
+ * Returns true if the event target is an interactive UI control that should receive
+ * normal clicks/taps rather than starting an ink stroke.
+ *
+ * Elements marked with `data-ink-pen-through` (e.g. countable emoji/dot tiles) remain
+ * interactive for touch/mouse, while stylus (`pen`) strokes pass through to auto-activate Coret ink.
+ */
+export function isInkInteractiveTarget(
+  target: ClosestTarget | null | undefined,
+  pointerType: InkPointerType,
+): boolean {
+  if (!target || typeof target.closest !== 'function') return false
+  if (pointerType === 'pen' && Boolean(target.closest(PEN_THROUGH_SELECTOR))) {
+    return Boolean(target.closest('[data-ink-ignore]'))
+  }
+  return Boolean(target.closest(INTERACTIVE_SELECTOR))
+}
+
 const EMPTY_EFFECTS: InkPointerEffects = {
   activatePen: false,
   capturePointerId: null,
