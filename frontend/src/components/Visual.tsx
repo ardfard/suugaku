@@ -455,6 +455,7 @@ function NumberLine({ from, to, marks, jumps }: { from: number; to: number; mark
   const minor = span <= 40 ? 1 : step
   const ticks: number[] = []
   for (let n = lo; n <= hi; n += minor) ticks.push(n)
+  const majorTicks = new Set(ticks.filter((n) => (n - lo) % step === 0))
   return (
     <svg
       role="img"
@@ -527,7 +528,26 @@ function NumberLine({ from, to, marks, jumps }: { from: number; to: number; mark
         )
       })}
       {marks.map((m, i) => (
-        <circle key={i} cx={x(m)} cy={y} r={8} fill="var(--sky)" stroke="#fff" strokeWidth={2.5} />
+        <g key={i}>
+          <circle cx={x(m)} cy={y} r={8} fill="var(--sky)" stroke="#fff" strokeWidth={2.5} />
+          {!majorTicks.has(m) && (
+            <text
+              x={x(m)}
+              y={y - 16}
+              textAnchor="middle"
+              fontSize="14"
+              fontFamily="Fredoka, sans-serif"
+              fontWeight={600}
+              fill="var(--sky)"
+              stroke="var(--surface)"
+              strokeWidth={4}
+              strokeLinejoin="round"
+              paintOrder="stroke"
+            >
+              {m}
+            </text>
+          )}
+        </g>
       ))}
     </svg>
   )

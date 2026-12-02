@@ -27,7 +27,18 @@
     {
       "type": "example",
       "problem": "Siti urutan ke-4 dari kiri dan ke-4 dari kanan. Berapa anak yang berjajar?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🙂",
+          "🙂",
+          "🙂",
+          "😀",
+          "🙂",
+          "🙂",
+          "🙂"
+        ]
+      },
       "solution": [
         "Dari kiri sampai Siti ada 4 anak.",
         "Dari kanan sampai Siti ada 4 anak.",
@@ -39,7 +50,23 @@
       "problem": {
         "id": "antrean-posisi-c1",
         "prompt": "Budi urutan ke-2 dari depan dan ke-6 dari belakang. Berapa orang dalam antrean?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Petunjuk",
+            "Posisi Budi"
+          ],
+          "rows": [
+            [
+              "Dari depan",
+              "Ke-2"
+            ],
+            [
+              "Dari belakang",
+              "Ke-6"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 7
@@ -55,14 +82,32 @@
     {
       "type": "explain",
       "text": "Berapa orang di antara urutan ke-3 dan ke-8? Mereka adalah urutan ke-4, 5, 6, 7. Jadi 8 − 3 − 1 = 4 orang.",
-      "visual": null
+      "visual": {
+        "kind": "number_line",
+        "from": 1,
+        "to": 10,
+        "marks": [
+          3,
+          8
+        ],
+        "jumps": []
+      }
     },
     {
       "type": "check",
       "problem": {
         "id": "antrean-posisi-c2",
         "prompt": "Berapa anak di antara urutan ke-2 dan ke-9?",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 1,
+          "to": 10,
+          "marks": [
+            2,
+            9
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 6
@@ -105,7 +150,15 @@
     {
       "id": "antrean-posisi-p02",
       "prompt": "Rina urutan ke-5 dari depan. Berapa orang di depan Rina?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 1,
+        "to": 8,
+        "marks": [
+          5
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 4
@@ -120,7 +173,15 @@
     {
       "id": "antrean-posisi-p03",
       "prompt": "Ada 10 anak antre. Andi urutan ke-3 dari depan. Andi urutan ke berapa dari belakang?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 1,
+        "to": 10,
+        "marks": [
+          3
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 8
@@ -135,7 +196,23 @@
     {
       "id": "antrean-posisi-p04",
       "prompt": "Dewi urutan ke-6 dari kiri dan ke-9 dari kanan. Berapa anak yang berjajar?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Arah",
+          "Urutan Dewi"
+        ],
+        "rows": [
+          [
+            "Dari kiri",
+            "Ke-6"
+          ],
+          [
+            "Dari kanan",
+            "Ke-9"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 14
@@ -150,7 +227,15 @@
     {
       "id": "antrean-posisi-p05",
       "prompt": "Andi urutan ke-2 dari depan. Budi di belakang Andi. Ada 3 anak di antara mereka. Budi urutan ke berapa?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 1,
+        "to": 10,
+        "marks": [
+          2
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -165,7 +250,21 @@
     {
       "id": "antrean-posisi-p06",
       "prompt": "Ada 5 siswa di depan Rina dan 7 siswa di belakangnya. Berapa siswa dalam barisan?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Di depan Rina",
+          "Rina",
+          "Di belakang Rina"
+        ],
+        "rows": [
+          [
+            "5 siswa",
+            "1",
+            "7 siswa"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 13
@@ -180,7 +279,27 @@
     {
       "id": "antrean-posisi-p07",
       "prompt": "Andi urutan ke-4 dari depan. Budi urutan ke-3 dari belakang. Ada 2 anak di antara mereka. Andi di depan Budi. Berapa anak dalam antrean?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Petunjuk",
+          "Keterangan"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "Ke-4 dari depan"
+          ],
+          [
+            "Di antara Andi & Budi",
+            "2 anak"
+          ],
+          [
+            "Budi",
+            "Ke-3 dari belakang"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 9
@@ -196,7 +315,15 @@
     {
       "id": "antrean-posisi-p08",
       "prompt": "Ada 20 anak berbaris. Siti urutan ke-7 dari depan. Dewi urutan ke-7 dari belakang. Berapa anak di antara mereka?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 1,
+        "to": 20,
+        "marks": [
+          7
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 6

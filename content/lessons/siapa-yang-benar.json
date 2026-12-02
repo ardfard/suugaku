@@ -57,7 +57,35 @@
       "problem": {
         "id": "siapa-yang-benar-c1",
         "prompt": "Rina, Siti, Dewi memakai baju merah, biru, hijau. Rina tidak memakai merah. Siti memakai biru. Siapa memakai merah?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "",
+            "Merah",
+            "Biru",
+            "Hijau"
+          ],
+          "rows": [
+            [
+              "Rina",
+              "✗",
+              "?",
+              "?"
+            ],
+            [
+              "Siti",
+              "?",
+              "✓",
+              "?"
+            ],
+            [
+              "Dewi",
+              "?",
+              "?",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -85,7 +113,21 @@
     {
       "id": "siapa-yang-benar-p01",
       "prompt": "Pensil ada di salah satu dari 3 kotak. Tidak di kotak 1. Tidak di kotak 3. Di kotak mana?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kotak 1",
+          "Kotak 2",
+          "Kotak 3"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 2
@@ -139,7 +181,35 @@
     {
       "id": "siapa-yang-benar-p04",
       "prompt": "Sepeda Dodi, Eka, Fani berwarna merah, biru, kuning. Sepeda Dodi bukan merah. Sepeda Eka kuning. Sepeda Fani warna apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Merah",
+          "Biru",
+          "Kuning"
+        ],
+        "rows": [
+          [
+            "Dodi",
+            "✗",
+            "?",
+            "?"
+          ],
+          [
+            "Eka",
+            "?",
+            "?",
+            "✓"
+          ],
+          [
+            "Fani",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -159,7 +229,21 @@
     {
       "id": "siapa-yang-benar-p05",
       "prompt": "Siti, Rina, Dewi duduk berjajar. Siti tidak di ujung. Rina di kiri Siti. Siapa yang paling kanan?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kiri",
+          "Tengah",
+          "Kanan"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -198,7 +282,35 @@
     {
       "id": "siapa-yang-benar-p07",
       "prompt": "Andi, Budi, Citra masing-masing suka apel, jeruk, atau mangga. Andi tidak suka apel. Budi tidak suka apel dan jeruk. Siapa suka jeruk?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "🍎 Apel",
+          "🍊 Jeruk",
+          "🥭 Mangga"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "✗",
+            "?",
+            "?"
+          ],
+          [
+            "Budi",
+            "✗",
+            "✗",
+            "?"
+          ],
+          [
+            "Citra",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -219,7 +331,23 @@
     {
       "id": "siapa-yang-benar-p08",
       "prompt": "Empat anak lomba lari. Rina bukan juara 1. Siti finis tepat di belakang Rina. Dewi juara 4. Ani juara berapa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Juara 1",
+          "Juara 2",
+          "Juara 3",
+          "Juara 4"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?",
+            "Dewi"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 1
@@ -235,7 +363,27 @@
     {
       "id": "siapa-yang-benar-p09",
       "prompt": "Permen ada di salah satu kotak. Kotak A: \"Permen di sini.\" Kotak B: \"Permen tidak di sini.\" Kotak C: \"Permen tidak di A.\" Hanya satu tulisan yang benar. Di mana permen?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kotak",
+          "Tulisan pada kotak"
+        ],
+        "rows": [
+          [
+            "A",
+            "\"Permen di sini.\""
+          ],
+          [
+            "B",
+            "\"Permen tidak di sini.\""
+          ],
+          [
+            "C",
+            "\"Permen tidak di A.\""
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [

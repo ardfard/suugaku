@@ -54,7 +54,23 @@
     {
       "type": "explain",
       "text": "Cara cepat: lihat angka satuan. Genap: 0, 2, 4, 6, 8. Ganjil: 1, 3, 5, 7, 9.",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Jenis",
+          "Angka satuan"
+        ],
+        "rows": [
+          [
+            "Genap",
+            "0, 2, 4, 6, 8"
+          ],
+          [
+            "Ganjil",
+            "1, 3, 5, 7, 9"
+          ]
+        ]
+      }
     },
     {
       "type": "check",
@@ -162,7 +178,15 @@
     {
       "id": "genap-dan-ganjil-p04",
       "prompt": "Bilangan genap sesudah 17 adalah ...",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 14,
+        "to": 20,
+        "marks": [
+          17
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 18
@@ -177,7 +201,13 @@
     {
       "id": "genap-dan-ganjil-p05",
       "prompt": "Ada berapa bilangan genap dari 1 sampai 10?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 1,
+        "to": 10,
+        "marks": [],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 5
@@ -231,7 +261,12 @@
     {
       "id": "genap-dan-ganjil-p08",
       "prompt": "Andi punya 11 permen. Ia ingin membaginya sama rata dengan adiknya. Paling sedikit berapa permen harus ditambah?",
-      "visual": null,
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          11
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 1

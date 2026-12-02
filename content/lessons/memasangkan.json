@@ -55,7 +55,26 @@
       "problem": {
         "id": "memasangkan-c1",
         "prompt": "Ada 2 jenis roti dan 2 jenis selai. Berapa pasangan roti dan selai?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "",
+            "Selai A",
+            "Selai B"
+          ],
+          "rows": [
+            [
+              "Roti 1",
+              "?",
+              "?"
+            ],
+            [
+              "Roti 2",
+              "?",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 4
@@ -73,7 +92,19 @@
     {
       "id": "memasangkan-p01",
       "prompt": "Budi punya 3 topi dan 1 kaus. Berapa cara memilih 1 topi dan 1 kaus?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Topi",
+          "Kaus"
+        ],
+        "rows": [
+          [
+            "🧢 🎩 👒",
+            "👕"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -122,7 +153,19 @@
     {
       "id": "memasangkan-p03",
       "prompt": "Ada 3 baju dan 2 celana. Berapa cara memakai 1 baju dan 1 celana?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Baju",
+          "Celana"
+        ],
+        "rows": [
+          [
+            "👕 👚 👔",
+            "👖 🩳"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -164,7 +207,13 @@
     {
       "id": "memasangkan-p05",
       "prompt": "Kartu 1 dan 2 dipakai untuk membuat bilangan dua angka. Angkanya boleh sama. Berapa bilangan yang bisa dibuat?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "1",
+          "2"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 4
@@ -179,7 +228,14 @@
     {
       "id": "memasangkan-p06",
       "prompt": "Kartu 1, 2, 3. Pilih 2 kartu untuk membuat bilangan dua angka. Berapa bilangan yang bisa dibuat?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -195,7 +251,21 @@
     {
       "id": "memasangkan-p07",
       "prompt": "Andi, Budi, dan Siti berfoto berjajar. Berapa cara mereka berdiri?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Andi",
+          "Budi",
+          "Siti"
+        ],
+        "rows": [
+          [
+            "🧒",
+            "👦",
+            "👧"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -211,7 +281,19 @@
     {
       "id": "memasangkan-p08",
       "prompt": "Dewi bisa pergi ke sekolah naik sepeda, jalan kaki, atau angkot. Pulangnya juga bisa memilih 3 cara itu. Berapa cara pergi dan pulang?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pergi",
+          "Pulang"
+        ],
+        "rows": [
+          [
+            "🚲 🚶 🚐",
+            "🚲 🚶 🚐"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 9
@@ -226,7 +308,21 @@
     {
       "id": "memasangkan-p09",
       "prompt": "Ada 3 anak. Setiap dua anak bersalaman satu kali. Berapa kali salaman?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak A",
+          "Anak B",
+          "Anak C"
+        ],
+        "rows": [
+          [
+            "🧒",
+            "👧",
+            "👦"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3

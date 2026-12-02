@@ -11,12 +11,48 @@
     {
       "type": "explain",
       "text": "1 meter (m) = 100 sentimeter (cm). 1 kilogram (kg) = 1.000 gram (g).",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Satuan",
+          "Persamaan"
+        ],
+        "rows": [
+          [
+            "Panjang",
+            "1 m = 100 cm"
+          ],
+          [
+            "Berat",
+            "1 kg = 1.000 g"
+          ]
+        ]
+      }
     },
     {
       "type": "example",
       "problem": "Panjang tali 2 m 35 cm. Berapa cm panjang tali itu?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bagian",
+          "Dalam cm"
+        ],
+        "rows": [
+          [
+            "2 m",
+            "200 cm"
+          ],
+          [
+            "35 cm",
+            "35 cm"
+          ],
+          [
+            "Jumlah",
+            "235 cm"
+          ]
+        ]
+      },
       "solution": [
         "2 m = 200 cm.",
         "200 cm + 35 cm = 235 cm."
@@ -27,7 +63,27 @@
       "problem": {
         "id": "meter-dan-kilogram-c1",
         "prompt": "3 m = ... cm",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Meter (m)",
+            "Sentimeter (cm)"
+          ],
+          "rows": [
+            [
+              "1",
+              "100"
+            ],
+            [
+              "2",
+              "200"
+            ],
+            [
+              "3",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 300,
@@ -44,14 +100,39 @@
     {
       "type": "explain",
       "text": "Untuk membandingkan, ubah ke satuan yang sama dulu. 1 kg = 1.000 g, jadi 1 kg lebih berat dari 900 g.",
-      "visual": null
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "1 kg"
+        ],
+        "right": [
+          "900 g"
+        ],
+        "tilt": "left"
+      }
     },
     {
       "type": "check",
       "problem": {
         "id": "meter-dan-kilogram-c2",
         "prompt": "Mana yang lebih berat?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Benda",
+            "Berat"
+          ],
+          "rows": [
+            [
+              "Kapas",
+              "1 kg"
+            ],
+            [
+              "Besi",
+              "800 g"
+            ]
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -74,7 +155,27 @@
     {
       "id": "meter-dan-kilogram-p01",
       "prompt": "5 m = ... cm",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Meter (m)",
+          "Sentimeter (cm)"
+        ],
+        "rows": [
+          [
+            "1",
+            "100"
+          ],
+          [
+            "2",
+            "200"
+          ],
+          [
+            "5",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 500,
@@ -126,7 +227,16 @@
     {
       "id": "meter-dan-kilogram-p04",
       "prompt": "1 m − 35 cm = ... cm",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 100,
+        "marks": [
+          35,
+          100
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 65,
@@ -142,7 +252,15 @@
     {
       "id": "meter-dan-kilogram-p05",
       "prompt": "Satu kotak susu beratnya 250 g. Berapa kilogram berat 4 kotak susu?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🥛",
+          "🥛",
+          "🥛",
+          "🥛"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 1,
@@ -158,7 +276,31 @@
     {
       "id": "meter-dan-kilogram-p06",
       "prompt": "Pita mana yang paling panjang?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pita",
+          "Panjang"
+        ],
+        "rows": [
+          [
+            "A",
+            "150 cm"
+          ],
+          [
+            "B",
+            "1 m 40 cm"
+          ],
+          [
+            "C",
+            "1 m 90 cm"
+          ],
+          [
+            "D",
+            "2 m"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -179,7 +321,23 @@
     {
       "id": "meter-dan-kilogram-p07",
       "prompt": "Tumpukan 10 buku yang sama tingginya 30 cm. Berapa cm tinggi tumpukan 25 buku itu?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Banyak buku",
+          "Tinggi"
+        ],
+        "rows": [
+          [
+            "10",
+            "30 cm"
+          ],
+          [
+            "25",
+            "? cm"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 75,
@@ -195,7 +353,21 @@
     {
       "id": "meter-dan-kilogram-p08",
       "prompt": "Sekarung beras 5 kg dibagi ke kantong berisi 500 g. Berapa kantong yang didapat?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Total beras",
+          "Isi 1 kantong",
+          "Banyak kantong"
+        ],
+        "rows": [
+          [
+            "5 kg",
+            "500 g",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 10,
@@ -212,7 +384,17 @@
     {
       "id": "meter-dan-kilogram-p09",
       "prompt": "Berat semangka dan melon 3 kg. Semangka 1 kg lebih berat dari melon. Berapa gram berat melon?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍉",
+          "🍈"
+        ],
+        "right": [
+          "3 kg"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 1000,

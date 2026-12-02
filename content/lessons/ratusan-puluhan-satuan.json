@@ -71,7 +71,12 @@
       "problem": {
         "id": "ratusan-puluhan-satuan-c2",
         "prompt": "Nilai angka 6 pada bilangan 462 adalah ...",
-        "visual": null,
+        "visual": {
+          "kind": "base_ten",
+          "hundreds": 4,
+          "tens": 6,
+          "ones": 2
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -185,7 +190,12 @@
     {
       "id": "ratusan-puluhan-satuan-p06",
       "prompt": "Bilangan apa yang 100 lebih besar dari 365?",
-      "visual": null,
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 3,
+        "tens": 6,
+        "ones": 5
+      },
       "answer": {
         "type": "number",
         "value": 465
@@ -215,7 +225,12 @@
     {
       "id": "ratusan-puluhan-satuan-p08",
       "prompt": "Ada berapa puluhan dalam 340?",
-      "visual": null,
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 3,
+        "tens": 4,
+        "ones": 0
+      },
       "answer": {
         "type": "number",
         "value": 34
@@ -231,7 +246,21 @@
     {
       "id": "ratusan-puluhan-satuan-p09",
       "prompt": "Angka ratusan 4. Angka puluhan 2 kali angka ratusan. Angka satuan 1 kurang dari angka ratusan. Bilangan berapa itu?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ratusan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "4",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 483

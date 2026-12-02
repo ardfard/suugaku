@@ -12,12 +12,36 @@
     {
       "type": "explain",
       "text": "Kotak □ menyembunyikan sebuah bilangan. Tugas kita mencari isinya.",
-      "visual": null
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "?",
+          "3"
+        ],
+        "right": [
+          "8"
+        ],
+        "tilt": "even"
+      }
     },
     {
       "type": "example",
       "problem": "□ + 3 = 8. Berapa isi □?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 10,
+        "marks": [
+          5,
+          8
+        ],
+        "jumps": [
+          [
+            5,
+            8
+          ]
+        ]
+      },
       "solution": [
         "Bilangan berapa ditambah 3 menjadi 8?",
         "Pikir mundur: 8 − 3 = 5.",
@@ -29,7 +53,11 @@
       "problem": {
         "id": "kotak-kosong-c1",
         "prompt": "□ + 4 = 10. Berapa isi □?",
-        "visual": null,
+        "visual": {
+          "kind": "ten_frame",
+          "filled": 4,
+          "total": 10
+        },
         "answer": {
           "type": "number",
           "value": 6
@@ -45,7 +73,21 @@
     {
       "type": "example",
       "problem": "Di bus ada 7 orang. Di halte ada yang naik. Sekarang ada 12 orang. Berapa yang naik?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 14,
+        "marks": [
+          7,
+          12
+        ],
+        "jumps": [
+          [
+            7,
+            12
+          ]
+        ]
+      },
       "solution": [
         "Tulis: 7 + □ = 12.",
         "Pikir mundur: 12 − 7 = 5.",
@@ -57,7 +99,16 @@
       "problem": {
         "id": "kotak-kosong-c2",
         "prompt": "10 − □ = 6. Berapa isi □?",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 0,
+          "to": 10,
+          "marks": [
+            6,
+            10
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 4
@@ -75,7 +126,17 @@
     {
       "id": "kotak-kosong-p01",
       "prompt": "□ + 2 = 5. Berapa isi □?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "?",
+          "2"
+        ],
+        "right": [
+          "5"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -109,7 +170,16 @@
     {
       "id": "kotak-kosong-p03",
       "prompt": "□ − 1 = 7. Berapa isi □?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "?",
+          "−",
+          "1",
+          "=",
+          "7"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 8
@@ -124,7 +194,16 @@
     {
       "id": "kotak-kosong-p04",
       "prompt": "Dewi punya beberapa kue. Ia makan 3. Sisa 9. Berapa kue Dewi tadi?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "?",
+          "−",
+          "3",
+          "=",
+          "9"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -139,7 +218,17 @@
     {
       "id": "kotak-kosong-p05",
       "prompt": "🍎 + 🍎 = 8. Berapa nilai 🍎?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍎",
+          "🍎"
+        ],
+        "right": [
+          "8"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 4
@@ -154,7 +243,18 @@
     {
       "id": "kotak-kosong-p06",
       "prompt": "5 + 4 = □ + 6. Berapa isi □?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "5",
+          "4"
+        ],
+        "right": [
+          "?",
+          "6"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -170,7 +270,27 @@
     {
       "id": "kotak-kosong-p07",
       "prompt": "Andi punya 8 kelereng. Budi punya 3 lebih sedikit. Berapa kelereng mereka berdua?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak",
+          "Kelereng"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "8"
+          ],
+          [
+            "Budi",
+            "3 lebih sedikit dari Andi"
+          ],
+          [
+            "Jumlah",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 13
@@ -186,7 +306,18 @@
     {
       "id": "kotak-kosong-p08",
       "prompt": "🍌 + 🍌 + 🍌 = 9. Berapa 🍌 + 5?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍌",
+          "🍌",
+          "🍌"
+        ],
+        "right": [
+          "9"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 8
@@ -202,7 +333,23 @@
     {
       "id": "kotak-kosong-p09",
       "prompt": "Ibu membeli rambutan di pasar. Ia memberi 5 kepada Nenek dan 4 kepada Siti. Sisa 6. Berapa rambutan yang dibeli?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ke Nenek",
+          "Ke Siti",
+          "Sisa",
+          "Dibeli"
+        ],
+        "rows": [
+          [
+            "5",
+            "4",
+            "6",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 15

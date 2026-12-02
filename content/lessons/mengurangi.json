@@ -56,7 +56,15 @@
       "problem": {
         "id": "mengurangi-c1",
         "prompt": "10 − 3 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 0,
+          "to": 10,
+          "marks": [
+            10
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 7
@@ -74,7 +82,11 @@
       "problem": {
         "id": "mengurangi-c2",
         "prompt": "15 − 5 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "ten_frame",
+          "filled": 15,
+          "total": 20
+        },
         "answer": {
           "type": "number",
           "value": 10
@@ -117,7 +129,11 @@
     {
       "id": "mengurangi-p02",
       "prompt": "9 − 4 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 9,
+        "total": 10
+      },
       "answer": {
         "type": "number",
         "value": 5
@@ -161,7 +177,11 @@
     {
       "id": "mengurangi-p04",
       "prompt": "13 − 5 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 13,
+        "total": 20
+      },
       "answer": {
         "type": "number",
         "value": 8
@@ -177,7 +197,11 @@
     {
       "id": "mengurangi-p05",
       "prompt": "Budi punya 15 kelereng. Ia memberi Andi 7. Berapa sisa kelereng Budi?",
-      "visual": null,
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 15,
+        "total": 20
+      },
       "answer": {
         "type": "number",
         "value": 8
@@ -193,7 +217,16 @@
     {
       "id": "mengurangi-p06",
       "prompt": "Rina 8 tahun. Adiknya 3 tahun. Berapa tahun selisih umur mereka?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 10,
+        "marks": [
+          3,
+          8
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 5
@@ -208,7 +241,15 @@
     {
       "id": "mengurangi-p07",
       "prompt": "20 − 9 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 5,
+        "to": 20,
+        "marks": [
+          20
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 11
@@ -240,7 +281,17 @@
     {
       "id": "mengurangi-p09",
       "prompt": "Aku memikirkan sebuah bilangan. Jika ditambah 6, hasilnya 14. Berapa bilangan itu?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "?",
+          "6"
+        ],
+        "right": [
+          "14"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 8

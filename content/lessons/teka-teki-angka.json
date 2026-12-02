@@ -12,12 +12,24 @@
     {
       "type": "explain",
       "text": "Angka adalah lambang 0 sampai 9. Bilangan 352 terdiri dari angka 3, 5, dan 2.",
-      "visual": null
+      "visual": {
+        "kind": "base_ten",
+        "hundreds": 3,
+        "tens": 5,
+        "ones": 2
+      }
     },
     {
       "type": "example",
       "problem": "Kartu 4, 1, 7 disusun. Berapa bilangan tiga angka terbesar?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "4",
+          "1",
+          "7"
+        ]
+      },
       "solution": [
         "Angka terbesar di ratusan: 7.",
         "Lalu 4 di puluhan, 1 di satuan.",
@@ -29,7 +41,14 @@
       "problem": {
         "id": "teka-teki-angka-c1",
         "prompt": "Kartu 2, 9, 6 disusun. Berapa bilangan tiga angka terkecil?",
-        "visual": null,
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "2",
+            "9",
+            "6"
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 269
@@ -45,7 +64,41 @@
     {
       "type": "example",
       "problem": "Ada berapa bilangan dua angka yang jumlah angkanya 4?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Puluhan",
+          "Satuan",
+          "Bilangan",
+          "Jumlah angka"
+        ],
+        "rows": [
+          [
+            "1",
+            "3",
+            "13",
+            "4"
+          ],
+          [
+            "2",
+            "2",
+            "22",
+            "4"
+          ],
+          [
+            "3",
+            "1",
+            "31",
+            "4"
+          ],
+          [
+            "4",
+            "0",
+            "40",
+            "4"
+          ]
+        ]
+      },
       "solution": [
         "Puluhan 1: 13. Puluhan 2: 22.",
         "Puluhan 3: 31. Puluhan 4: 40.",
@@ -57,7 +110,14 @@
       "problem": {
         "id": "teka-teki-angka-c2",
         "prompt": "Berapa jumlah angka dari 205?",
-        "visual": null,
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "2",
+            "0",
+            "5"
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 7
@@ -75,7 +135,14 @@
     {
       "id": "teka-teki-angka-p01",
       "prompt": "Kartu 3, 8, 5 disusun. Berapa bilangan tiga angka terbesar?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "3",
+          "8",
+          "5"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 853
@@ -90,7 +157,14 @@
     {
       "id": "teka-teki-angka-p02",
       "prompt": "Berapa jumlah angka dari 444?",
-      "visual": null,
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          4,
+          4,
+          4
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -105,7 +179,11 @@
     {
       "id": "teka-teki-angka-p03",
       "prompt": "Aku bilangan dua angka. Angka puluhanku 6. Angka satuanku 0. Siapa aku?",
-      "visual": null,
+      "visual": {
+        "kind": "base_ten",
+        "tens": 6,
+        "ones": 0
+      },
       "answer": {
         "type": "number",
         "value": 60
@@ -120,7 +198,15 @@
     {
       "id": "teka-teki-angka-p04",
       "prompt": "Ada berapa bilangan dua angka yang kedua angkanya sama?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "11",
+          "22",
+          "33",
+          "?"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 9
@@ -135,7 +221,21 @@
     {
       "id": "teka-teki-angka-p05",
       "prompt": "Berapa bilangan tiga angka terbesar yang semua angkanya berbeda?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ratusan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 987
@@ -150,7 +250,14 @@
     {
       "id": "teka-teki-angka-p06",
       "prompt": "Kartu 1, 2, 3. Setiap kartu dipakai sekali. Berapa bilangan tiga angka yang bisa disusun?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -166,7 +273,21 @@
     {
       "id": "teka-teki-angka-p07",
       "prompt": "Bilangan dua angka. Jumlah angkanya 5. Angka puluhan 1 lebih besar dari angka satuan. Bilangan berapa itu?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Puluhan",
+          "Satuan",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "5"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 32
@@ -197,7 +318,21 @@
     {
       "id": "teka-teki-angka-p09",
       "prompt": "Berapa bilangan genap tiga angka terkecil yang angkanya berbeda semua?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ratusan",
+          "Puluhan",
+          "Satuan (genap)"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 102

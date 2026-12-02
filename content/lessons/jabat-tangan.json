@@ -12,12 +12,43 @@
     {
       "type": "explain",
       "text": "Setiap dua anak bersalaman satu kali. A-B sama dengan B-A, jadi jangan dihitung dua kali.",
-      "visual": null
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🧒",
+          "🤝",
+          "👧"
+        ]
+      }
     },
     {
       "type": "example",
       "problem": "Empat anak saling bersalaman. Berapa salaman?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak",
+          "Bersalaman dengan",
+          "Banyak"
+        ],
+        "rows": [
+          [
+            "A",
+            "B, C, D",
+            "3"
+          ],
+          [
+            "B",
+            "C, D",
+            "2"
+          ],
+          [
+            "C",
+            "D",
+            "1"
+          ]
+        ]
+      },
       "solution": [
         "A bersalaman dengan B, C, D: 3.",
         "B dengan C dan D: 2 (dengan A sudah).",
@@ -59,7 +90,25 @@
       "problem": {
         "id": "jabat-tangan-c1",
         "prompt": "Lima tim bertanding. Setiap dua tim bertemu satu kali. Berapa pertandingan?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Tim 1",
+            "Tim 2",
+            "Tim 3",
+            "Tim 4",
+            "Tim 5"
+          ],
+          "rows": [
+            [
+              "⚽",
+              "⚽",
+              "⚽",
+              "⚽",
+              "⚽"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 10
@@ -77,7 +126,13 @@
     {
       "id": "jabat-tangan-p01",
       "prompt": "Dua anak bersalaman satu kali. Berapa salaman?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🧒",
+          "👧"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 1
@@ -92,7 +147,21 @@
     {
       "id": "jabat-tangan-p02",
       "prompt": "Tiga anak saling bersalaman. Berapa salaman?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak A",
+          "Anak B",
+          "Anak C"
+        ],
+        "rows": [
+          [
+            "🧒",
+            "👧",
+            "👦"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -107,7 +176,16 @@
     {
       "id": "jabat-tangan-p03",
       "prompt": "Ada 5 anak. Dewi bersalaman dengan semua anak lain. Berapa kali Dewi bersalaman?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "👧",
+          "🧒",
+          "👦",
+          "👧",
+          "🧒"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 4
@@ -122,7 +200,23 @@
     {
       "id": "jabat-tangan-p04",
       "prompt": "Andi, Budi, Citra, dan Dewi. Dua anak dipilih untuk piket. Berapa pasangan yang mungkin?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Andi",
+          "Budi",
+          "Citra",
+          "Dewi"
+        ],
+        "rows": [
+          [
+            "🧒",
+            "👦",
+            "👧",
+            "👩"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -155,7 +249,27 @@
     {
       "id": "jabat-tangan-p06",
       "prompt": "Enam anak saling bersalaman. Berapa salaman?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F"
+        ],
+        "rows": [
+          [
+            "🧒",
+            "👧",
+            "👦",
+            "👧",
+            "🧒",
+            "👦"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 15
@@ -170,7 +284,23 @@
     {
       "id": "jabat-tangan-p07",
       "prompt": "Empat tim. Setiap dua tim bertanding dua kali (kandang dan tandang). Berapa pertandingan?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Tim A",
+          "Tim B",
+          "Tim C",
+          "Tim D"
+        ],
+        "rows": [
+          [
+            "⚽",
+            "⚽",
+            "⚽",
+            "⚽"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -201,7 +331,31 @@
     {
       "id": "jabat-tangan-p09",
       "prompt": "Beberapa anak saling bersalaman. Ada 10 salaman. Berapa anak?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak",
+          "Salaman"
+        ],
+        "rows": [
+          [
+            "2",
+            "1"
+          ],
+          [
+            "3",
+            "3"
+          ],
+          [
+            "4",
+            "6"
+          ],
+          [
+            "?",
+            "10"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 5

@@ -25,7 +25,12 @@
     {
       "type": "example",
       "problem": "Ibu membeli sayur Rp7.500 dengan uang Rp10.000. Berapa kembaliannya?",
-      "visual": null,
+      "visual": {
+        "kind": "coins",
+        "items": [
+          10000
+        ]
+      },
       "solution": [
         "Hitung naik dari 7.500 ke 10.000.",
         "7.500 + 500 = 8.000. Lalu 8.000 + 2.000 = 10.000.",
@@ -64,7 +69,14 @@
       "problem": {
         "id": "uang-dan-belanja-c2",
         "prompt": "Harga satu pensil Rp2.000. Berapa harga 3 pensil?",
-        "visual": null,
+        "visual": {
+          "kind": "coins",
+          "items": [
+            2000,
+            2000,
+            2000
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 6000,
@@ -128,7 +140,12 @@
     {
       "id": "uang-dan-belanja-p03",
       "prompt": "Harga roti Rp4.000. Rina membayar Rp5.000. Berapa kembaliannya?",
-      "visual": null,
+      "visual": {
+        "kind": "coins",
+        "items": [
+          5000
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 1000,
@@ -144,7 +161,21 @@
     {
       "id": "uang-dan-belanja-p04",
       "prompt": "Budi membeli 2 buku. Harga satu buku Rp3.500. Berapa yang harus dibayar?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Barang",
+          "Harga satuan",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "📘 Buku",
+            "Rp3.500",
+            "2"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 7000,
@@ -160,7 +191,12 @@
     {
       "id": "uang-dan-belanja-p05",
       "prompt": "Siti punya Rp20.000. Ia membeli tas Rp12.500. Berapa sisa uangnya?",
-      "visual": null,
+      "visual": {
+        "kind": "coins",
+        "items": [
+          20000
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 7500,
@@ -177,7 +213,19 @@
     {
       "id": "uang-dan-belanja-p06",
       "prompt": "Kamu punya banyak uang Rp1.000, Rp2.000, dan Rp5.000. Paling sedikit berapa lembar untuk membayar tepat Rp8.000?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pecahan tersedia",
+          "Target bayar"
+        ],
+        "rows": [
+          [
+            "Rp1.000, Rp2.000, Rp5.000",
+            "Rp8.000"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -192,7 +240,21 @@
     {
       "id": "uang-dan-belanja-p07",
       "prompt": "Harga satu jeruk Rp1.500. Uang Andi Rp10.000. Paling banyak berapa jeruk yang bisa dibeli?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Harga 1 jeruk",
+          "Uang Andi",
+          "Maksimal jeruk"
+        ],
+        "rows": [
+          [
+            "🍊 Rp1.500",
+            "Rp10.000",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -208,7 +270,21 @@
     {
       "id": "uang-dan-belanja-p08",
       "prompt": "Dewi menabung Rp2.000 setiap hari. Paling sedikit berapa hari supaya tabungannya Rp15.000 atau lebih?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Tabungan per hari",
+          "Target minimal",
+          "Jumlah hari"
+        ],
+        "rows": [
+          [
+            "Rp2.000",
+            "Rp15.000",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 8,
@@ -224,7 +300,27 @@
     {
       "id": "uang-dan-belanja-p09",
       "prompt": "Andi dan Budi patungan membeli bola Rp18.000. Andi membayar Rp4.000 lebih banyak dari Budi. Berapa yang dibayar Budi?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Petunjuk",
+          "Nilai"
+        ],
+        "rows": [
+          [
+            "Andi + Budi",
+            "Rp18.000"
+          ],
+          [
+            "Selisih (Andi lebih banyak)",
+            "Rp4.000"
+          ],
+          [
+            "Bagian Budi",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 7000,

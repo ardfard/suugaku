@@ -55,7 +55,14 @@
     {
       "type": "example",
       "problem": "Ada 3 buku berbeda. Berapa cara menyusunnya di rak?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "📕",
+          "📗",
+          "📘"
+        ]
+      },
       "solution": [
         "Tempat paling kiri: 3 pilihan buku.",
         "Tempat tengah: tinggal 2 pilihan.",
@@ -68,7 +75,19 @@
       "problem": {
         "id": "menyusun-berjajar-c1",
         "prompt": "Dua anak duduk di 2 kursi berjajar. Berapa cara duduknya?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Kursi 1",
+            "Kursi 2"
+          ],
+          "rows": [
+            [
+              "?",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 2
@@ -86,7 +105,14 @@
       "problem": {
         "id": "menyusun-berjajar-c2",
         "prompt": "Bendera 3 garis diberi warna merah, putih, dan biru. Setiap warna dipakai sekali. Berapa susunan warnanya?",
-        "visual": null,
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "🟥",
+            "⬜",
+            "🟦"
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 6
@@ -104,7 +130,21 @@
     {
       "id": "menyusun-berjajar-p01",
       "prompt": "Huruf A, B, C disusun berjajar. Berapa susunan yang diawali huruf A?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1",
+          "2",
+          "3"
+        ],
+        "rows": [
+          [
+            "A",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 2
@@ -119,7 +159,21 @@
     {
       "id": "menyusun-berjajar-p02",
       "prompt": "Tiga anak lomba lari. Tidak ada yang seri. Berapa kemungkinan urutan juara 1, 2, dan 3?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Juara 1",
+          "Juara 2",
+          "Juara 3"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -177,7 +231,19 @@
     {
       "id": "menyusun-berjajar-p04",
       "prompt": "Dari 4 anak dipilih ketua dan wakil ketua. Berapa cara?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ketua",
+          "Wakil Ketua"
+        ],
+        "rows": [
+          [
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -192,7 +258,15 @@
     {
       "id": "menyusun-berjajar-p05",
       "prompt": "Empat buku berbeda disusun di rak. Berapa cara?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "📕",
+          "📗",
+          "📘",
+          "📙"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 24
@@ -207,7 +281,14 @@
     {
       "id": "menyusun-berjajar-p06",
       "prompt": "Angka 1, 2, 3 disusun menjadi bilangan tiga angka. Setiap angka dipakai sekali. Berapa bilangan yang genap?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 2
@@ -222,7 +303,23 @@
     {
       "id": "menyusun-berjajar-p07",
       "prompt": "Andi, Budi, Citra, dan Dewi berfoto berjajar. Andi harus paling kiri. Berapa cara?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -237,7 +334,14 @@
     {
       "id": "menyusun-berjajar-p08",
       "prompt": "Huruf pada kata ADA disusun ulang. Berapa susunan berbeda yang bisa dibuat?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "A",
+          "D",
+          "A"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -253,7 +357,23 @@
     {
       "id": "menyusun-berjajar-p09",
       "prompt": "Ayah, Ibu, dan 2 anak duduk berjajar. Ayah dan Ibu harus di kedua ujung. Berapa cara?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ujung kiri",
+          "Tengah 1",
+          "Tengah 2",
+          "Ujung kanan"
+        ],
+        "rows": [
+          [
+            "Ayah / Ibu",
+            "?",
+            "?",
+            "Ayah / Ibu"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 4

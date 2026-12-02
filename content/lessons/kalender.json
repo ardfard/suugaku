@@ -11,17 +11,125 @@
     {
       "type": "explain",
       "text": "Satu minggu ada 7 hari: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu, Minggu.",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "rows": [
+          [
+            "Sen",
+            "Sel",
+            "Rab",
+            "Kam",
+            "Jum",
+            "Sab",
+            "Min"
+          ]
+        ]
+      }
     },
     {
       "type": "explain",
       "text": "Satu tahun ada 12 bulan. Ada bulan dengan 30 hari dan ada yang 31 hari. Februari 28 hari, atau 29 di tahun kabisat.",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bulan",
+          "Hari",
+          "Bulan",
+          "Hari"
+        ],
+        "rows": [
+          [
+            "Jan",
+            "31",
+            "Jul",
+            "31"
+          ],
+          [
+            "Feb",
+            "28/29",
+            "Agt",
+            "31"
+          ],
+          [
+            "Mar",
+            "31",
+            "Sep",
+            "30"
+          ],
+          [
+            "Apr",
+            "30",
+            "Okt",
+            "31"
+          ],
+          [
+            "Mei",
+            "31",
+            "Nov",
+            "30"
+          ],
+          [
+            "Jun",
+            "30",
+            "Des",
+            "31"
+          ]
+        ]
+      }
     },
     {
       "type": "example",
       "problem": "Tanggal 3 hari Senin. Tanggal 17 hari apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Sen",
+          "Sel",
+          "Rab",
+          "Kam",
+          "Jum",
+          "Sab",
+          "Min"
+        ],
+        "rows": [
+          [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          [
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23"
+          ]
+        ]
+      },
       "solution": [
         "17 − 3 = 14 hari.",
         "14 hari = 2 minggu tepat.",
@@ -33,7 +141,29 @@
       "problem": {
         "id": "kalender-c1",
         "prompt": "Hari ini Kamis. 3 hari lagi hari apa?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Sen",
+            "Sel",
+            "Rab",
+            "Kam",
+            "Jum",
+            "Sab",
+            "Min"
+          ],
+          "rows": [
+            [
+              "·",
+              "·",
+              "·",
+              "⭐",
+              "·",
+              "·",
+              "·"
+            ]
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -56,7 +186,21 @@
       "problem": {
         "id": "kalender-c2",
         "prompt": "Kemarin hari Selasa. Besok hari apa?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Kemarin",
+            "Hari ini",
+            "Besok"
+          ],
+          "rows": [
+            [
+              "Selasa",
+              "?",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -99,7 +243,13 @@
     {
       "id": "kalender-p02",
       "prompt": "Berapa hari dalam 2 minggu?",
-      "visual": null,
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          7,
+          7
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 14,
@@ -135,7 +285,29 @@
     {
       "id": "kalender-p04",
       "prompt": "Tanggal 5 hari Rabu. Tanggal 12 hari apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Sen",
+          "Sel",
+          "Rab",
+          "Kam",
+          "Jum",
+          "Sab",
+          "Min"
+        ],
+        "rows": [
+          [
+            "·",
+            "·",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -155,7 +327,29 @@
     {
       "id": "kalender-p05",
       "prompt": "Hari ini Sabtu. Dua hari yang lalu hari apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Sen",
+          "Sel",
+          "Rab",
+          "Kam",
+          "Jum",
+          "Sab",
+          "Min"
+        ],
+        "rows": [
+          [
+            "·",
+            "·",
+            "·",
+            "·",
+            "·",
+            "⭐",
+            "·"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -191,7 +385,38 @@
     {
       "id": "kalender-p07",
       "prompt": "Tanggal 1 Mei hari Senin. Tanggal 25 Mei hari apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Sen",
+          "Sel",
+          "Rab",
+          "Kam",
+          "Jum",
+          "Sab",
+          "Min"
+        ],
+        "rows": [
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          [
+            "8",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -229,7 +454,29 @@
     {
       "id": "kalender-p09",
       "prompt": "Ulang tahun Rina 10 hari setelah hari Selasa. Hari apa ulang tahunnya?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Sen",
+          "Sel",
+          "Rab",
+          "Kam",
+          "Jum",
+          "Sab",
+          "Min"
+        ],
+        "rows": [
+          [
+            "·",
+            "⭐",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [

@@ -11,12 +11,43 @@
     {
       "type": "explain",
       "text": "Untuk membandingkan, lihat angka ratusan dulu. Jika sama, lihat puluhan. Jika masih sama, lihat satuan.",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bilangan",
+          "Ratusan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "452",
+            "4",
+            "5",
+            "2"
+          ],
+          [
+            "425",
+            "4",
+            "2",
+            "5"
+          ]
+        ]
+      }
     },
     {
       "type": "example",
       "problem": "Mana yang lebih besar: 452 atau 425?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 400,
+        "to": 500,
+        "marks": [
+          425,
+          452
+        ],
+        "jumps": []
+      },
       "solution": [
         "Ratusan sama-sama 4.",
         "Puluhan: 5 dan 2. 5 lebih besar.",
@@ -26,14 +57,42 @@
     {
       "type": "explain",
       "text": "Tanda > artinya lebih besar. Tanda < artinya lebih kecil. Contoh: 7 > 3 dan 3 < 7.",
-      "visual": null
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 10,
+        "marks": [
+          3,
+          7
+        ],
+        "jumps": []
+      }
     },
     {
       "type": "check",
       "problem": {
         "id": "membandingkan-bilangan-c1",
         "prompt": "Mana yang lebih besar?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Ratusan",
+            "Puluhan",
+            "Satuan"
+          ],
+          "rows": [
+            [
+              "3",
+              "8",
+              "9"
+            ],
+            [
+              "3",
+              "9",
+              "8"
+            ]
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -55,7 +114,26 @@
       "problem": {
         "id": "membandingkan-bilangan-c2",
         "prompt": "Pilih tanda yang benar: 506 ... 560",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Ratusan",
+            "Puluhan",
+            "Satuan"
+          ],
+          "rows": [
+            [
+              "5",
+              "0",
+              "6"
+            ],
+            [
+              "5",
+              "6",
+              "0"
+            ]
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -78,7 +156,31 @@
     {
       "id": "membandingkan-bilangan-p01",
       "prompt": "Mana yang terkecil?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ratusan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "2",
+            "1",
+            "0"
+          ],
+          [
+            "2",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "2",
+            "0"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -98,7 +200,31 @@
     {
       "id": "membandingkan-bilangan-p02",
       "prompt": "Mana yang terbesar?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ratusan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "–",
+            "9",
+            "9"
+          ],
+          [
+            "1",
+            "0",
+            "9"
+          ],
+          [
+            "1",
+            "9",
+            "0"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -118,7 +244,26 @@
     {
       "id": "membandingkan-bilangan-p03",
       "prompt": "Pilih tanda yang benar: 75 ... 57",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bilangan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "75",
+            "7",
+            "5"
+          ],
+          [
+            "57",
+            "5",
+            "7"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -138,7 +283,14 @@
     {
       "id": "membandingkan-bilangan-p04",
       "prompt": "312, 132, dan 231 diurutkan dari yang terkecil. Mana yang di tengah?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "312",
+          "132",
+          "231"
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -183,7 +335,15 @@
     {
       "id": "membandingkan-bilangan-p06",
       "prompt": "Mana yang paling dekat dengan 300?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 280,
+        "to": 320,
+        "marks": [
+          300
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -203,7 +363,16 @@
     {
       "id": "membandingkan-bilangan-p07",
       "prompt": "Ada berapa bilangan di antara 195 dan 205?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 195,
+        "to": 205,
+        "marks": [
+          195,
+          205
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 9
@@ -219,7 +388,26 @@
     {
       "id": "membandingkan-bilangan-p08",
       "prompt": "4□7 > 489. Angka berapa yang bisa mengisi □?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ratusan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "4",
+            "?",
+            "7"
+          ],
+          [
+            "4",
+            "8",
+            "9"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 9
@@ -235,7 +423,14 @@
     {
       "id": "membandingkan-bilangan-p09",
       "prompt": "Kartu 5, 0, 3 disusun menjadi bilangan tiga angka. Berapa bilangan terkecil?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "5",
+          "0",
+          "3"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 305

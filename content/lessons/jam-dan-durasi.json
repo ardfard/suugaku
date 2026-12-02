@@ -21,7 +21,27 @@
     {
       "type": "explain",
       "text": "Seperempat jam = 15 menit. Setengah jam = 30 menit. Satu jam = 60 menit.",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Waktu",
+          "Menit"
+        ],
+        "rows": [
+          [
+            "Seperempat jam",
+            "15 menit"
+          ],
+          [
+            "Setengah jam",
+            "30 menit"
+          ],
+          [
+            "Satu jam",
+            "60 menit"
+          ]
+        ]
+      }
     },
     {
       "type": "example",
@@ -69,7 +89,11 @@
       "problem": {
         "id": "jam-dan-durasi-c2",
         "prompt": "Berapa menit dari pukul 9.10 sampai pukul 9.40?",
-        "visual": null,
+        "visual": {
+          "kind": "clock",
+          "hour": 9,
+          "minute": 10
+        },
         "answer": {
           "type": "number",
           "value": 30,
@@ -152,7 +176,11 @@
     {
       "id": "jam-dan-durasi-p04",
       "prompt": "Andi belajar dari pukul 15.00 sampai pukul 15.45. Berapa menit?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 15,
+        "minute": 0
+      },
       "answer": {
         "type": "number",
         "value": 45,
@@ -168,7 +196,11 @@
     {
       "id": "jam-dan-durasi-p05",
       "prompt": "Kereta berangkat pukul 7.40. Perjalanan 35 menit. Pukul berapa kereta tiba?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 7,
+        "minute": 40
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -209,7 +241,21 @@
     {
       "id": "jam-dan-durasi-p07",
       "prompt": "Film mulai pukul 13.30 dan selesai pukul 15.10. Berapa menit lamanya?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Mulai",
+          "Selesai",
+          "Lama (menit)"
+        ],
+        "rows": [
+          [
+            "13.30",
+            "15.10",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 100,
@@ -226,7 +272,11 @@
     {
       "id": "jam-dan-durasi-p08",
       "prompt": "Jam dinding terlambat 10 menit. Jam itu menunjukkan pukul 9.55. Pukul berapa sebenarnya?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 9,
+        "minute": 55
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -246,7 +296,11 @@
     {
       "id": "jam-dan-durasi-p09",
       "prompt": "Siti mulai menggambar pukul 10.25. Ia selesai 1 jam 15 menit kemudian. Pukul berapa ia selesai?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 10,
+        "minute": 25
+      },
       "answer": {
         "type": "choice",
         "options": [

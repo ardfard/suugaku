@@ -12,7 +12,18 @@
     {
       "type": "explain",
       "text": "Jika timbangan seimbang, kita boleh mengambil benda yang sama dari kedua sisi. Timbangan tetap seimbang.",
-      "visual": null
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "🍎",
+          "🍌"
+        ],
+        "right": [
+          "🍎",
+          "🍌"
+        ],
+        "tilt": "even"
+      }
     },
     {
       "type": "example",
@@ -71,7 +82,31 @@
     {
       "type": "example",
       "problem": "🔺 = 🔵🔵 dan 🔵 = ⬛⬛⬛. 🔺 sama dengan berapa ⬛?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Timbangan",
+          "Kiri",
+          "Kanan"
+        ],
+        "rows": [
+          [
+            "1",
+            "🔺",
+            "🔵 🔵"
+          ],
+          [
+            "2",
+            "🔵",
+            "⬛ ⬛ ⬛"
+          ],
+          [
+            "Dicari",
+            "🔺",
+            "? ⬛"
+          ]
+        ]
+      },
       "solution": [
         "Ganti setiap 🔵 dengan ⬛⬛⬛.",
         "🔺 = 3 ⬛ + 3 ⬛ = 6 ⬛."
@@ -82,7 +117,31 @@
       "problem": {
         "id": "timbangan-bertingkat-c2",
         "prompt": "1 🍉 = 3 🍍 dan 1 🍍 = 2 🍊. Dua 🍉 sama berat dengan berapa 🍊?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Timbangan",
+            "Kiri",
+            "Kanan"
+          ],
+          "rows": [
+            [
+              "1",
+              "🍉",
+              "🍍 🍍 🍍"
+            ],
+            [
+              "2",
+              "🍍",
+              "🍊 🍊"
+            ],
+            [
+              "Dicari",
+              "🍉 🍉",
+              "? 🍊"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 12
@@ -184,7 +243,31 @@
     {
       "id": "timbangan-bertingkat-p04",
       "prompt": "1 🐔 = 2 🐤 dan 1 🐐 = 3 🐔. 1 🐐 sama berat dengan berapa 🐤?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Timbangan",
+          "Kiri",
+          "Kanan"
+        ],
+        "rows": [
+          [
+            "1",
+            "🐔",
+            "🐤 🐤"
+          ],
+          [
+            "2",
+            "🐐",
+            "🐔 🐔 🐔"
+          ],
+          [
+            "Dicari",
+            "🐐",
+            "? 🐤"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -227,7 +310,23 @@
     {
       "id": "timbangan-bertingkat-p06",
       "prompt": "Kotak A lebih berat dari B. Kotak C lebih ringan dari B. Kotak mana yang paling berat?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Petunjuk",
+          "Artinya"
+        ],
+        "rows": [
+          [
+            "1",
+            "A lebih berat dari B"
+          ],
+          [
+            "2",
+            "C lebih ringan dari B"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -247,7 +346,19 @@
     {
       "id": "timbangan-bertingkat-p07",
       "prompt": "⭐⭐ sama berat dengan 🌙🌙🌙. Satu 🌙 beratnya 2 kg. Berapa kilogram satu ⭐?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "⭐",
+          "⭐"
+        ],
+        "right": [
+          "🌙",
+          "🌙",
+          "🌙"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 3,

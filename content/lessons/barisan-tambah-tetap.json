@@ -40,7 +40,36 @@
     {
       "type": "example",
       "problem": "Lanjutkan: 6, 11, 16, 21, ...",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 5,
+        "to": 30,
+        "marks": [
+          6,
+          11,
+          16,
+          21,
+          26
+        ],
+        "jumps": [
+          [
+            6,
+            11
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            16,
+            21
+          ],
+          [
+            21,
+            26
+          ]
+        ]
+      },
       "solution": [
         "Selisihnya: 11 − 6 = 5.",
         "Selalu bertambah 5.",
@@ -52,7 +81,17 @@
       "problem": {
         "id": "barisan-tambah-tetap-c1",
         "prompt": "50, 45, 40, ... Berikutnya?",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 30,
+          "to": 55,
+          "marks": [
+            50,
+            45,
+            40
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 35
@@ -68,7 +107,27 @@
     {
       "type": "example",
       "problem": "Berapa bilangan ke-10 dari barisan 3, 5, 7, 9, ...?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ke-1",
+          "Ke-2",
+          "Ke-3",
+          "Ke-4",
+          "...",
+          "Ke-10"
+        ],
+        "rows": [
+          [
+            "3",
+            "5",
+            "7",
+            "9",
+            "...",
+            "?"
+          ]
+        ]
+      },
       "solution": [
         "Dari bilangan ke-1 ke bilangan ke-10 ada 9 lompatan.",
         "Setiap lompatan 2. 9 lompatan = 18.",
@@ -80,7 +139,27 @@
       "problem": {
         "id": "barisan-tambah-tetap-c2",
         "prompt": "Berapa bilangan ke-6 dari 10, 20, 30, ...?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Ke-1",
+            "Ke-2",
+            "Ke-3",
+            "Ke-4",
+            "Ke-5",
+            "Ke-6"
+          ],
+          "rows": [
+            [
+              "10",
+              "20",
+              "30",
+              "?",
+              "?",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 60
@@ -98,7 +177,18 @@
     {
       "id": "barisan-tambah-tetap-p01",
       "prompt": "2, 5, 8, 11, ... Berikutnya?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 16,
+        "marks": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 14
@@ -113,7 +203,17 @@
     {
       "id": "barisan-tambah-tetap-p02",
       "prompt": "100, 90, 80, ... Berikutnya?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 60,
+        "to": 100,
+        "marks": [
+          100,
+          90,
+          80
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 70
@@ -128,7 +228,17 @@
     {
       "id": "barisan-tambah-tetap-p03",
       "prompt": "7, 9, ..., 13. Bilangan yang hilang?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 6,
+        "to": 14,
+        "marks": [
+          7,
+          9,
+          13
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 11
@@ -143,7 +253,16 @@
     {
       "id": "barisan-tambah-tetap-p04",
       "prompt": "12, 16, 20, ..., 28. Bilangan yang hilang?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "12",
+          "16",
+          "20",
+          "?",
+          "28"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 24
@@ -158,7 +277,25 @@
     {
       "id": "barisan-tambah-tetap-p05",
       "prompt": "Berapa bilangan ke-8 dari 5, 10, 15, ...?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ke-1",
+          "Ke-2",
+          "Ke-3",
+          "...",
+          "Ke-8"
+        ],
+        "rows": [
+          [
+            "5",
+            "10",
+            "15",
+            "...",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 40
@@ -173,7 +310,31 @@
     {
       "id": "barisan-tambah-tetap-p06",
       "prompt": "Minggu ke-1 tabungan Siti Rp2.000. Setiap minggu bertambah Rp2.000. Berapa tabungannya di minggu ke-5?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Minggu",
+          "Tabungan"
+        ],
+        "rows": [
+          [
+            "1",
+            "Rp2.000"
+          ],
+          [
+            "2",
+            "?"
+          ],
+          [
+            "...",
+            "..."
+          ],
+          [
+            "5",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 10000,
@@ -189,7 +350,27 @@
     {
       "id": "barisan-tambah-tetap-p07",
       "prompt": "Berapa bilangan ke-10 dari 1, 4, 7, 10, ...?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ke-1",
+          "Ke-2",
+          "Ke-3",
+          "Ke-4",
+          "...",
+          "Ke-10"
+        ],
+        "rows": [
+          [
+            "1",
+            "4",
+            "7",
+            "10",
+            "...",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 28
@@ -205,7 +386,18 @@
     {
       "id": "barisan-tambah-tetap-p08",
       "prompt": "Barisan 3, 7, 11, 15, ... Apakah 50 ada di barisan ini?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 20,
+        "marks": [
+          3,
+          7,
+          11,
+          15
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -225,7 +417,18 @@
     {
       "id": "barisan-tambah-tetap-p09",
       "prompt": "Ada berapa bilangan di barisan 5, 10, 15, ..., 50?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 50,
+        "marks": [
+          5,
+          10,
+          15,
+          50
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 10

@@ -11,7 +11,26 @@
     {
       "type": "explain",
       "text": "Menambah 9 sama dengan menambah 10, lalu mengurangi 1.",
-      "visual": null
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 15,
+        "marks": [
+          2,
+          11,
+          12
+        ],
+        "jumps": [
+          [
+            2,
+            12
+          ],
+          [
+            12,
+            11
+          ]
+        ]
+      }
     },
     {
       "type": "example",
@@ -45,14 +64,46 @@
     {
       "type": "explain",
       "text": "Pecah menjadi puluhan dan satuan. 34 + 25: 30 + 20 = 50, 4 + 5 = 9, jadi 59.",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bilangan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "34",
+            "30",
+            "4"
+          ],
+          [
+            "25",
+            "20",
+            "5"
+          ],
+          [
+            "Jumlah",
+            "50",
+            "9"
+          ]
+        ]
+      }
     },
     {
       "type": "check",
       "problem": {
         "id": "jumlah-cerdas-c1",
         "prompt": "27 + 9 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 25,
+          "to": 40,
+          "marks": [
+            27
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 36
@@ -70,7 +121,31 @@
       "problem": {
         "id": "jumlah-cerdas-c2",
         "prompt": "43 + 35 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Bilangan",
+            "Puluhan",
+            "Satuan"
+          ],
+          "rows": [
+            [
+              "43",
+              "40",
+              "3"
+            ],
+            [
+              "35",
+              "30",
+              "5"
+            ],
+            [
+              "Jumlah",
+              "?",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 78
@@ -88,7 +163,11 @@
     {
       "id": "jumlah-cerdas-p01",
       "prompt": "52 + 10 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "base_ten",
+        "tens": 5,
+        "ones": 2
+      },
       "answer": {
         "type": "number",
         "value": 62
@@ -103,7 +182,31 @@
     {
       "id": "jumlah-cerdas-p02",
       "prompt": "23 + 14 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bilangan",
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "23",
+            "20",
+            "3"
+          ],
+          [
+            "14",
+            "10",
+            "4"
+          ],
+          [
+            "Jumlah",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 37
@@ -118,7 +221,15 @@
     {
       "id": "jumlah-cerdas-p03",
       "prompt": "35 + 9 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 33,
+        "to": 48,
+        "marks": [
+          35
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 44
@@ -133,7 +244,15 @@
     {
       "id": "jumlah-cerdas-p04",
       "prompt": "48 + 27 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 45,
+        "to": 80,
+        "marks": [
+          48
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 75
@@ -164,7 +283,14 @@
     {
       "id": "jumlah-cerdas-p06",
       "prompt": "25 + 37 + 75 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "25",
+          "37",
+          "75"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 137
@@ -199,7 +325,21 @@
     {
       "id": "jumlah-cerdas-p08",
       "prompt": "1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 55
@@ -215,7 +355,20 @@
     {
       "id": "jumlah-cerdas-p09",
       "prompt": "10 + 20 + 30 + 40 + 50 + 60 + 70 + 80 + 90 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "10",
+          "20",
+          "30",
+          "40",
+          "50",
+          "60",
+          "70",
+          "80",
+          "90"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 450

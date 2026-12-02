@@ -27,7 +27,27 @@
     {
       "type": "example",
       "problem": "Pola 🔴🔵🟢 berulang. Apa gambar ke-20?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "rows": [
+          [
+            "🔴",
+            "🔵",
+            "🟢",
+            "🔴",
+            "🔵",
+            "🟢"
+          ]
+        ]
+      },
       "solution": [
         "Intinya 3 gambar. Gambar ke-3, 6, 9, ..., 18 adalah 🟢.",
         "Ke-19 adalah 🔴.",
@@ -39,7 +59,17 @@
       "problem": {
         "id": "pola-dan-posisi-c1",
         "prompt": "Pola 🍎🍌 berulang. Apa gambar ke-15?",
-        "visual": null,
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "🍎",
+            "🍌",
+            "🍎",
+            "🍌",
+            "🍎",
+            "🍌"
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -59,7 +89,29 @@
     {
       "type": "example",
       "problem": "Huruf S U U G A K U terus berulang. Huruf ke-16 apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "rows": [
+          [
+            "S",
+            "U",
+            "U",
+            "G",
+            "A",
+            "K",
+            "U"
+          ]
+        ]
+      },
       "solution": [
         "Satu putaran ada 7 huruf.",
         "14 huruf = 2 putaran penuh.",
@@ -71,7 +123,29 @@
       "problem": {
         "id": "pola-dan-posisi-c2",
         "prompt": "Hari ini Senin. 7 hari lagi hari apa?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Sen",
+            "Sel",
+            "Rab",
+            "Kam",
+            "Jum",
+            "Sab",
+            "Min"
+          ],
+          "rows": [
+            [
+              "⭐",
+              "·",
+              "·",
+              "·",
+              "·",
+              "·",
+              "·"
+            ]
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -94,7 +168,27 @@
     {
       "id": "pola-dan-posisi-p01",
       "prompt": "Pola ⭐🌙 berulang. Apa gambar ke-10?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "rows": [
+          [
+            "⭐",
+            "🌙",
+            "⭐",
+            "🌙",
+            "⭐",
+            "🌙"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -113,7 +207,14 @@
     {
       "id": "pola-dan-posisi-p02",
       "prompt": "Pola 🐱🐶🐭 berulang. Apa gambar ke-6?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🐱",
+          "🐶",
+          "🐭"
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -133,7 +234,17 @@
     {
       "id": "pola-dan-posisi-p03",
       "prompt": "Pola 🔺🔺🟦 berulang. Apa gambar ke-11?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔺",
+          "🔺",
+          "🟦",
+          "🔺",
+          "🔺",
+          "🟦"
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -152,7 +263,19 @@
     {
       "id": "pola-dan-posisi-p04",
       "prompt": "1, 2, 3, 4, 1, 2, 3, 4, ... Berapa bilangan ke-25?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 1
@@ -167,7 +290,17 @@
     {
       "id": "pola-dan-posisi-p05",
       "prompt": "Pola 🍎🍌🍇 berulang. Ada berapa 🍇 dalam 20 gambar pertama?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍎",
+          "🍌",
+          "🍇",
+          "🍎",
+          "🍌",
+          "🍇"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -183,7 +316,29 @@
     {
       "id": "pola-dan-posisi-p06",
       "prompt": "Hari ini Rabu. 10 hari lagi hari apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Sen",
+          "Sel",
+          "Rab",
+          "Kam",
+          "Jum",
+          "Sab",
+          "Min"
+        ],
+        "rows": [
+          [
+            "·",
+            "·",
+            "⭐",
+            "·",
+            "·",
+            "·",
+            "·"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -205,7 +360,19 @@
     {
       "id": "pola-dan-posisi-p07",
       "prompt": "Lampu menyala: merah, kuning, hijau, kuning, lalu berulang. Lampu ke-15 warna apa?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🟡",
+          "🟢",
+          "🟡",
+          "🔴",
+          "🟡",
+          "🟢",
+          "🟡"
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -226,7 +393,17 @@
     {
       "id": "pola-dan-posisi-p08",
       "prompt": "1, 2, 3, 1, 2, 3, ... Berapa jumlah 12 bilangan pertama?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "1",
+          "2",
+          "3"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 24
@@ -242,7 +419,27 @@
     {
       "id": "pola-dan-posisi-p09",
       "prompt": "Huruf A B B C C C berulang. Huruf ke-20 apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "rows": [
+          [
+            "A",
+            "B",
+            "B",
+            "C",
+            "C",
+            "C"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [

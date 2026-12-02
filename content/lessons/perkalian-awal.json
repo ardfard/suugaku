@@ -91,7 +91,13 @@
       "problem": {
         "id": "perkalian-awal-c2",
         "prompt": "2 × 6 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "dots",
+          "groups": [
+            6,
+            6
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 12
@@ -132,7 +138,15 @@
     {
       "id": "perkalian-awal-p02",
       "prompt": "5 + 5 + 5 + 5 sama dengan berapa kali 5?",
-      "visual": null,
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          5,
+          5,
+          5,
+          5
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 4
@@ -225,7 +239,17 @@
     {
       "id": "perkalian-awal-p05",
       "prompt": "Satu tangan punya 5 jari. Berapa jari pada 6 tangan?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "✋",
+          "✋",
+          "✋",
+          "✋",
+          "✋",
+          "✋"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 30,
@@ -241,7 +265,27 @@
     {
       "id": "perkalian-awal-p06",
       "prompt": "10 × 7 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kelompok",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "1",
+            "10"
+          ],
+          [
+            "2",
+            "20"
+          ],
+          [
+            "7",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 70
@@ -256,7 +300,15 @@
     {
       "id": "perkalian-awal-p07",
       "prompt": "Ada 4 meja. Setiap meja punya 4 kursi. 3 kursi kosong. Berapa orang yang duduk?",
-      "visual": null,
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 13
@@ -272,7 +324,35 @@
     {
       "id": "perkalian-awal-p08",
       "prompt": "Budi membeli 3 bungkus permen. Tiap bungkus berisi 6 permen. Ia makan 4. Berapa sisa permennya?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬"
+          ],
+          [
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬"
+          ],
+          [
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬",
+            "🍬"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 14
@@ -287,7 +367,26 @@
     {
       "id": "perkalian-awal-p09",
       "prompt": "Laba-laba berkaki 8. Semut berkaki 6. Ada 2 laba-laba dan 3 semut. Berapa kaki semuanya?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Hewan",
+          "Kaki per ekor",
+          "Banyak hewan"
+        ],
+        "rows": [
+          [
+            "🕷️ Laba-laba",
+            "8",
+            "2"
+          ],
+          [
+            "🐜 Semut",
+            "6",
+            "3"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 34

@@ -67,7 +67,19 @@
     {
       "id": "jalan-dan-rute-p01",
       "prompt": "Dari A ke B ada 3 jalan. Dari B ke C ada 1 jalan. Berapa rute dari A ke C lewat B?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A → B",
+          "B → C"
+        ],
+        "rows": [
+          [
+            "3 jalan",
+            "1 jalan"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -82,7 +94,19 @@
     {
       "id": "jalan-dan-rute-p02",
       "prompt": "Dari A ke B ada 2 jalan. Dari B ke C ada 2 jalan. Berapa rute dari A ke C lewat B?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A → B",
+          "B → C"
+        ],
+        "rows": [
+          [
+            "2 jalan",
+            "2 jalan"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 4
@@ -97,7 +121,19 @@
     {
       "id": "jalan-dan-rute-p03",
       "prompt": "Dari A ke B ada 3 jalan. Dari B ke C ada 4 jalan. Berapa rute dari A ke C lewat B?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A → B",
+          "B → C"
+        ],
+        "rows": [
+          [
+            "3 jalan",
+            "4 jalan"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -131,7 +167,21 @@
     {
       "id": "jalan-dan-rute-p05",
       "prompt": "A ke B ada 2 jalan. B ke C ada 3 jalan. C ke D ada 2 jalan. Berapa rute dari A ke D?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A → B",
+          "B → C",
+          "C → D"
+        ],
+        "rows": [
+          [
+            "2 jalan",
+            "3 jalan",
+            "2 jalan"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -165,7 +215,23 @@
     {
       "id": "jalan-dan-rute-p07",
       "prompt": "Dari A ke C bisa lewat B: A-B ada 2 jalan, B-C ada 2 jalan. Ada juga 1 jalan langsung. Berapa rute?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Jalur",
+          "Banyak pilihan"
+        ],
+        "rows": [
+          [
+            "Lewat B (A → B → C)",
+            "2 jalan lalu 2 jalan"
+          ],
+          [
+            "Langsung (A → C)",
+            "1 jalan"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 5
@@ -181,7 +247,19 @@
     {
       "id": "jalan-dan-rute-p08",
       "prompt": "Dari A ke B ada 3 jalan. Andi pergi lewat satu jalan dan pulang lewat jalan yang berbeda. Berapa cara?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pergi (A → B)",
+          "Pulang (B → A)"
+        ],
+        "rows": [
+          [
+            "3 jalan",
+            "harus berbeda"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6

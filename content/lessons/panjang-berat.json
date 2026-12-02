@@ -26,7 +26,23 @@
     {
       "type": "example",
       "problem": "Pita merah 6 klip. Pita biru 4 klip. Mana yang lebih panjang? Berapa selisihnya?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pita",
+          "Panjang (klip)"
+        ],
+        "rows": [
+          [
+            "🔴 Merah",
+            "📎📎📎📎📎📎 (6)"
+          ],
+          [
+            "🔵 Biru",
+            "📎📎📎📎 (4)"
+          ]
+        ]
+      },
       "solution": [
         "6 lebih dari 4.",
         "Pita merah lebih panjang.",
@@ -43,7 +59,16 @@
       "problem": {
         "id": "panjang-berat-c1",
         "prompt": "Meja panjangnya 8 jengkal. Kursi 5 jengkal. Berapa jengkal selisihnya?",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 0,
+          "to": 10,
+          "marks": [
+            5,
+            8
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 3,
@@ -62,7 +87,23 @@
     {
       "id": "panjang-berat-p01",
       "prompt": "Penghapus panjangnya 3 klip. Pensil 7 klip. Mana yang lebih pendek?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Benda",
+          "Panjang"
+        ],
+        "rows": [
+          [
+            "Penghapus",
+            "📎📎📎"
+          ],
+          [
+            "Pensil",
+            "📎📎📎📎📎📎📎"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -147,7 +188,27 @@
     {
       "id": "panjang-berat-p05",
       "prompt": "Pita merah 5 cm, biru 9 cm, hijau 7 cm. Pita mana yang paling panjang?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pita",
+          "Panjang"
+        ],
+        "rows": [
+          [
+            "🔴 Merah",
+            "5 cm"
+          ],
+          [
+            "🔵 Biru",
+            "9 cm"
+          ],
+          [
+            "🟢 Hijau",
+            "7 cm"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -167,7 +228,17 @@
     {
       "id": "panjang-berat-p06",
       "prompt": "Dua pensil sama panjang disambung. Panjangnya 14 cm. Berapa panjang satu pensil?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "✏️",
+          "✏️"
+        ],
+        "right": [
+          "14 cm"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 7,
@@ -183,7 +254,15 @@
     {
       "id": "panjang-berat-p07",
       "prompt": "Tali 10 cm dipotong 3 cm. Lalu dipotong lagi 2 cm. Berapa sisa talinya?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 10,
+        "marks": [
+          10
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 5,
@@ -199,7 +278,23 @@
     {
       "id": "panjang-berat-p08",
       "prompt": "Kucing beratnya 4 kg. Anjing 3 kg lebih berat dari kucing. Berapa berat keduanya?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Hewan",
+          "Berat"
+        ],
+        "rows": [
+          [
+            "🐱 Kucing",
+            "4 kg"
+          ],
+          [
+            "🐶 Anjing",
+            "3 kg lebih berat"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 11,
@@ -216,7 +311,15 @@
     {
       "id": "panjang-berat-p09",
       "prompt": "Rina 5 cm lebih tinggi dari Siti. Tinggi Siti 120 cm. Berapa tinggi Rina?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 110,
+        "to": 140,
+        "marks": [
+          120
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 125,

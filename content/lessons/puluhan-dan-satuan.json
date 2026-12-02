@@ -68,7 +68,11 @@
       "problem": {
         "id": "puluhan-dan-satuan-c2",
         "prompt": "Angka 7 pada bilangan 72 bernilai ...",
-        "visual": null,
+        "visual": {
+          "kind": "base_ten",
+          "tens": 7,
+          "ones": 2
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -110,7 +114,11 @@
     {
       "id": "puluhan-dan-satuan-p02",
       "prompt": "47 terdiri dari ... puluhan dan 7 satuan.",
-      "visual": null,
+      "visual": {
+        "kind": "base_ten",
+        "tens": 4,
+        "ones": 7
+      },
       "answer": {
         "type": "number",
         "value": 4
@@ -157,7 +165,11 @@
     {
       "id": "puluhan-dan-satuan-p04",
       "prompt": "Bilangan apa yang 10 lebih besar dari 38?",
-      "visual": null,
+      "visual": {
+        "kind": "base_ten",
+        "tens": 3,
+        "ones": 8
+      },
       "answer": {
         "type": "number",
         "value": 48
@@ -172,7 +184,11 @@
     {
       "id": "puluhan-dan-satuan-p05",
       "prompt": "Dewi punya 6 ikat lidi. Satu ikat isi 10 lidi. Ada juga 4 lidi lepas. Berapa lidi Dewi?",
-      "visual": null,
+      "visual": {
+        "kind": "base_ten",
+        "tens": 6,
+        "ones": 4
+      },
       "answer": {
         "type": "number",
         "value": 64
@@ -208,7 +224,19 @@
     {
       "id": "puluhan-dan-satuan-p07",
       "prompt": "Angka puluhannya 5. Angka satuannya 2 lebih besar. Bilangan berapa itu?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Puluhan",
+          "Satuan"
+        ],
+        "rows": [
+          [
+            "5",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 57
@@ -223,7 +251,21 @@
     {
       "id": "puluhan-dan-satuan-p08",
       "prompt": "Bilangan dua angka. Kedua angkanya sama. Jumlah kedua angkanya 8. Bilangan berapa itu?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Puluhan",
+          "Satuan",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "8"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 44

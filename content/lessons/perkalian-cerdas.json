@@ -46,12 +46,42 @@
     {
       "type": "explain",
       "text": "Trik × 5: hitung × 10, lalu ambil setengahnya. 8 × 5 = setengah dari 80 = 40.",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Langkah",
+          "Hitungan"
+        ],
+        "rows": [
+          [
+            "1. Kali 10",
+            "8 × 10 = 80"
+          ],
+          [
+            "2. Bagi 2",
+            "80 : 2 = 40"
+          ]
+        ]
+      }
     },
     {
       "type": "example",
       "problem": "Hitung 7 × 12.",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pecah 12",
+          "10",
+          "2"
+        ],
+        "rows": [
+          [
+            "× 7",
+            "70",
+            "14"
+          ]
+        ]
+      },
       "solution": [
         "Pecah 12 menjadi 10 dan 2.",
         "7 × 10 = 70 dan 7 × 2 = 14.",
@@ -63,7 +93,23 @@
       "problem": {
         "id": "perkalian-cerdas-c1",
         "prompt": "6 × 5 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Langkah",
+            "Hitungan"
+          ],
+          "rows": [
+            [
+              "1. Kali 10",
+              "6 × 10 = ?"
+            ],
+            [
+              "2. Ambil setengahnya",
+              "6 × 5 = ?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 30
@@ -81,7 +127,23 @@
       "problem": {
         "id": "perkalian-cerdas-c2",
         "prompt": "9 × 4 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Langkah",
+            "Hitungan"
+          ],
+          "rows": [
+            [
+              "1. Kali 10",
+              "10 × 4 = ?"
+            ],
+            [
+              "2. Kurangi satu 4",
+              "9 × 4 = ?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 36
@@ -144,7 +206,23 @@
     {
       "id": "perkalian-cerdas-p04",
       "prompt": "7 × 8 = 56. Berapa 7 × 9?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Perkalian",
+          "Hasil"
+        ],
+        "rows": [
+          [
+            "7 × 8",
+            "56"
+          ],
+          [
+            "7 × 9",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 63
@@ -159,7 +237,21 @@
     {
       "id": "perkalian-cerdas-p05",
       "prompt": "8 × 12 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pecah 12",
+          "10",
+          "2"
+        ],
+        "rows": [
+          [
+            "× 8",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 96
@@ -195,7 +287,16 @@
     {
       "id": "perkalian-cerdas-p07",
       "prompt": "25 × 4 × 7 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "25",
+          "×",
+          "4",
+          "×",
+          "7"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 700
@@ -244,7 +345,19 @@
     {
       "id": "perkalian-cerdas-p09",
       "prompt": "□ × □ = 64. Berapa □ + □?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Diketahui",
+          "Dicari"
+        ],
+        "rows": [
+          [
+            "□ × □ = 64",
+            "□ + □ = ?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 16

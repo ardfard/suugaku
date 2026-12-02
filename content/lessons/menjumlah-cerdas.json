@@ -59,7 +59,14 @@
     {
       "type": "example",
       "problem": "Hitung 4 + 7 + 6.",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "4",
+          "7",
+          "6"
+        ]
+      },
       "solution": [
         "Cari pasangan 10 dulu: 4 + 6 = 10.",
         "Lalu 10 + 7 = 17."
@@ -70,7 +77,11 @@
       "problem": {
         "id": "menjumlah-cerdas-c2",
         "prompt": "9 + 6 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "ten_frame",
+          "filled": 9,
+          "total": 10
+        },
         "answer": {
           "type": "number",
           "value": 15
@@ -144,7 +155,11 @@
     {
       "id": "menjumlah-cerdas-p04",
       "prompt": "8 + 7 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 8,
+        "total": 10
+      },
       "answer": {
         "type": "number",
         "value": 15
@@ -160,7 +175,14 @@
     {
       "id": "menjumlah-cerdas-p05",
       "prompt": "3 + 8 + 7 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "3",
+          "8",
+          "7"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 18
@@ -175,7 +197,11 @@
     {
       "id": "menjumlah-cerdas-p06",
       "prompt": "Siti punya 9 jeruk. Ibu memberi 4 lagi. Berapa jeruk Siti sekarang?",
-      "visual": null,
+      "visual": {
+        "kind": "ten_frame",
+        "filled": 9,
+        "total": 10
+      },
       "answer": {
         "type": "number",
         "value": 13
@@ -210,7 +236,17 @@
     {
       "id": "menjumlah-cerdas-p08",
       "prompt": "1 + 2 + 3 + 7 + 8 + 9 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "1",
+          "2",
+          "3",
+          "7",
+          "8",
+          "9"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 30
@@ -226,7 +262,17 @@
     {
       "id": "menjumlah-cerdas-p09",
       "prompt": "□ + □ = 14. Kedua kotak berisi bilangan yang sama. Berapa isi □?",
-      "visual": null,
+      "visual": {
+        "kind": "balance",
+        "left": [
+          "?",
+          "?"
+        ],
+        "right": [
+          "14"
+        ],
+        "tilt": "even"
+      },
       "answer": {
         "type": "number",
         "value": 7

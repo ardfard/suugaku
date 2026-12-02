@@ -43,7 +43,23 @@
     {
       "type": "explain",
       "text": "Kubus besar 2 × 2 × 2 punya 2 lapis. Setiap lapis 2 × 2 = 4 kubus. Jadi 4 + 4 = 8 kubus.",
-      "visual": null
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ]
+      }
     },
     {
       "type": "check",
@@ -140,7 +156,13 @@
     {
       "id": "susunan-kubus-p03",
       "prompt": "Menara 5 kubus ditambah 3 kubus lagi. Berapa kubus menara itu?",
-      "visual": null,
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          5,
+          3
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 8
@@ -189,7 +211,23 @@
     {
       "id": "susunan-kubus-p05",
       "prompt": "Berapa kubus kecil untuk membuat kubus besar 2 × 2 × 2?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B"
+        ],
+        "rows": [
+          [
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 8
@@ -204,7 +242,21 @@
     {
       "id": "susunan-kubus-p06",
       "prompt": "Balok satu lapis, panjangnya 3 kubus dan lebarnya 2 kubus. Berapa kubus?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_grid",
+        "rows": [
+          [
+            "🟦",
+            "🟦",
+            "🟦"
+          ],
+          [
+            "🟦",
+            "🟦",
+            "🟦"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -219,7 +271,26 @@
     {
       "id": "susunan-kubus-p07",
       "prompt": "Balok panjang 3, lebar 2, dan tinggi 2 kubus. Berapa kubus?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "2",
+            "2",
+            "2"
+          ],
+          [
+            "2",
+            "2",
+            "2"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -235,7 +306,31 @@
     {
       "id": "susunan-kubus-p08",
       "prompt": "Kubus besar 3 × 3 × 3 tersusun dari kubus kecil. Berapa kubus kecil?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": [
+          [
+            "3",
+            "3",
+            "3"
+          ],
+          [
+            "3",
+            "3",
+            "3"
+          ],
+          [
+            "3",
+            "3",
+            "3"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 27

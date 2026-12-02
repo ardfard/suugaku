@@ -71,7 +71,17 @@
       "problem": {
         "id": "sampai-seribu-c1",
         "prompt": "Bulatkan 234 ke puluhan terdekat.",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 230,
+          "to": 240,
+          "marks": [
+            230,
+            234,
+            240
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 230
@@ -89,7 +99,15 @@
       "problem": {
         "id": "sampai-seribu-c2",
         "prompt": "Mana yang paling dekat dengan 500?",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 460,
+          "to": 540,
+          "marks": [
+            500
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -128,7 +146,17 @@
     {
       "id": "sampai-seribu-p02",
       "prompt": "Bulatkan 68 ke puluhan terdekat.",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 60,
+        "to": 70,
+        "marks": [
+          60,
+          68,
+          70
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 70
@@ -143,7 +171,15 @@
     {
       "id": "sampai-seribu-p03",
       "prompt": "Berapa yang 10 lebih kecil dari 600?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 550,
+        "to": 650,
+        "marks": [
+          600
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 590
@@ -158,7 +194,17 @@
     {
       "id": "sampai-seribu-p04",
       "prompt": "Bulatkan 455 ke ratusan terdekat.",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 400,
+        "to": 500,
+        "marks": [
+          400,
+          455,
+          500
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 500
@@ -174,7 +220,15 @@
     {
       "id": "sampai-seribu-p05",
       "prompt": "Bilangan terbesar yang dibulatkan ke puluhan terdekat menjadi 80 adalah ...",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 70,
+        "to": 90,
+        "marks": [
+          80
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 84
@@ -189,7 +243,23 @@
     {
       "id": "sampai-seribu-p06",
       "prompt": "Kira-kira berapa 298 + 403? Bulatkan dulu ke ratusan.",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bilangan",
+          "Ratusan terdekat"
+        ],
+        "rows": [
+          [
+            "298",
+            "?"
+          ],
+          [
+            "403",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -210,7 +280,15 @@
     {
       "id": "sampai-seribu-p07",
       "prompt": "Ada berapa bilangan yang dibulatkan ke puluhan terdekat menjadi 50?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 40,
+        "to": 60,
+        "marks": [
+          50
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 10
@@ -226,7 +304,15 @@
     {
       "id": "sampai-seribu-p08",
       "prompt": "Dibulatkan ke puluhan, aku 250. Dibulatkan ke ratusan, aku 200. Aku bilangan genap terbesar yang mungkin. Siapa aku?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 235,
+        "to": 265,
+        "marks": [
+          250
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 248

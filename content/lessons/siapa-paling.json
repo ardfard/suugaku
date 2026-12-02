@@ -17,7 +17,21 @@
     {
       "type": "example",
       "problem": "Budi lebih tinggi dari Andi. Andi lebih tinggi dari Siti. Siapa paling pendek?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Paling tinggi",
+          "Tengah",
+          "Paling pendek"
+        ],
+        "rows": [
+          [
+            "Budi",
+            "Andi",
+            "Siti"
+          ]
+        ]
+      },
       "solution": [
         "Urutkan dari yang tinggi: Budi, Andi, Siti.",
         "Paling pendek di ujung: Siti."
@@ -55,7 +69,23 @@
     {
       "id": "siapa-paling-p01",
       "prompt": "Kucing lebih berat dari tikus. Gajah lebih berat dari kucing. Siapa paling berat?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Petunjuk",
+          "Perbandingan"
+        ],
+        "rows": [
+          [
+            "1",
+            "🐱 Kucing lebih berat dari 🐭 Tikus"
+          ],
+          [
+            "2",
+            "🐘 Gajah lebih berat dari 🐱 Kucing"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -133,7 +163,23 @@
     {
       "id": "siapa-paling-p04",
       "prompt": "Andi lebih cepat dari Budi. Siti lebih cepat dari Andi. Siapa juara 1?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Petunjuk",
+          "Perbandingan"
+        ],
+        "rows": [
+          [
+            "1",
+            "Andi lebih cepat dari Budi"
+          ],
+          [
+            "2",
+            "Siti lebih cepat dari Andi"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -153,7 +199,23 @@
     {
       "id": "siapa-paling-p05",
       "prompt": "Dewi lebih tinggi dari Rina. Rina lebih tinggi dari Siti. Siapa yang di tengah?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Petunjuk",
+          "Perbandingan"
+        ],
+        "rows": [
+          [
+            "1",
+            "Dewi lebih tinggi dari Rina"
+          ],
+          [
+            "2",
+            "Rina lebih tinggi dari Siti"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -173,7 +235,21 @@
     {
       "id": "siapa-paling-p06",
       "prompt": "Di antrean, Budi di belakang Andi. Siti di depan Andi. Siapa paling depan?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Depan",
+          "Tengah",
+          "Belakang"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -193,7 +269,25 @@
     {
       "id": "siapa-paling-p07",
       "prompt": "Lima anak lomba lari. Rina finis tepat di tengah. Rina juara ke berapa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "🏃",
+            "🏃",
+            "🏃",
+            "🏃",
+            "🏃"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -208,7 +302,27 @@
     {
       "id": "siapa-paling-p08",
       "prompt": "Andi lebih tua dari Budi. Citra lebih muda dari Budi. Dewi lebih tua dari Andi. Siapa paling muda?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Petunjuk",
+          "Perbandingan"
+        ],
+        "rows": [
+          [
+            "1",
+            "Andi lebih tua dari Budi"
+          ],
+          [
+            "2",
+            "Citra lebih muda dari Budi"
+          ],
+          [
+            "3",
+            "Dewi lebih tua dari Andi"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -230,7 +344,31 @@
     {
       "id": "siapa-paling-p09",
       "prompt": "Empat buku ditumpuk. Merah di atas biru. Hijau paling bawah. Kuning paling atas. Buku apa yang kedua dari atas?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Urutan dari atas",
+          "Buku"
+        ],
+        "rows": [
+          [
+            "Ke-1 (atas)",
+            "🟨 Kuning"
+          ],
+          [
+            "Ke-2",
+            "?"
+          ],
+          [
+            "Ke-3",
+            "?"
+          ],
+          [
+            "Ke-4 (bawah)",
+            "🟩 Hijau"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [

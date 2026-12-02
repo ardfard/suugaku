@@ -114,3 +114,31 @@ describe('Visual tap-to-cross-off rendering', () => {
     }
   })
 })
+
+describe('NumberLine off-tick mark labels', () => {
+  test('renders value labels above off-tick marks without duplicating major tick labels', () => {
+    const html = renderToStaticMarkup(
+      <Visual
+        visual={{ kind: 'number_line', from: 400, to: 500, marks: [400, 425, 452, 500], jumps: [] }}
+        framed={false}
+      />,
+    )
+    // Off-tick marks 425 and 452 get labels above their dots.
+    expect(countMatches(html, />425<\/text>/g)).toBe(1)
+    expect(countMatches(html, />452<\/text>/g)).toBe(1)
+    // Major tick marks 400 and 500 are not duplicated.
+    expect(countMatches(html, />400<\/text>/g)).toBe(1)
+    expect(countMatches(html, />500<\/text>/g)).toBe(1)
+  })
+
+  test('does not duplicate labels when every integer is a major tick', () => {
+    const html = renderToStaticMarkup(
+      <Visual
+        visual={{ kind: 'number_line', from: 0, to: 10, marks: [3, 7], jumps: [] }}
+        framed={false}
+      />,
+    )
+    expect(countMatches(html, />3<\/text>/g)).toBe(1)
+    expect(countMatches(html, />7<\/text>/g)).toBe(1)
+  })
+})

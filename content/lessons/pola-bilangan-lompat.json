@@ -50,12 +50,49 @@
     {
       "type": "explain",
       "text": "Lompat 5: 5, 10, 15, 20. Lompat 10: 10, 20, 30, 40.",
-      "visual": null
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 20,
+        "marks": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "jumps": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            10,
+            15
+          ],
+          [
+            15,
+            20
+          ]
+        ]
+      }
     },
     {
       "type": "example",
       "problem": "Lanjutkan: 5, 10, 15, ...",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "5",
+          "10",
+          "15",
+          "?"
+        ]
+      },
       "solution": [
         "Setiap bilangan bertambah 5.",
         "15 + 5 = 20."
@@ -66,7 +103,18 @@
       "problem": {
         "id": "pola-bilangan-lompat-c1",
         "prompt": "2, 4, 6, 8, ... Berikutnya?",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 0,
+          "to": 12,
+          "marks": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 10
@@ -84,7 +132,18 @@
       "problem": {
         "id": "pola-bilangan-lompat-c2",
         "prompt": "10, 20, 30, ..., 50. Bilangan yang hilang?",
-        "visual": null,
+        "visual": {
+          "kind": "number_line",
+          "from": 0,
+          "to": 50,
+          "marks": [
+            10,
+            20,
+            30,
+            50
+          ],
+          "jumps": []
+        },
         "answer": {
           "type": "number",
           "value": 40
@@ -102,7 +161,17 @@
     {
       "id": "pola-bilangan-lompat-p01",
       "prompt": "3, 4, 5, ... Berikutnya?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 10,
+        "marks": [
+          3,
+          4,
+          5
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -117,7 +186,17 @@
     {
       "id": "pola-bilangan-lompat-p02",
       "prompt": "20, 30, 40, ... Berikutnya?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 10,
+        "to": 60,
+        "marks": [
+          20,
+          30,
+          40
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 50
@@ -171,7 +250,17 @@
     {
       "id": "pola-bilangan-lompat-p04",
       "prompt": "15, 20, ..., 30. Bilangan yang hilang?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 10,
+        "to": 35,
+        "marks": [
+          15,
+          20,
+          30
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 25
@@ -186,7 +275,18 @@
     {
       "id": "pola-bilangan-lompat-p05",
       "prompt": "20, 18, 16, 14, ... Berikutnya?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 10,
+        "to": 20,
+        "marks": [
+          20,
+          18,
+          16,
+          14
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -201,7 +301,18 @@
     {
       "id": "pola-bilangan-lompat-p06",
       "prompt": "1, 3, 5, 7, ... Berikutnya?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 10,
+        "marks": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 9
@@ -216,7 +327,15 @@
     {
       "id": "pola-bilangan-lompat-p07",
       "prompt": "Kelinci mulai di 0. Sekali lompat maju 2. Setelah 6 lompatan, ia di angka berapa?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 0,
+        "to": 15,
+        "marks": [
+          0
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -231,7 +350,27 @@
     {
       "id": "pola-bilangan-lompat-p08",
       "prompt": "5, 10, 15, ... Bilangan ke-6 adalah ...",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Ke-1",
+          "Ke-2",
+          "Ke-3",
+          "Ke-4",
+          "Ke-5",
+          "Ke-6"
+        ],
+        "rows": [
+          [
+            "5",
+            "10",
+            "15",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 30
@@ -246,7 +385,16 @@
     {
       "id": "pola-bilangan-lompat-p09",
       "prompt": "Mana yang tidak ada di barisan 2, 4, 6, 8, ...?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "2",
+          "4",
+          "6",
+          "8",
+          "?"
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [

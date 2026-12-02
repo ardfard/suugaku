@@ -35,7 +35,11 @@
       "problem": {
         "id": "jam-24-dan-jadwal-c1",
         "prompt": "Pukul 4 sore ditulis ...",
-        "visual": null,
+        "visual": {
+          "kind": "clock",
+          "hour": 4,
+          "minute": 0
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -56,7 +60,21 @@
     {
       "type": "example",
       "problem": "Bus berangkat pukul 08.45 dan tiba pukul 11.20. Berapa lama perjalanannya?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Berangkat",
+          "Tiba",
+          "Lama"
+        ],
+        "rows": [
+          [
+            "08.45",
+            "11.20",
+            "2 jam 35 menit"
+          ]
+        ]
+      },
       "solution": [
         "Dari 08.45 ke 09.00: 15 menit.",
         "Dari 09.00 ke 11.00: 2 jam.",
@@ -69,7 +87,21 @@
       "problem": {
         "id": "jam-24-dan-jadwal-c2",
         "prompt": "Kereta berangkat 06.50 dan tiba 09.10. Berapa menit perjalanannya?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Berangkat",
+            "Tiba",
+            "Lama (menit)"
+          ],
+          "rows": [
+            [
+              "06.50",
+              "09.10",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 140,
@@ -89,7 +121,11 @@
     {
       "id": "jam-24-dan-jadwal-p01",
       "prompt": "Pukul 13.00 sama dengan ...",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 13,
+        "minute": 0
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -109,7 +145,16 @@
     {
       "id": "jam-24-dan-jadwal-p02",
       "prompt": "Berapa jam dari pukul 09.00 sampai pukul 14.00?",
-      "visual": null,
+      "visual": {
+        "kind": "number_line",
+        "from": 8,
+        "to": 16,
+        "marks": [
+          9,
+          14
+        ],
+        "jumps": []
+      },
       "answer": {
         "type": "number",
         "value": 5,
@@ -141,7 +186,21 @@
     {
       "id": "jam-24-dan-jadwal-p04",
       "prompt": "Sekolah mulai pukul 07.15 dan selesai pukul 12.45. Berapa lama di sekolah?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Mulai",
+          "Selesai",
+          "Lama"
+        ],
+        "rows": [
+          [
+            "07.15",
+            "12.45",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -202,7 +261,21 @@
     {
       "id": "jam-24-dan-jadwal-p06",
       "prompt": "Andi tidur pukul 21.00 dan bangun pukul 05.00. Berapa jam ia tidur?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Tidur",
+          "Bangun",
+          "Lama tidur"
+        ],
+        "rows": [
+          [
+            "21.00",
+            "05.00",
+            "? jam"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 8,
@@ -219,7 +292,11 @@
     {
       "id": "jam-24-dan-jadwal-p07",
       "prompt": "Film lamanya 1 jam 50 menit. Film mulai pukul 19.25. Pukul berapa film selesai?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 19,
+        "minute": 25
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -241,7 +318,26 @@
     {
       "id": "jam-24-dan-jadwal-p08",
       "prompt": "Jam Siti terlambat 5 menit setiap jam. Pukul 08.00 jamnya dicocokkan. Pada pukul 12.00 sebenarnya, jam Siti menunjukkan pukul berapa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Waktu sebenarnya",
+          "Keterlambatan",
+          "Jam Siti"
+        ],
+        "rows": [
+          [
+            "08.00",
+            "0 menit",
+            "08.00"
+          ],
+          [
+            "12.00",
+            "5 menit/jam",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -263,7 +359,11 @@
     {
       "id": "jam-24-dan-jadwal-p09",
       "prompt": "Sekarang pukul 22.00. Pukul berapa 5 jam lagi?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 22,
+        "minute": 0
+      },
       "answer": {
         "type": "choice",
         "options": [

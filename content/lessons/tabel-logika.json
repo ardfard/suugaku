@@ -68,7 +68,46 @@
       "problem": {
         "id": "tabel-logika-c1",
         "prompt": "Rina, Siti, Tono, Umar memakai baju merah, kuning, hijau, biru. Siti memakai biru. Rina tidak memakai merah atau hijau. Tono tidak memakai merah. Umar memakai baju apa?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "",
+            "Merah",
+            "Kuning",
+            "Hijau",
+            "Biru"
+          ],
+          "rows": [
+            [
+              "Rina",
+              "✗",
+              "",
+              "✗",
+              ""
+            ],
+            [
+              "Siti",
+              "",
+              "",
+              "",
+              "✓"
+            ],
+            [
+              "Tono",
+              "✗",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Umar",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -150,7 +189,35 @@
     {
       "id": "tabel-logika-p01",
       "prompt": "Andi, Budi, Citra memelihara kucing, ikan, dan burung. Andi memelihara ikan. Budi tidak memelihara burung. Siapa memelihara burung?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Kucing",
+          "Ikan",
+          "Burung"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "",
+            "✓",
+            ""
+          ],
+          [
+            "Budi",
+            "",
+            "",
+            "✗"
+          ],
+          [
+            "Citra",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -170,7 +237,46 @@
     {
       "id": "tabel-logika-p02",
       "prompt": "Andi, Budi, Citra, Dewi masing-masing suka satu olahraga: sepak bola, renang, bulu tangkis, catur. Andi suka sepak bola. Budi suka renang. Citra tidak suka bulu tangkis. Dewi suka apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Sepak bola",
+          "Renang",
+          "Bulu tangkis",
+          "Catur"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "✓",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Budi",
+            "",
+            "✓",
+            "",
+            ""
+          ],
+          [
+            "Citra",
+            "",
+            "",
+            "✗",
+            ""
+          ],
+          [
+            "Dewi",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -239,7 +345,46 @@
     {
       "id": "tabel-logika-p04",
       "prompt": "Rina, Siti, Tono, Umar pergi ke sekolah dengan jalan kaki, sepeda, bus, atau mobil. Rina dan Siti tidak naik bus atau mobil. Rina tidak jalan kaki. Tono tidak naik mobil. Umar naik apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Jalan kaki",
+          "Sepeda",
+          "Bus",
+          "Mobil"
+        ],
+        "rows": [
+          [
+            "Rina",
+            "✗",
+            "",
+            "✗",
+            "✗"
+          ],
+          [
+            "Siti",
+            "",
+            "",
+            "✗",
+            "✗"
+          ],
+          [
+            "Tono",
+            "",
+            "",
+            "",
+            "✗"
+          ],
+          [
+            "Umar",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -261,7 +406,21 @@
     {
       "id": "tabel-logika-p05",
       "prompt": "Tiga rumah berjajar: merah, kuning, hijau. Rumah merah ada di sebelah kiri rumah hijau. Rumah kuning tidak di tengah. Rumah hijau tidak paling kanan. Rumah mana yang paling kanan?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kiri",
+          "Tengah",
+          "Kanan"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -282,7 +441,23 @@
     {
       "id": "tabel-logika-p06",
       "prompt": "Andi lebih tua dari Budi. Citra paling muda. Dewi lebih muda dari Budi. Siapa yang tertua kedua?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1 (Tertua)",
+          "2",
+          "3",
+          "4 (Termuda)"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "?",
+            "Citra"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -303,7 +478,46 @@
     {
       "id": "tabel-logika-p07",
       "prompt": "Andi, Budi, Citra, Dewi minum teh, susu, jus, atau cokelat. Andi tidak minum teh atau susu. Budi tidak minum teh, susu, atau jus. Citra tidak minum susu. Siapa minum susu?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Teh",
+          "Susu",
+          "Jus",
+          "Cokelat"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "✗",
+            "✗",
+            "",
+            ""
+          ],
+          [
+            "Budi",
+            "✗",
+            "✗",
+            "✗",
+            ""
+          ],
+          [
+            "Citra",
+            "",
+            "✗",
+            "",
+            ""
+          ],
+          [
+            "Dewi",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -325,7 +539,23 @@
     {
       "id": "tabel-logika-p08",
       "prompt": "Empat rumah berjajar dari kiri ke kanan: merah, kuning, hijau, biru. Rumah biru paling kiri. Rumah merah tepat di kanan rumah kuning. Rumah hijau tidak paling kanan. Rumah ke-3 dari kiri warnanya apa?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "1 (Kiri)",
+          "2",
+          "3",
+          "4 (Kanan)"
+        ],
+        "rows": [
+          [
+            "Biru",
+            "?",
+            "?",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -347,7 +577,21 @@
     {
       "id": "tabel-logika-p09",
       "prompt": "Andi, Budi, Citra duduk berjajar. Mereka memegang apel, jeruk, mangga. Andi tidak duduk di ujung. Jeruk dipegang anak paling kanan. Budi tidak memegang jeruk. Andi tidak memegang apel. Siapa paling kiri?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kiri",
+          "Tengah",
+          "Kanan"
+        ],
+        "rows": [
+          [
+            "?",
+            "?",
+            "🍊 Jeruk"
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [

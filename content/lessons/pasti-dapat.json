@@ -41,7 +41,20 @@
       "problem": {
         "id": "pasti-dapat-c1",
         "prompt": "Kotak berisi 3 bola kuning dan 6 bola hijau. Paling sedikit berapa bola diambil supaya pasti dapat 1 kuning?",
-        "visual": null,
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "🟡",
+            "🟡",
+            "🟡",
+            "🟢",
+            "🟢",
+            "🟢",
+            "🟢",
+            "🟢",
+            "🟢"
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 7
@@ -57,7 +70,17 @@
     {
       "type": "example",
       "problem": "Laci berisi banyak kaus kaki merah, putih, dan hitam. Paling sedikit berapa diambil supaya pasti ada 2 yang sewarna?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Warna kaus kaki di laci"
+        ],
+        "rows": [
+          [
+            "🔴 Merah · ⚪ Putih · ⚫ Hitam"
+          ]
+        ]
+      },
       "solution": [
         "Paling sial: 1 merah, 1 putih, 1 hitam. Belum ada yang sewarna.",
         "Kaus kaki ke-4 pasti sewarna dengan salah satunya.",
@@ -69,7 +92,15 @@
       "problem": {
         "id": "pasti-dapat-c2",
         "prompt": "Kantong berisi banyak kelereng dengan 4 warna. Paling sedikit berapa diambil supaya pasti ada 2 yang sewarna?",
-        "visual": null,
+        "visual": {
+          "kind": "emoji_row",
+          "items": [
+            "🔴",
+            "🔵",
+            "🟢",
+            "🟡"
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 5
@@ -87,7 +118,18 @@
     {
       "id": "pasti-dapat-p01",
       "prompt": "Kotak berisi 2 pensil merah dan 5 pensil hitam. Paling sedikit berapa diambil supaya pasti dapat 1 merah?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "⚫",
+          "⚫",
+          "⚫",
+          "⚫",
+          "⚫"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -102,7 +144,19 @@
     {
       "id": "pasti-dapat-p02",
       "prompt": "Kotak berisi 4 permen jeruk dan 4 permen anggur. Paling sedikit berapa diambil supaya pasti ada 2 yang rasanya sama?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🍊",
+          "🍊",
+          "🍊",
+          "🍊",
+          "🍇",
+          "🍇",
+          "🍇",
+          "🍇"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -117,7 +171,17 @@
     {
       "id": "pasti-dapat-p03",
       "prompt": "Kantong berisi 3 bola merah dan 3 bola biru. Paling sedikit berapa diambil supaya pasti dapat 1 biru?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔵",
+          "🔵",
+          "🔵"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 4
@@ -151,7 +215,27 @@
     {
       "id": "pasti-dapat-p05",
       "prompt": "Kantong berisi 5 bola merah, 3 biru, dan 2 hijau. Paling sedikit berapa diambil supaya pasti dapat 1 hijau?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Warna bola",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "🔴 Merah",
+            "5"
+          ],
+          [
+            "🔵 Biru",
+            "3"
+          ],
+          [
+            "🟢 Hijau",
+            "2"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 9
@@ -166,7 +250,27 @@
     {
       "id": "pasti-dapat-p06",
       "prompt": "Kantong berisi 5 bola merah, 3 biru, dan 2 hijau. Paling sedikit berapa diambil supaya pasti dapat 2 warna berbeda?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Warna bola",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "🔴 Merah",
+            "5"
+          ],
+          [
+            "🔵 Biru",
+            "3"
+          ],
+          [
+            "🟢 Hijau",
+            "2"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -197,7 +301,19 @@
     {
       "id": "pasti-dapat-p08",
       "prompt": "Kantong berisi 4 bola merah dan 4 bola biru. Paling sedikit berapa diambil supaya pasti dapat 2 merah?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔵",
+          "🔵",
+          "🔵",
+          "🔵"
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 6

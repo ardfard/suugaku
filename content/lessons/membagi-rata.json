@@ -48,7 +48,21 @@
       "problem": {
         "id": "membagi-rata-c1",
         "prompt": "20 : 4 = ...",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Total",
+            "Kelompok",
+            "Tiap kelompok"
+          ],
+          "rows": [
+            [
+              "20",
+              "4",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 5
@@ -66,7 +80,21 @@
       "problem": {
         "id": "membagi-rata-c2",
         "prompt": "17 permen dibagi rata ke 5 anak. Berapa sisanya?",
-        "visual": null,
+        "visual": {
+          "kind": "table",
+          "header": [
+            "Total permen",
+            "Banyak anak",
+            "Sisa"
+          ],
+          "rows": [
+            [
+              "17",
+              "5",
+              "?"
+            ]
+          ]
+        },
         "answer": {
           "type": "number",
           "value": 2
@@ -84,7 +112,21 @@
     {
       "id": "membagi-rata-p01",
       "prompt": "15 : 3 = ...",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Total",
+          "Kelompok",
+          "Tiap kelompok"
+        ],
+        "rows": [
+          [
+            "15",
+            "3",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 5
@@ -99,7 +141,12 @@
     {
       "id": "membagi-rata-p02",
       "prompt": "Ada 18 kue. Setiap piring berisi 6 kue. Berapa piring yang diperlukan?",
-      "visual": null,
+      "visual": {
+        "kind": "dots",
+        "groups": [
+          18
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 3,
@@ -115,7 +162,23 @@
     {
       "id": "membagi-rata-p03",
       "prompt": "Satu kue dibagi rata untuk 4 anak. Setiap anak mendapat berapa bagian kue?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bagian 1",
+          "Bagian 2",
+          "Bagian 3",
+          "Bagian 4"
+        ],
+        "rows": [
+          [
+            "🍰",
+            "🍰",
+            "🍰",
+            "🍰"
+          ]
+        ]
+      },
       "answer": {
         "type": "fraction",
         "numerator": 1,
@@ -131,7 +194,21 @@
     {
       "id": "membagi-rata-p04",
       "prompt": "23 anak naik mobil. Setiap mobil muat 5 anak. Paling sedikit berapa mobil?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Jumlah anak",
+          "Muat 1 mobil",
+          "Mobil diperlukan"
+        ],
+        "rows": [
+          [
+            "23",
+            "5",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 5,
@@ -163,7 +240,21 @@
     {
       "id": "membagi-rata-p06",
       "prompt": "Ibu membagi 30 rambutan sama rata untuk 6 anak. Berapa rambutan setiap anak?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Total rambutan",
+          "Banyak anak",
+          "Per anak"
+        ],
+        "rows": [
+          [
+            "30",
+            "6",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 5
@@ -178,7 +269,23 @@
     {
       "id": "membagi-rata-p07",
       "prompt": "Bilangan berapa yang jika dibagi 5 hasilnya 6 sisa 3?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Hasil bagi",
+          "Pembagi",
+          "Sisa",
+          "Bilangan"
+        ],
+        "rows": [
+          [
+            "6",
+            "5",
+            "3",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 33
@@ -193,7 +300,21 @@
     {
       "id": "membagi-rata-p08",
       "prompt": "Budi punya 40 permen. Ia membaginya sama rata untuk dirinya dan 4 temannya. Berapa permen setiap anak?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Total permen",
+          "Yang menerima",
+          "Per anak"
+        ],
+        "rows": [
+          [
+            "40",
+            "Budi + 4 teman",
+            "?"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 8
