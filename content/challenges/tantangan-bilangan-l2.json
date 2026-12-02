@@ -234,8 +234,8 @@
         "correct": 1
       },
       "hints": [
-        "Coba balik setiap pilihan.",
-        "34 dibalik menjadi 43."
+        "Coba balik setiap pilihan dan hitung selisihnya.",
+        "Karena bilangannya bertambah saat dibalik, angka puluhan harus lebih kecil dari angka satuan."
       ],
       "explanation": "Jumlah angkanya 7: 3 + 4. Dibalik: 43 = 34 + 9. Jadi 34.",
       "difficulty": 3,

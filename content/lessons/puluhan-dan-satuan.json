@@ -228,8 +228,8 @@
         "value": 44
       },
       "hints": [
-        "Angka yang sama ditambah menjadi 8.",
-        "4 + 4 = 8."
+        "Cari dua angka yang sama yang jumlahnya 8.",
+        "Coba hitung: 2 + 2, 3 + 3, ... berapa yang jumlahnya 8?"
       ],
       "explanation": "Angka yang sama dan jumlahnya 8 adalah 4 dan 4. Bilangannya 44.",
       "difficulty": 3,

@@ -103,7 +103,7 @@
         "correct": 1
       },
       "hints": [
-        "🌙 di urutan genap."
+        "Perhatikan gambar di urutan ganjil (1, 3, 5) dan genap (2, 4, 6)."
       ],
       "explanation": "10 genap, jadi 🌙.",
       "difficulty": 1,
@@ -123,7 +123,7 @@
         "correct": 2
       },
       "hints": [
-        "🐭 di urutan 3, 6, 9, ..."
+        "Satu putaran punya 3 gambar. Urutan ke-3 adalah gambar terakhir dalam satu putaran."
       ],
       "explanation": "Gambar ke-3 dan ke-6 adalah 🐭.",
       "difficulty": 1,
@@ -172,8 +172,8 @@
         "value": 6
       },
       "hints": [
-        "18 gambar = 6 putaran.",
-        "Gambar ke-19 dan ke-20?"
+        "Satu putaran punya 3 gambar. Ada berapa putaran penuh dalam 18 gambar?",
+        "Apakah ada 🍇 di gambar ke-19 dan ke-20?"
       ],
       "explanation": "18 gambar punya 6 🍇. Gambar ke-19 🍎 dan ke-20 🍌. Jadi 6.",
       "difficulty": 2,

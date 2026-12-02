@@ -137,7 +137,7 @@
           "correct": 3
         },
         "hints": [
-          "Kolom D berisi 4, 9, ..."
+          "Lihat baris ketiga di tabel, lalu ikuti ke atas untuk membaca huruf kolomnya."
         ],
         "explanation": "Kolom D: 4, 9, 14. Jadi 14 di kolom D.",
         "difficulty": 1,

@@ -52,15 +52,52 @@ ANSWER_TYPES = {
     "text": ({"accept"}, set()),
 }
 
+# Strictly polar binary option pairs exempt from the 3+ choice-options guideline.
+BINARY_CHOICE_SETS = {
+    frozenset({"ya", "tidak"}),
+    frozenset({"benar", "salah"}),
+    frozenset({"genap", "ganjil"}),
+    frozenset({"bisa", "tidak bisa"}),
+    frozenset({"mungkin", "tidak mungkin"}),
+    frozenset({"ya, pasti", "tidak pasti"}),
+    frozenset({"kiri", "kanan"}),
+}
+
+# Reviewed problems that are naturally two-way (direct 2-item comparisons or
+# 2-symbol alternating patterns) and therefore intentionally use 2 options.
+TWO_OPTION_OK = {
+    # 2-item comparisons
+    "siapa-paling-c1",
+    "timbangan-c1",
+    "timbangan-p01",
+    "timbangan-p02",
+    "uang-rupiah-c2",
+    "panjang-berat-p01",
+    "membandingkan-bilangan-c1",
+    "jujur-dan-bohong-p02",
+    # 2-symbol patterns
+    "pola-dan-posisi-c1",
+    "pola-dan-posisi-p01",
+    "pola-dan-posisi-p03",
+}
+
+SPOILER_CUE_PATTERN = (
+    r"(?:(?<![=!<>])=\s*|\b(?:adalah|jadi|jawabannya|hasilnya|sama\s+dengan)\b(?:\s*[:,]\s*|\s+))\$?"
+)
+
 
 class Ctx:
     def __init__(self):
         self.errors = []
+        self.warnings = []
         self.problem_ids = {}
         self.stats = {"units": 0, "lessons": 0, "challenges": 0, "problems": 0}
 
     def err(self, where, msg):
         self.errors.append(f"{where}: {msg}")
+
+    def warn(self, where, msg):
+        self.warnings.append(f"{where}: {msg}")
 
 
 def is_int(v):
@@ -223,7 +260,7 @@ def check_visual(ctx, where, v):
             ctx.err(where, "svg must not contain foreignObject")
 
 
-def check_answer(ctx, where, a):
+def check_answer(ctx, where, a, pid=None):
     if not isinstance(a, dict) or "type" not in a:
         ctx.err(where, "answer must be an object with 'type'")
         return None
@@ -244,6 +281,13 @@ def check_answer(ctx, where, a):
                 check_text(ctx, f"{where}.options[{i}]", o)
             if len(set(opts)) != len(opts):
                 ctx.err(where, "duplicate options")
+            if len(opts) < 3 and pid not in TWO_OPTION_OK:
+                normalized = frozenset(o.strip().lower() for o in opts if isinstance(o, str))
+                if normalized not in BINARY_CHOICE_SETS:
+                    ctx.warn(
+                        where,
+                        f"only {len(opts)} choice options (guideline: prefer 3+ options unless strictly binary)",
+                    )
         else:
             for i, o in enumerate(opts):
                 if o is None:
@@ -253,6 +297,11 @@ def check_answer(ctx, where, a):
             dumped = [json.dumps(o, sort_keys=True) for o in opts]
             if len(set(dumped)) != len(dumped):
                 ctx.err(where, "duplicate visual options")
+            if len(opts) < 3 and pid not in TWO_OPTION_OK:
+                ctx.warn(
+                    where,
+                    f"only {len(opts)} visual choice options (guideline: prefer 3+ options unless strictly binary)",
+                )
         c = a["correct"]
         if not is_int(c) or not 0 <= c < len(opts):
             ctx.err(where, f"correct index {c!r} out of range for {len(opts)} options")
@@ -268,6 +317,78 @@ def check_answer(ctx, where, a):
     elif t == "text":
         check_str_list(ctx, f"{where}.accept", a["accept"])
     return t
+
+
+def answer_spoiler_tokens(a):
+    """Return canonical answer string forms to check for hint spoilers."""
+    if not isinstance(a, dict):
+        return []
+    t = a.get("type")
+    if t == "number":
+        v = a.get("value")
+        if not is_num(v):
+            return []
+        if isinstance(v, float) and v.is_integer():
+            iv = int(v)
+            s = str(iv)
+        elif isinstance(v, int):
+            iv = v
+            s = str(v)
+        else:
+            iv = None
+            s = str(v)
+        tokens = [s]
+        if "." in s:
+            tokens.append(s.replace(".", ","))
+        if iv is not None and abs(iv) >= 1000:
+            tokens.append(f"{iv:,}".replace(",", "."))
+        return tokens
+    if t == "choice":
+        opts = a.get("options")
+        c = a.get("correct")
+        if isinstance(opts, list) and is_int(c) and 0 <= c < len(opts) and nonempty_str(opts[c]):
+            return [opts[c].strip()]
+        return []
+    if t == "fraction":
+        n, d = a.get("numerator"), a.get("denominator")
+        if is_int(n) and is_int(d) and d != 0:
+            return [f"{n}/{d}", rf"\frac{{{n}}}{{{d}}}"]
+        return []
+    if t == "text":
+        accept = a.get("accept")
+        if isinstance(accept, list):
+            return [s.strip() for s in accept if nonempty_str(s)]
+        return []
+    return []
+
+
+def check_hint_spoilers(ctx, where, answer, hints):
+    if not isinstance(hints, list):
+        return
+    tokens = answer_spoiler_tokens(answer)
+    if not tokens:
+        return
+    patterns = []
+    for tok in tokens:
+        esc = re.escape(tok)
+        if re.search(r"[0-9]$", tok):
+            right = r"(?![0-9A-Za-z_]|[.,/][0-9])"
+        elif re.search(r"[A-Za-z_]$", tok):
+            right = r"(?![0-9A-Za-z_])"
+        else:
+            right = ""
+        patterns.append((tok, re.compile(SPOILER_CUE_PATTERN + esc + right, re.I)))
+    for i, h in enumerate(hints):
+        if not isinstance(h, str):
+            continue
+        for tok, pat in patterns:
+            m = pat.search(h)
+            if m:
+                ctx.warn(
+                    f"{where}[{i}]",
+                    f"hint may reveal answer {tok!r} (matched {m.group(0)!r})",
+                )
+                break
 
 
 def check_problem(ctx, where, p, owner, in_challenge=False):
@@ -286,8 +407,9 @@ def check_problem(ctx, where, p, owner, in_challenge=False):
     ctx.stats["problems"] += 1
     check_text(ctx, f"{where}.prompt", p["prompt"])
     check_visual(ctx, f"{where}.visual", p["visual"])
-    check_answer(ctx, f"{where}.answer", p["answer"])
+    check_answer(ctx, f"{where}.answer", p["answer"], pid=pid)
     check_str_list(ctx, f"{where}.hints", p["hints"], min_len=1, max_len=3)
+    check_hint_spoilers(ctx, f"{where}.hints", p["answer"], p["hints"])
     if "explanation" not in p:
         ctx.err(where, "missing explanation")
     else:
@@ -466,11 +588,13 @@ def validate(root: Path) -> Ctx:
 def main():
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "content"
     ctx = validate(root)
+    for w in ctx.warnings:
+        print(f"WARN {w}")
     for e in ctx.errors:
         print(f"ERROR {e}")
     s = ctx.stats
     print(f"{s['units']} units, {s['lessons']} lessons, {s['challenges']} challenges, "
-          f"{s['problems']} problems; {len(ctx.errors)} error(s)")
+          f"{s['problems']} problems; {len(ctx.errors)} error(s), {len(ctx.warnings)} warning(s)")
     sys.exit(1 if ctx.errors else 0)
 
 

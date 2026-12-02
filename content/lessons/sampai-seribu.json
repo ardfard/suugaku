@@ -180,7 +180,7 @@
         "value": 84
       },
       "hints": [
-        "Coba 84 dan 85."
+        "Bilangan 80-an dengan satuan 5 ke atas dibulatkan ke 90. Cari yang terbesar yang masih dibulatkan ke 80."
       ],
       "explanation": "84 dibulatkan menjadi 80, tetapi 85 dibulatkan menjadi 90. Jadi jawabannya 84.",
       "difficulty": 2,

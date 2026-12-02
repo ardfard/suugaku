@@ -50,7 +50,7 @@
           "value": 20
         },
         "hints": [
-          "Tulis kelipatan 10: 10, 20, ..."
+          "Tulis kelipatan 10 satu per satu, lalu cek mana yang pertama juga kelipatan 4."
         ],
         "explanation": "10 bukan kelipatan 4, tetapi 20 kelipatan 4. KPK = 20.",
         "difficulty": 1,
@@ -83,7 +83,7 @@
         "value": 15
       },
       "hints": [
-        "Kelipatan 5: 5, 10, 15."
+        "Tulis kelipatan 5 satu per satu, lalu cari yang paling kecil yang juga kelipatan 3."
       ],
       "explanation": "15 adalah kelipatan bersama pertama.",
       "difficulty": 1,
@@ -98,7 +98,7 @@
         "value": 18
       },
       "hints": [
-        "Kelipatan 9: 9, 18, ..."
+        "Tulis kelipatan 9 satu per satu, lalu cek mana yang pertama juga kelipatan 6."
       ],
       "explanation": "9 bukan kelipatan 6, tetapi 18 kelipatan 6. KPK = 18.",
       "difficulty": 1,

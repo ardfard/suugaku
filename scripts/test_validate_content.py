@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Unit tests for spoiler detection and choice-option guideline checks in validate_content.py."""
+
+import sys
+import unittest
+from pathlib import Path
+
+SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+import validate_content as vc
+
+
+class TestAnswerSpoilerTokens(unittest.TestCase):
+    def test_number_variants(self):
+        self.assertEqual(vc.answer_spoiler_tokens({"type": "number", "value": 6}), ["6"])
+        self.assertEqual(vc.answer_spoiler_tokens({"type": "number", "value": 4.0}), ["4"])
+        self.assertEqual(vc.answer_spoiler_tokens({"type": "number", "value": 4.8}), ["4.8", "4,8"])
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "number", "value": 10000}),
+            ["10000", "10.000"],
+        )
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "number", "value": 1000.0}),
+            ["1000", "1.000"],
+        )
+
+    def test_choice_fraction_text_and_visual(self):
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "choice", "options": ["A", "B", "C"], "correct": 1}),
+            ["B"],
+        )
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "choice", "options": ["🔴", "🟡", "🟢"], "correct": 0}),
+            ["🔴"],
+        )
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "choice", "options": ["A", "B"], "correct": 5}),
+            [],
+        )
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "fraction", "numerator": 1, "denominator": 4}),
+            ["1/4", r"\frac{1}{4}"],
+        )
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "fraction", "numerator": 1, "denominator": 0}),
+            [],
+        )
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "text", "accept": ["AHA", "aha"]}),
+            ["AHA", "aha"],
+        )
+        self.assertEqual(
+            vc.answer_spoiler_tokens({"type": "choice_visual", "options": [], "correct": 0}),
+            [],
+        )
+
+
+class TestCheckHintSpoilers(unittest.TestCase):
+    def _run(self, answer, hints):
+        ctx = vc.Ctx()
+        vc.check_hint_spoilers(ctx, "p.hints", answer, hints)
+        return ctx.warnings
+
+    def test_positive_spoilers_warn(self):
+        cases = [
+            ({"type": "number", "value": 3}, ["9 gambar = 3 kali inti."]),
+            ({"type": "number", "value": 3}, ["9 gambar =3."]),
+            ({"type": "number", "value": 60}, ["Puluhan 6 = 60."]),
+            ({"type": "number", "value": 6}, ["18 gambar = 6 putaran."]),
+            ({"type": "number", "value": 6}, ["Jadi, 6."]),
+            ({"type": "number", "value": 6}, ["Jadi,6."]),
+            ({"type": "number", "value": 7}, ["Jawabannya: $7$."]),
+            ({"type": "number", "value": 4}, ["Sama dengan 4."]),
+            ({"type": "number", "value": 1000}, ["Uangnya jadi 1.000 rupiah."]),
+            ({"type": "number", "value": 4.8}, ["Hasilnya 4,8 cm."]),
+            ({"type": "choice", "options": ["Kamis", "Jumat", "Sabtu"], "correct": 2}, ["Jadi Sabtu."]),
+            ({"type": "choice", "options": ["A", "B", "C"], "correct": 0}, ["Hasilnya adalah A."]),
+            ({"type": "choice", "options": ["🔴", "🟡", "🟢"], "correct": 0}, ["Jawabannya 🔴."]),
+            ({"type": "choice", "options": ["🔴", "🟡", "🟢"], "correct": 0}, ["Jadi, 🔴."]),
+            ({"type": "fraction", "numerator": 1, "denominator": 4}, ["Hasilnya 1/4."]),
+            ({"type": "fraction", "numerator": 1, "denominator": 4}, [r"Sama dengan $\frac{1}{4}$."]),
+            ({"type": "text", "accept": ["AHA"]}, ["Jawabannya: AHA."]),
+        ]
+        for answer, hints in cases:
+            with self.subTest(answer=answer, hints=hints):
+                warnings = self._run(answer, hints)
+                self.assertEqual(len(warnings), 1, f"Expected 1 warning, got {warnings}")
+
+    def test_negative_cases_do_not_warn(self):
+        cases = [
+            ({"type": "number", "value": 6}, ["Puluhan 6 = 60."]),
+            ({"type": "number", "value": 6}, ["Panjangnya = 6,5 cm."]),
+            ({"type": "number", "value": 6}, ["Panjangnya = 6.5 cm."]),
+            ({"type": "number", "value": 6}, ["Harganya = 6.000 rupiah."]),
+            ({"type": "number", "value": 6}, ["Pecahannya = 6/7."]),
+            ({"type": "number", "value": 1}, ["1 liter = 1.000 ml."]),
+            ({"type": "number", "value": 3}, ["Nilai x <= 3."]),
+            ({"type": "number", "value": 3}, ["Nilai x >= 3."]),
+            ({"type": "number", "value": 3}, ["Nilai x != 3."]),
+            ({"type": "number", "value": 3}, ["Suhunya = -3 derajat."]),
+            ({"type": "number", "value": 6}, ["Bilangan itu dibulatkan menjadi 6."]),
+            ({"type": "number", "value": 6}, ["Jadi, coba kalikan dengan 60."]),
+            ({"type": "choice", "options": ["Genap", "Ganjil"], "correct": 0}, ["Dua ganjil pertama menjadi genap."]),
+            ({"type": "choice", "options": ["A", "B", "C"], "correct": 0}, ["Jadi Andi paling tua."]),
+            ({"type": "fraction", "numerator": 1, "denominator": 2}, ["Hasilnya 1/20."]),
+        ]
+        for answer, hints in cases:
+            with self.subTest(answer=answer, hints=hints):
+                warnings = self._run(answer, hints)
+                self.assertEqual(warnings, [], f"Unexpected warning: {warnings}")
+
+
+class TestChoiceOptionsGuideline(unittest.TestCase):
+    def test_three_or_more_options_clean(self):
+        ctx = vc.Ctx()
+        vc.check_answer(ctx, "p.answer", {"type": "choice", "options": ["10", "20", "30"], "correct": 0})
+        self.assertEqual(ctx.errors, [])
+        self.assertEqual(ctx.warnings, [])
+
+    def test_two_option_non_binary_warns(self):
+        ctx = vc.Ctx()
+        vc.check_answer(
+            ctx,
+            "p.answer",
+            {"type": "choice", "options": ["10", "20"], "correct": 0},
+            pid="custom-new-p01",
+        )
+        self.assertEqual(ctx.errors, [])
+        self.assertEqual(len(ctx.warnings), 1)
+        self.assertIn("only 2 choice options", ctx.warnings[0])
+
+    def test_two_option_binary_polar_exempt(self):
+        for opts in (["Ya", "Tidak"], ["Genap", "Ganjil"], ["Bisa", "Tidak bisa"], ["Kiri", "Kanan"]):
+            with self.subTest(opts=opts):
+                ctx = vc.Ctx()
+                vc.check_answer(
+                    ctx,
+                    "p.answer",
+                    {"type": "choice", "options": opts, "correct": 0},
+                    pid="new-binary-p01",
+                )
+                self.assertEqual(ctx.errors, [])
+                self.assertEqual(ctx.warnings, [])
+
+    def test_two_option_allowlist_exempt(self):
+        ctx = vc.Ctx()
+        vc.check_answer(
+            ctx,
+            "p.answer",
+            {"type": "choice", "options": ["⚽", "🏀"], "correct": 0},
+            pid="timbangan-p01",
+        )
+        self.assertEqual(ctx.errors, [])
+        self.assertEqual(ctx.warnings, [])
+
+    def test_choice_visual_guideline_and_allowlist(self):
+        vis_opts = [{"kind": "dots", "groups": [2]}, {"kind": "dots", "groups": [3]}]
+
+        ctx = vc.Ctx()
+        vc.check_answer(
+            ctx,
+            "p.answer",
+            {"type": "choice_visual", "options": vis_opts, "correct": 0},
+            pid="new-visual-p01",
+        )
+        self.assertEqual(ctx.errors, [])
+        self.assertEqual(len(ctx.warnings), 1)
+        self.assertIn("only 2 visual choice options", ctx.warnings[0])
+
+        ctx_ok = vc.Ctx()
+        vc.check_answer(
+            ctx_ok,
+            "p.answer",
+            {"type": "choice_visual", "options": vis_opts, "correct": 0},
+            pid="uang-rupiah-c2",
+        )
+        self.assertEqual(ctx_ok.errors, [])
+        self.assertEqual(ctx_ok.warnings, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

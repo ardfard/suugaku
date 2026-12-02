@@ -110,7 +110,7 @@
         "value": 60
       },
       "hints": [
-        "Puluhan 6 = 60."
+        "Tulis angka puluhan di depan, lalu angka satuan di belakangnya."
       ],
       "explanation": "Bilangannya 60.",
       "difficulty": 1,
@@ -140,7 +140,7 @@
         "value": 987
       },
       "hints": [
-        "Pakai angka terbesar: 9, lalu 8, lalu 7."
+        "Taruh angka paling besar di ratusan, lalu angka terbesar berikutnya di puluhan dan satuan."
       ],
       "explanation": "Bilangannya 987.",
       "difficulty": 2,

@@ -230,7 +230,7 @@
         "correct": 0
       },
       "hints": [
-        "Lihat baris Rina."
+        "Cari baris yang sudah punya dua tanda ✗, jadi hanya tersisa satu buah."
       ],
       "explanation": "Rina bukan apel dan bukan mangga, jadi Rina suka jeruk.",
       "difficulty": 1,

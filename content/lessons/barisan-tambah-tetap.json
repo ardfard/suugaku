@@ -214,8 +214,8 @@
         "correct": 1
       },
       "hints": [
-        "Lanjutkan sampai dekat 50.",
-        "... 43, 47, 51."
+        "Setiap langkah bertambah 4. Lanjutkan sampai dekat 50.",
+        "Setelah 35, lanjutkan tambah 4: 39, 43, ..."
       ],
       "explanation": "Barisannya: ..., 43, 47, 51. Bilangan 50 terlewati. Jadi tidak ada.",
       "difficulty": 3,

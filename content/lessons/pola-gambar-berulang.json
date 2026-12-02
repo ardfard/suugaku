@@ -377,7 +377,7 @@
       },
       "hints": [
         "Gambar ke-3, ke-6, ke-9 adalah 🟢.",
-        "Setelah 🟢 datang 🔴."
+        "Setelah 🟢, pola mulai lagi dari gambar pertama."
       ],
       "explanation": "Gambar ke-9 adalah 🟢, jadi ke-10 adalah 🔴.",
       "difficulty": 3,
@@ -393,7 +393,7 @@
       },
       "hints": [
         "Satu inti pola punya 3 gambar.",
-        "9 gambar = 3 kali inti."
+        "9 gambar terdiri dari berapa kali inti pola?"
       ],
       "explanation": "Ada 3 kali inti pola, tiap inti punya satu 🐠. Jadi 3.",
       "difficulty": 3,

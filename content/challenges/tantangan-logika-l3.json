@@ -70,7 +70,7 @@
         "correct": 2
       },
       "hints": [
-        "Citra bukan kucing dan bukan burung."
+        "Mulai dari yang sudah pasti: Budi memelihara kucing, lalu cek hewan apa yang tersisa untuk Citra."
       ],
       "explanation": "Budi kucing. Citra bukan burung, jadi ikan. Andi burung.",
       "difficulty": 1,

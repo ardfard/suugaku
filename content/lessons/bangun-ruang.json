@@ -124,7 +124,7 @@
         "value": 6
       },
       "hints": [
-        "Dadu punya angka 1 sampai 6, satu di tiap sisi."
+        "Bayangkan sebuah dadu. Hitung sisi atas, bawah, depan, belakang, kiri, dan kanan."
       ],
       "explanation": "Kubus punya 6 sisi.",
       "difficulty": 1,
