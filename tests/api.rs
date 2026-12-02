@@ -52,6 +52,7 @@ async fn profiles_and_session() {
     // Student endpoints need a selected profile.
     for path in [
         "/api/me",
+        "/api/stickers",
         "/api/curriculum",
         "/api/daily",
         "/api/units/pola-l1-pola-gambar",
@@ -2041,6 +2042,231 @@ async fn simulasi_list_detail_attempts_and_complete() {
     let report_clamped = app.get(&format!("/api/parent/report/{pid}")).await;
     assert_eq!(report_clamped.body["simulasi"][0]["best_score"], 15);
     assert_eq!(report_clamped.body["simulasi"][0]["max_score"], 15);
+
+    app.cleanup().await;
+}
+
+#[tokio::test]
+async fn stickers_effort_and_mastery_milestones() {
+    let app = TestApp::spawn().await;
+    let pid = app.login_new_profile("Siti", 2).await;
+
+    let find = |body: &Value, id: &str| -> Value {
+        body["stickers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|s| s["id"] == id)
+            .unwrap_or_else(|| panic!("missing sticker {id}"))
+            .clone()
+    };
+
+    // Initial state: 0 earned, catalog non-empty, /api/me agrees.
+    let initial = app.get("/api/stickers").await;
+    assert_eq!(initial.status, StatusCode::OK);
+    assert_eq!(initial.body["earned_count"], 0);
+    assert_eq!(initial.body["total_count"], 13);
+    let me0 = app.get("/api/me").await;
+    assert_eq!(me0.body["stickers_earned"], 0);
+    assert_eq!(me0.body["stickers_total"], 13);
+
+    // Streaks and speed NEVER grant stickers:
+    // Seed a 10-day consecutive streak + 2 super-fast first-try solves (100ms, 0 hints).
+    let pid_uuid = uuid::Uuid::parse_str(&pid).unwrap();
+    for offset in 0..10 {
+        let day = app.today() - Duration::days(offset);
+        sqlx::query(
+            "INSERT INTO activity_days (profile_id, day) VALUES ($1, $2) ON CONFLICT DO NOTHING",
+        )
+        .bind(pid_uuid)
+        .bind(day)
+        .execute(&app.pool)
+        .await
+        .unwrap();
+    }
+    for problem_id in ["pola-gambar-berulang-p01", "pola-gambar-berulang-p02"] {
+        let r = app
+            .post(
+                "/api/attempts",
+                json!({
+                    "problem_id": problem_id,
+                    "source": "practice",
+                    "result": "correct",
+                    "first_try": true,
+                    "hints_used": 0,
+                    "duration_ms": 100
+                }),
+            )
+            .await;
+        assert_eq!(r.status, StatusCode::CREATED);
+    }
+    let me_streak = app.get("/api/me").await;
+    assert_eq!(me_streak.body["streak"], 10);
+    let after_streak_and_speed = app.get("/api/stickers").await;
+    assert_eq!(
+        after_streak_and_speed.body["earned_count"], 0,
+        "streaks and fast solves must never unlock stickers"
+    );
+    assert_eq!(
+        find(&after_streak_and_speed.body, "penjelajah-latihan")["progress"],
+        2
+    );
+
+    // Perseverance comeback (first_try: false, result: correct) + hint-assisted solve:
+    // unlocks `pantang-menyerah-1` and `berani-bertanya`.
+    let r = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "pola-gambar-tumbuh-p01",
+                "source": "practice",
+                "result": "correct",
+                "first_try": false,
+                "hints_used": 1,
+                "duration_ms": 9500
+            }),
+        )
+        .await;
+    assert_eq!(r.status, StatusCode::CREATED);
+    let s1 = app.get("/api/stickers").await;
+    assert_eq!(find(&s1.body, "pantang-menyerah-1")["earned"], true);
+    assert_eq!(find(&s1.body, "berani-bertanya")["earned"], true);
+    assert_eq!(find(&s1.body, "bangkit-lagi")["earned"], false);
+    assert_eq!(find(&s1.body, "bangkit-lagi")["progress"], 1);
+
+    // Anti-farming: repeated retry comebacks on the SAME problem_id must still count only once!
+    for _ in 0..3 {
+        app.attempt("pola-gambar-tumbuh-p01", "practice", "correct", false)
+            .await;
+    }
+    let s1_repeat = app.get("/api/stickers").await;
+    assert_eq!(
+        find(&s1_repeat.body, "bangkit-lagi")["progress"],
+        1,
+        "repeating comebacks on the same problem_id must only count once"
+    );
+    assert_eq!(find(&s1_repeat.body, "bangkit-lagi")["earned"], false);
+
+    // Cross-attempt comeback (miss -> later first-try correct on a second distinct problem) counts once,
+    // and a subsequent first-try correct on the same problem does NOT double-count.
+    app.attempt("membilang-sampai-20-p01", "practice", "incorrect", false)
+        .await;
+    app.attempt("membilang-sampai-20-p01", "daily", "correct", true)
+        .await;
+    app.attempt("membilang-sampai-20-p01", "daily", "correct", true)
+        .await;
+    let s2 = app.get("/api/stickers").await;
+    assert_eq!(find(&s2.body, "bangkit-lagi")["progress"], 2);
+
+    // 3 more distinct problems with retry comebacks reach 5 -> unlocks `bangkit-lagi`, `pejuang-tekun` at 5/15.
+    for problem_id in [
+        "pola-gambar-tumbuh-p02",
+        "pola-gambar-tumbuh-p03",
+        "pola-gambar-tumbuh-p04",
+    ] {
+        app.attempt(problem_id, "practice", "correct", false).await;
+    }
+    let s3 = app.get("/api/stickers").await;
+    assert_eq!(find(&s3.body, "bangkit-lagi")["earned"], true);
+    assert_eq!(find(&s3.body, "bangkit-lagi")["progress"], 5);
+    assert_eq!(find(&s3.body, "pejuang-tekun")["earned"], false);
+    assert_eq!(find(&s3.body, "pejuang-tekun")["progress"], 5);
+
+    // Total attempts so far: 2 + 1 + 3 + 3 + 3 = 12. Add 13 more -> 25 unlocks `penjelajah-latihan`.
+    for _ in 0..13 {
+        app.attempt("pola-gambar-berulang-p01", "practice", "incorrect", false)
+            .await;
+    }
+    let s4 = app.get("/api/stickers").await;
+    assert_eq!(find(&s4.body, "penjelajah-latihan")["earned"], true);
+    assert_eq!(find(&s4.body, "penjelajah-latihan")["progress"], 25);
+
+    // Lesson & unit mastery:
+    // Complete lesson 1 with 1 star (1/10) -> unlocks `langkah-pertama`, not `penguasa-unit`.
+    let c = app
+        .post(
+            "/api/lessons/pola-gambar-berulang/complete",
+            json!({ "correct": 1, "total": 10 }),
+        )
+        .await;
+    assert_eq!(c.status, StatusCode::OK);
+    let s5 = app.get("/api/stickers").await;
+    assert_eq!(find(&s5.body, "langkah-pertama")["earned"], true);
+    assert_eq!(find(&s5.body, "penguasa-unit")["earned"], false);
+
+    // Complete lesson 2 of the same unit with 2 stars (7/10) -> unit stars [1, 2], avg 1.5 < 2 -> not mastered yet.
+    let c = app
+        .post(
+            "/api/lessons/pola-gambar-tumbuh/complete",
+            json!({ "correct": 7, "total": 10 }),
+        )
+        .await;
+    assert_eq!(c.status, StatusCode::OK);
+    let s6 = app.get("/api/stickers").await;
+    assert_eq!(find(&s6.body, "penguasa-unit")["earned"], false);
+
+    // Upgrade lesson 1 to 3 stars (10/10) -> unit stars [3, 2], avg 2.5 >= 2 -> unit mastered!
+    let c = app
+        .post(
+            "/api/lessons/pola-gambar-berulang/complete",
+            json!({ "correct": 10, "total": 10 }),
+        )
+        .await;
+    assert_eq!(c.status, StatusCode::OK);
+    let s7 = app.get("/api/stickers").await;
+    assert_eq!(find(&s7.body, "penguasa-unit")["earned"], true);
+    assert_eq!(find(&s7.body, "kolektor-3-unit")["progress"], 1);
+    assert_eq!(find(&s7.body, "bintang-tiga-3")["progress"], 1);
+
+    // Master remaining 2 units across 2 more domains with 3 stars each ->
+    // unlocks `kolektor-3-unit`, `penjelajah-3-bidang`, `penjelajah-semua-bidang` (dynamic target = 3 in fixture),
+    // and `bintang-tiga-3`.
+    for lesson_id in ["membilang-sampai-20", "luas-persegi-panjang"] {
+        let c = app
+            .post(
+                &format!("/api/lessons/{lesson_id}/complete"),
+                json!({ "correct": 10, "total": 10 }),
+            )
+            .await;
+        assert_eq!(c.status, StatusCode::OK);
+    }
+    let s8 = app.get("/api/stickers").await;
+    assert_eq!(find(&s8.body, "kolektor-3-unit")["earned"], true);
+    assert_eq!(find(&s8.body, "penjelajah-3-bidang")["earned"], true);
+    assert_eq!(find(&s8.body, "penjelajah-semua-bidang")["target"], 3);
+    assert_eq!(find(&s8.body, "penjelajah-semua-bidang")["progress"], 3);
+    assert_eq!(find(&s8.body, "penjelajah-semua-bidang")["earned"], true);
+    assert_eq!(find(&s8.body, "bintang-tiga-3")["earned"], true);
+
+    // Complete unit challenge -> unlocks `penantang-berani`, not `bintang-simulasi`.
+    let ch = app
+        .post(
+            "/api/challenges/tantangan-pola-l1/complete",
+            json!({ "score": 6, "max_score": 6 }),
+        )
+        .await;
+    assert_eq!(ch.status, StatusCode::OK);
+    let s9 = app.get("/api/stickers").await;
+    assert_eq!(find(&s9.body, "penantang-berani")["earned"], true);
+    assert_eq!(find(&s9.body, "bintang-simulasi")["earned"], false);
+
+    // Complete simulasi -> unlocks `bintang-simulasi`.
+    let sim = app
+        .post(
+            "/api/simulasi/simulasi-l1-dasar/complete",
+            json!({ "score": 12, "max_score": 15 }),
+        )
+        .await;
+    assert_eq!(sim.status, StatusCode::OK);
+    let final_stickers = app.get("/api/stickers").await;
+    assert_eq!(find(&final_stickers.body, "bintang-simulasi")["earned"], true);
+    // All 13 except `pejuang-tekun` (5/15) -> 12 earned in the 3-domain fixture.
+    assert_eq!(final_stickers.body["earned_count"], 12);
+    assert_eq!(final_stickers.body["total_count"], 13);
+
+    let me_final = app.get("/api/me").await;
+    assert_eq!(me_final.body["stickers_earned"], 12);
+    assert_eq!(me_final.body["stickers_total"], 13);
 
     app.cleanup().await;
 }

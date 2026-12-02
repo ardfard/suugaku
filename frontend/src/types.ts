@@ -79,7 +79,28 @@ export interface Me {
   active_today?: boolean
   stars_total: number
   due_reviews: number
+  stickers_earned?: number
+  stickers_total?: number
   last_lesson?: LessonRef | null
+}
+
+export type StickerCategory = 'effort' | 'mastery'
+
+export interface StickerItem {
+  id: string
+  title: string
+  description: string
+  emoji: string
+  category: StickerCategory
+  earned: boolean
+  progress: number
+  target: number
+}
+
+export interface StickerAlbum {
+  stickers: StickerItem[]
+  earned_count: number
+  total_count: number
 }
 
 export interface UnitSummary {

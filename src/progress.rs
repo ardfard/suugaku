@@ -1,6 +1,7 @@
-//! Pure progress rules: Leitner boxes, stars, mastery, streaks (DESIGN.md §6).
+//! Pure progress rules: Leitner boxes, stars, mastery, streaks, stickers (DESIGN.md §6).
 
 use chrono::{Duration, NaiveDate};
+use serde::Serialize;
 
 /// Review interval in days for boxes 1..=4.
 pub const LEITNER_INTERVALS: [i64; 4] = [1, 3, 7, 14];
@@ -149,6 +150,248 @@ pub fn is_lesson_slow(
         && median_duration_ms.is_some_and(|ms| ms >= threshold)
 }
 
+/// True when a unit is mastered: it has at least one lesson, every lesson is
+/// completed (`stars >= 1`), and the mean star rating is at least 2
+/// (equivalent to `mastery >= 2/3`).
+///
+/// Challenge-only units with no lessons (`lesson_stars.is_empty()`) return
+/// `false` and are not counted toward unit-mastery stickers.
+pub fn is_unit_mastered(lesson_stars: &[i32]) -> bool {
+    if lesson_stars.is_empty() {
+        return false;
+    }
+    let all_completed = lesson_stars.iter().all(|&s| s >= 1);
+    let total_stars: i64 = lesson_stars.iter().map(|&s| i64::from(s)).sum();
+    all_completed && total_stars >= (lesson_stars.len() as i64) * 2
+}
+
+// ---------------------------------------------------------------------------
+// Effort & mastery stickers (non-streak, non-speed; DESIGN.md §2)
+// ---------------------------------------------------------------------------
+
+/// Default domain count used by [`StickerStats::default`] (7 SD math domains).
+pub const DEFAULT_TOTAL_DOMAINS: u32 = 7;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StickerCategory {
+    Effort,
+    Mastery,
+}
+
+/// Pure inputs for deterministic sticker evaluation.
+///
+/// Intentionally omits streaks, login counts, and attempt durations so stickers
+/// can never reward streaks or speed (DESIGN.md §2).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StickerStats {
+    /// Total problem attempts recorded (pure effort, regardless of accuracy).
+    pub total_attempts: u32,
+    /// Distinct problems solved correctly after a mistake (either a retry on
+    /// the problem `first_try = false` or solving a problem whose immediately
+    /// preceding attempt was `incorrect`).
+    pub comebacks: u32,
+    /// Problems solved correctly after using at least one hint (`hints_used > 0`).
+    pub hint_assisted_solves: u32,
+    /// Distinct lessons completed in the active curriculum.
+    pub lessons_completed: u32,
+    /// Distinct lessons in the active curriculum with 3 stars.
+    pub three_star_lessons: u32,
+    /// Units in the active curriculum satisfying [`is_unit_mastered`].
+    pub units_mastered: u32,
+    /// Distinct curriculum domains with at least one completed lesson.
+    pub domains_explored: u32,
+    /// Total number of domains available in the active curriculum (clamped to >= 1).
+    pub total_domains: u32,
+    /// Distinct unit challenges (`tantangan`) completed.
+    pub challenges_completed: u32,
+    /// Distinct mixed-domain `simulasi` packages completed.
+    pub simulasi_completed: u32,
+}
+
+impl Default for StickerStats {
+    fn default() -> Self {
+        Self {
+            total_attempts: 0,
+            comebacks: 0,
+            hint_assisted_solves: 0,
+            lessons_completed: 0,
+            three_star_lessons: 0,
+            units_mastered: 0,
+            domains_explored: 0,
+            total_domains: DEFAULT_TOTAL_DOMAINS,
+            challenges_completed: 0,
+            simulasi_completed: 0,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct StickerStatus {
+    pub id: &'static str,
+    pub title: &'static str,
+    pub description: &'static str,
+    pub emoji: &'static str,
+    pub category: StickerCategory,
+    pub earned: bool,
+    pub progress: u32,
+    pub target: u32,
+}
+
+struct StickerSpec {
+    id: &'static str,
+    title: &'static str,
+    description: &'static str,
+    emoji: &'static str,
+    category: StickerCategory,
+    target: fn(&StickerStats) -> u32,
+    metric: fn(&StickerStats) -> u32,
+}
+
+const STICKER_CATALOG: &[StickerSpec] = &[
+    // Effort / perseverance ("Ketekunan")
+    StickerSpec {
+        id: "pantang-menyerah-1",
+        title: "Pantang Menyerah",
+        description: "Kamu berhasil menjawab benar setelah sempat salah sekali.",
+        emoji: "🌱",
+        category: StickerCategory::Effort,
+        target: |_| 1,
+        metric: |s| s.comebacks,
+    },
+    StickerSpec {
+        id: "bangkit-lagi",
+        title: "Bangkit Lagi",
+        description: "Kamu mencoba ulang setelah salah dan berhasil benar pada 5 soal berbeda.",
+        emoji: "💪",
+        category: StickerCategory::Effort,
+        target: |_| 5,
+        metric: |s| s.comebacks,
+    },
+    StickerSpec {
+        id: "pejuang-tekun",
+        title: "Pejuang Tekun",
+        description: "Kamu pantang menyerah dan bangkit kembali pada 15 soal berbeda setelah salah.",
+        emoji: "🦁",
+        category: StickerCategory::Effort,
+        target: |_| 15,
+        metric: |s| s.comebacks,
+    },
+    StickerSpec {
+        id: "berani-bertanya",
+        title: "Berani Bertanya",
+        description: "Kamu berani minta petunjuk lalu berhasil memecahkan soal!",
+        emoji: "💡",
+        category: StickerCategory::Effort,
+        target: |_| 1,
+        metric: |s| s.hint_assisted_solves,
+    },
+    StickerSpec {
+        id: "penjelajah-latihan",
+        title: "Penjelajah Latihan",
+        description: "Kamu sudah mengerjakan 25 soal — setiap usaha membuat otakmu makin kuat!",
+        emoji: "🎒",
+        category: StickerCategory::Effort,
+        target: |_| 25,
+        metric: |s| s.total_attempts,
+    },
+    // Mastery ("Penguasaan")
+    StickerSpec {
+        id: "langkah-pertama",
+        title: "Langkah Pertama",
+        description: "Kamu menyelesaikan pelajaran pertamamu sampai tuntas.",
+        emoji: "🚀",
+        category: StickerCategory::Mastery,
+        target: |_| 1,
+        metric: |s| s.lessons_completed,
+    },
+    StickerSpec {
+        id: "penguasa-unit",
+        title: "Penguasa Unit",
+        description: "Kamu menguasai 1 unit penuh dengan rata-rata minimal 2 bintang.",
+        emoji: "🏅",
+        category: StickerCategory::Mastery,
+        target: |_| 1,
+        metric: |s| s.units_mastered,
+    },
+    StickerSpec {
+        id: "kolektor-3-unit",
+        title: "Kolektor 3 Unit",
+        description: "Kamu menguasai 3 unit penuh secara tuntas.",
+        emoji: "👑",
+        category: StickerCategory::Mastery,
+        target: |_| 3,
+        metric: |s| s.units_mastered,
+    },
+    StickerSpec {
+        id: "bintang-tiga-3",
+        title: "Bintang Tiga",
+        description: "Kamu meraih 3 bintang pada 3 pelajaran berbeda.",
+        emoji: "🌟",
+        category: StickerCategory::Mastery,
+        target: |_| 3,
+        metric: |s| s.three_star_lessons,
+    },
+    StickerSpec {
+        id: "penjelajah-3-bidang",
+        title: "Penjelajah 3 Bidang",
+        description: "Kamu menyelesaikan minimal 1 pelajaran di 3 bidang matematika berbeda.",
+        emoji: "🧭",
+        category: StickerCategory::Mastery,
+        target: |_| 3,
+        metric: |s| s.domains_explored,
+    },
+    StickerSpec {
+        id: "penjelajah-semua-bidang",
+        title: "Penjelajah Semua Bidang",
+        description: "Kamu menyelesaikan minimal 1 pelajaran di semua bidang matematika.",
+        emoji: "🌈",
+        category: StickerCategory::Mastery,
+        target: |s| s.total_domains.max(1),
+        metric: |s| s.domains_explored,
+    },
+    StickerSpec {
+        id: "penantang-berani",
+        title: "Penantang Berani",
+        description: "Kamu menyelesaikan paket Tantangan unit pertamamu.",
+        emoji: "🛡️",
+        category: StickerCategory::Mastery,
+        target: |_| 1,
+        metric: |s| s.challenges_completed,
+    },
+    StickerSpec {
+        id: "bintang-simulasi",
+        title: "Bintang Simulasi",
+        description: "Kamu menyelesaikan Simulasi campuran pertamamu.",
+        emoji: "🏆",
+        category: StickerCategory::Mastery,
+        target: |_| 1,
+        metric: |s| s.simulasi_completed,
+    },
+];
+
+/// Deterministically evaluate all effort & mastery stickers from profile stats.
+pub fn evaluate_stickers(stats: &StickerStats) -> Vec<StickerStatus> {
+    STICKER_CATALOG
+        .iter()
+        .map(|spec| {
+            let target = (spec.target)(stats).max(1);
+            let raw = (spec.metric)(stats);
+            let earned = raw >= target;
+            StickerStatus {
+                id: spec.id,
+                title: spec.title,
+                description: spec.description,
+                emoji: spec.emoji,
+                category: spec.category,
+                earned,
+                progress: raw.min(target),
+                target,
+            }
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -279,5 +522,155 @@ mod tests {
 
         assert!(!is_lesson_slow(3, Some(149_999), Some(6)));
         assert!(is_lesson_slow(5, Some(150_000), Some(6)));
+    }
+
+    #[test]
+    fn unit_mastered_rules() {
+        assert!(!is_unit_mastered(&[]));
+        assert!(!is_unit_mastered(&[0]));
+        assert!(!is_unit_mastered(&[1]));
+        assert!(is_unit_mastered(&[2]));
+        assert!(is_unit_mastered(&[3]));
+        // Must have ALL lessons completed (no 0s), even if total stars >= 2 * len.
+        assert!(!is_unit_mastered(&[3, 3, 0]));
+        assert!(!is_unit_mastered(&[3, 0]));
+        // All lessons completed, check average >= 2 threshold.
+        assert!(!is_unit_mastered(&[2, 2, 1]));
+        assert!(is_unit_mastered(&[2, 2, 2]));
+        assert!(is_unit_mastered(&[3, 2, 1]));
+        assert!(is_unit_mastered(&[3, 1]));
+    }
+
+    #[test]
+    fn stickers_catalog_invariants_and_empty_state() {
+        let empty = evaluate_stickers(&StickerStats::default());
+        assert_eq!(empty.len(), 13);
+
+        let mut ids = std::collections::HashSet::new();
+        let mut effort_count = 0;
+        let mut mastery_count = 0;
+        for s in &empty {
+            assert!(ids.insert(s.id), "duplicate sticker id: {}", s.id);
+            assert!(!s.title.is_empty());
+            assert!(!s.description.is_empty());
+            assert!(!s.emoji.is_empty());
+            assert!(s.target > 0);
+            assert!(!s.earned);
+            assert_eq!(s.progress, 0);
+            match s.category {
+                StickerCategory::Effort => effort_count += 1,
+                StickerCategory::Mastery => mastery_count += 1,
+            }
+        }
+        assert_eq!(effort_count, 5);
+        assert_eq!(mastery_count, 8);
+    }
+
+    #[test]
+    fn stickers_effort_thresholds_and_clamping() {
+        let find = |list: &[StickerStatus], id: &str| -> StickerStatus {
+            list.iter().find(|s| s.id == id).unwrap().clone()
+        };
+
+        let s1 = evaluate_stickers(&StickerStats {
+            comebacks: 1,
+            hint_assisted_solves: 1,
+            total_attempts: 24,
+            ..Default::default()
+        });
+        assert!(find(&s1, "pantang-menyerah-1").earned);
+        assert_eq!(find(&s1, "pantang-menyerah-1").progress, 1);
+        assert!(!find(&s1, "bangkit-lagi").earned);
+        assert_eq!(find(&s1, "bangkit-lagi").progress, 1);
+        assert!(!find(&s1, "pejuang-tekun").earned);
+        assert!(find(&s1, "berani-bertanya").earned);
+        assert!(!find(&s1, "penjelajah-latihan").earned);
+        assert_eq!(find(&s1, "penjelajah-latihan").progress, 24);
+
+        let s2 = evaluate_stickers(&StickerStats {
+            comebacks: 20,
+            hint_assisted_solves: 4,
+            total_attempts: 40,
+            ..Default::default()
+        });
+        assert!(find(&s2, "pantang-menyerah-1").earned);
+        assert_eq!(find(&s2, "pantang-menyerah-1").progress, 1); // clamped to target
+        assert!(find(&s2, "bangkit-lagi").earned);
+        assert_eq!(find(&s2, "bangkit-lagi").progress, 5);
+        assert!(find(&s2, "pejuang-tekun").earned);
+        assert_eq!(find(&s2, "pejuang-tekun").progress, 15);
+        assert!(find(&s2, "berani-bertanya").earned);
+        assert_eq!(find(&s2, "berani-bertanya").progress, 1);
+        assert!(find(&s2, "penjelajah-latihan").earned);
+        assert_eq!(find(&s2, "penjelajah-latihan").progress, 25);
+        // Effort alone never unlocks mastery stickers.
+        assert!(
+            s2.iter()
+                .filter(|s| s.category == StickerCategory::Mastery)
+                .all(|s| !s.earned)
+        );
+    }
+
+    #[test]
+    fn stickers_mastery_thresholds_and_dynamic_domain_target() {
+        let find = |list: &[StickerStatus], id: &str| -> StickerStatus {
+            list.iter().find(|s| s.id == id).unwrap().clone()
+        };
+
+        let partial = evaluate_stickers(&StickerStats {
+            lessons_completed: 2,
+            three_star_lessons: 2,
+            units_mastered: 1,
+            domains_explored: 3,
+            total_domains: 7,
+            challenges_completed: 1,
+            simulasi_completed: 0,
+            ..Default::default()
+        });
+        assert!(find(&partial, "langkah-pertama").earned);
+        assert!(find(&partial, "penguasa-unit").earned);
+        assert!(!find(&partial, "kolektor-3-unit").earned);
+        assert_eq!(find(&partial, "kolektor-3-unit").progress, 1);
+        assert!(!find(&partial, "bintang-tiga-3").earned);
+        assert_eq!(find(&partial, "bintang-tiga-3").progress, 2);
+        assert!(find(&partial, "penjelajah-3-bidang").earned);
+        assert!(!find(&partial, "penjelajah-semua-bidang").earned);
+        assert_eq!(find(&partial, "penjelajah-semua-bidang").progress, 3);
+        assert_eq!(find(&partial, "penjelajah-semua-bidang").target, 7);
+        assert!(find(&partial, "penantang-berani").earned);
+        assert!(!find(&partial, "bintang-simulasi").earned);
+
+        // Dynamic domain target: 3-domain curriculum unlocks `penjelajah-semua-bidang` at 3/3.
+        let small = evaluate_stickers(&StickerStats {
+            domains_explored: 3,
+            total_domains: 3,
+            ..Default::default()
+        });
+        assert!(find(&small, "penjelajah-semua-bidang").earned);
+        assert_eq!(find(&small, "penjelajah-semua-bidang").progress, 3);
+        assert_eq!(find(&small, "penjelajah-semua-bidang").target, 3);
+
+        // Defensive clamp: total_domains == 0 clamps target to 1 and stays unearned at 0.
+        let zero_domains = evaluate_stickers(&StickerStats {
+            domains_explored: 0,
+            total_domains: 0,
+            ..Default::default()
+        });
+        assert!(!find(&zero_domains, "penjelajah-semua-bidang").earned);
+        assert_eq!(find(&zero_domains, "penjelajah-semua-bidang").target, 1);
+
+        let full = evaluate_stickers(&StickerStats {
+            total_attempts: 25,
+            comebacks: 15,
+            hint_assisted_solves: 1,
+            lessons_completed: 10,
+            three_star_lessons: 3,
+            units_mastered: 3,
+            domains_explored: 7,
+            total_domains: 7,
+            challenges_completed: 2,
+            simulasi_completed: 1,
+        });
+        assert!(full.iter().all(|s| s.earned && s.progress == s.target));
     }
 }

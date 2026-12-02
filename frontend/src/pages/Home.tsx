@@ -1,11 +1,19 @@
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { ArrowRight, Map, Play, Sun, Trophy } from 'lucide-react'
+import { ArrowRight, Map, Play, Sparkles, Sun, Trophy, X } from 'lucide-react'
 import { api } from '../api'
-import type { Domain, SimulasiSummary, UnitSummary } from '../types'
+import type { Domain, SimulasiSummary, StickerItem, UnitSummary } from '../types'
 import { useSession } from '../lib/session'
 import { useAsync } from '../lib/useAsync'
 import { domainSwatch } from '../lib/colors'
 import { sfx } from '../lib/sound'
+import {
+  diffNewStickers,
+  markStickersSeen,
+  readSeenStickerIds,
+  shouldCheckNewStickers,
+  writeSeenStickerIds,
+} from '../lib/stickers'
 import { TopBar } from '../components/TopBar'
 import { Button, EmptyState, ProgressBar, SkeletonBlock, Stars, ThemeScope } from '../components/ui'
 import { levelsLabel } from '../lib/format'
@@ -33,7 +41,56 @@ export function Home() {
   const navigate = useNavigate()
   const daily = useAsync(() => api.daily(), [])
   const simulasi = useAsync(() => api.simulasiList().catch(() => [] as SimulasiSummary[]), [])
+  const [newStickers, setNewStickers] = useState<StickerItem[]>([])
+  const [allStickersSnapshot, setAllStickersSnapshot] = useState<StickerItem[] | null>(null)
   const grade = me.profile.grade
+  const profileId = me.profile.id
+  const earnedCount = me.stickers_earned ?? 0
+
+  useEffect(() => {
+    let cancelled = false
+    const seen = readSeenStickerIds(profileId)
+    if (seen === null && earnedCount === 0) {
+      writeSeenStickerIds(profileId, [])
+      setNewStickers([])
+      return
+    }
+    if (!shouldCheckNewStickers(seen, earnedCount)) {
+      setNewStickers([])
+      return
+    }
+    void api
+      .stickers()
+      .then((res) => {
+        if (cancelled) return
+        if (seen === null) {
+          // First visit for a profile with retroactive stickers: record baseline cleanly without spam.
+          markStickersSeen(profileId, res.stickers)
+          setNewStickers([])
+          return
+        }
+        const fresh = diffNewStickers(seen, res.stickers)
+        setAllStickersSnapshot(res.stickers)
+        setNewStickers(fresh)
+        if (fresh.length === 0) {
+          markStickersSeen(profileId, res.stickers)
+        }
+      })
+      .catch(() => {
+        // non-critical celebration banner
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [profileId, earnedCount])
+
+  const dismissNewStickers = () => {
+    sfx.tap()
+    if (allStickersSnapshot) {
+      markStickersSeen(profileId, allStickersSnapshot)
+    }
+    setNewStickers([])
+  }
   const domains = curriculum?.domains ?? []
   const recs = curriculum ? recommendUnits(curriculum.units, grade) : []
   const simList = simulasi.data ?? []
@@ -52,7 +109,29 @@ export function Home() {
     <ThemeScope stage={me.stage}>
       <TopBar me={me} />
       <main className="flex flex-col gap-7 px-4 pb-10 pt-2 sm:px-10">
-        <h1 className="m-0 font-display text-[28px] font-semibold text-ink anim-rise sm:text-[34px]">Halo, {me.profile.name}! Siap berpetualang hari ini?</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3 anim-rise">
+          <h1 className="m-0 font-display text-[28px] font-semibold text-ink sm:text-[34px]">
+            Halo, {me.profile.name}! Siap berpetualang hari ini?
+          </h1>
+          <Link
+            to="/stiker"
+            onClick={() => sfx.tap()}
+            className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-star-tint px-4 py-2 font-display text-base font-semibold text-star-ink no-underline shadow-xs transition duration-150 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.98] sm:text-lg"
+          >
+            <Sparkles aria-hidden className="h-5 w-5 text-star transition-transform duration-200 group-hover:rotate-12" />
+            <span>Album Stiker</span>
+            {me.stickers_total != null && (
+              <span className="rounded-full bg-surface px-2.5 py-0.5 font-body text-sm font-bold text-ink">
+                {me.stickers_earned ?? 0}/{me.stickers_total}
+              </span>
+            )}
+            <ArrowRight aria-hidden className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+
+        {newStickers.length > 0 && (
+          <NewStickersBanner stickers={newStickers} onDismiss={dismissNewStickers} />
+        )}
 
         <section className="flex flex-col gap-6 lg:flex-row">
           <div className="flex min-h-[260px] flex-1 flex-col justify-between gap-6 rounded-card-lg bg-ink p-7 text-white anim-rise sm:p-9" style={{ animationDelay: '60ms' }}>
@@ -244,6 +323,67 @@ export function Home() {
         ) : null}
       </main>
     </ThemeScope>
+  )
+}
+
+export function NewStickersBanner({
+  stickers,
+  onDismiss,
+}: {
+  stickers: StickerItem[]
+  onDismiss: () => void
+}) {
+  if (stickers.length === 0) return null
+  const preview = stickers.slice(0, 3)
+  const extra = stickers.length - preview.length
+  return (
+    <section
+      aria-label="Stiker baru terbuka"
+      className="flex flex-col justify-between gap-4 rounded-[24px] bg-star-tint p-5 anim-rise sm:flex-row sm:items-center sm:p-6"
+      style={{ boxShadow: 'inset 0 0 0 2px color-mix(in srgb, var(--star) 55%, transparent)' }}
+    >
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center gap-2 font-display text-xl font-semibold text-ink sm:text-[22px]">
+          <Sparkles aria-hidden className="h-5 w-5 shrink-0 text-star" />
+          <span>
+            {stickers.length === 1 ? 'Stiker baru terbuka!' : `${stickers.length} stiker baru terbuka!`}
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {preview.map((s) => (
+            <span
+              key={s.id}
+              className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 font-body text-sm font-bold text-ink shadow-xs"
+            >
+              <span aria-hidden>{s.emoji}</span>
+              <span>{s.title}</span>
+            </span>
+          ))}
+          {extra > 0 && (
+            <span className="rounded-full bg-surface px-3 py-1 font-body text-sm font-bold text-star-ink">
+              +{extra} lainnya
+            </span>
+          )}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Link
+          to="/stiker"
+          onClick={() => sfx.star(1)}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-4 font-display text-base font-semibold text-white no-underline transition hover:brightness-125 active:scale-[0.97]"
+        >
+          Lihat album <ArrowRight aria-hidden className="h-4 w-4" />
+        </Link>
+        <button
+          type="button"
+          onClick={onDismiss}
+          aria-label="Tutup pemberitahuan stiker baru"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink-2 transition hover:bg-surface-2 hover:text-ink active:scale-95"
+        >
+          <X aria-hidden className="h-5 w-5" />
+        </button>
+      </div>
+    </section>
   )
 }
 

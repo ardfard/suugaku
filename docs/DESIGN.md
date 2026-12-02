@@ -41,6 +41,7 @@ Status: v0.4, 29 November 2026.
 | **Timer opsional, hanya di mode Tantangan/Simulasi** | Timer memicu kecemasan pada anak kecil. Siswa SD Akhir yang ikut OSN SD nantinya perlu latihan waktu. |
 | **Bintang per pelajaran (0–3), tanpa papan peringkat** | Motivasi tanpa perbandingan sosial. Dihitung hanya dari ketepatan percobaan pertama, tanpa penalti petunjuk (lihat §6). |
 | **Pujian untuk usaha** | Pola pikir bertumbuh. |
+| **Album stiker usaha & penguasaan (tanpa streak/kecepatan)** | Stiker diberikan secara deterministik untuk ketekunan (mencoba ulang setelah salah, memakai petunjuk lalu berhasil, jumlah usaha latihan) dan penguasaan (pelajaran, unit, bidang, tantangan, simulasi) — tidak pernah untuk *streak*, login harian, atau kecepatan. |
 | **Tingkat kesulitan 1–3 di setiap pelajaran** | Setara poin Kangaroo 3/4/5. Kesulitan absolut ditentukan oleh **level** pelajaran (lihat §3). |
 | **Boleh maju melampaui kelas** | Anak olimpiade sering belajar di atas kelasnya. Kelas di profil hanya untuk **rekomendasi**, bukan kunci. |
 
@@ -266,7 +267,8 @@ PATCH  /api/profiles/:id {name?,avatar?,grade?}          (orang tua)
 DELETE /api/profiles/:id                                  (orang tua)
 POST   /api/session {profile_id}            -> set cookie profil
 DELETE /api/session
-GET    /api/me                              -> {profile, stage, streak, stars_total, due_reviews, last_lesson?}
+GET    /api/me                              -> {profile, stage, streak, stars_total, due_reviews, stickers_earned, stickers_total, last_lesson?}
+GET    /api/stickers                        -> {stickers:[{id,title,description,emoji,category,earned,progress,target}], earned_count, total_count}
 GET    /api/curriculum                      -> {domains, units:[{id,domain,level,stage,title,description,competitions,lesson_count,challenge_count,mastery,stars}]}
 GET    /api/units/:id                       -> unit + [{lesson summary + stars}] + [{challenge summary + stars}]
 GET    /api/lessons/:id                     -> pelajaran lengkap + level + stage
@@ -397,3 +399,4 @@ Mengikuti pola bunamateur:
 | 2026-11-30 | Kode klaim data lama (profil tanpa akun + PIN di `settings`) dihapus: data produksi sudah dimiliki akun. |
 | 2026-12-02 | **Bintang bebas penalti petunjuk:** bintang dihitung murni dari ketepatan percobaan pertama agar anak kecil tidak dihukum karena meminta bantuan; `hints_used` tetap dicatat di `attempts` dan disertakan di laporan orang tua (§2, §6). |
 | 2026-12-02 | **Simulasi campuran (`content/simulasi/<id>.json`):** merujuk `problem_id` yang sudah ada dalam bagian berbobot poin (3/4/5) agar kepemilikan unit tunggal dan Leitner tetap utuh; v1 berbagi `challenge_progress` dengan validasi anti-bentrok ID dan `attempts.source = 'simulasi'`. |
+| 2026-12-02 | **Album stiker ketekunan & penguasaan (`/stiker`, `GET /api/stickers`):** diturunkan secara deterministik tanpa tabel unlock terpisah dari `attempts`, `lesson_progress`, dan `challenge_progress` (dengan indeks komposit `idx_attempts_profile_problem_created` untuk query *comeback* per soal unik); merayakan usaha bangkit setelah salah, pemakaian petunjuk, dan penguasaan unit/bidang — tidak pernah memberi hadiah untuk *streak* atau kecepatan (§2). |

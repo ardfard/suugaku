@@ -36,6 +36,7 @@ pub fn api_router(state: AppState) -> Router<AppState> {
         )
         .route("/session", post(create_session).delete(delete_session))
         .route("/me", get(me))
+        .route("/stickers", get(stickers))
         .route("/curriculum", get(curriculum))
         .route("/units/{id}", get(unit_detail))
         .route("/lessons/{id}", get(lesson_detail))
@@ -429,6 +430,107 @@ async fn delete_session(jar: CookieJar) -> (CookieJar, StatusCode) {
 // Student endpoints
 // ---------------------------------------------------------------------------
 
+#[derive(Debug, FromRow)]
+struct AttemptStickerCounts {
+    total_attempts: i64,
+    comebacks: i64,
+    hint_assisted_solves: i64,
+}
+
+fn clamp_u32(v: i64) -> u32 {
+    u32::try_from(v.max(0)).unwrap_or(u32::MAX)
+}
+
+async fn compute_stickers(
+    pool: &PgPool,
+    content: &Content,
+    profile_id: Uuid,
+    lp: &HashMap<String, LessonProgressRow>,
+    cp: &HashMap<String, ChallengeProgressRow>,
+) -> ApiResult<Vec<progress::StickerStatus>> {
+    let counts = sqlx::query_as::<_, AttemptStickerCounts>(
+        "WITH ordered AS (
+             SELECT
+                 problem_id,
+                 result,
+                 first_try,
+                 hints_used,
+                 LAG(result) OVER (PARTITION BY problem_id ORDER BY created_at, id) AS prev_result
+             FROM attempts
+             WHERE profile_id = $1
+         )
+         SELECT
+             COUNT(*)::bigint AS total_attempts,
+             COUNT(DISTINCT problem_id) FILTER (
+                 WHERE result = 'correct' AND (NOT first_try OR prev_result = 'incorrect')
+             )::bigint AS comebacks,
+             COUNT(*) FILTER (
+                 WHERE result = 'correct' AND hints_used > 0
+             )::bigint AS hint_assisted_solves
+         FROM ordered",
+    )
+    .bind(profile_id)
+    .fetch_one(pool)
+    .await?;
+
+    let mut lessons_completed: u32 = 0;
+    let mut three_star_lessons: u32 = 0;
+    let mut explored_domains: HashSet<&str> = HashSet::new();
+
+    for (lesson_id, row) in lp {
+        let Some(lesson) = content.lessons.get(lesson_id) else {
+            continue;
+        };
+        lessons_completed = lessons_completed.saturating_add(1);
+        if row.stars >= 3 {
+            three_star_lessons = three_star_lessons.saturating_add(1);
+        }
+        if let Some(unit) = content.units.get(&lesson.unit)
+            && content.domains.iter().any(|d| d.id == unit.domain)
+        {
+            explored_domains.insert(unit.domain.as_str());
+        }
+    }
+
+    let units_mastered = content
+        .units
+        .values()
+        .filter(|unit| {
+            let stars: Vec<i32> = unit
+                .lessons
+                .iter()
+                .map(|l| lesson_stars(lp, l))
+                .collect();
+            progress::is_unit_mastered(&stars)
+        })
+        .count() as u32;
+
+    let challenges_completed = cp
+        .keys()
+        .filter(|id| content.challenges.contains_key(*id))
+        .count() as u32;
+
+    let simulasi_completed = cp
+        .keys()
+        .filter(|id| content.simulasi.contains_key(*id))
+        .count() as u32;
+
+    let stats = progress::StickerStats {
+        total_attempts: clamp_u32(counts.total_attempts),
+        comebacks: clamp_u32(counts.comebacks),
+        hint_assisted_solves: clamp_u32(counts.hint_assisted_solves),
+        lessons_completed,
+        three_star_lessons,
+        units_mastered,
+        domains_explored: explored_domains.len() as u32,
+        total_domains: (content.domains.len() as u32).max(1),
+        challenges_completed,
+        simulasi_completed,
+    };
+
+    Ok(progress::evaluate_stickers(&stats))
+}
+
 async fn me(
     State(state): State<AppState>,
     CurrentProfile(profile): CurrentProfile,
@@ -437,6 +539,9 @@ async fn me(
     let lp = lesson_progress_map(&state.pool, profile.id).await?;
     let cp = challenge_progress_map(&state.pool, profile.id).await?;
     let (streak, active_today) = streak_for(&state, profile.id).await?;
+    let stickers = compute_stickers(&state.pool, content, profile.id, &lp, &cp).await?;
+    let stickers_earned = stickers.iter().filter(|s| s.earned).count();
+    let stickers_total = stickers.len();
     let due = sqlx::query_scalar::<_, String>(
         "SELECT problem_id FROM review_items WHERE profile_id = $1 AND due_on <= $2",
     )
@@ -459,7 +564,26 @@ async fn me(
         "active_today": active_today,
         "stars_total": stars_total(content, &lp, &cp),
         "due_reviews": due_reviews,
+        "stickers_earned": stickers_earned,
+        "stickers_total": stickers_total,
         "last_lesson": last_lesson,
+    })))
+}
+
+async fn stickers(
+    State(state): State<AppState>,
+    CurrentProfile(profile): CurrentProfile,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let lp = lesson_progress_map(&state.pool, profile.id).await?;
+    let cp = challenge_progress_map(&state.pool, profile.id).await?;
+    let items = compute_stickers(&state.pool, content, profile.id, &lp, &cp).await?;
+    let earned_count = items.iter().filter(|s| s.earned).count();
+    let total_count = items.len();
+    Ok(Json(json!({
+        "stickers": items,
+        "earned_count": earned_count,
+        "total_count": total_count,
     })))
 }
 

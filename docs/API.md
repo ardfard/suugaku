@@ -34,7 +34,7 @@ JSON over HTTP. Everything is under `/api` except `/healthz` and `/readyz`. Any 
   - `suugaku_parent`: HMAC-signed parent session (12 hours), bound to the account. It becomes invalid when the PIN changes.
 - **Accounts**: one account per family (the parent). Profiles, progress, reports and the parent PIN all belong to an account; nothing from another account is visible.
 - **CSRF**: SameSite=Lax cookies, JSON-only bodies, and in production (`APP_ENV=production`) non-GET requests with an `Origin` header outside `ALLOWED_ORIGINS` are rejected.
-- **Student endpoints** need a session and `suugaku_profile`: `/me`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/simulasi*`, `/daily`, `/attempts`, `/reports`.
+- **Student endpoints** need a session and `suugaku_profile`: `/me`, `/stickers`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/simulasi*`, `/daily`, `/attempts`, `/reports`.
 - **Parent endpoints** (`POST/PATCH/DELETE /profiles`, `/parent/report/*`, `/parent/reports*`) are open while no PIN is set. Once a PIN is set, they need an unlocked parent session.
 - **Dates** are `"YYYY-MM-DD"` in local time (`TZ_OFFSET_MINUTES`, default WIB +07:00). Timestamps are RFC 3339 UTC.
 - `stage` is one of `"sd-awal" | "sd-akhir"` and is derived from level or grade (1–3, 4–6).
@@ -111,6 +111,8 @@ Body `{"profile_id": uuid}` → `200 Profile` and sets `suugaku_profile`. Return
   "active_today": true,
   "stars_total": 9,
   "due_reviews": 2,
+  "stickers_earned": 3,
+  "stickers_total": 13,
   "last_lesson": null | {
     "id": "pola-gambar-berulang", "title": "Pola Berulang",
     "unit_id": "pola-l1-pola-gambar", "unit_title": "Pola Gambar",
@@ -121,7 +123,30 @@ Body `{"profile_id": uuid}` → `200 Profile` and sets `suugaku_profile`. Return
 ```
 - `streak` counts consecutive active days. It ends today, or yesterday if there is no activity yet today.
 - `stars_total` = lesson stars + challenge stars + simulasi stars.
+- `stickers_earned` / `stickers_total` summarize the deterministic effort & mastery sticker album (`GET /api/stickers`).
 - `last_lesson` is the lesson with the most recent attempt or completion.
+
+### `GET /api/stickers`
+```json
+{
+  "stickers": [{
+    "id": "pantang-menyerah-1",
+    "title": "Pantang Menyerah",
+    "description": "Kamu berhasil menjawab benar setelah sempat salah sekali.",
+    "emoji": "🌱",
+    "category": "effort",
+    "earned": true,
+    "progress": 1,
+    "target": 1
+  }],
+  "earned_count": 3,
+  "total_count": 13
+}
+```
+- `category` is `"effort"` (Ketekunan: perseverance comebacks on distinct problems after mistakes, hint-assisted solves, total attempts) or `"mastery"` (Penguasaan: lessons completed, units mastered with all lessons completed and mean stars ≥ 2, 3-star lessons, math domains explored including dynamic all-domains milestone, unit challenges, and simulasi).
+- Stickers are computed deterministically on read from `attempts`, `lesson_progress`, and `challenge_progress` (no separate unlock table; existing profiles receive earned stickers retroactively). Comebacks count distinct `problem_id`s so repeating the same problem can only count once.
+- `progress` is clamped to `target` (`0 <= progress <= target`, `earned = progress >= target`).
+- Stickers are **never** awarded for streaks, daily logins, or answer speed (DESIGN.md §2).
 
 ### `GET /api/curriculum`
 ```json

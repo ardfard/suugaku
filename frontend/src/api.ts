@@ -17,6 +17,7 @@ import type {
   Report,
   SimulasiDetail,
   SimulasiSummary,
+  StickerAlbum,
   UnitDetail,
   User,
 } from './types'
@@ -120,6 +121,7 @@ export const api = {
 
   // Student
   me: () => request<Me>('GET', '/api/me'),
+  stickers: () => request<StickerAlbum>('GET', '/api/stickers'),
   curriculum: () => request<Curriculum>('GET', '/api/curriculum'),
   unit: (id: string) => request<UnitDetail>('GET', `/api/units/${encodeURIComponent(id)}`),
   lesson: (id: string) => request<Lesson>('GET', `/api/lessons/${encodeURIComponent(id)}`),

@@ -11,6 +11,7 @@ import { LessonPlayer } from './pages/LessonPlayer'
 import { ChallengePage, DailyPage } from './pages/PracticePages'
 import { SimulasiList } from './pages/SimulasiList'
 import { SimulasiPlayer } from './pages/SimulasiPlayer'
+import { StickersPage } from './pages/StickersPage'
 import { ParentPage } from './pages/ParentPage'
 import { EmptyState, ThemeScope } from './components/ui'
 
@@ -64,6 +65,7 @@ export function App() {
           <Route path="/tantangan/:id" element={student(<ChallengePage />)} />
           <Route path="/simulasi" element={student(<SimulasiList />)} />
           <Route path="/simulasi/:id" element={student(<SimulasiPlayer />)} />
+          <Route path="/stiker" element={student(<StickersPage />)} />
           {DevGallery && (
             <Route
               path="/dev"
