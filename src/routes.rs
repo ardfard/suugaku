@@ -496,11 +496,7 @@ async fn compute_stickers(
         .units
         .values()
         .filter(|unit| {
-            let stars: Vec<i32> = unit
-                .lessons
-                .iter()
-                .map(|l| lesson_stars(lp, l))
-                .collect();
+            let stars: Vec<i32> = unit.lessons.iter().map(|l| lesson_stars(lp, l)).collect();
             progress::is_unit_mastered(&stars)
         })
         .count() as u32;

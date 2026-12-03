@@ -1802,7 +1802,9 @@ async fn attempt_health_sql_executes_and_aggregates() {
     // First-exposure problem p01 excludes Siti's repeat daily attempt (2 exposures, both first-try correct).
     let p01 = rows
         .iter()
-        .find(|r| r.row_type == "first_exposure_problem" && r.problem_id == "pola-gambar-berulang-p01")
+        .find(|r| {
+            r.row_type == "first_exposure_problem" && r.problem_id == "pola-gambar-berulang-p01"
+        })
         .unwrap();
     assert_eq!(p01.attempt_count, 2);
     assert_eq!(p01.unique_profiles, 2);
@@ -1814,7 +1816,9 @@ async fn attempt_health_sql_executes_and_aggregates() {
     // First-exposure problem c01 has only duration_ms=0 -> NULL median/p90.
     let c01 = rows
         .iter()
-        .find(|r| r.row_type == "first_exposure_problem" && r.problem_id == "pola-gambar-berulang-c01")
+        .find(|r| {
+            r.row_type == "first_exposure_problem" && r.problem_id == "pola-gambar-berulang-c01"
+        })
         .unwrap();
     assert_eq!(c01.attempt_count, 1);
     assert_eq!(c01.median_duration_ms, None);
@@ -2259,7 +2263,10 @@ async fn stickers_effort_and_mastery_milestones() {
         .await;
     assert_eq!(sim.status, StatusCode::OK);
     let final_stickers = app.get("/api/stickers").await;
-    assert_eq!(find(&final_stickers.body, "bintang-simulasi")["earned"], true);
+    assert_eq!(
+        find(&final_stickers.body, "bintang-simulasi")["earned"],
+        true
+    );
     // All 13 except `pejuang-tekun` (5/15) -> 12 earned in the 3-domain fixture.
     assert_eq!(final_stickers.body["earned_count"], 12);
     assert_eq!(final_stickers.body["total_count"], 13);

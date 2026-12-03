@@ -244,7 +244,8 @@ fn discussion_prompt_validation() {
         v["discussion_prompt"] = json!("Tanya kenapa $x = 4.");
     });
     edit(&mut files, "lessons/membilang-sampai-20.json", |v| {
-        v["discussion_prompt"] = json!("a".repeat(suugaku::content::MAX_DISCUSSION_PROMPT_CHARS + 1));
+        v["discussion_prompt"] =
+            json!("a".repeat(suugaku::content::MAX_DISCUSSION_PROMPT_CHARS + 1));
     });
     let errors = errors_of(&files);
     assert_has(
@@ -274,7 +275,10 @@ fn simulasi_validation() {
         v["sections"][2]["problem_ids"] = json!([]);
     });
     let errors = errors_of(&files);
-    assert_has(&errors, "simulasi/simulasi-l1-dasar.json: levels[2]: must be 1..=6");
+    assert_has(
+        &errors,
+        "simulasi/simulasi-l1-dasar.json: levels[2]: must be 1..=6",
+    );
     assert_has(
         &errors,
         "simulasi/simulasi-l1-dasar.json: levels: must be sorted and unique",
