@@ -4,6 +4,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -45,6 +46,84 @@ problem_source,pola-gambar-berulang-p01,pola-gambar-berulang,pola-l1-pola-gambar
 """
 
 
+def _problem(pid, visual=False, difficulty=1):
+    return {
+        "id": pid,
+        "prompt": f"Soal {pid}",
+        "visual": {"kind": "ten_frame", "filled": 5, "total": 10} if visual else None,
+        "answer": {"type": "number", "value": 1},
+        "hints": ["Petunjuk."],
+        "explanation": "Penjelasan.",
+        "difficulty": difficulty,
+    }
+
+
+def write_fixture_content(root: Path) -> Path:
+    """Write a small, fixed content tree matching SAMPLE_CSV's ids.
+
+    Tests that assert on visual coverage or lesson counts use this instead of
+    the live content/ tree, so content edits (e.g. adding visuals) can't break
+    them. Coverage: teka-teki-angka 0/6, pola-gambar-berulang 10/11,
+    mengurangi 2/11.
+    """
+    content = root / "content"
+    for sub in ("units", "lessons", "challenges"):
+        (content / sub).mkdir(parents=True)
+
+    def dump(rel, obj):
+        (content / rel).write_text(json.dumps(obj, ensure_ascii=False), encoding="utf-8")
+
+    dump("curriculum.json", {
+        "domains": [
+            {"id": "bilangan", "title": "Bilangan"},
+            {"id": "aljabar", "title": "Aljabar"},
+            {"id": "pola", "title": "Pola"},
+        ],
+        "units": ["bilangan-l2-ratusan", "aljabar-l1-jumlah-kurang", "pola-l1-pola-gambar"],
+    })
+    units = [
+        ("bilangan-l2-ratusan", "bilangan", 2, ["teka-teki-angka"], []),
+        ("aljabar-l1-jumlah-kurang", "aljabar", 1, ["mengurangi"], []),
+        ("pola-l1-pola-gambar", "pola", 1, ["pola-gambar-berulang"], ["tantangan-pola-l1"]),
+    ]
+    for unit_id, domain, level, lessons, challenges in units:
+        dump(f"units/{unit_id}.json", {
+            "id": unit_id, "domain": domain, "level": level, "title": unit_id,
+            "lessons": lessons, "challenges": challenges,
+        })
+    lessons = {
+        "teka-teki-angka": (6, 0),
+        "pola-gambar-berulang": (11, 10),
+        "mengurangi": (11, 2),
+    }
+    for lesson_id, (total, visual) in lessons.items():
+        dump(f"lessons/{lesson_id}.json", {
+            "id": lesson_id, "title": lesson_id, "steps": [],
+            "practice": [
+                _problem(f"{lesson_id}-p{i:02d}", visual=i <= visual, difficulty=1 + (i - 1) % 3)
+                for i in range(1, total + 1)
+            ],
+        })
+    dump("challenges/tantangan-pola-l1.json", {
+        "id": "tantangan-pola-l1", "title": "Tantangan Pola", "level": 1,
+        "problems": [_problem("tantangan-pola-l1-p01", difficulty=3)],
+    })
+    return content
+
+
+class FixtureContentMixin:
+    """Loads write_fixture_content() into cls.content for the class."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory()
+        cls.content = ahr.load_content_index(write_fixture_content(Path(cls._tmp.name)))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+
 class TestWeightedMedian(unittest.TestCase):
     def test_unit_weights_match_standard_median(self):
         self.assertIsNone(ahr.weighted_median([]))
@@ -71,6 +150,8 @@ class TestContentIndex(unittest.TestCase):
         l12_lessons = [l for l in self.content.lessons.values() if l.level in (1, 2)]
         self.assertEqual(len(l12_lessons), 42)
 
+
+class TestVisualDetection(FixtureContentMixin, unittest.TestCase):
     def test_visual_detection_includes_choice_visual(self):
         self.assertEqual(
             ahr.problem_has_visual({"visual": None, "answer": {"type": "number"}}),
@@ -95,11 +176,8 @@ class TestContentIndex(unittest.TestCase):
         self.assertEqual(teka.visual_coverage, 0.0)
 
 
-class TestReportAggregation(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.content = ahr.load_content_index(REPO_ROOT / "content")
 
+class TestReportAggregation(FixtureContentMixin, unittest.TestCase):
     def test_first_exposure_drives_q1_and_min_lesson_threshold(self):
         rows = ahr.parse_health_rows(SAMPLE_CSV)
         report = ahr.build_report_data(
@@ -198,7 +276,7 @@ class TestReportAggregation(unittest.TestCase):
         rows = ahr.parse_health_rows("")
         report = ahr.build_report_data(rows, self.content)
         self.assertEqual(report["summary"]["attempt_count"], 0)
-        self.assertEqual(len(report["l12_lessons_unattempted"]), 42)
+        self.assertEqual(len(report["l12_lessons_unattempted"]), 3)
         md = ahr.render_markdown(report)
         self.assertIn("No attempt rows found in input.", md)
         self.assertIn("L1–L2 Lesson Visual Coverage Inventory", md)
