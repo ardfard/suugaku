@@ -8,6 +8,7 @@ compare: normalize solver answers against the keys and list mismatches.
 import argparse
 import json
 import sys
+from fractions import Fraction
 from pathlib import Path
 
 FORBIDDEN_KEYS = frozenset({"correct", "value", "numerator", "denominator", "accept", "explanation", "hints"})
@@ -103,16 +104,77 @@ def extract(content_dir: Path, out_dir: Path) -> dict:
     return {"problems": len(selected), "batches": len(batches)}
 
 
+def _is_num(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def answers_match(key_answer: dict, solved) -> bool:
+    if solved is None:
+        return False
+    kind = key_answer["type"]
+    if kind in ("choice", "choice_visual"):
+        return isinstance(solved, int) and not isinstance(solved, bool) and solved == key_answer["correct"]
+    if kind == "number":
+        return _is_num(solved) and float(solved) == float(key_answer["value"])
+    if kind == "fraction":
+        if not (isinstance(solved, list) and len(solved) == 2 and all(isinstance(v, int) and not isinstance(v, bool) for v in solved)):
+            return False
+        if solved[1] == 0:
+            return False
+        return Fraction(solved[0], solved[1]) == Fraction(key_answer["numerator"], key_answer["denominator"])
+    return False
+
+
+def load_solutions(solutions_dir: Path) -> dict:
+    result = {}
+    for solver_dir in sorted(p for p in Path(solutions_dir).iterdir() if p.is_dir()):
+        entries = {}
+        for f in sorted(solver_dir.glob("*.json")):
+            for e in json.loads(f.read_text(encoding="utf-8")):
+                entries[e["id"]] = e
+        result[solver_dir.name] = entries
+    return result
+
+
+def compare(keys: dict, solutions: dict) -> dict:
+    solvers = sorted(solutions)
+    summary = {"total": len(keys), "all_agree": 0, "one_disagrees": 0, "all_disagree": 0, "missing": 0}
+    mismatches = []
+    for pid in sorted(keys):
+        key = keys[pid]["answer"]
+        entries = {s: solutions[s].get(pid) for s in solvers}
+        if any(e is None for e in entries.values()):
+            summary["missing"] += 1
+        disagree = [s for s in solvers if entries[s] is None or not answers_match(key, entries[s].get("answer"))]
+        if not disagree:
+            summary["all_agree"] += 1
+            continue
+        if len(disagree) == len(solvers):
+            summary["all_disagree"] += 1
+        else:
+            summary["one_disagrees"] += 1
+        mismatches.append({"id": pid, "file": keys[pid]["file"], "key": key, "solutions": entries, "disagree": disagree})
+    return {"summary": summary, "mismatches": mismatches}
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
     ex = sub.add_parser("extract")
     ex.add_argument("--content", default="content")
     ex.add_argument("--out", default=".internal/audit")
+    cmp_ = sub.add_parser("compare")
+    cmp_.add_argument("--audit", default=".internal/audit")
     args = parser.parse_args(argv)
     if args.cmd == "extract":
         summary = extract(Path(args.content), Path(args.out))
         print(json.dumps(summary))
+    if args.cmd == "compare":
+        audit = Path(args.audit)
+        keys = json.loads((audit / "keys.json").read_text(encoding="utf-8"))
+        result = compare(keys, load_solutions(audit / "solutions"))
+        _dump(audit / "mismatches.json", result)
+        print(json.dumps(result["summary"]))
     return 0
 
 

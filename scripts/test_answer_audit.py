@@ -115,5 +115,80 @@ class TestExtract(unittest.TestCase):
         self.assertEqual(keys["les-a-p03"]["explanation"], "because")
 
 
+class TestAnswersMatch(unittest.TestCase):
+    def test_choice(self):
+        key = {"type": "choice", "options": ["a", "b", "c"], "correct": 2}
+        self.assertTrue(aa.answers_match(key, 2))
+        self.assertFalse(aa.answers_match(key, 1))
+        self.assertFalse(aa.answers_match(key, "2"))
+        self.assertFalse(aa.answers_match({"type": "choice_visual", "options": ["a", "b"], "correct": 1}, True))
+        self.assertTrue(aa.answers_match({"type": "choice_visual", "options": ["a", "b"], "correct": 1}, 1))
+
+    def test_number(self):
+        key = {"type": "number", "value": 12, "unit": "cm"}
+        self.assertTrue(aa.answers_match(key, 12))
+        self.assertTrue(aa.answers_match(key, 12.0))
+        self.assertFalse(aa.answers_match(key, 13))
+        self.assertFalse(aa.answers_match(key, "12"))
+        self.assertTrue(aa.answers_match({"type": "number", "value": 4.8}, 4.8))
+
+    def test_fraction(self):
+        key = {"type": "fraction", "numerator": 1, "denominator": 2}
+        self.assertTrue(aa.answers_match(key, [1, 2]))
+        self.assertTrue(aa.answers_match(key, [2, 4]))
+        self.assertFalse(aa.answers_match(key, [1, 3]))
+        self.assertFalse(aa.answers_match(key, [1, 0]))
+        self.assertFalse(aa.answers_match(key, 0.5))
+
+    def test_null(self):
+        self.assertFalse(aa.answers_match({"type": "number", "value": 1}, None))
+
+
+class TestCompare(unittest.TestCase):
+    KEYS = {
+        "a": {"file": "content/challenges/x.json", "answer": {"type": "number", "value": 5}},
+        "b": {"file": "content/challenges/x.json", "answer": {"type": "choice", "options": ["p", "q"], "correct": 0}},
+        "c": {"file": "content/lessons/y.json", "answer": {"type": "number", "value": 7}},
+    }
+
+    def _entry(self, pid, ans):
+        return {"id": pid, "answer": ans, "confidence": "high", "working": "w"}
+
+    def test_compare_flags_any_disagreement_and_missing(self):
+        sols = {
+            "sonnet": {"a": self._entry("a", 5), "b": self._entry("b", 1), "c": self._entry("c", 7)},
+            "opus": {"a": self._entry("a", 5), "b": self._entry("b", 1)},
+        }
+        result = aa.compare(self.KEYS, sols)
+        ids = [m["id"] for m in result["mismatches"]]
+        self.assertEqual(ids, ["b", "c"])
+        b = result["mismatches"][0]
+        self.assertEqual(b["disagree"], ["opus", "sonnet"])
+        self.assertEqual(b["key"], self.KEYS["b"]["answer"])
+        c = result["mismatches"][1]
+        self.assertIsNone(c["solutions"]["opus"])
+        self.assertEqual(c["disagree"], ["opus"])
+        self.assertEqual(
+            result["summary"],
+            {"total": 3, "all_agree": 1, "one_disagrees": 1, "all_disagree": 1, "missing": 1},
+        )
+
+    def test_load_solutions_and_cli(self):
+        with tempfile.TemporaryDirectory() as d:
+            audit = Path(d)
+            (audit / "keys.json").write_text(json.dumps(self.KEYS))
+            for solver in ("sonnet", "opus"):
+                sdir = audit / "solutions" / solver
+                sdir.mkdir(parents=True)
+                (sdir / "x.json").write_text(json.dumps([self._entry("a", 5), self._entry("b", 0), self._entry("c", 7)]))
+            loaded = aa.load_solutions(audit / "solutions")
+            self.assertEqual(sorted(loaded), ["opus", "sonnet"])
+            self.assertEqual(loaded["opus"]["c"]["answer"], 7)
+            self.assertEqual(aa.main(["compare", "--audit", str(audit)]), 0)
+            out = json.loads((audit / "mismatches.json").read_text())
+            self.assertEqual(out["mismatches"], [])
+            self.assertEqual(out["summary"]["all_agree"], 3)
+
+
 if __name__ == "__main__":
     unittest.main()
