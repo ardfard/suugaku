@@ -224,7 +224,7 @@
     },
     {
       "id": "ratusan-puluhan-satuan-p08",
-      "prompt": "Ada berapa puluhan dalam 340?",
+      "prompt": "340 sama dengan berapa puluhan seluruhnya? (Tukar semua ratusan menjadi puluhan, lalu hitung semua puluhannya.)",
       "visual": {
         "kind": "base_ten",
         "hundreds": 3,

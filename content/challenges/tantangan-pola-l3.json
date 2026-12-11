@@ -220,7 +220,7 @@
     },
     {
       "id": "tantangan-pola-l3-p09",
-      "prompt": "Di tabel ratusan ada kotak 2 × 2. Jumlah keempat bilangannya 102. Berapa bilangan kiri atasnya?",
+      "prompt": "Di tabel ratusan ada kotak 2 × 2. Jumlah keempat bilangannya 98. Berapa bilangan kiri atasnya?",
       "visual": null,
       "answer": {
         "type": "choice",
@@ -231,12 +231,12 @@
           "20",
           "21"
         ],
-        "correct": 3
+        "correct": 2
       },
       "hints": [
         "Empat □ ditambah 22."
       ],
-      "explanation": "102 − 22 = 80. 80 : 4 = 20. Cek: 20 + 21 + 30 + 31 = 102.",
+      "explanation": "98 − 22 = 76. 76 : 4 = 19. Cek: 19 + 20 + 29 + 30 = 98.",
       "difficulty": 3,
       "source": null,
       "points": 5
