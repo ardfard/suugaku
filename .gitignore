@@ -12,3 +12,6 @@
 .beads-credential-key
 .beads/proxieddb/
 *.gate.lock*
+
+# Local working files (specs, plans, audit work, reports)
+.internal/

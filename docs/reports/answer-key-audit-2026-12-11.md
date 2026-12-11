@@ -1,6 +1,6 @@
 # Answer-Key Audit — 2026-12-11
 
-Bead: `suugaku-wdo` · Spec: `.internal/specs/2026-12-11-answer-key-audit-design.md` · Tool: `scripts/answer_audit.py`
+Bead: `suugaku-wdo` · Tool: `scripts/answer_audit.py`
 
 ## Scope
 
@@ -50,4 +50,4 @@ Bead: `suugaku-wdo` · Spec: `.internal/specs/2026-12-11-answer-key-audit-design
 
 - `python3 -B scripts/validate_content.py`: pass.
 - `python3 -B -m unittest scripts/test_answer_audit.py`: 11/11 pass.
-- `cargo test`: unit tests pass. The DB integration tests fail locally because `TEST_DATABASE_URL` password authentication fails for the local Postgres. That is environmental, and this change touches no Rust code or content.
+- `cargo test`: pass in CI (PR #2), including the DB integration tests (`tests/accounts.rs` 8/8, `tests/api.rs` 15/15). They could not run locally because the local Postgres rejected the `TEST_DATABASE_URL` password.
