@@ -42,7 +42,7 @@ Bead: `suugaku-wdo` · Spec: `.internal/specs/2026-12-11-answer-key-audit-design
 
 ## Caveats
 
-- **Blindness is by instruction, not enforcement.** Solvers were told to read only their batch file. Each solver made 3–4 tool calls (instructions, batch, write, sometimes a JSON check), and none had calls left over to open `content/`. Still, nothing technically prevented it.
+- **Blindness is by instruction, not enforcement.** Solvers were told to read only their batch file. The per-solver tool-call counts the orchestrator observed (3–4 each: instructions, batch, write, sometimes a JSON check) leave no room for reading `content/`, but nothing technically prevented it.
 - **Correlated error.** Claude models wrote the content, and Claude models (Sonnet and Opus) solved it. If the author and both solvers misread a problem the same way, this audit would not catch it. Using two model tiers reduces that risk but does not remove it. A human or a non-Claude solver pass would be the stronger check.
 - **Visuals were read as JSON/SVG markup**, not rendered. A problem that is only wrong in its rendered form could be missed.
 
