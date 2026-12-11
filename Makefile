@@ -7,7 +7,7 @@ ifneq ($(KACHE),)
 export RUSTC_WRAPPER ?= kache
 endif
 
-.PHONY: dev frontend build release deploy test clippy check validate-content health-query run docker cache-stats cache-doctor clean
+.PHONY: dev frontend build release deploy test clippy check validate-content py-test health-query run docker cache-stats cache-doctor clean
 
 # Backend on :8080 reading content/ from disk. Run the Vite dev server
 # separately (cd frontend && bun run dev → :5173, proxies /api to :8080).
@@ -45,6 +45,9 @@ check: clippy test
 
 validate-content:
 	cargo run -q -- validate-content content
+
+py-test:
+	python3 -B -m unittest discover -s scripts -p 'test_*.py'
 
 # Read-only production attempt-data health report (DESIGN.md §8 Q1).
 # Streams scripts/attempt_health.sql to Postgres on dalang via ssh and joins
