@@ -54,6 +54,8 @@ pub fn api_router(state: AppState) -> Router<AppState> {
         .route("/parent/unlock", post(unlock))
         .route("/parent/lock", post(lock))
         .route("/parent/report/{profile_id}", get(report))
+        .route("/parent/challenges", get(parent_challenges))
+        .route("/parent/challenges/{id}", get(parent_challenge_detail))
         .route(
             "/parent/reports",
             get(list_parent_reports).post(create_parent_report),
@@ -749,6 +751,67 @@ async fn challenge_detail(
             "stars": row.as_ref().map(|r| r.stars).unwrap_or(0),
             "completed": row.is_some(),
             "best_score": row.as_ref().map(|r| r.best_score),
+        }),
+    )))
+}
+
+/// Parent Area: every challenge in curriculum order, for the worksheet picker.
+/// Content only (no progress), so no profile is needed.
+async fn parent_challenges(
+    State(state): State<AppState>,
+    _current: CurrentUser,
+    _parent: ParentAccess,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let items: Vec<Value> = content
+        .ordered_units()
+        .flat_map(|unit| {
+            let domain = content.domains.iter().find(|d| d.id == unit.domain);
+            unit.challenges
+                .iter()
+                .filter_map(|cid| content.challenges.get(cid))
+                .map(move |ch| {
+                    json!({
+                        "id": ch.id,
+                        "title": ch.title,
+                        "level": ch.level,
+                        "stage": stage_for_level(ch.level),
+                        "domain": unit.domain,
+                        "domain_title": domain.map(|d| d.title.clone()),
+                        "unit_id": unit.id,
+                        "unit_title": unit.title,
+                        "problem_count": ch.problems.len(),
+                        "max_score": ch.max_score(),
+                    })
+                })
+        })
+        .collect();
+    Ok(Json(Value::Array(items)))
+}
+
+/// Parent Area: full challenge content (with answers) for printing.
+async fn parent_challenge_detail(
+    State(state): State<AppState>,
+    _current: CurrentUser,
+    _parent: ParentAccess,
+    Path(id): Path<String>,
+) -> ApiResult<Json<Value>> {
+    let content = &state.content;
+    let ch = content
+        .challenges
+        .get(&id)
+        .ok_or_else(|| ApiError::not_found("Tantangan tidak ditemukan."))?;
+    let unit = content.units.get(&ch.unit);
+    let domain = unit.and_then(|u| content.domains.iter().find(|d| d.id == u.domain));
+    let v = serde_json::to_value(ch).map_err(anyhow::Error::from)?;
+    Ok(Json(with_fields(
+        v,
+        json!({
+            "stage": stage_for_level(ch.level),
+            "domain": unit.map(|u| u.domain.clone()),
+            "domain_title": domain.map(|d| d.title.clone()),
+            "unit_title": unit.map(|u| u.title.clone()),
+            "max_score": ch.max_score(),
         }),
     )))
 }

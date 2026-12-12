@@ -2277,3 +2277,65 @@ async fn stickers_effort_and_mastery_milestones() {
 
     app.cleanup().await;
 }
+
+#[tokio::test]
+async fn parent_challenges_for_printing() {
+    let app = TestApp::spawn().await;
+    // No profile selected and no PIN yet: parent endpoints are open.
+    let r = app.get("/api/parent/challenges").await;
+    assert_eq!(r.status, StatusCode::OK, "{:?}", r.body);
+    let list = r.body.as_array().unwrap();
+    assert_eq!(list.len(), 1);
+    let c = &list[0];
+    assert_eq!(c["id"], "tantangan-pola-l1");
+    assert_eq!(c["unit_id"], "pola-l1-pola-gambar");
+    assert_eq!(c["level"], 1);
+    assert_eq!(c["stage"], "sd-awal");
+    assert_eq!(c["problem_count"], 2);
+    assert_eq!(c["max_score"], 7);
+    assert!(c["unit_title"].is_string());
+    assert!(c["domain_title"].is_string());
+
+    let r = app.get("/api/parent/challenges/tantangan-pola-l1").await;
+    assert_eq!(r.status, StatusCode::OK, "{:?}", r.body);
+    assert_eq!(r.body["max_score"], 7);
+    assert_eq!(r.body["stage"], "sd-awal");
+    let probs = r.body["problems"].as_array().unwrap();
+    assert_eq!(probs.len(), 2);
+    for p in probs {
+        assert!(p["answer"].is_object());
+        assert!(p["points"].is_number());
+        assert!(p["hints"].is_array());
+    }
+    for k in ["stars", "completed", "best_score"] {
+        assert!(r.body.get(k).is_none(), "no progress field {k}");
+    }
+
+    let r = app.get("/api/parent/challenges/nope").await;
+    assert_eq!(r.status, StatusCode::NOT_FOUND);
+    assert_eq!(r.body["code"], "not_found");
+
+    // Logged out
+    let anon = TestApp::new_client();
+    let r = app
+        .req_with(&anon, Method::GET, "/api/parent/challenges", None)
+        .await;
+    assert_eq!(r.status, StatusCode::UNAUTHORIZED);
+
+    // PIN set: another device on the same account, without the parent cookie, is locked out.
+    let r = app.post("/api/parent/pin", json!({ "pin": "1234" })).await;
+    assert_eq!(r.status, StatusCode::OK);
+    let other = app.logged_in_client().await;
+    for path in [
+        "/api/parent/challenges",
+        "/api/parent/challenges/tantangan-pola-l1",
+    ] {
+        let r = app.req_with(&other, Method::GET, path, None).await;
+        assert_eq!(r.status, StatusCode::FORBIDDEN, "{path}");
+        assert_eq!(r.body["code"], "parent_locked");
+    }
+    // The device that set the PIN is unlocked.
+    let r = app.get("/api/parent/challenges").await;
+    assert_eq!(r.status, StatusCode::OK);
+    app.cleanup().await;
+}

@@ -125,7 +125,7 @@ Tema mengikuti **level unit yang sedang dibuka**. Anak 7 tahun yang mencoba unit
 6. **Soal**: pilihan ganda (bergambar atau teks), isian angka, pecahan, atau jawaban singkat.
 7. **Umpan Balik**: panel bawah hijau (benar) / oranye (coba lagi) + penjelasan.
 8. **Hasil Sesi**: bintang, jumlah benar, pujian usaha.
-9. **Area Orang Tua**: ringkasan per profil, peta keterampilan (bidang × level), soal yang sering salah, kelola profil (nama, avatar, kelas), akun.
+9. **Area Orang Tua**: ringkasan per profil, peta keterampilan (bidang × level), soal yang sering salah, cetak lembar kerja (soal yang sering salah dan Tantangan, dengan kunci jawaban), kelola profil (nama, avatar, kelas), akun.
 
 ## 5. Format Konten
 
@@ -285,6 +285,8 @@ POST   /api/parent/pin {pin, current_pin?}
 POST   /api/parent/unlock {pin}
 POST   /api/parent/lock
 GET    /api/parent/report/:profile_id       -> {profile, skill_map:[{domain,level,mastery,attempts}], weak_problems, recent_attempts, lesson_signals, recent_days, lessons, challenges, simulasi}
+GET    /api/parent/challenges               -> [{id,title,level,stage,domain,domain_title,unit_id,unit_title,problem_count,max_score}]
+GET    /api/parent/challenges/:id           -> challenge + answers (lembar kerja)
 ```
 Endpoint siswa mengembalikan 401 `{"error": "..."}` jika belum memilih profil.
 
