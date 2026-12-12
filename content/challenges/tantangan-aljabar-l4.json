@@ -6,169 +6,243 @@
   "time_limit_minutes": null,
   "problems": [
     {
-      "id": "tantangan-aljabar-l4-p01",
-      "prompt": "Berapa hasil 72 : 8 × 3 − 4 × 5?",
+      "id": "tantangan-aljabar-l4-p11",
+      "prompt": "Rina menulis 8 − 2 × 3 + 1. Ia ingin memasang tanda kurung supaya hasilnya tepat 24. Penulisan mana yang hasilnya 24?",
       "visual": null,
       "answer": {
-        "type": "number",
-        "value": 7
+        "type": "choice",
+        "options": [
+          "8 − 2 × 3 + 1",
+          "(8 − 2) × 3 + 1",
+          "8 − 2 × (3 + 1)",
+          "8 − (2 × 3 + 1)",
+          "(8 − 2) × (3 + 1)"
+        ],
+        "correct": 4
       },
       "hints": [
-        "Kali dan bagi dari kiri ke kanan dulu."
+        "Ingat: yang di dalam kurung dikerjakan lebih dulu, lalu kali-bagi, baru tambah-kurang.",
+        "24 bisa didapat dari perkalian dua bilangan. Bilangan berapa saja yang bisa muncul dari 8 dan 2, lalu dari 3 dan 1?"
       ],
-      "explanation": "72 : 8 = 9, 9 × 3 = 27, 4 × 5 = 20, lalu 27 − 20 = 7.",
+      "explanation": "Hitung setiap pilihan. Tanpa kurung: 8 − 6 + 1 = 3. (8 − 2) × 3 + 1 = 18 + 1 = 19. 8 − 2 × (3 + 1) = 8 − 8 = 0. 8 − (2 × 3 + 1) = 8 − 7 = 1. (8 − 2) × (3 + 1) = 6 × 4 = 24. Jadi penulisan yang benar adalah (8 − 2) × (3 + 1).",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-aljabar-l4-p02",
-      "prompt": "Berapa hasil 45 × 12 − 45 × 2?",
+      "id": "tantangan-aljabar-l4-p12",
+      "prompt": "Berapa hasil 45 × 98 + 45 × 2?",
       "visual": null,
       "answer": {
-        "type": "number",
-        "value": 450
+        "type": "choice",
+        "options": [
+          "450",
+          "4.410",
+          "4.500",
+          "4.590",
+          "8.910"
+        ],
+        "correct": 2
       },
       "hints": [
-        "45 × (12 − 2)."
+        "Kedua perkalian sama-sama memuat 45.",
+        "Coba tulis sebagai 45 × (… + …)."
       ],
-      "explanation": "45 × 10 = 450.",
+      "explanation": "Gunakan sifat distributif: 45 × 98 + 45 × 2 = 45 × (98 + 2) = 45 × 100 = 4.500.",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-aljabar-l4-p03",
-      "prompt": "Jumlah dua bilangan 75 dan selisihnya 15. Berapa hasil kali kedua bilangan itu?",
-      "visual": null,
+      "id": "tantangan-aljabar-l4-p13",
+      "prompt": "Dina dan Eko mengumpulkan kerang di pantai. Jumlah kerang mereka 54 buah. Kerang Dina 12 buah lebih banyak daripada kerang Eko. Berapa buah kerang Eko? (Gambar tidak berskala.)",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"35\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Dina</text><rect x=\"60\" y=\"18\" width=\"140\" height=\"26\"/><rect x=\"200\" y=\"18\" width=\"60\" height=\"26\" stroke-dasharray=\"5 3\"/><text x=\"230\" y=\"36\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">12</text><text x=\"10\" y=\"83\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Eko</text><rect x=\"60\" y=\"66\" width=\"140\" height=\"26\"/><text x=\"130\" y=\"84\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">?</text><path d=\"M272 18 Q282 18 282 30 L282 49 L290 55 L282 61 L282 80 Q282 92 272 92\"/><text x=\"296\" y=\"60\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">54</text></svg>"
+      },
       "answer": {
-        "type": "number",
-        "value": 1350
+        "type": "choice",
+        "options": [
+          "21",
+          "27",
+          "33",
+          "42",
+          "66"
+        ],
+        "correct": 0
       },
       "hints": [
-        "Cari dulu kedua bilangannya."
+        "Pada gambar, potong bagian 12 dari batang Dina. Apa yang terjadi dengan kedua batang?",
+        "Setelah dipotong, kedua batang sama panjang. Berapa jumlah keduanya sekarang?"
       ],
-      "explanation": "Bilangannya (75 + 15) : 2 = 45 dan 30. 45 × 30 = 1.350.",
+      "explanation": "Jika 12 kerang Dina yang berlebih disisihkan, sisa kerang ada 54 − 12 = 42 buah dan terbagi sama rata untuk Dina dan Eko. Jadi kerang Eko 42 : 2 = 21 buah (dan kerang Dina 21 + 12 = 33 buah). Periksa: 21 + 33 = 54 dan 33 − 21 = 12.",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-aljabar-l4-p04",
-      "prompt": "Berapa hasil 4 × 25 × 7 × 4?",
+      "id": "tantangan-aljabar-l4-p14",
+      "prompt": "Umur Ibu sekarang 38 tahun. Kedua anaknya, Bayu dan Lala, sekarang berumur 9 tahun dan 5 tahun. Berapa tahun lagi jumlah umur Bayu dan Lala sama dengan umur Ibu?",
       "visual": null,
       "answer": {
-        "type": "number",
-        "value": 2800
+        "type": "choice",
+        "options": [
+          "8",
+          "12",
+          "14",
+          "24",
+          "48"
+        ],
+        "correct": 3
       },
       "hints": [
-        "Pasangkan 4 × 25 = 100."
+        "Setiap tahun, umur Ibu bertambah 1 tahun. Bertambah berapa tahun jumlah umur kedua anak setiap tahun?",
+        "Hitung dulu selisih umur Ibu dengan jumlah umur kedua anak sekarang. Selisih itu berkurang berapa setiap tahun?"
       ],
-      "explanation": "4 × 25 = 100, 7 × 4 = 28, lalu 100 × 28 = 2.800.",
+      "explanation": "Sekarang jumlah umur kedua anak 9 + 5 = 14 tahun, jadi selisihnya dengan umur Ibu 38 − 14 = 24 tahun. Setiap tahun jumlah umur kedua anak bertambah 2, sedangkan umur Ibu bertambah 1, sehingga selisihnya berkurang 1 tahun setiap tahun. Selisih 24 habis setelah 24 tahun. Periksa: 24 tahun lagi Ibu berumur 62 tahun, Bayu 33 tahun, dan Lala 29 tahun; 33 + 29 = 62.",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-aljabar-l4-p05",
-      "prompt": "Uang Siti dan Rina berjumlah Rp50.000. Jika Siti memberi Rina Rp5.000, uang mereka menjadi sama. Berapa rupiah uang Siti mula-mula?",
+      "id": "tantangan-aljabar-l4-p15",
+      "prompt": "Ani, Budi, dan Citra mempunyai 89 stiker seluruhnya. Stiker Budi 7 lebih banyak daripada stiker Ani. Stiker Citra 9 lebih banyak daripada stiker Budi. Berapa banyak stiker Citra?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 30000,
-        "unit": "rupiah"
+        "value": 38,
+        "unit": "stiker"
       },
       "hints": [
-        "Setelah memberi, masing-masing punya Rp25.000.",
-        "Sebelum memberi, Siti punya Rp5.000 lebih banyak dari Rp25.000."
+        "Bandingkan stiker Budi dan Citra dengan stiker Ani. Citra punya berapa lebih banyak daripada Ani?",
+        "Jika semua kelebihan disisihkan, ketiga anak punya stiker sama banyak."
       ],
-      "explanation": "Setelah memberi, masing-masing Rp25.000. Jadi uang Siti mula-mula 25.000 + 5.000 = Rp30.000.",
+      "explanation": "Citra punya 7 + 9 = 16 stiker lebih banyak daripada Ani. Jika kelebihan Budi (7) dan kelebihan Citra (16) disisihkan, tersisa 89 − 7 − 16 = 66 stiker yang terbagi sama untuk tiga anak, yaitu 66 : 3 = 22. Jadi Ani 22, Budi 22 + 7 = 29, dan Citra 29 + 9 = 38 stiker. Periksa: 22 + 29 + 38 = 89.",
       "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-aljabar-l4-p06",
-      "prompt": "Berapa hasil 2 + 4 + 6 + 8 + 10 − 1 − 3 − 5 − 7 − 9?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 5
+      "id": "tantangan-aljabar-l4-p16",
+      "prompt": "Pak Darto memelihara ayam dan kambing. Ia menghitung ada 25 kepala dan 74 kaki. Berapa ekor kambing Pak Darto?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Ayam",
+          "Kambing",
+          "Seluruhnya"
+        ],
+        "rows": [
+          [
+            "Kaki per ekor",
+            "2",
+            "4",
+            "–"
+          ],
+          [
+            "Banyak ekor",
+            "?",
+            "?",
+            "25"
+          ],
+          [
+            "Banyak kaki",
+            "?",
+            "?",
+            "74"
+          ]
+        ]
       },
-      "hints": [
-        "Pasangkan (2 − 1) + (4 − 3) + ..."
-      ],
-      "explanation": "Ada 5 pasangan yang masing-masing bernilai 1, jadi hasilnya 5.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-aljabar-l4-p07",
-      "prompt": "Umur kakek sekarang 66 tahun dan umur cucunya 6 tahun. Berapa tahun lagi umur kakek tepat 6 kali umur cucunya?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 6,
-        "unit": "tahun"
-      },
-      "hints": [
-        "Selisih umur tetap 60 tahun = 5 kali umur cucu saat itu."
-      ],
-      "explanation": "5 × umur cucu = 60, jadi umur cucu 12 tahun. 12 − 6 = 6 tahun lagi. Periksa: 72 = 6 × 12.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-aljabar-l4-p08",
-      "prompt": "Di parkiran ada motor dan mobil, seluruhnya 30 kendaraan dengan 84 roda. Berapa banyak mobil?",
-      "visual": null,
       "answer": {
         "type": "number",
         "value": 12,
-        "unit": "mobil"
+        "unit": "ekor"
       },
       "hints": [
-        "Anggap semua motor: 60 roda."
+        "Andaikan dulu semua hewan itu ayam. Ada berapa kaki?",
+        "Setiap kali satu ayam diganti seekor kambing, banyak kaki bertambah 2."
       ],
-      "explanation": "Kurang 84 − 60 = 24 roda. Setiap mobil menambah 2 roda, jadi ada 12 mobil dan 18 motor.",
-      "difficulty": 3,
+      "explanation": "Andaikan 25 hewan itu semuanya ayam: kakinya 25 × 2 = 50. Kaki yang sebenarnya 74, jadi kurang 74 − 50 = 24 kaki. Setiap kambing punya 2 kaki lebih banyak daripada ayam, jadi banyak kambing 24 : 2 = 12 ekor (dan ayam 13 ekor). Periksa: 13 × 2 + 12 × 4 = 26 + 48 = 74.",
+      "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-aljabar-l4-p09",
-      "prompt": "Berapa hasil 123 × 99 + 123?",
+      "id": "tantangan-aljabar-l4-p17",
+      "prompt": "Umur Ayah sekarang 40 tahun dan umur Raka 13 tahun. Berapa tahun yang lalu umur Ayah tepat 4 kali umur Raka?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 12300
+        "value": 4,
+        "unit": "tahun"
       },
       "hints": [
-        "123 × 99 + 123 × 1."
+        "Selisih umur Ayah dan Raka selalu sama, berapa pun tahunnya.",
+        "Jika umur Raka saat itu 1 bagian, umur Ayah 4 bagian. Selisihnya berapa bagian?"
       ],
-      "explanation": "123 × (99 + 1) = 12.300.",
-      "difficulty": 3,
+      "explanation": "Selisih umur Ayah dan Raka selalu 40 − 13 = 27 tahun. Saat umur Ayah 4 kali umur Raka, selisihnya 4 − 1 = 3 bagian, jadi 1 bagian = 27 : 3 = 9 tahun. Saat itu Raka berumur 9 tahun, yaitu 13 − 9 = 4 tahun yang lalu. Periksa: 4 tahun lalu Ayah berumur 36 tahun dan 36 = 4 × 9.",
+      "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-aljabar-l4-p10",
-      "prompt": "Tiga bilangan berjumlah 110. Bilangan kedua 10 lebih besar dari bilangan pertama, dan bilangan ketiga 2 kali bilangan pertama. Berapa bilangan ketiga?",
+      "id": "tantangan-aljabar-l4-p18",
+      "prompt": "Setiap kotak pada kalimat berikut diisi tanda + atau −:\n1 □ 2 □ 3 □ 4 □ 5 □ 6 □ 7 = 10\nAda berapa cara mengisi kotak-kotak itu sehingga kalimatnya benar?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 50
+        "value": 4,
+        "unit": "cara"
       },
       "hints": [
-        "Misalkan bilangan pertama 1 bagian.",
-        "1 bagian + (1 bagian + 10) + 2 bagian = 110."
+        "Mulailah dari semua tanda +. Berapa hasilnya, dan terlalu besar berapa?",
+        "Mengganti + di depan sebuah bilangan menjadi − membuat hasilnya berkurang dua kali bilangan itu.",
+        "Bilangan-bilangan yang diberi tanda − harus berjumlah berapa? Daftarlah semua kemungkinannya dengan teliti."
       ],
-      "explanation": "4 bagian + 10 = 110, jadi 1 bagian = 25. Bilangan ketiga = 2 × 25 = 50. Periksa: 25 + 35 + 50 = 110.",
+      "explanation": "Jika semua tanda +, hasilnya 1 + 2 + … + 7 = 28, lebih 18 dari 10. Mengganti + menjadi − di depan sebuah bilangan mengurangi hasil sebanyak dua kali bilangan itu. Jadi bilangan-bilangan bertanda − (dipilih dari 2 sampai 7) harus berjumlah 18 : 2 = 9. Pilihannya: 2 + 7, 3 + 6, 4 + 5, dan 2 + 3 + 4. Tiga bilangan atau lebih yang lain selalu lebih dari 9 (yang terkecil 2 + 3 + 5 = 10), dan satu bilangan saja paling besar 7. Jadi ada 4 cara: 1 − 2 + 3 + 4 + 5 + 6 − 7, 1 + 2 − 3 + 4 + 5 − 6 + 7, 1 + 2 + 3 − 4 − 5 + 6 + 7, dan 1 − 2 − 3 − 4 + 5 + 6 + 7, masing-masing bernilai 10.",
       "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l4-p19",
+      "prompt": "Kelereng Rani 3 kali banyak kelereng Sita. Rani lalu memberikan 18 kelereng kepada Sita, dan sekarang kelereng mereka sama banyak. Berapa banyak kelereng Rani mula-mula?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"35\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Rani</text><rect x=\"60\" y=\"18\" width=\"60\" height=\"26\"/><rect x=\"120\" y=\"18\" width=\"60\" height=\"26\"/><rect x=\"180\" y=\"18\" width=\"60\" height=\"26\"/><text x=\"10\" y=\"103\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Sita</text><rect x=\"60\" y=\"86\" width=\"60\" height=\"26\"/><path d=\"M210 48 L150 80\" stroke-dasharray=\"5 3\"/><path d=\"M150 80 L162 78 M150 80 L156 70\"/><text x=\"190\" y=\"72\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">18 kelereng</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 54,
+        "unit": "kelereng"
+      },
+      "hints": [
+        "Saat kelereng mereka menjadi sama, Rani kehilangan 18 dan Sita mendapat 18. Jadi berapa selisih mereka mula-mula?",
+        "Pada gambar, berapa kotak selisih antara batang Rani dan batang Sita?"
+      ],
+      "explanation": "Rani memberi 18 kelereng dan Sita menerima 18 kelereng, lalu mereka sama banyak. Jadi mula-mula selisih mereka 18 + 18 = 36 kelereng. Pada model batang, Rani 3 kotak dan Sita 1 kotak, sehingga selisihnya 2 kotak. Jadi 1 kotak = 36 : 2 = 18 kelereng, dan Rani mula-mula punya 3 × 18 = 54 kelereng. Periksa: Sita mula-mula 18; setelah diberi, Rani 54 − 18 = 36 dan Sita 18 + 18 = 36.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-aljabar-l4-p20",
+      "prompt": "Di kebun Bu Sari ada ayam, kucing, dan kumbang. Ayam berkaki 2, kucing berkaki 4, dan kumbang berkaki 6. Banyak ayam sama dengan banyak kucing. Seluruhnya ada 18 kepala dan 84 kaki. Berapa ekor kumbang di kebun itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "ekor"
+      },
+      "hints": [
+        "Karena ayam dan kucing sama banyak, gabungkan satu ayam dan satu kucing menjadi satu pasangan. Berapa kepala dan kaki satu pasangan?",
+        "Andaikan dulu semua kepala adalah kumbang, lalu lihat berapa kaki yang kelebihan."
+      ],
+      "explanation": "Satu pasangan ayam + kucing punya 2 kepala dan 2 + 4 = 6 kaki. Andaikan 18 kepala semuanya kumbang: kakinya 18 × 6 = 108, kelebihan 108 − 84 = 24 kaki. Mengganti 2 kumbang (2 kepala, 12 kaki) dengan satu pasangan ayam + kucing (2 kepala, 6 kaki) mengurangi 6 kaki. Jadi ada 24 : 6 = 4 pasangan, yaitu 4 ayam dan 4 kucing, dan kumbangnya 18 − 8 = 10 ekor. Periksa: kepala 4 + 4 + 10 = 18; kaki 4 × 2 + 4 × 4 + 10 × 6 = 8 + 16 + 60 = 84.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
     }
   ]
 }
