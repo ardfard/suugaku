@@ -16,6 +16,7 @@ import { MathText } from '../components/MathText'
 import { Visual } from '../components/Visual'
 import { AccountSettings } from '../components/AccountSettings'
 import { DiscussionPromptCard } from '../components/DiscussionPromptCard'
+import { printPaths } from './printSources'
 
 export function ParentPage() {
   const navigate = useNavigate()
@@ -318,6 +319,7 @@ function ReportView({ profile, onLocked }: { profile: Profile; onLocked: () => v
         <div className="flex flex-col gap-6 xl:w-[420px]">
           <WeakList report={r} domains={domains} profileId={profile.id} onPreview={setPreview} onReport={setReportDraft} />
           <ActivityBars report={r} />
+          <WorksheetPicker />
         </div>
       </div>
 
@@ -504,12 +506,19 @@ function WeakList({
   const items = report.weak_problems.slice(0, 6)
   return (
     <section className="flex flex-col gap-3 rounded-card bg-surface p-6 ring-line" aria-labelledby="weak">
-      <div className="flex flex-col gap-0.5">
-        <h2 id="weak" className="m-0 text-lg font-bold text-ink">
-          Perlu perhatian
-        </h2>
-        {items.length > 0 && (
-          <p className="m-0 text-[13px] text-ink-2">Ketuk soal untuk melihat gambar, jawaban, dan pembahasan</p>
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-0.5">
+          <h2 id="weak" className="m-0 text-lg font-bold text-ink">
+            Perlu perhatian
+          </h2>
+          {items.length > 0 && (
+            <p className="m-0 text-[13px] text-ink-2">Ketuk soal untuk melihat gambar, jawaban, dan pembahasan</p>
+          )}
+        </div>
+        {report.weak_problems.length > 0 && (
+          <Button variant="secondary" size="md" aria-label="Cetak lembar soal yang sering salah" onClick={() => openPrint(printPaths.weak(profileId))}>
+            Cetak
+          </Button>
         )}
       </div>
       {items.length === 0 ? (
@@ -1560,6 +1569,74 @@ function Settings({ pinSet }: { pinSet: boolean }) {
         ) : null}
       </Dialog>
       <p className="m-0 text-xs text-ink-3">Kunci area orang tua setelah selesai supaya anak tidak bisa mengubah profil.</p>
+    </section>
+  )
+}
+
+function openPrint(path: string) {
+  window.open(path, '_blank', 'noopener')
+}
+
+function WorksheetPicker() {
+  const list = useAsync(() => api.parentChallenges(), [])
+  const levels = [...new Set((list.data ?? []).map((c) => c.level))].sort((a, b) => a - b)
+  const [level, setLevel] = useState<number | null>(null)
+  const lvl = level ?? levels[0] ?? null
+  const options = (list.data ?? []).filter((c) => c.level === lvl)
+  const [picked, setPicked] = useState<string>('')
+  const selected = options.find((c) => c.id === picked) ?? options[0]
+
+  return (
+    <section className="flex flex-col gap-3 rounded-card bg-surface p-6 ring-line" aria-labelledby="worksheets">
+      <div className="flex flex-col gap-0.5">
+        <h2 id="worksheets" className="m-0 text-lg font-bold text-ink">
+          Lembar kerja
+        </h2>
+        <p className="m-0 text-[13px] text-ink-2">Cetak Tantangan untuk latihan di kertas. Kunci jawaban ada di halaman terakhir.</p>
+      </div>
+      {list.loading ? (
+        <p className="m-0 text-ink-2">Memuat tantangan…</p>
+      ) : list.error || !list.data ? (
+        <div className="flex items-center gap-3">
+          <p className="m-0 text-ink-2">{errorMessage(list.error)}</p>
+          <Button variant="secondary" size="md" onClick={list.reload}>
+            Coba lagi
+          </Button>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="flex flex-col gap-1 text-sm font-semibold text-ink">
+            Level
+            <select
+              className="h-11 rounded-[10px] bg-surface px-3 ring-line"
+              value={lvl ?? ''}
+              onChange={(e) => {
+                setLevel(Number(e.target.value))
+                setPicked('')
+              }}
+            >
+              {levels.map((l) => (
+                <option key={l} value={l}>
+                  Level {l}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex min-w-[240px] flex-1 flex-col gap-1 text-sm font-semibold text-ink">
+            Tantangan
+            <select className="h-11 rounded-[10px] bg-surface px-3 ring-line" value={selected?.id ?? ''} onChange={(e) => setPicked(e.target.value)}>
+              {options.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.unit_title} · {c.title} ({c.problem_count} soal)
+                </option>
+              ))}
+            </select>
+          </label>
+          <Button variant="primary" size="md" disabled={!selected} onClick={() => selected && openPrint(printPaths.challenge(selected.id))}>
+            Cetak
+          </Button>
+        </div>
+      )}
     </section>
   )
 }

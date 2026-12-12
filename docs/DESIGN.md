@@ -125,7 +125,7 @@ Tema mengikuti **level unit yang sedang dibuka**. Anak 7 tahun yang mencoba unit
 6. **Soal**: pilihan ganda (bergambar atau teks), isian angka, pecahan, atau jawaban singkat.
 7. **Umpan Balik**: panel bawah hijau (benar) / oranye (coba lagi) + penjelasan.
 8. **Hasil Sesi**: bintang, jumlah benar, pujian usaha.
-9. **Area Orang Tua**: ringkasan per profil, peta keterampilan (bidang × level), soal yang sering salah, kelola profil (nama, avatar, kelas), akun.
+9. **Area Orang Tua**: ringkasan per profil, peta keterampilan (bidang × level), soal yang sering salah, cetak lembar kerja (soal yang sering salah dan Tantangan, dengan kunci jawaban), kelola profil (nama, avatar, kelas), akun.
 
 ## 5. Format Konten
 
