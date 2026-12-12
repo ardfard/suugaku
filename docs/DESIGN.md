@@ -72,7 +72,7 @@ Hierarki konten: **Bidang → Unit (satu bidang, satu level) → Pelajaran → L
 
 **Peta Keterampilan:** setiap pelajaran punya `skills`. Laporan menampilkan penguasaan per bidang per level (kisi bidang × level, berwarna menurut penguasaan).
 
-**Rencana konten:** lengkap untuk **level 1–3** (anak sekarang kelas 2, jadi satu level di depan sudah tersedia), dan **level 4** (gaya OSN SD, satu unit per bidang). Level 5–6 menyusul mengikuti umur anak.
+**Rencana konten:** lengkap untuk **level 1–3** (anak sekarang kelas 2, jadi satu level di depan sudah tersedia), dan **level 4** (satu unit per bidang; tantangan bertingkat dari gaya Kangaroo Ecolier/KMNR sampai OSN SD tingkat kabupaten). Level 5–6 menyusul mengikuti umur anak.
 
 ## 4. Keputusan UX
 

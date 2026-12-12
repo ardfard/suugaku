@@ -110,7 +110,7 @@ export function Worksheet({
             </p>
             {p.visual && (
               <div className="ws-visual mb-2 max-h-[80mm] overflow-hidden">
-                <Visual visual={p.visual} size="sm" framed={false} />
+                <Visual visual={p.visual} size={p.visual.kind === 'svg' ? 'md' : 'sm'} framed={false} />
               </div>
             )}
             <AnswerArea answer={p.answer} />

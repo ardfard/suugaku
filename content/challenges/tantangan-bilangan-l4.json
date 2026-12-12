@@ -6,168 +6,212 @@
   "time_limit_minutes": null,
   "problems": [
     {
-      "id": "tantangan-bilangan-l4-p01",
-      "prompt": "Berapa FPB dari 48 dan 72?",
+      "id": "tantangan-bilangan-l4-p11",
+      "prompt": "Bu Guru ingin menyusun 36 kursi menjadi beberapa baris yang sama panjang, tanpa ada kursi yang tersisa. Boleh semuanya dalam 1 baris, boleh juga 36 baris yang masing-masing berisi 1 kursi. Ada berapa kemungkinan banyak kursi dalam setiap baris?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "5",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Banyak kursi dalam setiap baris harus membagi habis 36.",
+        "Carilah faktor-faktor 36 secara berpasangan supaya tidak ada yang terlewat, dan hati-hati dengan pasangan yang kedua bilangannya sama."
+      ],
+      "explanation": "Banyak kursi per baris harus merupakan faktor 36. Cari berpasangan: 1 × 36, 2 × 18, 3 × 12, 4 × 9, dan 6 × 6. Faktor 36 adalah 1, 2, 3, 4, 6, 9, 12, 18, 36. Bilangan 6 hanya dihitung sekali, jadi ada 9 kemungkinan.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l4-p12",
+      "prompt": "Di sebuah taman ada tiga lampu hias. Lampu merah berkedip setiap 6 detik, lampu kuning setiap 8 detik, dan lampu hijau setiap 10 detik. Tepat pukul 19.00.00 ketiga lampu berkedip bersamaan. Berapa kali lagi ketiga lampu berkedip bersamaan setelah itu sampai pukul 19.11.00? (Kedipan pukul 19.00.00 tidak dihitung.)",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "5",
+          "6",
+          "22",
+          "27"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Tentukan dulu setiap berapa detik ketiga lampu berkedip bersamaan.",
+        "Ubah 11 menit menjadi detik, lalu hitung berapa kali selang waktu itu muat."
+      ],
+      "explanation": "Ketiga lampu berkedip bersamaan setiap KPK(6, 8, 10) detik. 6 = 2 × 3, 8 = 2 × 2 × 2, 10 = 2 × 5, jadi KPK = 2 × 2 × 2 × 3 × 5 = 120 detik = 2 menit. Dari 19.00.00 sampai 19.11.00 ada 11 menit. Ketiganya berkedip bersamaan pada pukul 19.02, 19.04, 19.06, 19.08, dan 19.10, yaitu 5 kali (berikutnya 19.12 sudah lewat).",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l4-p13",
+      "prompt": "Lantai sebuah ruangan berbentuk persegi panjang berukuran 420 cm × 360 cm. Lantai itu akan ditutup penuh dengan ubin persegi yang semuanya sama besar, tanpa ada ubin yang dipotong. Ukuran ubin dipilih yang sebesar mungkin. Berapa banyak ubin yang diperlukan?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 250\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"60\" y=\"40\" width=\"210\" height=\"180\"/><text x=\"165\" y=\"28\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">420 cm</text><text x=\"52\" y=\"135\" text-anchor=\"end\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">360 cm</text><text x=\"165\" y=\"135\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">lantai</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "13",
+          "42",
+          "60",
+          "168",
+          "378"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Panjang sisi ubin harus membagi habis 420 dan juga 360.",
+        "Setelah tahu sisi ubin, hitung berapa ubin dalam satu baris dan berapa baris."
+      ],
+      "explanation": "Sisi ubin harus membagi habis 420 dan 360, dan dipilih yang terbesar, jadi sisi ubin = FPB(420, 360). 420 = 2 × 2 × 3 × 5 × 7 dan 360 = 2 × 2 × 2 × 3 × 3 × 5, sehingga FPB = 2 × 2 × 3 × 5 = 60 cm. Dalam satu baris ada 420 : 60 = 7 ubin, dan ada 360 : 60 = 6 baris. Banyak ubin = 7 × 6 = 42 buah.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l4-p14",
+      "prompt": "Banyak kelereng Dodi lebih dari 20 dan kurang dari 40. Jika kelereng itu dikelompokkan berlima, sisanya 3. Jika dikelompokkan berempat, sisanya 1. Berapa banyak kelereng Dodi?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "23",
+          "25",
+          "28",
+          "29",
+          "33"
+        ],
+        "correct": 4
+      },
+      "hints": [
+        "Daftarlah dulu bilangan antara 20 dan 40 yang memenuhi syarat pertama.",
+        "Dari daftar itu, periksa mana yang juga memenuhi syarat kedua."
+      ],
+      "explanation": "Bilangan antara 20 dan 40 yang bersisa 3 jika dibagi 5: 23, 28, 33, 38. Periksa sisa pembagian dengan 4: 23 sisa 3, 28 sisa 0, 33 sisa 1, 38 sisa 2. Hanya 33 yang bersisa 1. Jadi kelereng Dodi 33 butir. Periksa: 33 = 6 × 5 + 3 dan 33 = 8 × 4 + 1.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-bilangan-l4-p15",
+      "prompt": "Bu Rina mempunyai 48 pensil, 72 buku tulis, dan 60 penghapus. Semua barang itu akan dibagikan ke dalam paket hadiah sehingga setiap paket berisi barang yang sama persis dan tidak ada barang yang tersisa. Bu Rina ingin membuat paket sebanyak-banyaknya. Berapa buku tulis dalam setiap paket?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 24
+        "value": 6,
+        "unit": "buku"
       },
       "hints": [
-        "48 = 2⁴ × 3 dan 72 = 2³ × 3²."
+        "Banyak paket harus membagi habis banyak setiap jenis barang.",
+        "Paket sebanyak-banyaknya berarti kamu mencari faktor bersama yang terbesar."
       ],
-      "explanation": "FPB = 2³ × 3 = 24.",
-      "difficulty": 1,
+      "explanation": "Banyak paket harus membagi habis 48, 72, dan 60, dan dipilih yang terbesar, jadi banyak paket = FPB(48, 72, 60). 48 = 2⁴ × 3, 72 = 2³ × 3², 60 = 2² × 3 × 5, sehingga FPB = 2² × 3 = 12 paket. Setiap paket berisi 48 : 12 = 4 pensil, 72 : 12 = 6 buku tulis, dan 60 : 12 = 5 penghapus. Jadi setiap paket berisi 6 buku tulis.",
+      "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-bilangan-l4-p02",
-      "prompt": "Berapa KPK dari 12 dan 18?",
+      "id": "tantangan-bilangan-l4-p16",
+      "prompt": "Dua bus melayani rute dari terminal kota. Bus A menempuh perjalanan pulang-pergi selama 38 menit, lalu beristirahat 10 menit di terminal sebelum berangkat lagi. Bus B menempuh perjalanan pulang-pergi selama 65 menit, lalu beristirahat 7 menit sebelum berangkat lagi. Pukul 06.00 kedua bus berangkat bersamaan dari terminal. Setelah berapa menit kedua bus itu berangkat bersamaan lagi untuk pertama kalinya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 144,
+        "unit": "menit"
+      },
+      "hints": [
+        "Hitung dulu setiap berapa menit masing-masing bus berangkat dari terminal.",
+        "Kapan dua kejadian yang berulang terjadi bersamaan lagi?"
+      ],
+      "explanation": "Bus A berangkat setiap 38 + 10 = 48 menit, dan bus B berangkat setiap 65 + 7 = 72 menit. Keduanya berangkat bersamaan lagi setelah KPK(48, 72) menit. 48 = 2⁴ × 3 dan 72 = 2³ × 3², jadi KPK = 2⁴ × 3² = 144 menit (pukul 08.24). Periksa: 144 = 3 × 48 = 2 × 72, dan kelipatan 72 sebelumnya, yaitu 72, bukan kelipatan 48.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l4-p17",
+      "prompt": "Bilangan 9 mempunyai tepat 3 faktor, yaitu 1, 3, dan 9. Berapakah bilangan ganjil terkecil yang mempunyai tepat 6 faktor?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 45
+      },
+      "hints": [
+        "Bilangan ganjil tidak mempunyai faktor 2. Periksa banyak faktor bilangan-bilangan ganjil satu per satu, mulai dari yang kecil.",
+        "Faktor muncul berpasangan. Bilangan dengan tepat 6 faktor mempunyai 3 pasang faktor. Bilangan ganjil seperti 15 baru mempunyai 2 pasang, yaitu 1 × 15 dan 3 × 5."
+      ],
+      "explanation": "Bilangan ganjil tidak habis dibagi 2, jadi semua faktornya juga ganjil. Periksa bilangan ganjil dari yang kecil.\n1 mempunyai 1 faktor. Bilangan prima 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 masing-masing mempunyai 2 faktor. 9 dan 25 masing-masing mempunyai 3 faktor.\nBilangan ganjil lainnya di bawah 45 mempunyai 4 faktor:\n15: 1, 3, 5, 15\n21: 1, 3, 7, 21\n27: 1, 3, 9, 27\n33: 1, 3, 11, 33\n35: 1, 5, 7, 35\n39: 1, 3, 13, 39\nBilangan 45 mempunyai faktor 1, 3, 5, 9, 15, 45, yaitu tepat 6 faktor (pasangan 1 × 45, 3 × 15, 5 × 9).\nJadi bilangan ganjil terkecil yang mempunyai tepat 6 faktor adalah 45. (Bilangan 12 mempunyai 6 faktor juga, tetapi 12 bukan bilangan ganjil.)",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-bilangan-l4-p18",
+      "prompt": "Jumlah dua bilangan asli adalah 66. FPB kedua bilangan itu 6 dan KPK-nya 180. Berapakah bilangan yang lebih besar?",
       "visual": null,
       "answer": {
         "type": "number",
         "value": 36
       },
       "hints": [
-        "12 = 2² × 3 dan 18 = 2 × 3²."
+        "Karena FPB-nya 6, kedua bilangan itu kelipatan 6.",
+        "Ingat hubungan FPB × KPK dengan kedua bilangan itu."
       ],
-      "explanation": "KPK = 2² × 3² = 36.",
-      "difficulty": 1,
+      "explanation": "Untuk dua bilangan berlaku FPB × KPK = hasil kali kedua bilangan, jadi hasil kali kedua bilangan 6 × 180 = 1.080. Karena FPB-nya 6, keduanya kelipatan 6. Pasangan kelipatan 6 yang berjumlah 66: 6 + 60, 12 + 54, 18 + 48, 24 + 42, 30 + 36. Hasil kalinya berturut-turut 360, 648, 864, 1.008, dan 1.080. Hanya 30 dan 36 yang hasil kalinya 1.080. Periksa: FPB(30, 36) = 6 dan KPK(30, 36) = 180. Jadi bilangan yang lebih besar adalah 36.",
+      "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     },
     {
-      "id": "tantangan-bilangan-l4-p03",
-      "prompt": "Berapa banyak faktor dari 48?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 10
+      "id": "tantangan-bilangan-l4-p19",
+      "prompt": "Di sebuah aula ada 150 lampu yang diberi nomor 1 sampai 150, dan setiap lampu punya sakelar sendiri. Mula-mula semua lampu mati. Lalu 150 anak masuk satu per satu. Anak ke-1 menekan sakelar semua lampu. Anak ke-2 menekan sakelar lampu nomor 2, 4, 6, 8, dan seterusnya. Anak ke-3 menekan sakelar lampu nomor 3, 6, 9, dan seterusnya. Begitu seterusnya: anak ke-k menekan sakelar setiap lampu yang nomornya kelipatan k. Setiap kali sakelar ditekan, lampu yang mati menjadi menyala dan lampu yang menyala menjadi mati. Setelah anak ke-150 selesai, berapa lampu yang menyala?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><circle cx=\"30\" cy=\"30\" r=\"12\"/><rect x=\"24\" y=\"42\" width=\"12\" height=\"7\"/><text x=\"30\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">1</text><circle cx=\"66\" cy=\"30\" r=\"12\"/><rect x=\"60\" y=\"42\" width=\"12\" height=\"7\"/><text x=\"66\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><circle cx=\"102\" cy=\"30\" r=\"12\"/><rect x=\"96\" y=\"42\" width=\"12\" height=\"7\"/><text x=\"102\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">3</text><circle cx=\"138\" cy=\"30\" r=\"12\"/><rect x=\"132\" y=\"42\" width=\"12\" height=\"7\"/><text x=\"138\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">4</text><circle cx=\"174\" cy=\"30\" r=\"12\"/><rect x=\"168\" y=\"42\" width=\"12\" height=\"7\"/><text x=\"174\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">5</text><circle cx=\"210\" cy=\"30\" r=\"12\"/><rect x=\"204\" y=\"42\" width=\"12\" height=\"7\"/><text x=\"210\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">6</text><circle cx=\"246\" cy=\"30\" r=\"12\"/><rect x=\"240\" y=\"42\" width=\"12\" height=\"7\"/><text x=\"246\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">7</text><circle cx=\"310\" cy=\"30\" r=\"12\"/><rect x=\"304\" y=\"42\" width=\"12\" height=\"7\"/><text x=\"310\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">150</text><text x=\"276\" y=\"34\" text-anchor=\"middle\" font-size=\"16\" fill=\"currentColor\" stroke=\"none\">…</text><text x=\"170\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Mula-mula semua lampu mati.</text></svg>"
       },
-      "hints": [
-        "Cari berpasangan: 1 × 48, 2 × 24, ..."
-      ],
-      "explanation": "Pasangan: 1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8. Ada 10 faktor.",
-      "difficulty": 1,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-bilangan-l4-p04",
-      "prompt": "Pak Budi punya 60 buku dan 84 pensil. Semuanya dibagikan sama rata kepada beberapa siswa tanpa sisa. Paling banyak berapa siswa?",
-      "visual": null,
       "answer": {
         "type": "number",
         "value": 12,
-        "unit": "siswa"
+        "unit": "lampu"
       },
       "hints": [
-        "Banyak siswa membagi 60 dan 84."
+        "Ambil satu lampu, misalnya lampu nomor 18. Anak ke berapa saja yang menekan sakelarnya, dan berapa kali seluruhnya?",
+        "Lampu yang akhirnya menyala ditekan sebanyak bilangan ganjil kali. Bilangan seperti apa yang banyak faktornya ganjil?"
       ],
-      "explanation": "FPB(60, 84) = 12. Setiap siswa mendapat 5 buku dan 7 pensil.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-bilangan-l4-p05",
-      "prompt": "Bus A berangkat setiap 15 menit dan bus B setiap 20 menit. Keduanya berangkat bersama pukul 06.00. Berapa kali mereka berangkat bersama dari pukul 06.00 sampai 12.00 (termasuk keduanya)?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 7
-      },
-      "hints": [
-        "KPK(15, 20) = 60 menit.",
-        "Hitung 06.00, 07.00, ..., 12.00."
-      ],
-      "explanation": "Mereka bersama setiap 60 menit: pukul 06.00, 07.00, 08.00, 09.00, 10.00, 11.00, 12.00. Ada 7 kali.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-bilangan-l4-p06",
-      "prompt": "Berapa bilangan dua angka terbesar yang habis dibagi 4 dan juga habis dibagi 6?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 96
-      },
-      "hints": [
-        "Bilangan itu kelipatan KPK(4, 6) = 12."
-      ],
-      "explanation": "Kelipatan 12 dua angka terbesar: 12 × 8 = 96.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-bilangan-l4-p07",
-      "prompt": "Berapa jumlah semua faktor dari 28?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 56
-      },
-      "hints": [
-        "Faktor 28: 1, 2, 4, 7, 14, 28."
-      ],
-      "explanation": "1 + 2 + 4 + 7 + 14 + 28 = 56.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-bilangan-l4-p08",
-      "prompt": "Berapa bilangan asli terkecil yang lebih dari 2 dan jika dibagi 3, 4, atau 5 selalu bersisa 2?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 62
-      },
-      "hints": [
-        "Bilangan − 2 habis dibagi 3, 4, dan 5."
-      ],
-      "explanation": "Bilangan − 2 adalah kelipatan KPK(3, 4, 5) = 60. Yang terkecil: 60 + 2 = 62.",
+      "explanation": "Lampu nomor n ditekan oleh anak ke-k jika k membagi habis n, jadi lampu itu ditekan sebanyak banyaknya faktor n. Lampu mula-mula mati, jadi lampu menyala di akhir jika ditekan ganjil kali, yaitu jika banyak faktornya ganjil. Faktor selalu berpasangan (misalnya 18: 1 × 18, 2 × 9, 3 × 6), kecuali pada bilangan kuadrat yang punya pasangan kembar (misalnya 16: 4 × 4), sehingga hanya bilangan kuadrat yang banyak faktornya ganjil. Bilangan kuadrat dari 1 sampai 150: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 (13 × 13 = 169 sudah lebih dari 150). Jadi ada 12 lampu yang menyala.",
       "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     },
     {
-      "id": "tantangan-bilangan-l4-p09",
-      "prompt": "Bilangan asli a dan b dengan a ≤ b memenuhi FPB(a, b) = 6 dan KPK(a, b) = 72. Ada berapa pasangan (a, b)?",
+      "id": "tantangan-bilangan-l4-p20",
+      "prompt": "Bu Ina mempunyai lebih dari 100 butir telur. Jika telur itu dimasukkan ke kotak berisi 2 butir, tersisa 1 butir. Jika dimasukkan ke kotak berisi 3 butir, tersisa 2 butir. Jika dimasukkan ke kotak berisi 4 butir, tersisa 3 butir. Paling sedikit berapa butir telur Bu Ina?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 2
+        "value": 107,
+        "unit": "butir"
       },
       "hints": [
-        "Tulis a = 6x dan b = 6y dengan FPB(x, y) = 1.",
-        "Maka KPK = 6xy = 72, jadi xy = 12."
+        "Perhatikan sisanya: setiap kali, sisa kurang berapa dari isi satu kotak penuh?",
+        "Apa yang terjadi jika ada 1 butir telur lagi?"
       ],
-      "explanation": "xy = 12 dengan x ≤ y dan FPB(x, y) = 1: (1, 12) dan (3, 4). Pasangan (2, 6) gagal karena FPB(2, 6) = 2. Jadi (6, 72) dan (18, 24): 2 pasangan.",
+      "explanation": "Setiap sisa kurang 1 dari isi kotak (1 = 2 − 1, 2 = 3 − 1, 3 = 4 − 1). Jadi jika ditambah 1 butir, banyak telur habis dibagi 2, 3, dan 4, artinya kelipatan KPK(2, 3, 4) = 12 (bukan 2 × 3 × 4 = 24). Jadi banyak telur adalah 12, 24, 36, … dikurangi 1, yaitu 11, 23, 35, 47, 59, 71, 83, 95, 107, … Yang terkecil lebih dari 100 adalah 108 − 1 = 107. Periksa: 107 = 53 × 2 + 1 = 35 × 3 + 2 = 26 × 4 + 3.",
       "difficulty": 3,
       "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-bilangan-l4-p10",
-      "prompt": "Berapa banyak bilangan asli n dari 1 sampai 100 sehingga FPB(n, 12) = 1?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 33
-      },
-      "hints": [
-        "FPB(n, 12) = 1 berarti n tidak habis dibagi 2 dan tidak habis dibagi 3.",
-        "Hitung yang habis dibagi 2 atau 3, lalu kurangkan dari 100."
-      ],
-      "explanation": "Habis dibagi 2: 50. Habis dibagi 3: 33. Habis dibagi 6: 16 (terhitung dua kali). Habis dibagi 2 atau 3: 50 + 33 − 16 = 67. Jadi 100 − 67 = 33.",
-      "difficulty": 3,
-      "source": null,
-      "points": 1
+      "points": 5
     }
   ]
 }

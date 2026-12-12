@@ -97,3 +97,29 @@ describe('Worksheet choice option layout', () => {
     expect(optionsOl(render(['Pukul sepuluh lewat lima', 'Pukul sembilan tepat']))).toContain('grid-cols-2')
   })
 })
+
+describe('Worksheet visual sizing', () => {
+  const render = (visual: WorksheetProblem['visual']) =>
+    renderToStaticMarkup(
+      <Worksheet
+        title="T"
+        subtitle="S"
+        childName=""
+        problems={[{ id: 'v1', prompt: 'Lihat gambar', visual, answer: { type: 'number', value: 1 }, explanation: null }]}
+        workSpace="lg"
+        printedOn={new Date('2026-12-12T03:00:00Z')}
+      />,
+    )
+  test('svg visuals print at 360px', () => {
+    const html = render({ kind: 'svg', svg: '<svg viewBox="0 0 10 10"><rect width="10" height="10"/></svg>' })
+    expect(html).toContain('svg-visual')
+    expect(html).toContain('width:360px')
+    expect(html).not.toContain('width:120px')
+  })
+  test('non-svg visuals keep sm size', () => {
+    const html = render({ kind: 'clock', hour: 3, minute: 0 })
+    expect(html).toContain('width="110"')
+    expect(html).not.toContain('width="220"')
+    expect(html).not.toContain('width:360px')
+  })
+})

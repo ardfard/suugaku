@@ -6,176 +6,234 @@
   "time_limit_minutes": null,
   "problems": [
     {
-      "id": "tantangan-geometri-l4-p01",
-      "prompt": "Dua sudut segitiga 45° dan 65°. Berapa sudut ketiga?",
-      "visual": null,
+      "id": "tantangan-geometri-l4-p11",
+      "prompt": "Titik A, O, dan B terletak pada satu garis lurus. Dari titik O ditarik dua sinar sehingga terbentuk tiga sudut seperti pada gambar. Sudut yang ketiga besarnya 48°. Sudut yang ditandai 2x besarnya dua kali sudut yang ditandai x. Berapa besar sudut yang ditandai 2x?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><line x1=\"20\" y1=\"140\" x2=\"280\" y2=\"140\"/><line x1=\"150\" y1=\"140\" x2=\"223.6\" y2=\"58.3\"/><line x1=\"150\" y1=\"140\" x2=\"70.9\" y2=\"63.6\"/><path d=\"M182 140 A32 32 0 0 0 171.4 116.2\" stroke-width=\"1.5\"/><path d=\"M167.4 120.7 A26 26 0 0 0 131.3 121.9\" stroke-width=\"1.5\"/><path d=\"M122.7 113.6 A38 38 0 0 0 112 140\" stroke-width=\"1.5\"/><text x=\"201.2\" y=\"122.2\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">48°</text><text x=\"148.3\" y=\"97\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">2x</text><text x=\"96.2\" y=\"123.3\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">x</text><text x=\"20\" y=\"162\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"150\" y=\"162\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">O</text><text x=\"280\" y=\"162\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">B</text></svg>"
+      },
       "answer": {
-        "type": "number",
-        "value": 70,
-        "unit": "°"
+        "type": "choice",
+        "options": [
+          "44°",
+          "66°",
+          "88°",
+          "104°",
+          "132°"
+        ],
+        "correct": 2
       },
       "hints": [
-        "180° − 45° − 65°"
+        "Ketiga sudut itu bersama-sama membentuk sudut lurus. Berapa derajat sudut lurus?",
+        "Sudut x dan sudut 2x bersama-sama sama dengan tiga sudut x."
       ],
-      "explanation": "180° − 110° = 70°.",
+      "explanation": "Sudut lurus besarnya 180°. Jadi x + 2x + 48° = 180°, sehingga tiga sudut x = 180° − 48° = 132°. Satu sudut x = 132° : 3 = 44°. Sudut yang ditandai 2x = 2 × 44° = 88°.",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-geometri-l4-p02",
-      "prompt": "Berapa luas segitiga dengan alas 14 cm dan tinggi 9 cm?",
-      "visual": null,
+      "id": "tantangan-geometri-l4-p12",
+      "prompt": "Jam di dinding kelas menunjukkan pukul 3.30 seperti pada gambar. Berapa besar sudut terkecil yang dibentuk oleh jarum jam (jarum pendek) dan jarum menit (jarum panjang)?",
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 30
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "15°",
+          "60°",
+          "75°",
+          "90°",
+          "105°"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Jarak antara dua angka yang berdekatan pada jam adalah 360° : 12 = 30°.",
+        "Pada pukul 3.30, jarum pendek tidak tepat menunjuk angka 3. Dalam setengah jam, jarum pendek bergerak setengah jalan menuju angka 4."
+      ],
+      "explanation": "Jarum menit menunjuk angka 6. Jarum pendek bergerak 30° tiap jam, jadi dalam setengah jam ia bergerak 15° dari angka 3 menuju angka 4. Dari angka 3 ke angka 6 ada 3 × 30° = 90°. Karena jarum pendek sudah maju 15° mendekati angka 6, sudutnya 90° − 15° = 75°.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l4-p13",
+      "prompt": "Segitiga ABC adalah segitiga sama kaki dengan AB = AC. Sisi BC diperpanjang sampai titik D sehingga sudut ACD = 112°, seperti pada gambar. Berapa besar sudut BAC?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 230\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"120,26.7 50,200 190,200\"/><line x1=\"190\" y1=\"200\" x2=\"280\" y2=\"200\"/><line x1=\"91.5\" y1=\"116\" x2=\"78.5\" y2=\"110.7\"/><line x1=\"161.5\" y1=\"110.7\" x2=\"148.5\" y2=\"116\"/><path d=\"M214 200 A24 24 0 0 0 181 177.7\" stroke-width=\"1.5\"/><text x=\"216.4\" y=\"171.8\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">112°</text><path d=\"M110.3 50.9 A26 26 0 0 0 129.7 50.9\" stroke-width=\"1.5\"/><text x=\"120\" y=\"78.7\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"120\" y=\"18.7\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"50\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"190\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"280\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">D</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "34°",
+          "44°",
+          "56°",
+          "68°",
+          "112°"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Sudut ACB dan sudut ACD terletak pada satu garis lurus.",
+        "Pada segitiga sama kaki dengan AB = AC, dua sudut yang menghadap sisi yang sama panjang, yaitu sudut B dan sudut C, besarnya sama."
+      ],
+      "explanation": "Sudut ACB dan ACD membentuk sudut lurus, jadi sudut ACB = 180° − 112° = 68°. Karena AB = AC, sudut ABC = sudut ACB = 68°. Jumlah sudut segitiga 180°, sehingga sudut BAC = 180° − 68° − 68° = 44°.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l4-p14",
+      "prompt": "Pada kertas berpetak, setiap persegi kecil bersisi 1 cm. Segitiga ABC siku-siku di B dan ketiga titik sudutnya tepat berada pada titik-titik petak, seperti pada gambar. Berapa luas segitiga ABC?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><g stroke-width=\"1\" opacity=\"0.45\"><line x1=\"10\" y1=\"20\" x2=\"10\" y2=\"180\"/><line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"180\"/><line x1=\"90\" y1=\"20\" x2=\"90\" y2=\"180\"/><line x1=\"130\" y1=\"20\" x2=\"130\" y2=\"180\"/><line x1=\"170\" y1=\"20\" x2=\"170\" y2=\"180\"/><line x1=\"210\" y1=\"20\" x2=\"210\" y2=\"180\"/><line x1=\"250\" y1=\"20\" x2=\"250\" y2=\"180\"/><line x1=\"290\" y1=\"20\" x2=\"290\" y2=\"180\"/><line x1=\"10\" y1=\"180\" x2=\"290\" y2=\"180\"/><line x1=\"10\" y1=\"140\" x2=\"290\" y2=\"140\"/><line x1=\"10\" y1=\"100\" x2=\"290\" y2=\"100\"/><line x1=\"10\" y1=\"60\" x2=\"290\" y2=\"60\"/><line x1=\"10\" y1=\"20\" x2=\"290\" y2=\"20\"/></g><polygon points=\"50,100 130,180 250,60\" stroke-width=\"2.5\"/><polyline points=\"121.5,171.5 130,163 138.5,171.5\" stroke-width=\"1.5\"/><text x=\"38\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"130\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"258\" y=\"52\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">C</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "6 cm²",
+          "7,5 cm²",
+          "8,5 cm²",
+          "9 cm²",
+          "15 cm²"
+        ],
+        "correct": 0
+      },
+      "hints": [
+        "Coba lihat bagian di sekitar segitiga yang mengikuti garis petak.",
+        "Sisi-sisi segitiga ini miring, jadi sulit diukur langsung. Coba gambar persegi panjang terkecil yang mengurung segitiga itu dengan sisi-sisi mengikuti garis petak.",
+        "Bagian persegi panjang di luar segitiga terdiri atas beberapa segitiga siku-siku yang sisi tegaknya mengikuti garis petak."
+      ],
+      "explanation": "Persegi panjang terkecil yang mengurung segitiga ABC berukuran 5 cm × 3 cm, luasnya 15 cm². Di luar segitiga ABC ada tiga segitiga siku-siku: di dekat A dan B dengan sisi tegak 2 cm dan 2 cm (luas 2 × 2 : 2 = 2 cm²), di dekat B dan C dengan sisi tegak 3 cm dan 3 cm (luas 3 × 3 : 2 = 4,5 cm²), dan di dekat A dan C dengan sisi tegak 5 cm dan 1 cm (luas 5 × 1 : 2 = 2,5 cm²). Jumlahnya 2 + 4,5 + 2,5 = 9 cm². Jadi luas segitiga ABC = 15 − 9 = 6 cm².",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-geometri-l4-p15",
+      "prompt": "ABCD adalah persegi panjang dengan panjang AB = 12 cm dan lebar AD = 8 cm. Titik E terletak pada sisi DC dengan DE = 4 cm, dan titik F terletak pada sisi BC dengan CF = 3 cm. Berapa luas segitiga AEF yang diarsir?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 240\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"55,200 135,40 295,100\" fill=\"currentColor\" fill-opacity=\"0.25\"/><rect x=\"55\" y=\"40\" width=\"240\" height=\"160\"/><text x=\"45\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"305\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"305\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"45\" y=\"34\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"135\" y=\"32\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"307\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">F</text><text x=\"175\" y=\"220\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">12 cm</text><text x=\"47\" y=\"125\" text-anchor=\"end\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">8 cm</text><text x=\"95\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">4 cm</text><text x=\"303\" y=\"75\" text-anchor=\"start\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">3 cm</text></svg>"
+      },
       "answer": {
         "type": "number",
-        "value": 63,
+        "value": 38,
         "unit": "cm²"
       },
       "hints": [
-        "alas × tinggi : 2"
+        "Mengukur alas dan tinggi segitiga AEF secara langsung sulit. Perhatikan bagian persegi panjang yang tidak diarsir.",
+        "Bagian yang tidak diarsir terdiri atas tiga segitiga siku-siku. Cari dulu panjang EC dan FB."
       ],
-      "explanation": "14 × 9 : 2 = 63 cm².",
-      "difficulty": 1,
+      "explanation": "Luas persegi panjang = 12 × 8 = 96 cm². EC = 12 − 4 = 8 cm dan FB = 8 − 3 = 5 cm. Tiga segitiga yang tidak diarsir: segitiga ADE = 8 × 4 : 2 = 16 cm², segitiga ECF = 8 × 3 : 2 = 12 cm², dan segitiga ABF = 12 × 5 : 2 = 30 cm². Jumlahnya 16 + 12 + 30 = 58 cm². Jadi luas segitiga AEF = 96 − 58 = 38 cm².",
+      "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-geometri-l4-p03",
-      "prompt": "Berapa derajat sudut terkecil antara jarum jam dan jarum menit pada pukul 4.00?",
+      "id": "tantangan-geometri-l4-p16",
+      "prompt": "Sinta menggunting selembar karton berbentuk huruf L seperti pada gambar. Alas karton 15 cm, sisi kiri 12 cm, sisi atas 6 cm, dan sisi kanan 5 cm. Semua sudutnya siku-siku. Berapa luas karton Sinta?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 245\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"50,215 275,215 275,140 140,140 140,35 50,35\" fill=\"currentColor\" fill-opacity=\"0.15\"/><text x=\"162.5\" y=\"235\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">15 cm</text><text x=\"42\" y=\"130\" text-anchor=\"end\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">12 cm</text><text x=\"95\" y=\"27\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">6 cm</text><text x=\"283\" y=\"182.5\" text-anchor=\"start\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">5 cm</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 117,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Bayangkan karton itu sebagai persegi panjang besar yang salah satu pojoknya dipotong.",
+        "Panjang sisi yang tidak diberi ukuran dapat dicari dengan pengurangan dari sisi-sisi yang diketahui."
+      ],
+      "explanation": "Persegi panjang besar berukuran 15 cm × 12 cm, luasnya 180 cm². Pojok kanan atas yang dipotong berukuran (15 − 6) cm × (12 − 5) cm = 9 cm × 7 cm = 63 cm². Jadi luas karton = 180 − 63 = 117 cm². (Cara lain: potong menjadi persegi panjang 6 × 12 = 72 cm² dan 9 × 5 = 45 cm², jumlahnya 117 cm².)",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-geometri-l4-p17",
+      "prompt": "Sebuah segi lima mempunyai tiga sudut siku-siku. Dua sudut lainnya sama besar. Berapa besar masing-masing dari dua sudut itu?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 120,
+        "value": 135,
         "unit": "°"
       },
       "hints": [
-        "Tiap angka 30°."
+        "Pilih satu titik sudut segi lima, lalu tarik garis ke titik-titik sudut yang tidak bersebelahan dengannya. Ada berapa segitiga yang terbentuk?",
+        "Jumlah semua sudut segi lima sama dengan jumlah sudut semua segitiga yang terbentuk."
       ],
-      "explanation": "4 × 30° = 120°.",
-      "difficulty": 1,
+      "explanation": "Dari satu titik sudut, segi lima dapat dibagi menjadi 3 segitiga. Jadi jumlah sudut segi lima = 3 × 180° = 540°. Tiga sudut siku-siku berjumlah 3 × 90° = 270°. Sisanya 540° − 270° = 270° untuk dua sudut yang sama besar, jadi masing-masing 270° : 2 = 135°.",
+      "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-geometri-l4-p04",
-      "prompt": "Sebuah persegi luasnya 64 cm². Berapa kelilingnya?",
-      "visual": null,
+      "id": "tantangan-geometri-l4-p18",
+      "prompt": "ABCD adalah persegi. M adalah titik tengah sisi AB dan N adalah titik tengah sisi BC. Luas segitiga DMN yang diarsir adalah 54 cm². Berapa keliling persegi ABCD?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 260\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"50,30 150,230 250,130\" fill=\"currentColor\" fill-opacity=\"0.25\"/><rect x=\"50\" y=\"30\" width=\"200\" height=\"200\"/><line x1=\"100\" y1=\"223\" x2=\"100\" y2=\"237\"/><line x1=\"200\" y1=\"223\" x2=\"200\" y2=\"237\"/><line x1=\"243\" y1=\"180\" x2=\"257\" y2=\"180\"/><line x1=\"243\" y1=\"80\" x2=\"257\" y2=\"80\"/><text x=\"40\" y=\"246\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"260\" y=\"246\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"260\" y=\"26\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"40\" y=\"26\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"150\" y=\"250\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">M</text><text x=\"264\" y=\"135\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">N</text><text x=\"150\" y=\"135\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">54 cm²</text></svg>"
+      },
       "answer": {
         "type": "number",
-        "value": 32,
+        "value": 48,
         "unit": "cm"
       },
       "hints": [
-        "Sisinya berapa kali dirinya sendiri sama dengan 64?"
+        "Coba dulu dengan persegi bersisi 4 cm. Berapa luas segitiga DMN? Berapa bagian dari luas persegi itu?",
+        "Luas segitiga DMN = luas persegi dikurangi luas tiga segitiga siku-siku di pojok-pojoknya."
       ],
-      "explanation": "Sisi 8 cm, keliling 4 × 8 = 32 cm.",
-      "difficulty": 2,
+      "explanation": "Misalkan luas persegi L. Segitiga ADM mempunyai sisi tegak AD (satu sisi penuh) dan AM (setengah sisi), jadi luasnya 1/4 L. Segitiga DCN juga 1/4 L. Segitiga MBN mempunyai dua sisi tegak setengah sisi, jadi luasnya 1/8 L. Ketiganya berjumlah 1/4 + 1/4 + 1/8 = 5/8 L, sehingga segitiga DMN = 3/8 L. Karena 3/8 L = 54 cm², maka 1/8 L = 18 cm² dan L = 144 cm². Sisi persegi 12 cm karena 12 × 12 = 144. Jadi keliling persegi = 4 × 12 = 48 cm.",
+      "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     },
     {
-      "id": "tantangan-geometri-l4-p05",
-      "prompt": "Pada segitiga sama kaki, sudut puncaknya 40°. Berapa besar salah satu sudut alasnya?",
+      "id": "tantangan-geometri-l4-p19",
+      "prompt": "Pada pukul 2.00, jarum jam dan jarum menit membentuk sudut 60°. Setelah pukul 2.00 tetapi sebelum pukul 3.00, ada tepat satu saat ketika kedua jarum membentuk sudut siku-siku (90°). Berapa menit setelah pukul 2.00 saat itu terjadi?\nTuliskan jawabanmu sebagai pecahan biasa (isi pembilang dan penyebut), bukan pecahan campuran.",
       "visual": null,
       "answer": {
-        "type": "number",
-        "value": 70,
-        "unit": "°"
+        "type": "fraction",
+        "numerator": 300,
+        "denominator": 11
       },
       "hints": [
-        "Kedua sudut alas sama besar."
+        "Dalam 1 menit, jarum menit berputar 6° dan jarum jam berputar 0,5°. Jadi setiap menit, jarum menit menyusul jarum jam sebanyak 6° − 0,5° = 5,5°.",
+        "Mula-mula jarum menit tertinggal 60° di belakang jarum jam. Agar sudutnya 90°, jarum menit harus menyusul lalu melewati jarum jam. Berapa derajat yang harus disusul seluruhnya?"
       ],
-      "explanation": "(180° − 40°) : 2 = 70°.",
-      "difficulty": 2,
+      "explanation": "Pada pukul 2.00 jarum menit tertinggal 60° dari jarum jam. Agar jarum menit berada 90° di depan jarum jam, ia harus menyusul 60° + 90° = 150°. Setiap menit jarum menit menyusul 6° − 0,5° = 5,5°. Waktu yang diperlukan = 150 : 5,5 = 300/11 menit (sama dengan 27 3/11 menit, sekitar pukul 2.27 lebih sedikit). Saat lain dengan sudut 90° adalah tepat pukul 3.00, tetapi itu tidak termasuk. Jadi jawabannya 300/11 menit.",
+      "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     },
     {
-      "id": "tantangan-geometri-l4-p06",
-      "prompt": "Lantai kamar 4 m × 3 m akan ditutup ubin persegi bersisi 20 cm. Berapa banyak ubin yang dibutuhkan?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 300,
-        "unit": "ubin"
+      "id": "tantangan-geometri-l4-p20",
+      "prompt": "Selembar kertas persegi bersisi 12 cm diletakkan di meja. Sebuah kertas persegi lain bersisi 10 cm diletakkan di atasnya sehingga salah satu titik sudut kertas kecil tepat berada di titik O, yaitu titik pusat kertas besar, seperti pada gambar. Bagian yang diarsir adalah bagian kedua kertas yang tidak saling bertumpuk. Berapa luas seluruh bagian yang diarsir?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 370\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M40 40 L232 40 L232 232 L40 232 Z M136 136 L281 203.6 L213.4 348.6 L68.4 281 Z\" fill=\"currentColor\" fill-opacity=\"0.3\" fill-rule=\"evenodd\"/><circle cx=\"136\" cy=\"136\" r=\"3\" fill=\"currentColor\"/><text x=\"124\" y=\"130\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">O</text><text x=\"136\" y=\"30\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">12 cm</text><text x=\"277.2\" y=\"296.1\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">10 cm</text></svg>"
       },
-      "hints": [
-        "Ubah dulu ke cm: 400 cm × 300 cm."
-      ],
-      "explanation": "400 : 20 = 20 dan 300 : 20 = 15. Banyak ubin 20 × 15 = 300.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-geometri-l4-p07",
-      "prompt": "Sebuah persegi panjang 12 cm × 8 cm. Dari setiap pojoknya dipotong persegi kecil bersisi 2 cm. Berapa luas sisanya?",
-      "visual": null,
       "answer": {
         "type": "number",
-        "value": 80,
+        "value": 172,
         "unit": "cm²"
       },
       "hints": [
-        "Empat persegi kecil dibuang."
+        "Bayangkan kertas kecil diputar sedikit di sekitar titik O. Apakah luas bagian yang bertumpuk ikut berubah?",
+        "Coba putar kertas kecil sampai sisi-sisinya sejajar dengan sisi kertas besar. Lalu ingat bahwa bagian yang bertumpuk termasuk dalam kedua kertas."
       ],
-      "explanation": "96 − 4 × 4 = 80 cm².",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-geometri-l4-p08",
-      "prompt": "Pada pukul 2.30, berapa derajat sudut terkecil antara jarum jam dan jarum menit?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 105,
-        "unit": "°"
-      },
-      "hints": [
-        "Jarum menit di angka 6.",
-        "Jarum jam berada tepat di tengah antara angka 2 dan 3."
-      ],
-      "explanation": "Jarum menit di 180°. Jarum jam di 2,5 × 30° = 75°. Selisihnya 180° − 75° = 105°.",
+      "explanation": "Langkah 1: luas bagian yang bertumpuk. Dari O tarik garis tegak lurus ke dua sisi kertas besar yang dipotong kertas kecil. Kedua garis itu membagi kertas besar menjadi empat persegi kecil 6 cm × 6 cm. Bagian bertumpuk berbeda dari salah satu persegi 6 × 6 itu hanya karena ada satu segitiga kecil yang ditambahkan dan satu segitiga kecil yang dibuang; kedua segitiga itu sama persis (yang satu adalah hasil putaran 90° yang lain di sekitar O). Jadi luas bagian bertumpuk = 6 × 6 = 36 cm², berapa pun kertas kecil diputar. Langkah 2: bagian kertas besar yang tidak tertumpuk = 144 − 36 = 108 cm². Langkah 3: bagian kertas kecil yang tidak menumpuk = 100 − 36 = 64 cm². Jadi luas seluruh bagian yang diarsir = 108 + 64 = 172 cm².",
       "difficulty": 3,
       "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-geometri-l4-p09",
-      "prompt": "Dua persegi panjang 10 cm × 4 cm diletakkan bersilangan membentuk tanda tambah (+), dengan bagian tengah yang bertumpuk berbentuk persegi 4 cm × 4 cm. Berapa luas tanda tambah itu?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 64,
-        "unit": "cm²"
-      },
-      "hints": [
-        "Luas dua persegi panjang dikurangi bagian yang dihitung dua kali."
-      ],
-      "explanation": "40 + 40 − 16 = 64 cm².",
-      "difficulty": 3,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-geometri-l4-p10",
-      "prompt": "Sebuah segitiga siku-siku punya sisi siku-siku 6 cm dan 8 cm, dan sisi miring 10 cm. Berapa tinggi segitiga itu jika sisi miringnya dipakai sebagai alas?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 4.8,
-        "unit": "cm"
-      },
-      "hints": [
-        "Luas segitiga = 6 × 8 : 2 = 24 cm².",
-        "Luas juga = 10 × tinggi : 2."
-      ],
-      "explanation": "10 × tinggi : 2 = 24, jadi tinggi = 48 : 10 = 4,8 cm.",
-      "difficulty": 3,
-      "source": null,
-      "points": 1
+      "points": 5
     }
   ]
 }
