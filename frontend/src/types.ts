@@ -149,6 +149,34 @@ export interface UnitChallenge {
   best_score?: number | null
 }
 
+/** GET /api/parent/challenges item (content only, no progress). */
+export interface ParentChallengeSummary {
+  id: string
+  title: string
+  level: number
+  stage: Stage
+  domain: string
+  domain_title?: string | null
+  unit_id: string
+  unit_title: string
+  problem_count: number
+  max_score: number
+}
+
+/** GET /api/parent/challenges/{id}: challenge content with answers, for printing. */
+export interface ParentChallenge {
+  id: string
+  unit: string
+  level: number
+  title: string
+  stage: Stage
+  domain?: string | null
+  domain_title?: string | null
+  unit_title?: string | null
+  max_score: number
+  problems: Problem[]
+}
+
 export interface UnitDetail {
   id: string
   domain: string

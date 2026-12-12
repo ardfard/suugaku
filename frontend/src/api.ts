@@ -6,6 +6,8 @@ import type {
   AuthConfig,
   AuthMe,
   Challenge,
+  ParentChallenge,
+  ParentChallengeSummary,
   CompleteResult,
   Curriculum,
   Daily,
@@ -146,6 +148,8 @@ export const api = {
   unlock: (pin: string) => request<ParentStatus>('POST', '/api/parent/unlock', { pin }),
   lock: () => request<ParentStatus>('POST', '/api/parent/lock'),
   report: (profileId: string) => request<Report>('GET', `/api/parent/report/${encodeURIComponent(profileId)}`),
+  parentChallenges: () => request<ParentChallengeSummary[]>('GET', '/api/parent/challenges'),
+  parentChallenge: (id: string) => request<ParentChallenge>('GET', `/api/parent/challenges/${encodeURIComponent(id)}`),
   parentReports: () => request<ProblemReport[]>('GET', '/api/parent/reports'),
   createParentReport: (body: {
     problem_id: string

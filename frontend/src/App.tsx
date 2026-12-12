@@ -13,6 +13,7 @@ import { SimulasiList } from './pages/SimulasiList'
 import { SimulasiPlayer } from './pages/SimulasiPlayer'
 import { StickersPage } from './pages/StickersPage'
 import { ParentPage } from './pages/ParentPage'
+import { PrintChallengePage, PrintWeakPage } from './pages/PrintPages'
 import { EmptyState, ThemeScope } from './components/ui'
 
 const DevGallery = import.meta.env.DEV ? lazy(() => import('./pages/DevGallery')) : null
@@ -57,6 +58,8 @@ export function App() {
           <Route path="/daftar" element={guest(<RegisterPage />)} />
           <Route path="/profil" element={account(<ProfilePicker />)} />
           <Route path="/orang-tua" element={account(<ParentPage />)} />
+          <Route path="/orang-tua/cetak/lemah/:profileId" element={account(<PrintWeakPage />)} />
+          <Route path="/orang-tua/cetak/tantangan/:id" element={account(<PrintChallengePage />)} />
           <Route path="/" element={student(<Home />)} />
           <Route path="/peta" element={student(<CurriculumMap />)} />
           <Route path="/unit/:id" element={student(<UnitPage />)} />
