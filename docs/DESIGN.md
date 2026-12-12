@@ -285,6 +285,8 @@ POST   /api/parent/pin {pin, current_pin?}
 POST   /api/parent/unlock {pin}
 POST   /api/parent/lock
 GET    /api/parent/report/:profile_id       -> {profile, skill_map:[{domain,level,mastery,attempts}], weak_problems, recent_attempts, lesson_signals, recent_days, lessons, challenges, simulasi}
+GET    /api/parent/challenges               -> [{id,title,level,stage,domain,domain_title,unit_id,unit_title,problem_count,max_score}]
+GET    /api/parent/challenges/:id           -> challenge + answers (lembar kerja)
 ```
 Endpoint siswa mengembalikan 401 `{"error": "..."}` jika belum memilih profil.
 

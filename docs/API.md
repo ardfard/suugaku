@@ -35,7 +35,7 @@ JSON over HTTP. Everything is under `/api` except `/healthz` and `/readyz`. Any 
 - **Accounts**: one account per family (the parent). Profiles, progress, reports and the parent PIN all belong to an account; nothing from another account is visible.
 - **CSRF**: SameSite=Lax cookies, JSON-only bodies, and in production (`APP_ENV=production`) non-GET requests with an `Origin` header outside `ALLOWED_ORIGINS` are rejected.
 - **Student endpoints** need a session and `suugaku_profile`: `/me`, `/stickers`, `/curriculum`, `/units/*`, `/lessons/*`, `/challenges/*`, `/simulasi*`, `/daily`, `/attempts`, `/reports`.
-- **Parent endpoints** (`POST/PATCH/DELETE /profiles`, `/parent/report/*`, `/parent/reports*`) are open while no PIN is set. Once a PIN is set, they need an unlocked parent session.
+- **Parent endpoints** (`POST/PATCH/DELETE /profiles`, `/parent/report/*`, `/parent/reports*`, `/parent/challenges*`) are open while no PIN is set. Once a PIN is set, they need an unlocked parent session.
 - **Dates** are `"YYYY-MM-DD"` in local time (`TZ_OFFSET_MINUTES`, default WIB +07:00). Timestamps are RFC 3339 UTC.
 - `stage` is one of `"sd-awal" | "sd-akhir"` and is derived from level or grade (1–3, 4–6).
 - `mastery` is a float from 0 to 1 rounded to 3 decimals: the mean of stars/3 over the lessons involved, where unstarted lessons count as 0.
@@ -342,6 +342,15 @@ Errors: `400` if no PIN is set, `403 wrong_pin`, `429 rate_limited`.
 - `lesson_signals` aggregates all attempts per lesson present in the current content (both completed and in-progress), sorted with flagged lessons first, then most recently attempted. Duration stats (`timed_attempts`, `median_duration_ms`, `avg_duration_ms`) exclude `duration_ms = 0` and idle outliers `> 1_800_000` ms (30 minutes). `hint_heavy` is `true` when `attempts >= 3` and `avg_hints >= 1.0` (`total_hints >= attempts`); `slow` is `true` when `timed_attempts >= 3` and `median_duration_ms` meets the level-scaled threshold (`60_000` ms for L1–L2, `90_000` ms for L3–L4, `150_000` ms for L5–L6; defaults to `60_000` ms if level is unknown). `discussion_prompt` carries the lesson's optional parent co-solving prompt ("Ayo diskusi", `null` when absent).
 - `recent_days` covers exactly the last 14 days, oldest first, ending today.
 - `lessons`, `challenges`, and `simulasi` list completed items only, most recent first. Simulasi scores are clamped on read to `simulasi.max_points` so re-curation never produces `best_score > max_score`.
+
+### `GET /api/parent/challenges` (parent)
+`200 [ParentChallengeSummary, ...]` in curriculum order (units in `curriculum.json` order, then each unit's `challenges`). Content only, with no progress, so it needs no selected profile.
+```json
+[{ "id", "title", "level", "stage", "domain", "domain_title", "unit_id", "unit_title", "problem_count", "max_score" }]
+```
+
+### `GET /api/parent/challenges/{id}` (parent)
+The full challenge JSON (`id, unit, level, title, time_limit_minutes, problems: [Problem + "points"]`) plus `"stage", "domain", "domain_title", "unit_title", "max_score"`. It has no progress fields. Used by the printable worksheet. `404` for an unknown id.
 
 ### `GET /api/parent/reports` (parent)
 `200 [ProblemReport, ...]` — up to 100 reports for this account, newest first. `attempt_response` returns the linked attempt's response if present, falling back to the report's own response snapshot (so child-filed reports and reports whose profile/attempt was deleted still preserve the child's answer).
