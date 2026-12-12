@@ -6,168 +6,215 @@
   "time_limit_minutes": null,
   "problems": [
     {
-      "id": "tantangan-pola-l4-p01",
-      "prompt": "Berapa suku ke-25 dari 4, 7, 10, 13, ...?",
+      "id": "tantangan-pola-l4-p11",
+      "prompt": "Rina mulai membaca sebuah buku cerita. Pada hari ke-1 ia membaca 7 halaman. Setiap hari berikutnya ia membaca 4 halaman lebih banyak daripada hari sebelumnya: hari ke-2 sebanyak 11 halaman, hari ke-3 sebanyak 15 halaman, dan seterusnya. Berapa halaman yang dibaca Rina pada hari ke-20 saja?",
       "visual": null,
       "answer": {
-        "type": "number",
-        "value": 76
+        "type": "choice",
+        "options": [
+          "76",
+          "79",
+          "80",
+          "83",
+          "87"
+        ],
+        "correct": 3
       },
       "hints": [
-        "Beda 3, ada 24 lompatan."
+        "Tuliskan banyak halaman pada hari ke-1, ke-2, ke-3, dan ke-4. Pada hari ke-4, sudah berapa kali angka 4 ditambahkan ke 7?",
+        "Pada hari ke-20, berapa kali angka 4 sudah ditambahkan ke 7?"
       ],
-      "explanation": "4 + 24 × 3 = 76.",
+      "explanation": "Dari hari ke-1 ke hari ke-2 ada 1 kali penambahan 4, dari hari ke-1 ke hari ke-3 ada 2 kali, dan seterusnya. Jadi dari hari ke-1 ke hari ke-20 ada 20 − 1 = 19 kali penambahan. Halaman pada hari ke-20 = 7 + 19 × 4 = 7 + 76 = 83 halaman.\nKesalahan yang sering terjadi: 7 + 20 × 4 = 87 (menambah 4 sebanyak 20 kali), 20 × 4 = 80 (lupa 7 halaman di hari pertama), 19 × 4 = 76 (lupa menambahkan 7), dan 79 (itu banyak halaman pada hari ke-19).",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-pola-l4-p02",
-      "prompt": "Berapa 1 + 2 + 3 + ... + 40?",
-      "visual": null,
+      "id": "tantangan-pola-l4-p12",
+      "prompt": "Dayu menyusun rumah-rumahan dari batang korek api. Setiap rumah terdiri atas sebuah persegi dan atap segitiga. Rumah-rumah dibuat berjajar, dan dua rumah yang bersebelahan memakai satu dinding bersama. Gambar 1 (1 rumah) memakai 6 batang, Gambar 2 (2 rumah) memakai 11 batang, dan Gambar 3 (3 rumah) memakai 16 batang. Pola ini diteruskan. Berapa batang korek api yang dibutuhkan untuk Gambar 10, yaitu 10 rumah berjajar?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"18.0\" y1=\"115.0\" x2=\"42.0\" y2=\"115.0\"/><line x1=\"18.0\" y1=\"85.0\" x2=\"42.0\" y2=\"85.0\"/><line x1=\"16.5\" y1=\"82.4\" x2=\"28.5\" y2=\"61.6\"/><line x1=\"31.5\" y1=\"61.6\" x2=\"43.5\" y2=\"82.4\"/><line x1=\"15.0\" y1=\"112.0\" x2=\"15.0\" y2=\"88.0\"/><line x1=\"45.0\" y1=\"112.0\" x2=\"45.0\" y2=\"88.0\"/><text x=\"30.0\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 1</text><line x1=\"78.0\" y1=\"115.0\" x2=\"102.0\" y2=\"115.0\"/><line x1=\"78.0\" y1=\"85.0\" x2=\"102.0\" y2=\"85.0\"/><line x1=\"76.5\" y1=\"82.4\" x2=\"88.5\" y2=\"61.6\"/><line x1=\"91.5\" y1=\"61.6\" x2=\"103.5\" y2=\"82.4\"/><line x1=\"108.0\" y1=\"115.0\" x2=\"132.0\" y2=\"115.0\"/><line x1=\"108.0\" y1=\"85.0\" x2=\"132.0\" y2=\"85.0\"/><line x1=\"106.5\" y1=\"82.4\" x2=\"118.5\" y2=\"61.6\"/><line x1=\"121.5\" y1=\"61.6\" x2=\"133.5\" y2=\"82.4\"/><line x1=\"75.0\" y1=\"112.0\" x2=\"75.0\" y2=\"88.0\"/><line x1=\"105.0\" y1=\"112.0\" x2=\"105.0\" y2=\"88.0\"/><line x1=\"135.0\" y1=\"112.0\" x2=\"135.0\" y2=\"88.0\"/><text x=\"105.0\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 2</text><line x1=\"168.0\" y1=\"115.0\" x2=\"192.0\" y2=\"115.0\"/><line x1=\"168.0\" y1=\"85.0\" x2=\"192.0\" y2=\"85.0\"/><line x1=\"166.5\" y1=\"82.4\" x2=\"178.5\" y2=\"61.6\"/><line x1=\"181.5\" y1=\"61.6\" x2=\"193.5\" y2=\"82.4\"/><line x1=\"198.0\" y1=\"115.0\" x2=\"222.0\" y2=\"115.0\"/><line x1=\"198.0\" y1=\"85.0\" x2=\"222.0\" y2=\"85.0\"/><line x1=\"196.5\" y1=\"82.4\" x2=\"208.5\" y2=\"61.6\"/><line x1=\"211.5\" y1=\"61.6\" x2=\"223.5\" y2=\"82.4\"/><line x1=\"228.0\" y1=\"115.0\" x2=\"252.0\" y2=\"115.0\"/><line x1=\"228.0\" y1=\"85.0\" x2=\"252.0\" y2=\"85.0\"/><line x1=\"226.5\" y1=\"82.4\" x2=\"238.5\" y2=\"61.6\"/><line x1=\"241.5\" y1=\"61.6\" x2=\"253.5\" y2=\"82.4\"/><line x1=\"165.0\" y1=\"112.0\" x2=\"165.0\" y2=\"88.0\"/><line x1=\"195.0\" y1=\"112.0\" x2=\"195.0\" y2=\"88.0\"/><line x1=\"225.0\" y1=\"112.0\" x2=\"225.0\" y2=\"88.0\"/><line x1=\"255.0\" y1=\"112.0\" x2=\"255.0\" y2=\"88.0\"/><text x=\"210.0\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 3</text></svg>"
+      },
       "answer": {
-        "type": "number",
-        "value": 820
+        "type": "choice",
+        "options": [
+          "51",
+          "52",
+          "55",
+          "56",
+          "60"
+        ],
+        "correct": 0
       },
       "hints": [
-        "40 × 41 : 2"
+        "Bandingkan banyak batang pada Gambar 1, 2, dan 3. Berapa batang bertambah setiap kali satu rumah ditambahkan?",
+        "Rumah yang ditambahkan tidak perlu membuat dinding kirinya sendiri. Batang apa saja yang tetap perlu dipasang?"
       ],
-      "explanation": "40 × 41 : 2 = 820.",
+      "explanation": "Rumah pertama memakai 6 batang. Setiap rumah baru memakai dinding kanan rumah sebelumnya, jadi hanya perlu 5 batang baru: lantai, dinding kanan, langit-langit, dan 2 batang atap. Dari Gambar 1 ke Gambar 10 ada 9 rumah tambahan. Banyak batang = 6 + 9 × 5 = 6 + 45 = 51 batang.\nKesalahan yang sering terjadi: 10 × 6 = 60 (lupa dinding dipakai bersama), 6 + 10 × 5 = 56 (menambah 10 rumah, padahal hanya 9), 5 × 11 = 55 (mengira Gambar 10 sama dengan 5 kali Gambar 2), dan 2 × 26 = 52 (mengira Gambar 10 sama dengan 2 kali Gambar 5).",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-pola-l4-p03",
-      "prompt": "Bilangan 200 adalah suku ke berapa dari 8, 14, 20, 26, ...?",
+      "id": "tantangan-pola-l4-p13",
+      "prompt": "Di sebuah toko, kaleng susu disusun bertingkat. Baris paling atas berisi 1 kaleng, baris di bawahnya 2 kaleng, lalu 3 kaleng, dan seterusnya. Setiap baris berisi 1 kaleng lebih banyak daripada baris di atasnya. Baris paling bawah berisi 50 kaleng. Berapa banyak kaleng seluruhnya?",
       "visual": null,
       "answer": {
-        "type": "number",
-        "value": 33
+        "type": "choice",
+        "options": [
+          "1.225",
+          "1.250",
+          "1.275",
+          "2.500",
+          "2.550"
+        ],
+        "correct": 2
       },
       "hints": [
-        "(200 − 8) : 6 lompatan."
+        "Banyak kaleng seluruhnya adalah 1 + 2 + 3 + … + 50. Ada berapa baris?",
+        "Coba pasangkan baris teratas dengan baris terbawah, baris kedua dari atas dengan baris kedua dari bawah, dan seterusnya. Apa yang sama dari setiap pasangan?"
       ],
-      "explanation": "192 : 6 = 32 lompatan, jadi suku ke-33.",
+      "explanation": "Banyak kaleng = 1 + 2 + 3 + … + 50. Pasangkan bilangan pertama dengan terakhir: 1 + 50 = 51, 2 + 49 = 51, 3 + 48 = 51, dan seterusnya. Ada 50 bilangan, jadi ada 50 : 2 = 25 pasangan yang masing-masing berjumlah 51. Jumlahnya 25 × 51 = 1.275 kaleng.\nKesalahan yang sering terjadi: 50 × 51 = 2.550 (lupa membagi 2), 50 × 50 : 2 = 1.250 (memakai 50, bukan 51, sebagai jumlah setiap pasangan), 50 × 50 = 2.500 (kesalahan yang sama dan lupa membagi 2), serta 1.225 (lupa baris terbawah, yaitu hanya 1 + 2 + … + 49).",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-pola-l4-p04",
-      "prompt": "Pola batang korek: 1 persegi butuh 4 batang, 2 persegi berjajar butuh 7 batang, 3 persegi butuh 10 batang. Berapa batang untuk 30 persegi berjajar?",
+      "id": "tantangan-pola-l4-p14",
+      "prompt": "Sebuah barisan bilangan selalu bertambah dengan beda yang sama. Suku ke-5 barisan itu adalah 70, dan suku ke-10 adalah 130. Berapa beda barisan itu?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "10",
+          "12",
+          "13",
+          "15",
+          "60"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Bayangkan kotak-kotak berjajar untuk suku ke-5, ke-6, ke-7, sampai ke-10. Setiap kali melangkah dari satu kotak ke kotak berikutnya, bilangannya bertambah sebesar beda.",
+        "Semua langkah itu bersama-sama mengubah 70 menjadi 130. Ada berapa langkah?"
+      ],
+      "explanation": "Dari suku ke-5 ke suku ke-10 ada 10 − 5 = 5 langkah. Kelima langkah itu menambah 130 − 70 = 60. Jadi beda = 60 : 5 = 12. Periksa: 70, 82, 94, 106, 118, 130 (suku ke-5 sampai suku ke-10).\nKesalahan yang sering terjadi: 60 (lupa membagi), 60 : 6 = 10 (membagi dengan banyak suku, yaitu 6 suku, bukan banyak langkah), 60 : 4 = 15 (hanya menghitung suku di antaranya), dan 130 : 10 = 13 (mengira suku ke-10 sama dengan 10 kali beda).",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-pola-l4-p15",
+      "prompt": "Perhatikan barisan 5, 12, 19, 26, 33, …, dengan 5 sebagai suku ke-1, 12 sebagai suku ke-2, dan seterusnya. Setiap suku 7 lebih besar daripada suku sebelumnya. Bilangan 334 juga muncul dalam barisan ini. Bilangan 334 adalah suku ke berapa?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 91,
-        "unit": "batang"
+        "value": 48
       },
       "hints": [
-        "Setiap persegi baru menambah 3 batang."
+        "Berapa selisih 334 dengan suku ke-1?",
+        "Selisih itu terdiri atas berapa kali lompatan 7?",
+        "Suku ke-1 belum memakai lompatan sama sekali, suku ke-2 memakai 1 lompatan. Jadi, setelah sekian lompatan, kita berada di suku ke berapa?"
       ],
-      "explanation": "4 + 29 × 3 = 91 batang.",
+      "explanation": "Selisih 334 dengan suku ke-1 adalah 334 − 5 = 329. Banyak lompatan = 329 : 7 = 47. Suku ke-1 belum memakai lompatan, suku ke-2 memakai 1 lompatan, jadi setelah 47 lompatan kita berada di suku ke-(47 + 1) = suku ke-48. Periksa: 5 + 47 × 7 = 5 + 329 = 334.",
       "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-pola-l4-p05",
-      "prompt": "Berapa banyak bilangan dari 1 sampai 200 yang habis dibagi 3 tetapi tidak habis dibagi 2?",
+      "id": "tantangan-pola-l4-p16",
+      "prompt": "Berapa hasil penjumlahan semua bilangan ganjil dari 1 sampai 99, yaitu 1 + 3 + 5 + 7 + … + 97 + 99?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 33
+        "value": 2500
       },
       "hints": [
-        "Bilangannya 3, 9, 15, 21, ... (beda 6).",
-        "Cari suku terakhir yang tidak lebih dari 200."
+        "Coba hitung 1, lalu 1 + 3, lalu 1 + 3 + 5, lalu 1 + 3 + 5 + 7. Hasil-hasilnya termasuk bilangan istimewa apa?",
+        "Ada berapa bilangan ganjil dari 1 sampai 99?"
       ],
-      "explanation": "Barisan 3, 9, 15, ..., 195. (195 − 3) : 6 = 32 lompatan, jadi ada 33 bilangan.",
+      "explanation": "Perhatikan polanya: 1 = 1 × 1, 1 + 3 = 4 = 2 × 2, 1 + 3 + 5 = 9 = 3 × 3, 1 + 3 + 5 + 7 = 16 = 4 × 4. Jumlah n bilangan ganjil pertama sama dengan n × n. Dari 1 sampai 99 ada 50 bilangan ganjil (dari 1 sampai 100 ada 100 bilangan, separuhnya ganjil). Jadi jumlahnya 50 × 50 = 2.500.\nCara lain: pasangkan 1 + 99 = 100, 3 + 97 = 100, dan seterusnya. Ada 50 : 2 = 25 pasangan, jadi jumlahnya 25 × 100 = 2.500.",
       "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-pola-l4-p06",
-      "prompt": "Berapa 2 + 4 + 6 + ... + 100?",
-      "visual": null,
+      "id": "tantangan-pola-l4-p17",
+      "prompt": "Pak Made menyusun ubin persegi berbentuk tangga. Setiap ubin bersisi 2 cm. Gambar 1 terdiri atas 1 ubin. Gambar 2 terdiri atas 3 ubin: 2 ubin di baris bawah dan 1 ubin di atasnya, rata kiri. Gambar 3 terdiri atas 6 ubin: baris-barisnya berisi 3, 2, dan 1 ubin dari bawah ke atas, rata kiri. Pola ini diteruskan, sehingga Gambar 20 berisi 20 ubin di baris paling bawah. Berapa keliling Gambar 20?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 125\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"25\" y=\"75\" width=\"20\" height=\"20\"/><text x=\"35.0\" y=\"115\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 1</text><rect x=\"85\" y=\"75\" width=\"20\" height=\"20\"/><rect x=\"105\" y=\"75\" width=\"20\" height=\"20\"/><rect x=\"85\" y=\"55\" width=\"20\" height=\"20\"/><text x=\"105.0\" y=\"115\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 2</text><rect x=\"155\" y=\"75\" width=\"20\" height=\"20\"/><rect x=\"175\" y=\"75\" width=\"20\" height=\"20\"/><rect x=\"195\" y=\"75\" width=\"20\" height=\"20\"/><rect x=\"155\" y=\"55\" width=\"20\" height=\"20\"/><rect x=\"175\" y=\"55\" width=\"20\" height=\"20\"/><rect x=\"155\" y=\"35\" width=\"20\" height=\"20\"/><text x=\"185.0\" y=\"115\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 3</text></svg>"
+      },
       "answer": {
         "type": "number",
-        "value": 2550
+        "value": 160,
+        "unit": "cm"
       },
       "hints": [
-        "Ada 50 suku."
+        "Hitung keliling Gambar 1, 2, dan 3 dengan menghitung sisi ubin yang berada di tepi luar bangun.",
+        "Bayangkan setiap sisi mendatar pada anak tangga digeser ke atas dan setiap sisi tegak digeser ke kanan. Bangun apa yang kelilingnya sama dengan tangga itu?"
       ],
-      "explanation": "50 × (2 + 100) : 2 = 2.550.",
+      "explanation": "Hitung sisi ubin di tepi luar: Gambar 1 punya 4 sisi, Gambar 2 punya 8 sisi, Gambar 3 punya 12 sisi. Setiap gambar bertambah 4 sisi, jadi Gambar n punya 4 × n sisi. Alasannya: semua sisi mendatar pada anak tangga, jika digeser ke atas, menyusun tepat sisi atas sebuah persegi, dan semua sisi tegaknya, jika digeser ke kanan, menyusun sisi kanannya. Jadi keliling tangga sama dengan keliling persegi berukuran 20 ubin × 20 ubin.\nGambar 20 punya 4 × 20 = 80 sisi ubin di tepi luar. Setiap sisi panjangnya 2 cm, jadi kelilingnya 80 × 2 = 160 cm.",
       "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-pola-l4-p07",
-      "prompt": "Dewi menabung Rp1.000 pada hari pertama, Rp2.000 pada hari kedua, Rp3.000 pada hari ketiga, dan seterusnya. Berapa rupiah tabungannya setelah 30 hari?",
+      "id": "tantangan-pola-l4-p18",
+      "prompt": "Sebuah gedung pertunjukan memiliki 20 baris kursi. Baris ke-1 (paling depan) berisi 3 kursi, baris ke-2 berisi 7 kursi, baris ke-3 berisi 11 kursi, dan setiap baris berikutnya selalu berisi 4 kursi lebih banyak daripada baris di depannya. Berapa banyak kursi di gedung itu seluruhnya?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 465000,
-        "unit": "rupiah"
+        "value": 820,
+        "unit": "kursi"
       },
       "hints": [
-        "1 + 2 + ... + 30 ribu rupiah."
+        "Banyak kursi di setiap baris membentuk barisan 3, 7, 11, …. Apa yang perlu kamu ketahui tentang baris terakhir?",
+        "Bandingkan jumlah kursi baris ke-1 dan baris ke-20 dengan jumlah kursi baris ke-2 dan baris ke-19. Apa yang kamu perhatikan?"
       ],
-      "explanation": "30 × 31 : 2 = 465 ribu, jadi Rp465.000.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-pola-l4-p08",
-      "prompt": "Jumlah 5 bilangan asli berurutan adalah 115. Berapa bilangan terbesar?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 25
-      },
-      "hints": [
-        "Bilangan tengah = 115 : 5."
-      ],
-      "explanation": "Bilangan tengah 23, jadi bilangannya 21 sampai 25.",
+      "explanation": "Langkah 1: baris ke-20 berisi 3 + 19 × 4 = 3 + 76 = 79 kursi.\nLangkah 2: pasangkan baris ke-1 dengan ke-20, baris ke-2 dengan ke-19, dan seterusnya. Setiap pasangan berisi 3 + 79 = 82 kursi (misalnya 7 + 75 = 82), karena satu baris bertambah 4 sementara pasangannya berkurang 4.\nLangkah 3: ada 20 : 2 = 10 pasangan, jadi banyak kursi = 10 × 82 = 820 kursi.",
       "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     },
     {
-      "id": "tantangan-pola-l4-p09",
-      "prompt": "Berapa angka yang ditulis untuk menuliskan semua bilangan dari 1 sampai 50?",
+      "id": "tantangan-pola-l4-p19",
+      "prompt": "Berapa banyak bilangan asli dari 1 sampai 200 (1 dan 200 ikut dihitung) yang merupakan kelipatan 3 tetapi bukan kelipatan 5?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 91
+        "value": 53
       },
       "hints": [
-        "1 sampai 9: masing-masing 1 angka.",
-        "10 sampai 50: masing-masing 2 angka."
+        "Bilangan yang dicari adalah kelipatan 3, tetapi sebagian kelipatan 3 harus dibuang. Kelipatan 3 yang mana?",
+        "Bilangan yang sekaligus kelipatan 3 dan kelipatan 5 adalah kelipatan dari bilangan berapa?",
+        "Hitung banyak bilangan di masing-masing kelompok, lalu kurangkan."
       ],
-      "explanation": "9 × 1 + 41 × 2 = 9 + 82 = 91 angka.",
+      "explanation": "Langkah 1: kelipatan 3 dari 1 sampai 200 adalah 3, 6, 9, …, 198. Karena 200 : 3 = 66 sisa 2, ada 66 bilangan.\nLangkah 2: kelipatan 3 yang juga kelipatan 5 adalah kelipatan 15, yaitu 15, 30, …, 195. Karena 200 : 15 = 13 sisa 5, ada 13 bilangan.\nLangkah 3: buang kelipatan 15 dari kelipatan 3: 66 − 13 = 53 bilangan.",
       "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     },
     {
-      "id": "tantangan-pola-l4-p10",
-      "prompt": "Berapa (1 + 2 + ... + 100) − (1 + 3 + 5 + ... + 99)?",
-      "visual": null,
+      "id": "tantangan-pola-l4-p20",
+      "prompt": "Wulan membuat pola segitiga dari kelereng. Gambar 1 memakai 1 kelereng. Gambar 2 memakai 3 kelereng (baris berisi 1 dan 2). Gambar 3 memakai 6 kelereng (baris berisi 1, 2, dan 3). Gambar 4 memakai 10 kelereng (baris berisi 1, 2, 3, dan 4). Wulan membuat Gambar 1, lalu Gambar 2, Gambar 3, dan seterusnya secara berurutan, dan setiap gambar tidak dibongkar. Setelah selesai membuat gambar ke berapa, total kelereng yang sudah ia pakai untuk semua gambar pertama kali lebih dari 220? (Tepat 220 belum termasuk lebih dari 220.)",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"40\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><text x=\"40\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 1</text><circle cx=\"110\" cy=\"64\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"102\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"118\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><text x=\"110\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 2</text><circle cx=\"185\" cy=\"48\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"177\" cy=\"64\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"193\" cy=\"64\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"169\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"185\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"201\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><text x=\"185\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 3</text><circle cx=\"265\" cy=\"32\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"257\" cy=\"48\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"273\" cy=\"48\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"249\" cy=\"64\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"265\" cy=\"64\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"281\" cy=\"64\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"241\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"257\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"273\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"289\" cy=\"80\" r=\"5\" fill=\"currentColor\" stroke=\"none\"/><text x=\"265\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Gambar 4</text></svg>"
+      },
       "answer": {
         "type": "number",
-        "value": 2550
+        "value": 11
       },
       "hints": [
-        "Yang tersisa hanya bilangan genap 2 + 4 + ... + 100."
+        "Berapa kelereng bertambah dari Gambar 1 ke Gambar 2, dari Gambar 2 ke Gambar 3, dan dari Gambar 3 ke Gambar 4? Dengan pola itu, berapa kelereng pada Gambar 5 dan Gambar 6?",
+        "Buatlah tabel dengan tiga kolom: nomor gambar, banyak kelereng pada gambar itu, dan total kelereng sejak Gambar 1."
       ],
-      "explanation": "Selisihnya 2 + 4 + ... + 100 = 2.550.",
+      "explanation": "Gambar ke-n memakai 1 + 2 + … + n kelereng, jadi tambahannya selalu satu lebih banyak: 1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, ….\nTotal kelereng setelah setiap gambar:\nGambar 1: 1\nGambar 2: 1 + 3 = 4\nGambar 3: 4 + 6 = 10\nGambar 4: 10 + 10 = 20\nGambar 5: 20 + 15 = 35\nGambar 6: 35 + 21 = 56\nGambar 7: 56 + 28 = 84\nGambar 8: 84 + 36 = 120\nGambar 9: 120 + 45 = 165\nGambar 10: 165 + 55 = 220\nGambar 11: 220 + 66 = 286\nSetelah Gambar 10 totalnya tepat 220, belum lebih dari 220. Setelah Gambar 11 totalnya 286, lebih dari 220. Jadi jawabannya gambar ke-11.",
       "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     }
   ]
 }
