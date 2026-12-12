@@ -70,7 +70,7 @@
       },
       "hints": [
         "Cari dua anak yang ucapannya saling membicarakan.",
-        "Ucapan Citra membicarakan Andi. Mungkinkah Andi dan Citra sama-sama berkata benar? Mungkinkah keduanya sama-sama berbohong?"
+        "Apa hubungan antara ucapan Andi dan ucapan Citra?"
       ],
       "explanation": "Citra berkata Andi berbohong. Jika Andi berkata benar, ucapan Citra salah. Jika Andi berbohong, ucapan Citra benar. Jadi tepat satu dari Andi dan Citra yang berbohong.\nKarena hanya ada satu pembohong, Beni pasti berkata benar: Citra yang memakan kue.\nSekarang periksa: kue dimakan Citra, jadi ucapan Andi \"Bukan saya\" benar. Berarti ucapan Citra \"Andi berbohong\" salah. Pembohongnya Citra.\nJawaban: Citra berbohong, dan Citra pula yang memakan kue. Ketiga ucapan cocok: Andi benar, Beni benar, Citra salah.",
       "difficulty": 1,
@@ -111,7 +111,7 @@
         "unit": "orang"
       },
       "hints": [
-        "Ada satu ucapan yang bisa kamu pastikan benar atau salah tanpa tahu jenis orang lain. Ucapan siapa?",
+        "Untuk setiap orang, coba andaikan ia pembohong. Jika ucapannya yang salah itu langsung menimbulkan pertentangan, berarti ia pasti jujur.",
         "Andaikan Eka jujur. Ada berapa pembohong? Apakah itu cocok dengan ucapannya?"
       ],
       "explanation": "Dewi: andaikan Dewi pembohong. Maka ucapannya salah, artinya tidak ada pembohong sama sekali, padahal Dewi sendiri pembohong. Tidak mungkin, jadi Dewi jujur.\nEka: andaikan Eka jujur. Dewi dan Eka sama-sama jujur, jadi paling banyak hanya Fajar yang pembohong, yaitu kurang dari dua pembohong. Ucapan Eka salah, bertentangan. Jadi Eka pembohong.\nKarena Eka pembohong, ucapannya salah: banyak pembohong kurang dari dua. Eka sudah satu pembohong, jadi Fajar jujur.\nPeriksa Fajar: Dewi jujur dan Eka pembohong memang berbeda jenis, jadi ucapan Fajar benar. Cocok.\nYang jujur adalah Dewi dan Fajar, yaitu 2 orang.",
@@ -121,7 +121,7 @@
     },
     {
       "id": "tantangan-logika-l4-p16",
-      "prompt": "Perhatikan penjumlahan bersusun berikut.\n  A B C\n+ A B C\n———————\n  B B A\nIngat aturannya: huruf yang berbeda mewakili angka yang berbeda, huruf yang sama mewakili angka yang sama, dan huruf paling depan sebuah bilangan tidak boleh 0. Berapakah bilangan ABC?",
+      "prompt": "Perhatikan penjumlahan berikut. Setiap huruf mewakili satu angka.\nABC + ABC = BBA\nBentuk bersusunnya dapat kamu lihat pada gambar. Ingat aturannya: huruf yang berbeda mewakili angka yang berbeda, huruf yang sama mewakili angka yang sama, dan huruf paling depan sebuah bilangan tidak boleh 0. Berapakah bilangan ABC?",
       "visual": {
         "kind": "svg",
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><text x=\"110\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"190\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"60\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"110\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"150\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"190\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">C</text><line x1=\"45\" y1=\"105\" x2=\"210\" y2=\"105\"/><text x=\"110\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"150\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"190\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text></svg>"
@@ -131,7 +131,8 @@
         "value": 497
       },
       "hints": [
-        "Mulailah dari kolom puluhan: B + B, ditambah simpanan dari kolom satuan (jika ada), menghasilkan angka B di tempat puluhan.",
+        "Cari kolom yang hasilnya memuat huruf yang sama dengan salah satu angka yang dijumlahkan di kolom itu.",
+        "Di kolom puluhan, B + B ditambah simpanan dari kolom satuan menghasilkan angka B lagi. Berapa yang harus ditambahkan pada sebuah angka agar angka satuannya tidak berubah?",
         "Coba setiap kemungkinan B. Ingat, B adalah angka paling depan hasil, jadi B tidak boleh 0."
       ],
       "explanation": "Kolom puluhan: B + B + s = B + 10 × t, dengan s simpanan dari satuan (0 atau 1) dan t simpanan ke ratusan. Artinya B + s = 10 × t.\nJika t = 0, maka B = 0 dan s = 0, padahal B tidak boleh 0. Jadi t = 1 dan B + s = 10. Karena B paling besar 9, haruslah B = 9 dan s = 1.\nKolom ratusan: A + A + 1 = B = 9 (tanpa simpanan, karena hasilnya hanya tiga angka). Jadi A = 4.\nKolom satuan: C + C = A + 10 (ada simpanan 1), yaitu C + C = 14, jadi C = 7.\nPeriksa: 497 + 497 = 994 = BBA. Huruf A, B, C mewakili 4, 9, 7 yang berbeda. Setiap langkah hanya memberi satu kemungkinan, jadi jawabannya tunggal: ABC = 497.",
@@ -141,30 +142,42 @@
     },
     {
       "id": "tantangan-logika-l4-p17",
-      "prompt": "Ayu, Bima, dan Cahya bertetangga di satu jalan. Ayu tinggal di rumah nomor 3, Bima di rumah nomor 5, dan Cahya di rumah nomor 8. Masing-masing memelihara tepat satu hewan yang berbeda: seekor kucing, seekor anjing, dan seekor kelinci. Diketahui:\n1. Ayu tidak memelihara anjing.\n2. Nomor rumah pemilik kucing terletak di antara nomor rumah pemilik anjing dan nomor rumah pemilik kelinci.\nTuliskan nomor rumah pemilik kucing, lalu nomor rumah pemilik anjing, lalu nomor rumah pemilik kelinci, berurutan menjadi satu bilangan tiga angka. (Contoh cara menulis: jika nomornya 8, 3, lalu 5, tulis 835.) Berapakah bilangan itu? Kamu boleh memakai tabel di bawah.",
+      "prompt": "Ayu, Bima, dan Cahya bertetangga di satu jalan. Rumah mereka bernomor 3, 5, dan 8, tetapi belum diketahui siapa tinggal di rumah yang mana. Masing-masing memelihara tepat satu hewan yang berbeda: seekor kucing, seekor anjing, dan seekor kelinci. Diketahui:\n1. Cahya tidak tinggal di rumah nomor 8.\n2. Nomor rumah pemilik kucing lebih besar daripada nomor rumah Ayu.\n3. Nomor rumah pemilik anjing lebih kecil daripada nomor rumah Cahya.\n4. Nomor rumah pemilik kelinci lebih kecil daripada nomor rumah pemilik kucing.\nTuliskan nomor rumah pemilik kucing, lalu nomor rumah pemilik anjing, lalu nomor rumah pemilik kelinci, berurutan menjadi satu bilangan tiga angka. (Contoh cara menulis: jika nomornya 5, 3, lalu 8, tulis 538.) Berapakah bilangan itu? Kamu boleh memakai tabel di bawah.",
       "visual": {
         "kind": "table",
         "header": [
           "",
           "Kucing",
           "Anjing",
-          "Kelinci"
+          "Kelinci",
+          "Rumah 3",
+          "Rumah 5",
+          "Rumah 8"
         ],
         "rows": [
           [
-            "Ayu (rumah 3)",
+            "Ayu",
             "",
             "",
-            ""
-          ],
-          [
-            "Bima (rumah 5)",
+            "",
             "",
             "",
             ""
           ],
           [
-            "Cahya (rumah 8)",
+            "Bima",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Cahya",
+            "",
+            "",
+            "",
             "",
             "",
             ""
@@ -173,13 +186,13 @@
       },
       "answer": {
         "type": "number",
-        "value": 583
+        "value": 835
       },
       "hints": [
-        "Isi tabel dengan tanda × pada kotak yang tidak mungkin dan tanda ✓ pada kotak yang pasti.",
-        "Dari tiga nomor rumah 3, 5, dan 8, nomor mana yang terletak di antara dua nomor lainnya?"
+        "Isi tabel dengan tanda × pada kotak yang tidak mungkin. Perhatikan juga: jika rumah seseorang dibandingkan dengan rumah pemilik suatu hewan, orang itu pasti bukan pemilik hewan tersebut.",
+        "Pilih satu hewan, lalu coba satu per satu setiap orang yang masih mungkin memeliharanya. Periksa kemungkinan mana yang bertentangan dengan petunjuk lain."
       ],
-      "explanation": "Petunjuk 2: nomor rumah pemilik kucing berada di antara dua nomor lainnya. Dari 3, 5, dan 8, hanya 5 yang terletak di antara dua nomor lain. Jadi Bima (rumah 5) memelihara kucing.\nPetunjuk 1: Ayu tidak memelihara anjing, dan kucing sudah milik Bima, jadi Ayu memelihara kelinci.\nSisanya, Cahya memelihara anjing.\nPeriksa petunjuk 2: nomor 5 (kucing) memang di antara 8 (anjing) dan 3 (kelinci).\nNomor rumah pemilik kucing 5, anjing 8, kelinci 3. Bilangannya 583.",
+      "explanation": "Petunjuk 2: rumah pemilik kucing bernomor lebih besar daripada rumah Ayu, jadi Ayu bukan pemilik kucing. Petunjuk 3: rumah pemilik anjing bernomor lebih kecil daripada rumah Cahya, jadi Cahya bukan pemilik anjing.\nJadi pemilik kucing hanya mungkin Bima atau Cahya.\nAndaikan Cahya pemilik kucing. Menurut petunjuk 3, rumah pemilik anjing lebih kecil daripada rumah Cahya. Menurut petunjuk 4, rumah pemilik kelinci juga lebih kecil daripada rumah Cahya. Berarti rumah Cahya bernomor paling besar, yaitu 8. Ini bertentangan dengan petunjuk 1. Jadi Cahya bukan pemilik kucing.\nMaka Bima memelihara kucing. Cahya bukan pemilik anjing, jadi Cahya memelihara kelinci, dan Ayu memelihara anjing.\nUrutan nomor rumah: petunjuk 3 memberi rumah Ayu (anjing) lebih kecil daripada rumah Cahya, dan petunjuk 4 memberi rumah Cahya (kelinci) lebih kecil daripada rumah Bima (kucing). Jadi Ayu di rumah 3, Cahya di rumah 5, dan Bima di rumah 8.\nPeriksa semua petunjuk: (1) Cahya di rumah 5, bukan 8. (2) 8 lebih besar daripada 3. (3) 3 lebih kecil daripada 5. (4) 5 lebih kecil daripada 8. Semuanya cocok.\nNomor rumah pemilik kucing 8, pemilik anjing 3, dan pemilik kelinci 5. Bilangannya 835.",
       "difficulty": 2,
       "source": null,
       "points": 4
@@ -203,18 +216,21 @@
     },
     {
       "id": "tantangan-logika-l4-p19",
-      "prompt": "Perhatikan penjumlahan bersusun berikut.\n  P Q R\n+ P R Q\n———————\n  R Q P\nIngat aturannya: huruf yang berbeda mewakili angka yang berbeda, huruf yang sama mewakili angka yang sama, dan huruf paling depan sebuah bilangan tidak boleh 0. Berapakah bilangan PQR?",
-      "visual": null,
+      "prompt": "Perhatikan penjumlahan berikut. Setiap huruf mewakili satu angka.\nPQP + PRQ = SSSS\nBentuk bersusunnya dapat kamu lihat pada gambar. Ingat aturannya: huruf yang berbeda mewakili angka yang berbeda, huruf yang sama mewakili angka yang sama, dan huruf paling depan sebuah bilangan tidak boleh 0. Berapakah bilangan tiga angka PQR (angka P, lalu Q, lalu R)?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><text x=\"145\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">P</text><text x=\"190\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">Q</text><text x=\"235\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">P</text><text x=\"55\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"145\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">P</text><text x=\"190\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">R</text><text x=\"235\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">Q</text><line x1=\"40\" y1=\"105\" x2=\"255\" y2=\"105\"/><text x=\"100\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">S</text><text x=\"145\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">S</text><text x=\"190\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">S</text><text x=\"235\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">S</text></svg>"
+      },
       "answer": {
         "type": "number",
-        "value": 459
+        "value": 564
       },
       "hints": [
-        "Perhatikan kolom puluhan: Q + R, ditambah simpanan dari kolom satuan, menghasilkan angka Q di tempat puluhan. Apa artinya bagi R?",
-        "R adalah angka paling depan hasil, jadi R tidak boleh 0.",
-        "Hasilnya tetap tiga angka, jadi kolom ratusan tidak menghasilkan simpanan."
+        "Cari dulu satu huruf yang nilainya bisa dipastikan hanya dengan melihat bentuk soal, tanpa mencoba-coba.",
+        "Dua bilangan tiga angka dijumlahkan, hasilnya paling besar berapa? Apa artinya bagi angka paling depan hasil?",
+        "Di setiap kolom, jumlah angka-angkanya (ditambah simpanan, jika ada) berakhiran S. Jumlah itu bisa bernilai berapa saja?"
       ],
-      "explanation": "Misalkan s adalah simpanan dari kolom satuan ke puluhan, dan t simpanan dari kolom puluhan ke ratusan (masing-masing 0 atau 1).\nKolom puluhan: Q + R + s = Q + 10 × t, jadi R + s = 10 × t. Jika t = 0, maka R = 0, padahal R angka terdepan hasil. Jadi t = 1 dan R + s = 10. Karena R paling besar 9, haruslah R = 9 dan s = 1.\nKolom satuan: R + Q = P + 10 (karena s = 1), yaitu 9 + Q = P + 10, jadi P = Q − 1.\nKolom ratusan: P + P + t = R tanpa simpanan, yaitu P + P + 1 = 9, jadi P = 4. Maka Q = 5.\nPeriksa: 459 + 495 = 954 = RQP, dan P, Q, R mewakili 4, 5, 9 yang berbeda. Setiap langkah hanya memberi satu kemungkinan, jadi jawabannya tunggal: PQR = 459.",
+      "explanation": "Misalkan simpanan dari satu kolom ke kolom berikutnya bernilai 0 atau 1.\nLangkah 1: dua bilangan tiga angka jumlahnya paling besar 999 + 998 = 1997. Jadi hasil yang terdiri dari empat angka pasti diawali angka 1. Maka S = 1 dan hasilnya 1111.\nLangkah 2 (kolom satuan): P + Q berakhiran 1, jadi P + Q = 1 atau P + Q = 11. Jumlah 1 hanya bisa dari 0 + 1, artinya P atau Q bernilai 1, padahal angka 1 sudah dipakai S. Jadi P + Q = 11, dan ada simpanan 1 ke kolom puluhan.\nLangkah 3 (kolom puluhan): Q + R + 1 berakhiran 1, jadi Q + R + 1 = 1 atau 11. Jika Q + R = 0, maka Q = R = 0, padahal Q dan R berbeda. Jadi Q + R = 10, dan ada simpanan 1 ke kolom ratusan.\nLangkah 4 (kolom ratusan): P + P + 1 harus menghasilkan dua angka terdepan hasil, yaitu 11. Jadi P + P = 10 dan P = 5.\nMaka Q = 11 − 5 = 6 dan R = 10 − 6 = 4.\nPeriksa: 565 + 546 = 1111. Huruf P, Q, R, S mewakili 5, 6, 4, 1 yang semuanya berbeda. Setiap langkah hanya memberi satu kemungkinan, jadi jawabannya tunggal: PQR = 564.",
       "difficulty": 3,
       "source": null,
       "points": 5
@@ -232,7 +248,7 @@
         "unit": "orang"
       },
       "hints": [
-        "Orang jujur duduk di antara satu orang jujur dan satu pembohong. Bagaimana dengan tetangga seorang pembohong?",
+        "Tuliskan dulu apa arti ucapan itu jika yang berkata orang jujur, lalu apa artinya jika yang berkata pembohong.",
         "Mulailah dari seorang yang jujur, lalu tentukan jenis orang di kursi sebelahnya satu per satu sambil mengelilingi meja.",
         "Ingat, ucapan seorang pembohong salah. Jadi kedua tetangganya tidak mungkin terdiri dari tepat satu pembohong."
       ],
