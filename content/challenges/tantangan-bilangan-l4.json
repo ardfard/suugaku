@@ -142,17 +142,17 @@
     },
     {
       "id": "tantangan-bilangan-l4-p17",
-      "prompt": "Bilangan 9 mempunyai tepat 3 faktor, yaitu 1, 3, dan 9. Berapakah bilangan asli terkecil yang mempunyai tepat 6 faktor?",
+      "prompt": "Bilangan 9 mempunyai tepat 3 faktor, yaitu 1, 3, dan 9. Berapakah bilangan ganjil terkecil yang mempunyai tepat 6 faktor?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 12
+        "value": 45
       },
       "hints": [
-        "Tuliskan banyak faktor bilangan-bilangan kecil satu per satu.",
-        "Faktor biasanya muncul berpasangan. Bilangan yang mempunyai tepat 6 faktor berarti mempunyai berapa pasang faktor?"
+        "Bilangan ganjil tidak mempunyai faktor 2. Periksa banyak faktor bilangan-bilangan ganjil satu per satu, mulai dari yang kecil.",
+        "Faktor muncul berpasangan. Bilangan dengan tepat 6 faktor mempunyai 3 pasang faktor. Bilangan ganjil seperti 15 baru mempunyai 2 pasang, yaitu 1 × 15 dan 3 × 5."
       ],
-      "explanation": "Faktor muncul berpasangan, jadi bilangan dengan tepat 6 faktor punya 3 pasang faktor yang berbeda (dan bukan bilangan kuadrat). Periksa dari kecil: 1 (1 faktor), 2, 3, 5, 7, 11 (2 faktor), 4, 9 (3 faktor), 6, 8, 10 (4 faktor). Bilangan 12 mempunyai faktor 1, 2, 3, 4, 6, 12, yaitu tepat 6 faktor (pasangan 1 × 12, 2 × 6, 3 × 4). Jadi bilangan terkecil itu 12.",
+      "explanation": "Bilangan ganjil tidak habis dibagi 2, jadi semua faktornya juga ganjil. Periksa bilangan ganjil dari yang kecil.\n1 mempunyai 1 faktor. Bilangan prima 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43 masing-masing mempunyai 2 faktor. 9 dan 25 masing-masing mempunyai 3 faktor.\nBilangan ganjil lainnya di bawah 45 mempunyai 4 faktor:\n15: 1, 3, 5, 15\n21: 1, 3, 7, 21\n27: 1, 3, 9, 27\n33: 1, 3, 11, 33\n35: 1, 5, 7, 35\n39: 1, 3, 13, 39\nBilangan 45 mempunyai faktor 1, 3, 5, 9, 15, 45, yaitu tepat 6 faktor (pasangan 1 × 45, 3 × 15, 5 × 9).\nJadi bilangan ganjil terkecil yang mempunyai tepat 6 faktor adalah 45. (Bilangan 12 mempunyai 6 faktor juga, tetapi 12 bukan bilangan ganjil.)",
       "difficulty": 2,
       "source": null,
       "points": 4
@@ -187,10 +187,10 @@
         "unit": "lampu"
       },
       "hints": [
-        "Ambil satu lampu, misalnya lampu nomor 12. Anak ke berapa saja yang menekan sakelarnya, dan berapa kali seluruhnya?",
+        "Ambil satu lampu, misalnya lampu nomor 18. Anak ke berapa saja yang menekan sakelarnya, dan berapa kali seluruhnya?",
         "Lampu yang akhirnya menyala ditekan sebanyak bilangan ganjil kali. Bilangan seperti apa yang banyak faktornya ganjil?"
       ],
-      "explanation": "Lampu nomor n ditekan oleh anak ke-k jika k membagi habis n, jadi lampu itu ditekan sebanyak banyaknya faktor n. Lampu mula-mula mati, jadi lampu menyala di akhir jika ditekan ganjil kali, yaitu jika banyak faktornya ganjil. Faktor selalu berpasangan (misalnya 12: 1 × 12, 2 × 6, 3 × 4), kecuali pada bilangan kuadrat yang punya pasangan kembar (misalnya 16: 4 × 4), sehingga hanya bilangan kuadrat yang banyak faktornya ganjil. Bilangan kuadrat dari 1 sampai 150: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 (13 × 13 = 169 sudah lebih dari 150). Jadi ada 12 lampu yang menyala.",
+      "explanation": "Lampu nomor n ditekan oleh anak ke-k jika k membagi habis n, jadi lampu itu ditekan sebanyak banyaknya faktor n. Lampu mula-mula mati, jadi lampu menyala di akhir jika ditekan ganjil kali, yaitu jika banyak faktornya ganjil. Faktor selalu berpasangan (misalnya 18: 1 × 18, 2 × 9, 3 × 6), kecuali pada bilangan kuadrat yang punya pasangan kembar (misalnya 16: 4 × 4), sehingga hanya bilangan kuadrat yang banyak faktornya ganjil. Bilangan kuadrat dari 1 sampai 150: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144 (13 × 13 = 169 sudah lebih dari 150). Jadi ada 12 lampu yang menyala.",
       "difficulty": 3,
       "source": null,
       "points": 5

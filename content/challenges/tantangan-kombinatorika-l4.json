@@ -67,7 +67,7 @@
         "options": [
           "666",
           "1.332",
-          "1.998",
+          "1.232",
           "2.664",
           "5.994"
         ],
@@ -192,7 +192,7 @@
         "correct": 2
       },
       "hints": [
-        "Kedua koin bisa dibedakan. Tuliskan setiap hasil sebagai pasangan (koin Rp500, koin Rp1.000), misalnya (gambar, angka).",
+        "Kedua koin bisa dibedakan. Tuliskan setiap hasil sebagai pasangan (koin Rp500, koin Rp1.000), misalnya (angka, angka).",
         "Daftarlah semua pasangan yang mungkin. Apakah (gambar, angka) sama dengan (angka, gambar)?"
       ],
       "explanation": "Hasil yang mungkin (koin Rp500, koin Rp1.000): (angka, angka), (angka, gambar), (gambar, angka), dan (gambar, gambar). Keempatnya sama mungkin. Tepat satu gambar terjadi pada (angka, gambar) dan (gambar, angka), yaitu 2 dari 4 hasil. Jadi peluangnya 2/4 = 1/2. Jawaban 1/3 keliru: memang ada tiga macam hasil (dua angka, dua gambar, satu-satu), tetapi ketiganya tidak sama mungkin, karena hasil satu-satu bisa terjadi dengan dua cara.",
@@ -289,7 +289,7 @@
         "unit": "susunan"
       },
       "hints": [
-        "Sisihkan dulu ketiga huruf A. Huruf yang tersisa adalah P, P, dan Y. Ada berapa cara menyusun ketiganya?",
+        "Huruf mana yang membuat syaratnya sulit? Coba atur huruf lainnya dulu.",
         "Setelah P, P, dan Y berjajar, di mana saja huruf A boleh diselipkan supaya tidak ada dua A yang bersebelahan?",
         "Ada 4 celah: sebelum huruf pertama, di antara huruf-huruf, dan sesudah huruf terakhir. Setiap celah paling banyak diisi satu A."
       ],

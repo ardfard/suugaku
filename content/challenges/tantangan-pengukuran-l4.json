@@ -72,8 +72,8 @@
         "correct": 0
       },
       "hints": [
-        "Berapa menit Dimas bersepeda? Hati-hati, waktunya melewati pukul 07.00.",
-        "Kecepatan 12 km/jam berarti dalam 60 menit Dimas menempuh 12 km. Berapa km yang ia tempuh dalam 5 menit?"
+        "Berapa menit lamanya Dimas bersepeda? Hitung dengan teliti.",
+        "Hati-hati, waktunya melewati pukul 07.00. Kecepatan 12 km/jam berarti dalam 60 menit Dimas menempuh 12 km. Berapa km yang ia tempuh dalam 5 menit?"
       ],
       "explanation": "Dari 06.40 sampai 07.00 ada 20 menit, dari 07.00 sampai 07.05 ada 5 menit, jadi Dimas bersepeda 25 menit. Dalam 60 menit ia menempuh 12 km, berarti dalam 5 menit ia menempuh 1 km. Dalam 25 menit ia menempuh 25 : 5 = 5 km. Jadi jarak rumah ke sekolah 5 km.",
       "difficulty": 1,
@@ -106,7 +106,7 @@
     },
     {
       "id": "tantangan-pengukuran-l4-p15",
-      "prompt": "Jarak Desa Sukamaju dan Desa Sukasari 18 km. Rina bersepeda dari Sukamaju menuju Sukasari dengan kecepatan 12 km/jam. Pada saat yang sama, Dodi bersepeda dari Sukasari menuju Sukamaju dengan kecepatan 15 km/jam melalui jalan yang sama. Keduanya tidak berhenti di jalan. Setelah berapa menit sejak berangkat mereka berpapasan? Jawab dalam menit.",
+      "prompt": "Jarak Desa Sukamaju dan Desa Sukasari 18 km. Rina bersepeda dari Sukamaju menuju Sukasari dengan kecepatan 12 km/jam. Pada saat yang sama, Dodi bersepeda dari Sukasari menuju Sukamaju dengan kecepatan 15 km/jam melalui jalan yang sama. Keduanya tidak berhenti di jalan. Setelah berapa menit sejak berangkat mereka berpapasan?",
       "visual": {
         "kind": "svg",
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"50\" y1=\"30\" x2=\"310\" y2=\"30\" stroke-width=\"1\"/><path d=\"M50 30 L57 26 M50 30 L57 34 M310 30 L303 26 M310 30 L303 34\" stroke-width=\"1\"/><line x1=\"50\" y1=\"24\" x2=\"50\" y2=\"36\" stroke-width=\"1\"/><line x1=\"310\" y1=\"24\" x2=\"310\" y2=\"36\" stroke-width=\"1\"/><text x=\"180\" y=\"22\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">18 km</text><line x1=\"50\" y1=\"100\" x2=\"310\" y2=\"100\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"100\" r=\"5\" fill=\"currentColor\"/><circle cx=\"310\" cy=\"100\" r=\"5\" fill=\"currentColor\"/><text x=\"50\" y=\"64\" font-size=\"12\" text-anchor=\"start\" fill=\"currentColor\" stroke=\"none\">Rina, 12 km/jam</text><line x1=\"55\" y1=\"78\" x2=\"125\" y2=\"78\"/><path d=\"M125 78 L117 73 M125 78 L117 83\"/><text x=\"310\" y=\"64\" font-size=\"12\" text-anchor=\"end\" fill=\"currentColor\" stroke=\"none\">Dodi, 15 km/jam</text><line x1=\"305\" y1=\"78\" x2=\"235\" y2=\"78\"/><path d=\"M235 78 L243 73 M235 78 L243 83\"/><text x=\"50\" y=\"124\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Sukamaju</text><text x=\"310\" y=\"124\" font-size=\"13\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">Sukasari</text><text x=\"180\" y=\"141\" font-size=\"11\" text-anchor=\"middle\" fill=\"currentColor\" stroke=\"none\">berangkat bersamaan</text></svg>"

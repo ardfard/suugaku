@@ -7,7 +7,7 @@
   "problems": [
     {
       "id": "tantangan-logika-l4-p11",
-      "prompt": "Di Pulau Teka-Teki, setiap penduduk pulau itu selalu jujur (semua ucapannya benar) atau selalu berbohong (semua ucapannya salah). Kamu bertemu dua penduduk, Joko dan Rina. Joko berkata, \"Paling sedikit satu dari kami berdua adalah pembohong.\" Rina diam saja. Apa jenis Joko dan Rina?",
+      "prompt": "Di Pulau Teka-Teki, setiap penduduk pulau itu selalu jujur (semua ucapannya benar) atau selalu berbohong (semua ucapannya salah). Kamu bertemu dua penduduk, Joko dan Rina. Joko berkata, \"Kami berdua sama-sama pembohong.\" Rina diam saja. Apa jenis Joko dan Rina?",
       "visual": null,
       "answer": {
         "type": "choice",
@@ -18,13 +18,14 @@
           "Joko pembohong, Rina jujur",
           "Tidak dapat ditentukan"
         ],
-        "correct": 2
+        "correct": 3
       },
       "hints": [
-        "Ucapan seorang pembohong selalu salah. Kalau kalimat \"paling sedikit satu dari kami pembohong\" salah, keadaan apa yang sebenarnya terjadi?",
-        "Periksa dulu apakah Joko mungkin seorang pembohong."
+        "Ucapan Joko juga membicarakan dirinya sendiri. Ingat, penduduk yang jujur hanya mengucapkan hal yang benar.",
+        "Andaikan Joko jujur. Apakah ucapannya bisa benar?",
+        "Jika ucapan Joko salah, apa artinya? Apakah keduanya pasti pembohong, atau ada yang tidak?"
       ],
-      "explanation": "Andaikan Joko pembohong. Maka kalimatnya salah, artinya tidak ada pembohong di antara mereka berdua, jadi Joko jujur. Ini bertentangan dengan pengandaian, sehingga Joko pasti jujur.\nKarena Joko jujur, kalimatnya benar: paling sedikit satu dari mereka pembohong. Joko jujur, jadi pembohongnya adalah Rina.\nJawaban: Joko jujur, Rina pembohong. Hati-hati: kalimat Joko bukan pengakuan bahwa dirinya pembohong.",
+      "explanation": "Andaikan Joko jujur. Maka ucapannya benar, artinya Joko dan Rina sama-sama pembohong. Berarti Joko pembohong, padahal kita mengandaikan Joko jujur. Ini bertentangan, jadi Joko pasti pembohong.\nKarena Joko pembohong, ucapannya salah: tidak benar bahwa keduanya pembohong. Jadi paling sedikit satu dari mereka jujur. Joko pembohong, maka yang jujur adalah Rina.\nPeriksa: Joko pembohong dan Rina jujur. Kalimat \"Kami berdua sama-sama pembohong\" memang salah, cocok dengan Joko yang pembohong.\nJawaban: Joko pembohong, Rina jujur. Hati-hati: walaupun Joko pembohong, Rina tidak ikut berbohong, karena kalimat Joko yang salah justru berarti tidak keduanya pembohong.",
       "difficulty": 1,
       "source": null,
       "points": 3
