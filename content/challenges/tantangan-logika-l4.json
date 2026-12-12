@@ -6,179 +6,240 @@
   "time_limit_minutes": null,
   "problems": [
     {
-      "id": "tantangan-logika-l4-p01",
-      "prompt": "AB + AB + AB = 141. Berapa AB?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 47
-      },
-      "hints": [
-        "3 × AB = 141."
-      ],
-      "explanation": "AB = 141 : 3 = 47.",
-      "difficulty": 1,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-logika-l4-p02",
-      "prompt": "AB + BA = 77 dan A − B = 1. Berapa AB?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 43
-      },
-      "hints": [
-        "AB + BA = 11 × (A + B)."
-      ],
-      "explanation": "A + B = 7 dan A − B = 1, jadi A = 4, B = 3. AB = 43.",
-      "difficulty": 1,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-logika-l4-p03",
-      "prompt": "P berkata, \"Q pembohong.\" Q berkata, \"P dan saya berbeda jenis.\" Siapa P dan Q?",
+      "id": "tantangan-logika-l4-p11",
+      "prompt": "Di Pulau Teka-Teki, setiap penduduk pulau itu selalu jujur (semua ucapannya benar) atau selalu berbohong (semua ucapannya salah). Kamu bertemu dua penduduk, Joko dan Rina. Joko berkata, \"Paling sedikit satu dari kami berdua adalah pembohong.\" Rina diam saja. Apa jenis Joko dan Rina?",
       "visual": null,
       "answer": {
         "type": "choice",
         "options": [
-          "Keduanya jujur",
-          "P jujur, Q pembohong",
-          "P pembohong, Q jujur",
-          "Keduanya pembohong"
+          "Joko dan Rina sama-sama jujur",
+          "Joko dan Rina sama-sama pembohong",
+          "Joko jujur, Rina pembohong",
+          "Joko pembohong, Rina jujur",
+          "Tidak dapat ditentukan"
         ],
         "correct": 2
       },
       "hints": [
-        "Misalkan Q pembohong, lalu periksa kalimat P."
+        "Ucapan seorang pembohong selalu salah. Kalau kalimat \"paling sedikit satu dari kami pembohong\" salah, keadaan apa yang sebenarnya terjadi?",
+        "Periksa dulu apakah Joko mungkin seorang pembohong."
       ],
-      "explanation": "Jika Q pembohong, P dan Q sejenis, jadi P pembohong; tetapi kalimat P (\"Q pembohong\") jadi benar. Bertentangan. Jadi Q jujur, P berbeda jenis yaitu pembohong. Periksa: kalimat P memang salah.",
+      "explanation": "Andaikan Joko pembohong. Maka kalimatnya salah, artinya tidak ada pembohong di antara mereka berdua, jadi Joko jujur. Ini bertentangan dengan pengandaian, sehingga Joko pasti jujur.\nKarena Joko jujur, kalimatnya benar: paling sedikit satu dari mereka pembohong. Joko jujur, jadi pembohongnya adalah Rina.\nJawaban: Joko jujur, Rina pembohong. Hati-hati: kalimat Joko bukan pengakuan bahwa dirinya pembohong.",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-logika-l4-p04",
-      "prompt": "Satu dari empat anak mengambil pensil. A: \"Bukan saya.\" B: \"C pelakunya.\" C: \"D pelakunya.\" D: \"C berbohong.\" Tepat satu yang berbohong. Siapa pelakunya?",
+      "id": "tantangan-logika-l4-p12",
+      "prompt": "AB dan BA adalah bilangan dua angka. Ingat aturannya: huruf yang berbeda mewakili angka yang berbeda, huruf yang sama mewakili angka yang sama, dan huruf paling depan sebuah bilangan tidak boleh 0. Diketahui\nAB + BA = 99\nAB − BA = 45\nBerapakah bilangan AB?",
       "visual": null,
       "answer": {
         "type": "choice",
         "options": [
-          "A",
-          "B",
-          "C",
-          "D"
+          "27",
+          "45",
+          "54",
+          "63",
+          "72"
         ],
-        "correct": 2
+        "correct": 4
       },
       "hints": [
-        "C dan D tidak mungkin sama-sama jujur."
+        "Tulis AB sebagai 10 × A + B dan BA sebagai 10 × B + A.",
+        "Hasil AB + BA dan hasil AB − BA masing-masing bisa ditulis sebagai kelipatan dari sesuatu yang sederhana. Kelipatan berapa?"
       ],
-      "explanation": "Jika C pelakunya: A benar, B benar, C salah, D benar. Tepat satu bohong. Kemungkinan lain memberi dua pembohong atau lebih.",
-      "difficulty": 2,
+      "explanation": "AB = 10 × A + B dan BA = 10 × B + A.\nAB + BA = 11 × A + 11 × B = 11 × (A + B) = 99, jadi A + B = 9.\nAB − BA = 9 × A − 9 × B = 9 × (A − B) = 45, jadi A − B = 5.\nDua bilangan yang jumlahnya 9 dan selisihnya 5 adalah 7 dan 2, sehingga A = 7 dan B = 2.\nPeriksa: 72 + 27 = 99 dan 72 − 27 = 45. Jadi AB = 72.\nPerhatikan bahwa 54, 63, dan 27 juga memenuhi AB + BA = 99, tetapi selisihnya bukan 45.",
+      "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-logika-l4-p05",
-      "prompt": "A berkata, \"Tepat satu dari kami bertiga jujur.\" B berkata, \"Tepat dua dari kami jujur.\" C berkata, \"Kami bertiga pembohong.\" Berapa banyak yang jujur?",
+      "id": "tantangan-logika-l4-p13",
+      "prompt": "Sepotong kue di meja makan hilang. Kue itu dimakan oleh tepat satu dari tiga anak: Andi, Beni, atau Citra. Ibu bertanya kepada mereka.\nAndi berkata, \"Bukan saya yang memakan kue itu.\"\nBeni berkata, \"Citra yang memakannya.\"\nCitra berkata, \"Andi berbohong.\"\nIbu tahu bahwa tepat satu dari ketiga anak itu berbohong, sedangkan dua lainnya berkata benar. Siapa yang berbohong, dan siapa yang memakan kue?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "Andi berbohong, pelakunya Andi",
+          "Beni berbohong, pelakunya Andi",
+          "Citra berbohong, pelakunya Beni",
+          "Citra berbohong, pelakunya Citra",
+          "Andi berbohong, pelakunya Citra"
+        ],
+        "correct": 3
+      },
+      "hints": [
+        "Cari dua anak yang ucapannya saling membicarakan.",
+        "Ucapan Citra membicarakan Andi. Mungkinkah Andi dan Citra sama-sama berkata benar? Mungkinkah keduanya sama-sama berbohong?"
+      ],
+      "explanation": "Citra berkata Andi berbohong. Jika Andi berkata benar, ucapan Citra salah. Jika Andi berbohong, ucapan Citra benar. Jadi tepat satu dari Andi dan Citra yang berbohong.\nKarena hanya ada satu pembohong, Beni pasti berkata benar: Citra yang memakan kue.\nSekarang periksa: kue dimakan Citra, jadi ucapan Andi \"Bukan saya\" benar. Berarti ucapan Citra \"Andi berbohong\" salah. Pembohongnya Citra.\nJawaban: Citra berbohong, dan Citra pula yang memakan kue. Ketiga ucapan cocok: Andi benar, Beni benar, Citra salah.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l4-p14",
+      "prompt": "Pada perkalian di bawah ini, huruf A mewakili satu angka, dan A tidak boleh 0. Huruf A yang muncul di beberapa tempat selalu mewakili angka yang sama.\nAA × A = 27A\n(AA adalah bilangan dua angka dan 27A adalah bilangan tiga angka.) Berapakah A?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1",
+          "5",
+          "6",
+          "7",
+          "9"
+        ],
+        "correct": 1
+      },
+      "hints": [
+        "Perhatikan angka satuan di kedua sisi tanda sama dengan.",
+        "Angka satuan dari A × A harus sama dengan A. Angka mana saja yang memenuhi? Periksa setiap kemungkinan."
+      ],
+      "explanation": "Angka satuan AA × A berasal dari A × A, dan hasilnya harus berakhiran A. Angka bukan nol yang memenuhi: 1 (1 × 1 = 1), 5 (5 × 5 = 25), dan 6 (6 × 6 = 36).\nPeriksa ketiganya:\nA = 1: 11 × 1 = 11, bukan 271.\nA = 5: 55 × 5 = 275, cocok dengan 27A = 275.\nA = 6: 66 × 6 = 396, bukan 276.\nJadi A = 5.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-logika-l4-p15",
+      "prompt": "Di Pulau Teka-Teki, setiap penduduk pulau itu selalu jujur (semua ucapannya benar) atau selalu berbohong (semua ucapannya salah). Tiga penduduk, Dewi, Eka, dan Fajar, berkata:\nDewi: \"Paling sedikit satu dari kami bertiga adalah pembohong.\"\nEka: \"Paling sedikit dua dari kami bertiga adalah pembohong.\"\nFajar: \"Dewi dan Eka berbeda jenis: yang satu jujur, yang lain pembohong.\"\nBerapa banyak penduduk yang jujur di antara mereka bertiga?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 1
+        "value": 2,
+        "unit": "orang"
       },
       "hints": [
-        "C pasti pembohong. Mengapa?"
+        "Ada satu ucapan yang bisa kamu pastikan benar atau salah tanpa tahu jenis orang lain. Ucapan siapa?",
+        "Andaikan Eka jujur. Ada berapa pembohong? Apakah itu cocok dengan ucapannya?"
       ],
-      "explanation": "C tidak mungkin jujur. Jika B jujur, harus ada dua orang jujur, padahal A dan C bohong: bertentangan. Jika semua bohong, kalimat C benar: bertentangan. Jadi hanya A yang jujur.",
+      "explanation": "Dewi: andaikan Dewi pembohong. Maka ucapannya salah, artinya tidak ada pembohong sama sekali, padahal Dewi sendiri pembohong. Tidak mungkin, jadi Dewi jujur.\nEka: andaikan Eka jujur. Dewi dan Eka sama-sama jujur, jadi paling banyak hanya Fajar yang pembohong, yaitu kurang dari dua pembohong. Ucapan Eka salah, bertentangan. Jadi Eka pembohong.\nKarena Eka pembohong, ucapannya salah: banyak pembohong kurang dari dua. Eka sudah satu pembohong, jadi Fajar jujur.\nPeriksa Fajar: Dewi jujur dan Eka pembohong memang berbeda jenis, jadi ucapan Fajar benar. Cocok.\nYang jujur adalah Dewi dan Fajar, yaitu 2 orang.",
       "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-logika-l4-p06",
-      "prompt": "Angka 2, 4, 6, 8 masing-masing dipakai sekali untuk membentuk dua bilangan dua angka. Berapa jumlah terbesar yang mungkin?",
+      "id": "tantangan-logika-l4-p16",
+      "prompt": "Perhatikan penjumlahan bersusun berikut.\n  A B C\n+ A B C\n———————\n  B B A\nIngat aturannya: huruf yang berbeda mewakili angka yang berbeda, huruf yang sama mewakili angka yang sama, dan huruf paling depan sebuah bilangan tidak boleh 0. Berapakah bilangan ABC?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 170\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><text x=\"110\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"150\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"190\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"60\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"110\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"150\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"190\" y=\"85\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">C</text><line x1=\"45\" y1=\"105\" x2=\"210\" y2=\"105\"/><text x=\"110\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"150\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"190\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 497
+      },
+      "hints": [
+        "Mulailah dari kolom puluhan: B + B, ditambah simpanan dari kolom satuan (jika ada), menghasilkan angka B di tempat puluhan.",
+        "Coba setiap kemungkinan B. Ingat, B adalah angka paling depan hasil, jadi B tidak boleh 0."
+      ],
+      "explanation": "Kolom puluhan: B + B + s = B + 10 × t, dengan s simpanan dari satuan (0 atau 1) dan t simpanan ke ratusan. Artinya B + s = 10 × t.\nJika t = 0, maka B = 0 dan s = 0, padahal B tidak boleh 0. Jadi t = 1 dan B + s = 10. Karena B paling besar 9, haruslah B = 9 dan s = 1.\nKolom ratusan: A + A + 1 = B = 9 (tanpa simpanan, karena hasilnya hanya tiga angka). Jadi A = 4.\nKolom satuan: C + C = A + 10 (ada simpanan 1), yaitu C + C = 14, jadi C = 7.\nPeriksa: 497 + 497 = 994 = BBA. Huruf A, B, C mewakili 4, 9, 7 yang berbeda. Setiap langkah hanya memberi satu kemungkinan, jadi jawabannya tunggal: ABC = 497.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l4-p17",
+      "prompt": "Ayu, Bima, dan Cahya bertetangga di satu jalan. Ayu tinggal di rumah nomor 3, Bima di rumah nomor 5, dan Cahya di rumah nomor 8. Masing-masing memelihara tepat satu hewan yang berbeda: seekor kucing, seekor anjing, dan seekor kelinci. Diketahui:\n1. Ayu tidak memelihara anjing.\n2. Nomor rumah pemilik kucing terletak di antara nomor rumah pemilik anjing dan nomor rumah pemilik kelinci.\nTuliskan nomor rumah pemilik kucing, lalu nomor rumah pemilik anjing, lalu nomor rumah pemilik kelinci, berurutan menjadi satu bilangan tiga angka. (Contoh cara menulis: jika nomornya 8, 3, lalu 5, tulis 835.) Berapakah bilangan itu? Kamu boleh memakai tabel di bawah.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "",
+          "Kucing",
+          "Anjing",
+          "Kelinci"
+        ],
+        "rows": [
+          [
+            "Ayu (rumah 3)",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Bima (rumah 5)",
+            "",
+            "",
+            ""
+          ],
+          [
+            "Cahya (rumah 8)",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
+      "answer": {
+        "type": "number",
+        "value": 583
+      },
+      "hints": [
+        "Isi tabel dengan tanda × pada kotak yang tidak mungkin dan tanda ✓ pada kotak yang pasti.",
+        "Dari tiga nomor rumah 3, 5, dan 8, nomor mana yang terletak di antara dua nomor lainnya?"
+      ],
+      "explanation": "Petunjuk 2: nomor rumah pemilik kucing berada di antara dua nomor lainnya. Dari 3, 5, dan 8, hanya 5 yang terletak di antara dua nomor lain. Jadi Bima (rumah 5) memelihara kucing.\nPetunjuk 1: Ayu tidak memelihara anjing, dan kucing sudah milik Bima, jadi Ayu memelihara kelinci.\nSisanya, Cahya memelihara anjing.\nPeriksa petunjuk 2: nomor 5 (kucing) memang di antara 8 (anjing) dan 3 (kelinci).\nNomor rumah pemilik kucing 5, anjing 8, kelinci 3. Bilangannya 583.",
+      "difficulty": 2,
+      "source": null,
+      "points": 4
+    },
+    {
+      "id": "tantangan-logika-l4-p18",
+      "prompt": "Di Pulau Teka-Teki, setiap penduduk pulau itu selalu jujur (semua ucapannya benar) atau selalu berbohong (semua ucapannya salah). Ari, Bayu, dan Cakra adalah penduduk pulau itu. Mereka memakai kaus bernomor: Ari nomor 4, Bayu nomor 7, dan Cakra nomor 9.\nSuatu malam lampu padam. Dalam gelap, salah satu dari mereka bertiga berkata, \"Tepat dua dari kami bertiga jujur.\" Kamu tidak tahu siapa yang berbicara. Setelah lampu menyala:\nAri berkata, \"Sayalah yang tadi berbicara dalam gelap.\"\nBayu berkata, \"Sayalah yang tadi berbicara dalam gelap.\"\nCakra berkata, \"Ari pembohong.\"\nBerapakah jumlah nomor kaus semua penduduk yang jujur?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 146
+        "value": 16
       },
       "hints": [
-        "Angka besar ditaruh di puluhan."
+        "Hanya satu orang yang berbicara dalam gelap. Apakah Ari dan Bayu bisa sama-sama jujur?",
+        "Coba setiap kemungkinan pembicara satu per satu. Untuk setiap kemungkinan, tentukan jenis ketiga orang, lalu periksa kalimat yang diucapkan dalam gelap."
       ],
-      "explanation": "Puluhan 8 dan 6, satuan 4 dan 2: 80 + 60 + 4 + 2 = 146 (misalnya 84 + 62).",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-logika-l4-p07",
-      "prompt": "Angka 2, 4, 6, 8 masing-masing dipakai sekali untuk membentuk dua bilangan dua angka. Berapa selisih terkecil yang mungkin?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 14
-      },
-      "hints": [
-        "Angka puluhan harus berdekatan.",
-        "Bilangan besar diberi satuan kecil, bilangan kecil diberi satuan besar."
-      ],
-      "explanation": "Puluhan berselisih 2, misalnya 6 dan 4: 62 − 48 = 14. Tidak ada selisih yang lebih kecil.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-logika-l4-p08",
-      "prompt": "Sebuah bilangan dua angka, jumlah angkanya 9. Jika angkanya ditukar, bilangannya bertambah 45. Berapa bilangan itu?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 27
-      },
-      "hints": [
-        "Ditukar bertambah 45 berarti 9 × (b − a) = 45."
-      ],
-      "explanation": "b − a = 5 dan a + b = 9, jadi a = 2, b = 7. Bilangannya 27.",
-      "difficulty": 2,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-logika-l4-p09",
-      "prompt": "ABCD × 4 = DCBA, dengan A, B, C, D angka berbeda. Berapa ABCD?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 2178
-      },
-      "hints": [
-        "A harus 1 atau 2 supaya hasilnya tetap empat angka, dan DCBA genap.",
-        "Jadi A = 2, lalu D × 4 berakhiran 2."
-      ],
-      "explanation": "A = 2. D × 4 berakhiran 2 dan D ≥ 8, jadi D = 8. Lalu dicoba B dan C: 2178 × 4 = 8712.",
+      "explanation": "Hanya satu orang yang berbicara dalam gelap. Kita coba ketiga kemungkinan.\nKemungkinan 1, Ari yang berbicara: ucapan Ari benar, jadi Ari jujur. Ucapan Bayu salah, jadi Bayu pembohong. Ucapan Cakra \"Ari pembohong\" salah, jadi Cakra pembohong. Hanya 1 orang jujur. Padahal pembicaranya (Ari) jujur dan berkata \"tepat dua jujur\". Bertentangan.\nKemungkinan 2, Bayu yang berbicara: Ari pembohong, Bayu jujur. Ucapan Cakra \"Ari pembohong\" benar, jadi Cakra jujur. Ada 2 orang jujur, dan pembicaranya (Bayu) jujur berkata \"tepat dua jujur\". Cocok.\nKemungkinan 3, Cakra yang berbicara: Ari pembohong dan Bayu pembohong. Ucapan Cakra benar, jadi Cakra jujur. Hanya 1 orang jujur, padahal pembicaranya (Cakra) jujur berkata \"tepat dua jujur\". Bertentangan.\nJadi hanya kemungkinan 2 yang cocok: Bayu dan Cakra jujur, Ari pembohong. Jumlah nomor kaus 7 + 9 = 16.",
       "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     },
     {
-      "id": "tantangan-logika-l4-p10",
-      "prompt": "Lima penduduk pulau jujur-bohong duduk melingkar. Setiap orang berkata, \"Kedua tetangga saya pembohong.\" Paling banyak berapa orang yang jujur?",
+      "id": "tantangan-logika-l4-p19",
+      "prompt": "Perhatikan penjumlahan bersusun berikut.\n  P Q R\n+ P R Q\n———————\n  R Q P\nIngat aturannya: huruf yang berbeda mewakili angka yang berbeda, huruf yang sama mewakili angka yang sama, dan huruf paling depan sebuah bilangan tidak boleh 0. Berapakah bilangan PQR?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 2
+        "value": 459
       },
       "hints": [
-        "Dua orang jujur tidak boleh duduk bersebelahan.",
-        "Setiap pembohong harus punya minimal satu tetangga jujur."
+        "Perhatikan kolom puluhan: Q + R, ditambah simpanan dari kolom satuan, menghasilkan angka Q di tempat puluhan. Apa artinya bagi R?",
+        "R adalah angka paling depan hasil, jadi R tidak boleh 0.",
+        "Hasilnya tetap tiga angka, jadi kolom ratusan tidak menghasilkan simpanan."
       ],
-      "explanation": "Orang jujur tidak bersebelahan, jadi dari 5 kursi melingkar paling banyak 2 orang jujur (kursi 1 dan 3). Periksa: pembohong di kursi 2, 4, 5 masing-masing punya tetangga jujur.",
+      "explanation": "Misalkan s adalah simpanan dari kolom satuan ke puluhan, dan t simpanan dari kolom puluhan ke ratusan (masing-masing 0 atau 1).\nKolom puluhan: Q + R + s = Q + 10 × t, jadi R + s = 10 × t. Jika t = 0, maka R = 0, padahal R angka terdepan hasil. Jadi t = 1 dan R + s = 10. Karena R paling besar 9, haruslah R = 9 dan s = 1.\nKolom satuan: R + Q = P + 10 (karena s = 1), yaitu 9 + Q = P + 10, jadi P = Q − 1.\nKolom ratusan: P + P + t = R tanpa simpanan, yaitu P + P + 1 = 9, jadi P = 4. Maka Q = 5.\nPeriksa: 459 + 495 = 954 = RQP, dan P, Q, R mewakili 4, 5, 9 yang berbeda. Setiap langkah hanya memberi satu kemungkinan, jadi jawabannya tunggal: PQR = 459.",
       "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
+    },
+    {
+      "id": "tantangan-logika-l4-p20",
+      "prompt": "Dua belas penduduk Pulau Teka-Teki duduk mengelilingi sebuah meja bundar di kursi bernomor 1 sampai 12, seperti pada gambar. Setiap penduduk pulau itu selalu jujur (semua ucapannya benar) atau selalu berbohong (semua ucapannya salah). Setiap orang berkata, \"Dari dua orang yang duduk tepat di sebelah kiri dan kanan saya, tepat satu orang adalah pembohong.\" Diketahui paling sedikit satu dari kedua belas orang itu jujur. Berapa banyak pembohong di meja itu?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 300\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"150\" cy=\"150\" r=\"68\"/><text x=\"150\" y=\"147\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">meja</text><text x=\"150\" y=\"165\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">bundar</text><circle cx=\"150\" cy=\"40\" r=\"17\"/><text x=\"150\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">1</text><circle cx=\"205\" cy=\"55\" r=\"17\"/><text x=\"205\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">2</text><circle cx=\"245\" cy=\"95\" r=\"17\"/><text x=\"245\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">3</text><circle cx=\"260\" cy=\"150\" r=\"17\"/><text x=\"260\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">4</text><circle cx=\"245\" cy=\"205\" r=\"17\"/><text x=\"245\" y=\"210\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">5</text><circle cx=\"205\" cy=\"245\" r=\"17\"/><text x=\"205\" y=\"250\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">6</text><circle cx=\"150\" cy=\"260\" r=\"17\"/><text x=\"150\" y=\"265\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">7</text><circle cx=\"95\" cy=\"245\" r=\"17\"/><text x=\"95\" y=\"250\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">8</text><circle cx=\"55\" cy=\"205\" r=\"17\"/><text x=\"55\" y=\"210\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">9</text><circle cx=\"40\" cy=\"150\" r=\"17\"/><text x=\"40\" y=\"155\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">10</text><circle cx=\"55\" cy=\"95\" r=\"17\"/><text x=\"55\" y=\"100\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">11</text><circle cx=\"95\" cy=\"55\" r=\"17\"/><text x=\"95\" y=\"60\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">12</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 4,
+        "unit": "orang"
+      },
+      "hints": [
+        "Orang jujur duduk di antara satu orang jujur dan satu pembohong. Bagaimana dengan tetangga seorang pembohong?",
+        "Mulailah dari seorang yang jujur, lalu tentukan jenis orang di kursi sebelahnya satu per satu sambil mengelilingi meja.",
+        "Ingat, ucapan seorang pembohong salah. Jadi kedua tetangganya tidak mungkin terdiri dari tepat satu pembohong."
+      ],
+      "explanation": "Orang jujur: tepat satu tetangganya pembohong, jadi tetangganya satu jujur dan satu pembohong.\nPembohong: ucapannya salah, jadi kedua tetangganya sejenis (dua-duanya jujur atau dua-duanya pembohong).\nAmbil seorang yang jujur, sebut J1. Salah satu tetangganya pembohong dan yang lain jujur, sebut J2. Bagi J2, tetangga J1 jujur, jadi tetangga J2 yang lain haruslah pembohong. Kita dapat urutan: pembohong, J1, J2, pembohong.\nPembohong di sebelah J2 mempunyai tetangga J2 yang jujur, jadi tetangganya yang lain juga harus jujur. Orang jujur itu bertetangga dengan pembohong tadi, jadi tetangga berikutnya harus jujur, lalu berikutnya pembohong, dan seterusnya.\nPolanya berulang: jujur, jujur, pembohong. Pola ini cocok untuk semua orang: setiap orang jujur punya satu tetangga jujur dan satu pembohong, dan setiap pembohong diapit dua orang jujur.\nDua belas kursi terbagi menjadi 12 : 3 = 4 kelompok, masing-masing berisi satu pembohong. Jadi ada 4 pembohong.\n(Tanpa keterangan \"paling sedikit satu jujur\", kedua belas orang bisa saja semuanya pembohong. Keterangan itu menyingkirkan kemungkinan tersebut.)",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
     }
   ]
 }
