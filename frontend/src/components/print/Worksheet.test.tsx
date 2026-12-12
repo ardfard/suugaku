@@ -117,7 +117,9 @@ describe('Worksheet visual sizing', () => {
     expect(html).not.toContain('width:120px')
   })
   test('non-svg visuals keep sm size', () => {
-    const html = render({ kind: 'emoji_row', items: ['🎀'] })
+    const html = render({ kind: 'clock', hour: 3, minute: 0 })
+    expect(html).toContain('width="110"')
+    expect(html).not.toContain('width="220"')
     expect(html).not.toContain('width:360px')
   })
 })
