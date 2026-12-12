@@ -22,7 +22,7 @@
       },
       "hints": [
         "Ingat: yang di dalam kurung dikerjakan lebih dulu, lalu kali-bagi, baru tambah-kurang.",
-        "24 bisa didapat dari perkalian dua bilangan. Bilangan berapa saja yang bisa muncul dari 8 dan 2, lalu dari 3 dan 1?"
+        "24 = 6 × 4 = 3 × 8 = 2 × 12. Coba lihat pilihan mana yang membuat perkalian seperti itu."
       ],
       "explanation": "Hitung setiap pilihan. Tanpa kurung: 8 − 6 + 1 = 3. (8 − 2) × 3 + 1 = 18 + 1 = 19. 8 − 2 × (3 + 1) = 8 − 8 = 0. 8 − (2 × 3 + 1) = 8 − 7 = 1. (8 − 2) × (3 + 1) = 6 × 4 = 24. Jadi penulisan yang benar adalah (8 − 2) × (3 + 1).",
       "difficulty": 1,
@@ -31,24 +31,24 @@
     },
     {
       "id": "tantangan-aljabar-l4-p12",
-      "prompt": "Berapa hasil 45 × 98 + 45 × 2?",
+      "prompt": "Tanpa mengalikan bersusun, tentukan hasil 37 × 99 + 37.",
       "visual": null,
       "answer": {
         "type": "choice",
         "options": [
-          "450",
-          "4.410",
-          "4.500",
-          "4.590",
-          "8.910"
+          "370",
+          "3.626",
+          "3.700",
+          "3.737",
+          "5.032"
         ],
         "correct": 2
       },
       "hints": [
-        "Kedua perkalian sama-sama memuat 45.",
-        "Coba tulis sebagai 45 × (… + …)."
+        "Bilangan 37 muncul dua kali. Bisakah 37 yang kedua juga ditulis sebagai perkalian dengan 37?",
+        "Seluruhnya ada berapa kali 37 yang dijumlahkan?"
       ],
-      "explanation": "Gunakan sifat distributif: 45 × 98 + 45 × 2 = 45 × (98 + 2) = 45 × 100 = 4.500.",
+      "explanation": "Bilangan 37 sama dengan 37 × 1. Jadi 37 × 99 + 37 = 37 × 99 + 37 × 1 = 37 × (99 + 1) = 37 × 100 = 3.700. Artinya, ada 99 kali 37 ditambah satu kali 37 lagi, seluruhnya 100 kali 37.",
       "difficulty": 1,
       "source": null,
       "points": 3
@@ -207,21 +207,21 @@
     },
     {
       "id": "tantangan-aljabar-l4-p19",
-      "prompt": "Kelereng Rani 3 kali banyak kelereng Sita. Rani lalu memberikan 18 kelereng kepada Sita, dan sekarang kelereng mereka sama banyak. Berapa banyak kelereng Rani mula-mula?",
+      "prompt": "Banyak kelereng Rani 5 kali banyak kelereng Sita. Setelah Rani memberikan 8 kelereng kepada Sita, banyak kelereng Rani menjadi 3 kali banyak kelereng Sita. Berapa banyak kelereng Rani mula-mula?",
       "visual": {
         "kind": "svg",
-        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"35\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Rani</text><rect x=\"60\" y=\"18\" width=\"60\" height=\"26\"/><rect x=\"120\" y=\"18\" width=\"60\" height=\"26\"/><rect x=\"180\" y=\"18\" width=\"60\" height=\"26\"/><text x=\"10\" y=\"103\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Sita</text><rect x=\"60\" y=\"86\" width=\"60\" height=\"26\"/><path d=\"M210 48 L150 80\" stroke-dasharray=\"5 3\"/><path d=\"M150 80 L162 78 M150 80 L156 70\"/><text x=\"190\" y=\"72\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">18 kelereng</text></svg>"
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 125\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"14\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Mula-mula</text><text x=\"10\" y=\"40\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Rani</text><rect x=\"60\" y=\"22\" width=\"50\" height=\"26\"/><rect x=\"110\" y=\"22\" width=\"50\" height=\"26\"/><rect x=\"160\" y=\"22\" width=\"50\" height=\"26\"/><rect x=\"210\" y=\"22\" width=\"50\" height=\"26\"/><rect x=\"260\" y=\"22\" width=\"50\" height=\"26\"/><text x=\"10\" y=\"108\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Sita</text><rect x=\"60\" y=\"90\" width=\"50\" height=\"26\"/><path d=\"M310 50 L310 103 L116 103\" stroke-dasharray=\"5 3\"/><path d=\"M114 103 L124 98 M114 103 L124 108\"/><text x=\"213\" y=\"96\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\" text-anchor=\"middle\">8 kelereng</text></svg>"
       },
       "answer": {
         "type": "number",
-        "value": 54,
+        "value": 80,
         "unit": "kelereng"
       },
       "hints": [
-        "Saat kelereng mereka menjadi sama, Rani kehilangan 18 dan Sita mendapat 18. Jadi berapa selisih mereka mula-mula?",
-        "Pada gambar, berapa kotak selisih antara batang Rani dan batang Sita?"
+        "Saat Rani memberikan kelereng kepada Sita, jumlah kelereng mereka berdua tidak berubah.",
+        "Mula-mula jumlah kelereng mereka 5 + 1 = 6 bagian, sesudahnya 3 + 1 = 4 bagian. Coba bagi jumlah itu menjadi 12 satuan yang sama besar, lalu bandingkan kelereng Rani sebelum dan sesudah memberi."
       ],
-      "explanation": "Rani memberi 18 kelereng dan Sita menerima 18 kelereng, lalu mereka sama banyak. Jadi mula-mula selisih mereka 18 + 18 = 36 kelereng. Pada model batang, Rani 3 kotak dan Sita 1 kotak, sehingga selisihnya 2 kotak. Jadi 1 kotak = 36 : 2 = 18 kelereng, dan Rani mula-mula punya 3 × 18 = 54 kelereng. Periksa: Sita mula-mula 18; setelah diberi, Rani 54 − 18 = 36 dan Sita 18 + 18 = 36.",
+      "explanation": "Jumlah kelereng Rani dan Sita tetap, karena kelereng hanya berpindah tangan. Mula-mula jumlahnya dibagi 6 bagian (Rani 5, Sita 1); sesudahnya dibagi 4 bagian (Rani 3, Sita 1). Supaya bisa dibandingkan, bagi jumlah itu menjadi 12 satuan (12 bisa dibagi 6 dan 4). Mula-mula: 1 bagian = 2 satuan, jadi Rani 10 satuan dan Sita 2 satuan. Sesudahnya: 1 bagian = 3 satuan, jadi Rani 9 satuan dan Sita 3 satuan. Kelereng Rani berkurang 10 − 9 = 1 satuan, dan itu adalah 8 kelereng yang ia berikan. Jadi 1 satuan = 8 kelereng, dan Rani mula-mula punya 10 × 8 = 80 kelereng (Sita 2 × 8 = 16 kelereng). Periksa: 80 = 5 × 16. Setelah memberi, Rani 80 − 8 = 72 dan Sita 16 + 8 = 24; 72 = 3 × 24.",
       "difficulty": 3,
       "source": null,
       "points": 5
