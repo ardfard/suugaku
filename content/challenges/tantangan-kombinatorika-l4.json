@@ -6,170 +6,383 @@
   "time_limit_minutes": null,
   "problems": [
     {
-      "id": "tantangan-kombinatorika-l4-p01",
-      "prompt": "Ada berapa cara menyusun 5 buku berbeda berjajar di rak?",
-      "visual": null,
+      "id": "tantangan-kombinatorika-l4-p11",
+      "prompt": "Sinta memilih pakaian untuk pergi ke ulang tahun temannya. Di lemarinya ada 3 kaus (putih, kuning, hijau), 4 celana panjang (hitam, biru, cokelat, abu-abu), dan 2 rok (merah, ungu). Sinta akan memakai tepat satu kaus dan tepat satu bawahan, yaitu satu celana panjang atau satu rok (tidak keduanya sekaligus). Ada berapa pasangan pakaian berbeda yang bisa dipilih Sinta?",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Kaus",
+          "Celana panjang",
+          "Rok"
+        ],
+        "rows": [
+          [
+            "putih",
+            "hitam",
+            "merah"
+          ],
+          [
+            "kuning",
+            "biru",
+            "ungu"
+          ],
+          [
+            "hijau",
+            "cokelat",
+            "–"
+          ],
+          [
+            "–",
+            "abu-abu",
+            "–"
+          ]
+        ]
+      },
       "answer": {
-        "type": "number",
-        "value": 120
+        "type": "choice",
+        "options": [
+          "9",
+          "12",
+          "14",
+          "18",
+          "24"
+        ],
+        "correct": 3
       },
       "hints": [
-        "5 × 4 × 3 × 2 × 1"
+        "Sinta tidak memakai celana panjang dan rok sekaligus. Ada berapa pilihan bawahan seluruhnya?",
+        "Setiap kaus bisa dipasangkan dengan setiap bawahan."
       ],
-      "explanation": "5 × 4 × 3 × 2 × 1 = 120.",
+      "explanation": "Bawahan bisa berupa celana panjang atau rok, jadi pilihan bawahan ada 4 + 2 = 6. Setiap kaus dapat dipasangkan dengan masing-masing dari 6 bawahan itu, sehingga banyak pasangan pakaian 3 × 6 = 18. Hati-hati: 3 × 4 × 2 = 24 salah, karena itu berarti Sinta memakai celana panjang dan rok sekaligus.",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-kombinatorika-l4-p02",
-      "prompt": "Sebuah dadu dilempar. Berapa peluang muncul bilangan prima?",
+      "id": "tantangan-kombinatorika-l4-p12",
+      "prompt": "Dimas punya tiga kartu angka: 1, 2, dan 3. Ia menyusun ketiga kartu berjajar menjadi bilangan tiga angka, dan setiap kartu dipakai tepat satu kali (angkanya tidak boleh berulang). Dimas menuliskan semua bilangan berbeda yang bisa ia buat, lalu menjumlahkan semuanya. Berapa hasil penjumlahannya?",
       "visual": null,
       "answer": {
-        "type": "fraction",
-        "numerator": 1,
-        "denominator": 2
+        "type": "choice",
+        "options": [
+          "666",
+          "1.332",
+          "1.998",
+          "2.664",
+          "5.994"
+        ],
+        "correct": 1
       },
       "hints": [
-        "Bilangan prima di dadu: 2, 3, 5."
+        "Daftarlah bilangan-bilangannya dengan teratur, misalnya mulai dari yang angka ratusannya 1, lalu 2, lalu 3.",
+        "Di tempat ratusan, berapa kali angka 1 muncul? Berapa kali angka 2 dan angka 3? Bagaimana dengan tempat puluhan dan satuan?"
       ],
-      "explanation": "3/6 = 1/2.",
+      "explanation": "Bilangan yang bisa dibuat: 123, 132, 213, 231, 312, dan 321, seluruhnya 6 bilangan (ratusan 3 pilihan, puluhan 2 pilihan, satuan 1 pilihan: 3 × 2 × 1 = 6). Di setiap tempat, masing-masing angka 1, 2, dan 3 muncul tepat 2 kali. Jumlah angka di tempat ratusan 2 × (1 + 2 + 3) = 12, begitu juga di tempat puluhan dan satuan. Jadi jumlahnya 12 × 100 + 12 × 10 + 12 = 1.200 + 120 + 12 = 1.332. Periksa: 123 + 132 + 213 + 231 + 312 + 321 = 1.332.",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-kombinatorika-l4-p03",
-      "prompt": "Dari rumah ke sekolah ada 3 jalan. Andi pergi lewat satu jalan dan pulang lewat jalan lain. Ada berapa cara?",
-      "visual": null,
+      "id": "tantangan-kombinatorika-l4-p13",
+      "prompt": "Sebuah dadu merah dan sebuah dadu biru dilempar bersamaan. Keduanya dadu biasa bermata 1 sampai 6, dan setiap mata sama mungkinnya muncul. Karena warnanya berbeda, hasil merah 1 dan biru 3 berbeda dengan hasil merah 3 dan biru 1. Berapa peluang jumlah mata kedua dadu sama dengan 8? Kamu boleh memakai tabel di bawah: baris untuk dadu merah, kolom untuk dadu biru.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Merah + Biru",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "rows": [
+          [
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "3",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "4",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "5",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "6",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
       "answer": {
-        "type": "number",
-        "value": 6
+        "type": "choice",
+        "options": [
+          "5/36",
+          "1/6",
+          "1/7",
+          "1/11",
+          "1/12"
+        ],
+        "correct": 0
       },
       "hints": [
-        "Pergi 3 pilihan, pulang 2 pilihan."
+        "Ada berapa hasil yang mungkin seluruhnya? Lihat banyak kotak kosong pada tabel.",
+        "Isi setiap kotak dengan jumlah kedua mata dadu, lalu hitung kotak yang berisi 8."
       ],
-      "explanation": "3 × 2 = 6 cara.",
+      "explanation": "Dadu merah punya 6 kemungkinan dan dadu biru 6 kemungkinan, jadi seluruhnya ada 6 × 6 = 36 hasil yang sama mungkin. Hasil yang jumlahnya 8 (merah, biru): (2, 6), (3, 5), (4, 4), (5, 3), dan (6, 2), yaitu 5 hasil. Jadi peluangnya 5/36. Ingat, (2, 6) dan (6, 2) adalah dua hasil yang berbeda karena dadunya bisa dibedakan, sedangkan (4, 4) hanya satu hasil.",
       "difficulty": 1,
       "source": null,
-      "points": 1
+      "points": 3
     },
     {
-      "id": "tantangan-kombinatorika-l4-p04",
-      "prompt": "Berapa bilangan tiga angka berbeda yang bisa dibentuk dari angka 0, 1, 2, 3?",
+      "id": "tantangan-kombinatorika-l4-p14",
+      "prompt": "Bima melempar dua koin sekaligus: satu koin Rp500 dan satu koin Rp1.000. Setiap koin punya sisi angka dan sisi gambar, dan kedua sisi sama mungkinnya muncul. Berapa peluang tepat satu koin menunjukkan sisi gambar, sedangkan koin yang lain menunjukkan sisi angka?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"70\" cy=\"60\" r=\"45\"/><circle cx=\"70\" cy=\"60\" r=\"38\" stroke-width=\"1\"/><text x=\"70\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Rp500</text><circle cx=\"190\" cy=\"60\" r=\"45\"/><circle cx=\"190\" cy=\"60\" r=\"38\" stroke-width=\"1\"/><text x=\"190\" y=\"65\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">Rp1.000</text></svg>"
+      },
+      "answer": {
+        "type": "choice",
+        "options": [
+          "1/4",
+          "1/3",
+          "1/2",
+          "2/3",
+          "3/4"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Kedua koin bisa dibedakan. Tuliskan setiap hasil sebagai pasangan (koin Rp500, koin Rp1.000), misalnya (gambar, angka).",
+        "Daftarlah semua pasangan yang mungkin. Apakah (gambar, angka) sama dengan (angka, gambar)?"
+      ],
+      "explanation": "Hasil yang mungkin (koin Rp500, koin Rp1.000): (angka, angka), (angka, gambar), (gambar, angka), dan (gambar, gambar). Keempatnya sama mungkin. Tepat satu gambar terjadi pada (angka, gambar) dan (gambar, angka), yaitu 2 dari 4 hasil. Jadi peluangnya 2/4 = 1/2. Jawaban 1/3 keliru: memang ada tiga macam hasil (dua angka, dua gambar, satu-satu), tetapi ketiganya tidak sama mungkin, karena hasil satu-satu bisa terjadi dengan dua cara.",
+      "difficulty": 1,
+      "source": null,
+      "points": 3
+    },
+    {
+      "id": "tantangan-kombinatorika-l4-p15",
+      "prompt": "Dari angka-angka 0, 1, 2, 3, dan 4 akan disusun bilangan genap tiga angka. Dalam satu bilangan, setiap angka paling banyak dipakai satu kali (tidak boleh berulang). Angka ratusannya tidak boleh 0; misalnya 024 tidak dihitung karena bukan bilangan tiga angka. Ada berapa bilangan genap tiga angka yang bisa disusun?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 18
+        "value": 30,
+        "unit": "bilangan"
       },
       "hints": [
-        "Angka ratusan tidak boleh 0."
+        "Bilangan genap berakhiran angka genap. Angka mana saja yang boleh menempati tempat satuan?",
+        "Angka 0 tidak boleh di tempat ratusan. Pisahkan menjadi dua kasus: angka satuannya 0, atau angka satuannya bukan 0."
       ],
-      "explanation": "Ratusan 3 pilihan, puluhan 3, satuan 2. 3 × 3 × 2 = 18.",
+      "explanation": "Angka satuan harus genap: 0, 2, atau 4.\nKasus 1, satuannya 0: angka ratusan bisa 1, 2, 3, atau 4 (4 pilihan), lalu angka puluhan dari 3 angka sisanya (3 pilihan). Banyaknya 4 × 3 = 12.\nKasus 2, satuannya 2 atau 4 (2 pilihan): angka ratusan tidak boleh 0 dan tidak boleh sama dengan angka satuan, jadi ada 3 pilihan. Angka puluhan dipilih dari 3 angka sisanya, termasuk 0 (3 pilihan). Banyaknya 2 × 3 × 3 = 18.\nSeluruhnya 12 + 18 = 30 bilangan.",
       "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-kombinatorika-l4-p05",
-      "prompt": "Berapa bilangan tiga angka yang angka-angkanya berbeda semua?",
-      "visual": null,
+      "id": "tantangan-kombinatorika-l4-p16",
+      "prompt": "Ani, Budi, Citra, dan Dodi akan berfoto sambil duduk di 4 kursi yang berjajar dalam satu baris, seperti pada gambar. Ani dan Budi harus duduk bersebelahan; Ani boleh di kiri atau di kanan Budi. Dua susunan dianggap berbeda jika ada anak yang duduk di kursi yang berbeda. Ada berapa susunan duduk yang mungkin?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"20\" y=\"25\" width=\"50\" height=\"40\" rx=\"4\"/><line x1=\"25\" y1=\"65\" x2=\"25\" y2=\"85\"/><line x1=\"65\" y1=\"65\" x2=\"65\" y2=\"85\"/><text x=\"45\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kursi 1</text><rect x=\"90\" y=\"25\" width=\"50\" height=\"40\" rx=\"4\"/><line x1=\"95\" y1=\"65\" x2=\"95\" y2=\"85\"/><line x1=\"135\" y1=\"65\" x2=\"135\" y2=\"85\"/><text x=\"115\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kursi 2</text><rect x=\"160\" y=\"25\" width=\"50\" height=\"40\" rx=\"4\"/><line x1=\"165\" y1=\"65\" x2=\"165\" y2=\"85\"/><line x1=\"205\" y1=\"65\" x2=\"205\" y2=\"85\"/><text x=\"185\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kursi 3</text><rect x=\"230\" y=\"25\" width=\"50\" height=\"40\" rx=\"4\"/><line x1=\"235\" y1=\"65\" x2=\"235\" y2=\"85\"/><line x1=\"275\" y1=\"65\" x2=\"275\" y2=\"85\"/><text x=\"255\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kursi 4</text></svg>"
+      },
       "answer": {
         "type": "number",
-        "value": 648
+        "value": 12,
+        "unit": "susunan"
       },
       "hints": [
-        "Ratusan: 1–9. Puluhan: 9 sisanya (termasuk 0). Satuan: 8."
+        "Pasangan kursi mana saja yang bisa ditempati Ani dan Budi supaya mereka bersebelahan?",
+        "Untuk setiap pasangan kursi itu, ada berapa cara Ani dan Budi duduk, dan ada berapa cara Citra dan Dodi mengisi dua kursi sisanya?"
       ],
-      "explanation": "9 × 9 × 8 = 648.",
+      "explanation": "Ani dan Budi bisa menempati kursi 1–2, kursi 2–3, atau kursi 3–4: ada 3 pilihan. Di setiap pilihan, Ani bisa di kiri atau di kanan Budi: 2 cara. Citra dan Dodi lalu mengisi dua kursi sisanya: 2 cara. Jadi banyak susunan 3 × 2 × 2 = 12.\nCara lain: anggap Ani–Budi satu kelompok, sehingga ada 3 'benda' yang disusun (kelompok, Citra, Dodi) dengan 3 × 2 × 1 = 6 cara, lalu kali 2 karena Ani dan Budi bisa bertukar tempat: 6 × 2 = 12.",
       "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-kombinatorika-l4-p06",
-      "prompt": "Kantong berisi 2 bola merah, 3 bola kuning, dan 5 bola hijau. Berapa peluang terambil bola yang bukan hijau?",
+      "id": "tantangan-kombinatorika-l4-p17",
+      "prompt": "Ada lima kartu bertuliskan angka 1, 2, 3, 4, dan 5. Rudi mengambil satu kartu secara acak dan memakainya sebagai angka puluhan. Lalu dari empat kartu sisanya ia mengambil satu kartu lagi secara acak sebagai angka satuan, sehingga terbentuk bilangan dua angka dengan angka-angka yang berbeda. Berapa peluang bilangan yang terbentuk merupakan kelipatan 3?",
       "visual": null,
       "answer": {
         "type": "fraction",
-        "numerator": 1,
-        "denominator": 2
+        "numerator": 2,
+        "denominator": 5
       },
       "hints": [
-        "Bukan hijau = merah atau kuning."
+        "Ada berapa bilangan dua angka yang mungkin terbentuk? Pilih angka puluhan dulu, lalu angka satuan.",
+        "Sebuah bilangan merupakan kelipatan 3 jika jumlah angka-angkanya kelipatan 3."
       ],
-      "explanation": "5 dari 10 bola bukan hijau. Peluang 1/2.",
+      "explanation": "Angka puluhan 5 pilihan dan angka satuan 4 pilihan, jadi ada 5 × 4 = 20 bilangan yang sama mungkin. Bilangan kelipatan 3 jika jumlah kedua angkanya 3, 6, atau 9. Pasangan angka yang cocok: 1 dan 2 (jumlah 3), 1 dan 5 (6), 2 dan 4 (6), serta 4 dan 5 (9). Angka 3 tidak punya pasangan, karena ia harus dipasangkan dengan 3 atau 6, yang tidak tersedia. Setiap pasangan memberi 2 bilangan: 12, 21, 15, 51, 24, 42, 45, 54, yaitu 8 bilangan. Jadi peluangnya 8/20 = 2/5.",
       "difficulty": 2,
       "source": null,
-      "points": 1
+      "points": 4
     },
     {
-      "id": "tantangan-kombinatorika-l4-p07",
-      "prompt": "Lima tim bertanding setengah kompetisi: setiap dua tim bertemu tepat satu kali. Berapa banyak pertandingan?",
+      "id": "tantangan-kombinatorika-l4-p18",
+      "prompt": "Gambar menunjukkan peta jalan di sebuah kompleks perumahan. Jalan-jalannya membentuk petak: 4 petak ke kanan dan 3 petak ke atas. Lala berjalan dari titik A di pojok kiri bawah ke titik B di pojok kanan atas. Ia hanya boleh berjalan menyusuri jalan ke arah kanan atau ke atas, tidak boleh ke kiri atau ke bawah. Persimpangan yang bertanda X, yaitu 2 petak ke kanan dan 1 petak ke atas dari A, tergenang air sehingga tidak boleh dilewati. Ada berapa rute berbeda yang bisa dipilih Lala?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 230\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><line x1=\"40\" y1=\"40\" x2=\"40\" y2=\"190\"/><line x1=\"90\" y1=\"40\" x2=\"90\" y2=\"190\"/><line x1=\"140\" y1=\"40\" x2=\"140\" y2=\"190\"/><line x1=\"190\" y1=\"40\" x2=\"190\" y2=\"190\"/><line x1=\"240\" y1=\"40\" x2=\"240\" y2=\"190\"/><line x1=\"40\" y1=\"40\" x2=\"240\" y2=\"40\"/><line x1=\"40\" y1=\"90\" x2=\"240\" y2=\"90\"/><line x1=\"40\" y1=\"140\" x2=\"240\" y2=\"140\"/><line x1=\"40\" y1=\"190\" x2=\"240\" y2=\"190\"/><circle cx=\"40\" cy=\"190\" r=\"5\" fill=\"currentColor\"/><circle cx=\"240\" cy=\"40\" r=\"5\" fill=\"currentColor\"/><line x1=\"132\" y1=\"132\" x2=\"148\" y2=\"148\" stroke-width=\"3.5\"/><line x1=\"132\" y1=\"148\" x2=\"148\" y2=\"132\" stroke-width=\"3.5\"/><text x=\"28\" y=\"212\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"254\" y=\"30\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">B</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 17,
+        "unit": "rute"
+      },
+      "hints": [
+        "Mulailah dari A. Ada berapa cara untuk sampai ke setiap persimpangan di tepi paling bawah? Bagaimana dengan tepi paling kiri?",
+        "Lala hanya bisa tiba di sebuah persimpangan dari kiri atau dari bawah. Jadi banyak cara ke persimpangan itu sama dengan cara ke persimpangan di kirinya ditambah cara ke persimpangan di bawahnya.",
+        "Persimpangan X tidak bisa dilewati, jadi tuliskan 0 di sana, lalu lanjutkan menjumlah sampai ke B."
+      ],
+      "explanation": "Tuliskan banyak cara untuk mencapai setiap persimpangan. Setiap persimpangan di tepi bawah dan tepi kiri hanya bisa dicapai 1 cara. Persimpangan lain = (angka di kirinya) + (angka di bawahnya), dan X diberi 0.\nBaris bawah: 1, 1, 1, 1, 1.\nBaris ke-2: 1, 2, 0 (X), 1, 2.\nBaris ke-3: 1, 3, 3, 4, 6.\nBaris atas: 1, 4, 7, 11, 17.\nJadi ada 17 rute.\nCara lain: tanpa genangan ada 35 rute. Rute yang melewati X: dari A ke X ada 3 rute dan dari X ke B ada 6 rute, jadi 3 × 6 = 18. Sisanya 35 − 18 = 17.",
+      "difficulty": 3,
+      "source": null,
+      "points": 5
+    },
+    {
+      "id": "tantangan-kombinatorika-l4-p19",
+      "prompt": "Huruf-huruf pada kata PAPAYA, yaitu P, A, P, A, Y, A, akan disusun ulang menjadi susunan enam huruf. Semua huruf harus dipakai tepat satu kali, dan susunannya tidak harus bermakna. Dua huruf A tidak boleh bersebelahan; misalnya PAAPYA tidak boleh. Kedua huruf P dianggap sama, begitu pula ketiga huruf A, sehingga menukar dua huruf yang sama tidak menghasilkan susunan baru. Ada berapa susunan yang memenuhi syarat?",
       "visual": null,
       "answer": {
         "type": "number",
-        "value": 10
+        "value": 12,
+        "unit": "susunan"
       },
       "hints": [
-        "Setiap tim melawan 4 tim, tetapi setiap pertandingan terhitung dua kali."
+        "Sisihkan dulu ketiga huruf A. Huruf yang tersisa adalah P, P, dan Y. Ada berapa cara menyusun ketiganya?",
+        "Setelah P, P, dan Y berjajar, di mana saja huruf A boleh diselipkan supaya tidak ada dua A yang bersebelahan?",
+        "Ada 4 celah: sebelum huruf pertama, di antara huruf-huruf, dan sesudah huruf terakhir. Setiap celah paling banyak diisi satu A."
       ],
-      "explanation": "5 × 4 : 2 = 10 pertandingan.",
-      "difficulty": 2,
+      "explanation": "Susun dulu huruf P, P, Y: PPY, PYP, atau YPP, jadi ada 3 cara. Setiap susunan punya 4 celah: _ ? _ ? _ ? _. Supaya tidak ada dua A yang bersebelahan, ketiga huruf A harus menempati 3 celah yang berbeda dari 4 celah itu. Memilih 3 celah dari 4 sama dengan memilih 1 celah yang dibiarkan kosong, jadi ada 4 cara. Banyak susunan 3 × 4 = 12. Contohnya untuk PPY: APAPAY, APAPYA, APPAYA, PAPAYA.",
+      "difficulty": 3,
       "source": null,
-      "points": 1
+      "points": 5
     },
     {
-      "id": "tantangan-kombinatorika-l4-p08",
-      "prompt": "Dua dadu dilempar bersama. Berapa peluang jumlah mata dadu lebih dari 9?",
-      "visual": null,
+      "id": "tantangan-kombinatorika-l4-p20",
+      "prompt": "Rani punya dua dadu. Dadu biru adalah dadu biasa bermata 1, 2, 3, 4, 5, dan 6. Dadu merah buatan Rani sendiri; keenam sisinya bertuliskan 1, 2, 3, 3, 5, dan 5 (angka 3 dan angka 5 masing-masing ditulis pada dua sisi). Setiap sisi kedua dadu sama mungkinnya muncul. Kedua dadu dilempar bersamaan, lalu kedua angka yang muncul dikalikan. Berapa peluang hasil kalinya bilangan genap? Pada tabel, kolom untuk sisi dadu merah dan baris untuk dadu biru.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Biru × Merah",
+          "1",
+          "2",
+          "3",
+          "3",
+          "5",
+          "5"
+        ],
+        "rows": [
+          [
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "3",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "4",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "5",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "6",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
       "answer": {
         "type": "fraction",
-        "numerator": 1,
-        "denominator": 6
+        "numerator": 7,
+        "denominator": 12
       },
       "hints": [
-        "Jumlah 10: 3 cara. Jumlah 11: 2 cara. Jumlah 12: 1 cara."
+        "Ada berapa hasil seluruhnya? Ingat, dua sisi dadu merah yang sama-sama bertuliskan 3 tetap dua sisi yang berbeda.",
+        "Hasil kali dua bilangan genap jika paling sedikit salah satunya genap. Kapan hasil kalinya ganjil?",
+        "Mungkin lebih mudah menghitung dulu banyak hasil yang hasil kalinya ganjil."
       ],
-      "explanation": "3 + 2 + 1 = 6 dari 36. Peluang 1/6.",
+      "explanation": "Dadu biru punya 6 sisi dan dadu merah punya 6 sisi, jadi ada 6 × 6 = 36 hasil yang sama mungkin. Hasil kali ganjil hanya terjadi jika kedua angka ganjil. Sisi ganjil dadu biru: 1, 3, 5 (3 sisi). Sisi ganjil dadu merah: 1, 3, 3, 5, 5 (5 sisi). Jadi hasil kali ganjil ada 3 × 5 = 15 hasil, dan hasil kali genap ada 36 − 15 = 21 hasil. Peluangnya 21/36 = 7/12. Hati-hati: jika dadu merah dianggap hanya punya empat angka (1, 2, 3, 5), hitungannya keliru, karena angka 3 dan 5 masing-masing muncul pada dua sisi.",
       "difficulty": 3,
       "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-kombinatorika-l4-p09",
-      "prompt": "Tiga koin dilempar bersama. Berapa peluang muncul tepat dua gambar?",
-      "visual": null,
-      "answer": {
-        "type": "fraction",
-        "numerator": 3,
-        "denominator": 8
-      },
-      "hints": [
-        "Ada 2 × 2 × 2 = 8 hasil.",
-        "GGA, GAG, AGG."
-      ],
-      "explanation": "3 hasil dari 8, peluangnya 3/8.",
-      "difficulty": 3,
-      "source": null,
-      "points": 1
-    },
-    {
-      "id": "tantangan-kombinatorika-l4-p10",
-      "prompt": "Ada berapa cara menyusun huruf-huruf kata SAPI berjajar sehingga huruf A dan I tidak bersebelahan?",
-      "visual": null,
-      "answer": {
-        "type": "number",
-        "value": 12
-      },
-      "hints": [
-        "Semua susunan ada 24.",
-        "Hitung susunan A dan I bersebelahan: anggap AI satu blok."
-      ],
-      "explanation": "Blok AI atau IA dengan S dan P: 3 × 2 × 1 × 2 = 12 susunan bersebelahan. Jadi 24 − 12 = 12 susunan.",
-      "difficulty": 3,
-      "source": null,
-      "points": 1
+      "points": 5
     }
   ]
 }
