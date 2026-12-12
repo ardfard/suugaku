@@ -1,8 +1,8 @@
 import { useEffect, type ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import { ApiError, api } from '../api'
+import { ApiError, api, isParentLocked } from '../api'
 import { UnlockPin } from '../components/PinGate'
-import { Worksheet, type WorksheetProblem } from '../components/print/Worksheet'
+import { Worksheet, formatPrintDate, type WorksheetProblem } from '../components/print/Worksheet'
 import { Button, EmptyState, ErrorState, Loading, ThemeScope } from '../components/ui'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { challengeToWorksheet, weakToWorksheet } from './printSources'
@@ -21,7 +21,7 @@ function PrintShell({ load, notFound, empty, deps }: { load: () => Promise<Sheet
   const status = useAsync(() => api.parentStatus(), [])
   const unlocked = status.data?.unlocked === true
   const sheet = useAsync<Sheet | null>(() => (unlocked ? load() : Promise.resolve(null)), [unlocked, ...deps])
-  const locked403 = sheet.error instanceof ApiError && sheet.error.code === 'parent_locked'
+  const locked403 = isParentLocked(sheet.error)
   const reloadStatus = status.reload
   useEffect(() => {
     if (locked403) reloadStatus()
@@ -45,7 +45,7 @@ function PrintShell({ load, notFound, empty, deps }: { load: () => Promise<Sheet
         <UnlockPin onUnlocked={status.reload} />
       </main>
     )
-  else if (sheet.loading) body = <Loading label="Menyiapkan lembar kerja…" />
+  else if (sheet.loading || (!sheet.data && !sheet.error) || locked403) body = <Loading label="Menyiapkan lembar kerja…" />
   else if (sheet.error) {
     const nf = sheet.error instanceof ApiError && sheet.error.status === 404
     body = (
@@ -93,7 +93,7 @@ export function PrintWeakPage() {
         const problems = weakToWorksheet(r.weak_problems)
         return {
           title: 'Latihan Soal yang Sering Salah',
-          subtitle: `${r.profile.name} · ${problems.length} soal`,
+          subtitle: `${r.profile.name} · ${problems.length} soal · ${formatPrintDate(new Date())}`,
           childName: r.profile.name,
           problems,
           workSpace: 'sm',

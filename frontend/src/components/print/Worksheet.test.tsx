@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { answerKeyText, optionLetter } from './answerKey'
-import { Worksheet, type WorksheetProblem } from './Worksheet'
+import { Worksheet, formatPrintDate, type WorksheetProblem } from './Worksheet'
 
 describe('answer key helpers', () => {
   test('optionLetter', () => {
@@ -72,5 +72,28 @@ describe('Worksheet', () => {
     const h = renderToStaticMarkup(<Worksheet title="T" problems={problems.slice(0, 1)} />)
     expect(h).toContain('Nama:')
     expect(h).not.toContain('Andi')
+  })
+})
+
+describe('formatPrintDate', () => {
+  test('formats id-ID long date in Asia/Jakarta', () => {
+    expect(formatPrintDate(new Date('2026-12-12T03:00:00Z'))).toBe('12 Desember 2026')
+    expect(formatPrintDate(new Date('2026-12-12T20:00:00Z'))).toBe('13 Desember 2026')
+  })
+})
+
+describe('Worksheet choice option layout', () => {
+  const render = (options: string[]) =>
+    renderToStaticMarkup(
+      <Worksheet title="T" problems={[{ id: 'c', prompt: 'Q', visual: null, answer: { type: 'choice', options, correct: 0 }, explanation: null }]} />,
+    )
+  const optionsOl = (h: string) => h.match(/<ol class="ws-options[^"]*"/)?.[0] ?? ''
+  test('short options wrap with flex and never use grid-flow-col', () => {
+    const ol = optionsOl(render(['Pukul 10.05', 'Pukul 9', 'A', 'B', 'C']))
+    expect(ol).toContain('flex-wrap')
+    expect(ol).not.toContain('grid-flow-col')
+  })
+  test('long options use two grid columns', () => {
+    expect(optionsOl(render(['Pukul sepuluh lewat lima', 'Pukul sembilan tepat']))).toContain('grid-cols-2')
   })
 })

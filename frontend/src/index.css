@@ -589,6 +589,8 @@ button:disabled {
   .worksheet {
     max-width: none;
     color: #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   .ws-problem {
     break-inside: avoid;

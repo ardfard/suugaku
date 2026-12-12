@@ -14,12 +14,14 @@ export interface WorksheetProblem {
 
 const dateFmt = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' })
 
+export const formatPrintDate = (d: Date): string => dateFmt.format(d)
+
 function AnswerArea({ answer }: { answer: Answer }) {
   switch (answer.type) {
     case 'choice': {
       const short = answer.options.every((o) => o.length <= 12)
       return (
-        <ol className={`ws-options m-0 grid list-none gap-x-6 gap-y-1 p-0 ${short ? 'grid-flow-col auto-cols-max' : 'grid-cols-2'}`}>
+        <ol className={`ws-options m-0 list-none gap-x-6 gap-y-1 p-0 ${short ? 'flex flex-wrap' : 'grid grid-cols-2'}`}>
           {answer.options.map((o, i) => (
             <li key={i} className="flex items-baseline gap-1.5">
               <span aria-hidden>○</span>
@@ -131,7 +133,7 @@ export function Worksheet({
         </ol>
       </section>
 
-      <footer className="no-print mt-6 text-[10pt] text-ink-3">suugaku · dicetak {dateFmt.format(printedOn)}</footer>
+      <footer className="no-print mt-6 text-[10pt] text-ink-3">suugaku · dicetak {formatPrintDate(printedOn)}</footer>
     </article>
   )
 }
