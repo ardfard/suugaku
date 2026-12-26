@@ -111,6 +111,28 @@ export function checkAnswer(answer: Answer, r: Response): boolean {
   }
 }
 
+/** Symbol units that attach directly to the number without a leading space (e.g. `135°`, `50%`, `25°C`). */
+const ATTACHED_UNIT_RE = /^[°%‰′″]/
+
+/** Format a number in Indonesian style: `.` thousands separators and `,` decimal comma. */
+export function formatNumber(value: number): string {
+  if (!Number.isFinite(value)) return String(value)
+  const raw = String(Object.is(value, -0) ? 0 : value)
+  if (/[eE]/.test(raw)) return raw.replace('.', ',')
+  const neg = raw.startsWith('-')
+  const unsigned = neg ? raw.slice(1) : raw
+  const [intPart, fracPart] = unsigned.split('.')
+  const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+  const body = fracPart !== undefined ? `${grouped},${fracPart}` : grouped
+  return neg ? `-${body}` : body
+}
+
+function withUnit(value: string, unit?: string): string {
+  const u = unit?.trim()
+  if (!u) return value
+  return ATTACHED_UNIT_RE.test(u) ? `${value}${u}` : `${value} ${u}`
+}
+
 /** Human-readable correct answer, for the explanation after two misses. */
 export function correctAnswerText(answer: Answer): string | null {
   switch (answer.type) {
@@ -119,7 +141,7 @@ export function correctAnswerText(answer: Answer): string | null {
     case 'choice_visual':
       return null
     case 'number':
-      return `${String(answer.value).replace('.', ',')}${answer.unit ? ` ${answer.unit}` : ''}`
+      return withUnit(formatNumber(answer.value), answer.unit)
     case 'fraction':
       return `$\\frac{${answer.numerator}}{${answer.denominator}}$`
     case 'text':
@@ -166,7 +188,7 @@ function formatSingleResponse(raw: unknown, answer: Answer): string | null {
       if (typeof r.value !== 'string') return null
       const v = escapeMathDollars(formatNumberTry(r.value))
       if (!v) return null
-      return answer.type === 'number' && answer.unit ? `${v} ${answer.unit}` : v
+      return answer.type === 'number' ? withUnit(v, answer.unit) : v
     }
     case 'fraction': {
       if (typeof r.numerator !== 'string' || typeof r.denominator !== 'string') return null
