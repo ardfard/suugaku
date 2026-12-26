@@ -1,0 +1,315 @@
+{
+  "id": "strategi-membilang-dan-peluang",
+  "unit": "kombinatorika-l4-kali-peluang",
+  "title": "Strategi Membilang & Peluang Komplemen",
+  "summary": "Membagi kasus, metode blok (bersebelahan), metode celah (tak bersebelahan), rute petak, dan peluang komplemen.",
+  "skills": [
+    "bagi-kasus",
+    "metode-blok-celah",
+    "rute-petak",
+    "peluang-komplemen"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Tiga strategi membilang untuk soal bertingkat: (1) Bagi kasus saat ada angka 0 sekaligus syarat genap (pisahkan kasus satuan 0 dan satuan genap selain 0 karena angka paling depan tidak boleh 0). (2) Metode blok jika dua benda harus bersebelahan: ikat keduanya menjadi 1 paket, susun semua paket, lalu kalikan 2 karena keduanya bisa bertukar tempat. (3) Metode celah jika benda tidak boleh bersebelahan: susun benda lain terlebih dahulu, lalu pilih celah-celah berbeda untuk benda yang dipisahkan.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "(a) Empat anak (A, B, C, D) berbaris dengan A dan B harus bersebelahan. Ada berapa susunan? (b) Susun 3 buku Merah (sama) dan 2 buku Biru (sama) agar tidak ada dua buku Biru bersebelahan.",
+      "visual": null,
+      "solution": [
+        "(a) Ikat A–B menjadi 1 paket. Ada 3 benda yang disusun: [AB], C, dan D, sehingga ada 3 × 2 × 1 = 6 cara.",
+        "Di dalam paket, A dan B bisa bertukar tempat (AB atau BA): 2 cara. Total = 6 × 2 = 12 susunan.",
+        "(b) Susun 3 buku Merah dulu: M M M (hanya 1 cara karena sama). Di sekitarnya ada 4 celah: _ M _ M _ M _.",
+        "Pilih 2 celah berbeda dari 4 celah untuk kedua buku Biru: (4 × 3) : 2 = 6 cara (dibagi 2 karena kedua buku Biru sama)."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "strategi-membilang-dan-peluang-c1",
+        "prompt": "Dari angka 0, 1, 2, dan 3 akan disusun bilangan genap dua angka tanpa angka berulang (angka puluhan tidak boleh 0). Ada berapa bilangan yang bisa disusun?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 5,
+          "unit": "bilangan"
+        },
+        "hints": [
+          "Bagi menjadi dua kasus berdasarkan angka satuannya: kasus satuannya 0 dan kasus satuannya 2."
+        ],
+        "explanation": "Kasus 1 (satuan 0): puluhan bisa 1, 2, atau 3 → 3 bilangan (10, 20, 30). Kasus 2 (satuan 2): puluhan tidak boleh 0 dan tidak boleh 2, jadi bisa 1 atau 3 → 2 bilangan (12, 32). Total = 3 + 2 = 5 bilangan.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Untuk menghitung rute terpendek pada kisi jalan (hanya boleh ke kanan atau ke atas): tulis angka 1 di sepanjang tepi bawah dan tepi kiri. Setiap persimpangan lain diisi (angka di kirinya) + (angka di bawahnya); jika ada persimpangan yang terhalang (X), isi dengan 0. Pada peluang komplemen, kadang lebih cepat menghitung lawan kejadian lalu mengurangkannya dari total hasil yang sama mungkin. Jika ada dadu atau kartu bernomor berulang, tetap hitung setiap sisi secara terpisah.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 165\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M40 30 H184 M40 78 H184 M40 126 H184 M40 30 V126 M88 30 V126 M136 30 V126 M184 30 V126\"/><circle cx=\"40\" cy=\"126\" r=\"4\" fill=\"currentColor\"/><circle cx=\"184\" cy=\"30\" r=\"4\" fill=\"currentColor\"/><text x=\"26\" y=\"143\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"198\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"48\" y=\"142\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"94\" y=\"142\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"142\" y=\"142\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"190\" y=\"142\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"26\" y=\"82\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"26\" y=\"34\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"88\" y=\"72\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">X (0)</text><text x=\"144\" y=\"72\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"192\" y=\"72\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"88\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"136\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"184\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">4</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Pada peta jalan 3 petak ke kanan dan 2 petak ke atas, persimpangan X (1 petak kanan, 1 petak atas dari A) ditutup. Berapa rute ke kanan atau atas dari A ke B?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 160\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M40 30 H184 M40 78 H184 M40 126 H184 M40 30 V126 M88 30 V126 M136 30 V126 M184 30 V126\"/><circle cx=\"40\" cy=\"126\" r=\"4\" fill=\"currentColor\"/><circle cx=\"184\" cy=\"30\" r=\"4\" fill=\"currentColor\"/><text x=\"26\" y=\"142\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"198\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"88\" y=\"83\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">X</text></svg>"
+      },
+      "solution": [
+        "Baris bawah (dari kiri ke kanan): 1, 1, 1, 1.",
+        "Baris tengah: 1, 0 (karena X ditutup), 0 + 1 = 1, 1 + 1 = 2.",
+        "Baris atas: 1, 1 + 0 = 1, 1 + 1 = 2, 2 + 2 = 4.",
+        "Jadi ada 4 rute berbeda dari A ke B."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "strategi-membilang-dan-peluang-c2",
+        "prompt": "Dua dadu biasa (masing-masing bermata 1 sampai 6) dilempar bersamaan. Berapa peluang paling sedikit satu dadu menunjukkan mata 6? Tuliskan sebagai pecahan biasa (isi pembilang dan penyebut).",
+        "visual": null,
+        "answer": {
+          "type": "fraction",
+          "numerator": 11,
+          "denominator": 36
+        },
+        "hints": [
+          "Total hasil ada 6 × 6 = 36. Lebih mudah menghitung lawannya: kedua dadu sama-sama tidak menunjukkan mata 6."
+        ],
+        "explanation": "Lawan kejadiannya adalah kedua dadu tidak memunculkan angka 6 (masing-masing 5 pilihan: 1, 2, 3, 4, 5), yaitu 5 × 5 = 25 hasil. Maka hasil dengan paling sedikit satu mata 6 ada 36 − 25 = 11 hasil. Peluangnya 11/36.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "strategi-membilang-dan-peluang-p01",
+      "prompt": "Dari angka 0, 1, 2, dan 3 akan disusun bilangan genap tiga angka tanpa angka berulang (angka ratusan tidak boleh 0). Ada berapa bilangan genap tiga angka yang bisa disusun?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "bilangan"
+      },
+      "hints": [
+        "Pisahkan menjadi kasus satuannya 0 dan kasus satuannya 2.",
+        "Pada kasus satuannya 2, ingat angka ratusan juga tidak boleh 0."
+      ],
+      "explanation": "Kasus 1 (satuan 0): ratusan 3 pilihan (1, 2, 3), puluhan 2 pilihan → 3 × 2 = 6 bilangan. Kasus 2 (satuan 2): ratusan 2 pilihan (1, 3), puluhan 2 pilihan (termasuk 0) → 2 × 2 = 4 bilangan. Total = 6 + 4 = 10 bilangan.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "strategi-membilang-dan-peluang-p02",
+      "prompt": "Lima anak (Ani, Budi, Citra, Dodi, dan Eko) berdiri berjajar dalam satu baris untuk difoto. Ani dan Budi harus selalu berdiri bersebelahan (Ani boleh di kiri atau di kanan Budi). Ada berapa susunan berbeda yang mungkin?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 48,
+        "unit": "cara"
+      },
+      "hints": [
+        "Gunakan metode blok: ikat Ani dan Budi menjadi satu paket sehingga ada 4 objek yang disusun.",
+        "Jangan lupa mengalikan 2 karena Ani dan Budi dapat bertukar tempat."
+      ],
+      "explanation": "Anggap [Ani–Budi] satu paket. Menyusun 4 objek ([AB], Citra, Dodi, Eko) memberi 4 × 3 × 2 × 1 = 24 cara. Ani dan Budi bisa bertukar posisi (2 cara). Total = 24 × 2 = 48 susunan.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "strategi-membilang-dan-peluang-p03",
+      "prompt": "Pada peta jalan yang membentuk petak 3 petak ke kanan dan 2 petak ke atas (tanpa penghalang), berapa rute berbeda dari titik A (pojok kiri bawah) ke titik B (pojok kanan atas) jika hanya boleh berjalan ke kanan atau ke atas?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 230 155\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M40 28 H184 M40 76 H184 M40 124 H184 M40 28 V124 M88 28 V124 M136 28 V124 M184 28 V124\"/><circle cx=\"40\" cy=\"124\" r=\"4\" fill=\"currentColor\"/><circle cx=\"184\" cy=\"28\" r=\"4\" fill=\"currentColor\"/><text x=\"26\" y=\"140\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"198\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">B</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "rute"
+      },
+      "hints": [
+        "Isi 1 di tepi bawah dan tepi kiri, lalu jumlahkan angka di kiri dan angka di bawah untuk setiap persimpangan lain."
+      ],
+      "explanation": "Baris bawah: 1, 1, 1, 1. Baris tengah: 1, 2, 3, 4. Baris atas: 1, 3, 6, 10. Jadi ada 10 rute berbeda dari A ke B.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "strategi-membilang-dan-peluang-p04",
+      "prompt": "Tiga kartu bertuliskan huruf B (dianggap sama) dan dua kartu bertuliskan huruf A (dianggap sama) akan disusun berjajar menjadi susunan 5 huruf. Dua huruf A tidak boleh bersebelahan. Ada berapa susunan berbeda yang mungkin?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 6,
+        "unit": "susunan"
+      },
+      "hints": [
+        "Gunakan metode celah: susun ketiga huruf B terlebih dahulu (_ B _ B _ B _).",
+        "Ada 4 celah yang tersedia; pilih 2 celah berbeda untuk menempatkan kedua huruf A."
+      ],
+      "explanation": "Menyusun B, B, B hanya ada 1 cara karena ketiganya sama. Terdapat 4 celah: _ B _ B _ B _. Memilih 2 celah berbeda dari 4 untuk huruf A (tanpa membedakan urutan karena kedua A sama) memberi (4 × 3) : 2 = 6 susunan.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "strategi-membilang-dan-peluang-p05",
+      "prompt": "Sebuah peta jalan membentuk petak 3 petak ke kanan dan 3 petak ke atas. Persimpangan X (1 petak ke kanan dan 1 petak ke atas dari titik A di pojok kiri bawah) tidak boleh dilewati. Berapa rute berbeda dari A ke B (pojok kanan atas) jika hanya boleh berjalan ke kanan atau ke atas?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 210 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M40 30 H154 M40 68 H154 M40 106 H154 M40 144 H154 M40 30 V144 M78 30 V144 M116 30 V144 M154 30 V144\"/><circle cx=\"40\" cy=\"144\" r=\"4\" fill=\"currentColor\"/><circle cx=\"154\" cy=\"30\" r=\"4\" fill=\"currentColor\"/><text x=\"26\" y=\"158\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"168\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"78\" y=\"111\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">X</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "rute"
+      },
+      "hints": [
+        "Tuliskan banyak cara di setiap persimpangan dengan aturan kiri + bawah, dan beri nilai 0 pada X."
+      ],
+      "explanation": "Baris 1 (bawah): 1, 1, 1, 1. Baris 2: 1, 0 (X), 1, 2. Baris 3: 1, 1, 2, 4. Baris 4 (atas): 1, 2, 4, 8. Jadi ada 8 rute. (Cara lain: tanpa X ada 20 rute; rute lewat X = 2 × 6 = 12; sisanya 20 − 12 = 8.)",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "strategi-membilang-dan-peluang-p06",
+      "prompt": "Dua dadu biasa (bermata 1 sampai 6) dilempar bersamaan, lalu kedua angka yang muncul dikalikan. Berapa peluang hasil kalinya bilangan genap? Tuliskan sebagai pecahan biasa (isi pembilang dan penyebut).",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 3,
+        "denominator": 4
+      },
+      "hints": [
+        "Hitung lawannya: hasil kali dua bilangan hanya bernilai ganjil jika kedua bilangannya ganjil."
+      ],
+      "explanation": "Total hasil yang sama mungkin = 6 × 6 = 36. Masing-masing dadu punya 3 mata ganjil (1, 3, 5), sehingga hasil kali ganjil ada 3 × 3 = 9 hasil. Hasil kali genap ada 36 − 9 = 27 hasil. Peluangnya 27/36 = 3/4.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "strategi-membilang-dan-peluang-p07",
+      "prompt": "Dari angka 0, 1, 2, 3, 4, dan 5 akan disusun bilangan genap tiga angka tanpa angka berulang (angka ratusan tidak boleh 0). Ada berapa bilangan yang bisa disusun?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 52,
+        "unit": "bilangan"
+      },
+      "hints": [
+        "Bagi menjadi dua kasus: satuannya 0, atau satuannya 2 maupun 4.",
+        "Hitung banyak pilihan ratusan terlebih dahulu sebelum puluhan pada tiap kasus."
+      ],
+      "explanation": "Kasus 1 (satuan 0): ratusan 5 pilihan (1–5), puluhan 4 pilihan tersisa → 5 × 4 = 20 bilangan. Kasus 2 (satuan 2 atau 4, ada 2 pilihan): ratusan tidak boleh 0 dan tidak boleh sama dengan satuan (4 pilihan), puluhan dipilih dari 4 angka tersisa termasuk 0 (4 pilihan) → 2 × 4 × 4 = 32 bilangan. Total = 20 + 32 = 52 bilangan.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "strategi-membilang-dan-peluang-p08",
+      "prompt": "Huruf-huruf pada kata TOMAT (T, O, M, A, T) disusun ulang menjadi susunan 5 huruf dengan syarat kedua huruf T tidak boleh bersebelahan. Kedua huruf T dianggap sama. Ada berapa susunan berbeda yang memenuhi syarat?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 36,
+        "unit": "susunan"
+      },
+      "hints": [
+        "Susun huruf O, M, dan A terlebih dahulu.",
+        "Setiap susunan O, M, A memiliki 4 celah; pilih 2 celah berbeda untuk menempatkan kedua huruf T yang sama."
+      ],
+      "explanation": "Susunan huruf O, M, A ada 3 × 2 × 1 = 6 cara. Setiap susunan membentuk 4 celah (misalnya _ O _ M _ A _). Memilih 2 celah berbeda dari 4 untuk kedua huruf T yang sama memberi (4 × 3) : 2 = 6 cara. Total = 6 × 6 = 36 susunan.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "strategi-membilang-dan-peluang-p09",
+      "prompt": "Dadu A adalah dadu biasa bermata 1, 2, 3, 4, 5, dan 6. Dadu B buatan khusus bermata 1, 1, 2, 3, 4, dan 5 (angka 1 ditulis pada dua sisi berbeda). Kedua dadu dilempar bersamaan dan kedua angka yang muncul dikalikan. Berapa peluang hasil kalinya bilangan genap? Tuliskan sebagai pecahan biasa (isi pembilang dan penyebut).",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "A \\ B",
+          "1",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "rows": [
+          [
+            "1",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·"
+          ],
+          [
+            "2",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·"
+          ],
+          [
+            "3",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·"
+          ],
+          [
+            "4",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·"
+          ],
+          [
+            "5",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·"
+          ],
+          [
+            "6",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·",
+            "·"
+          ]
+        ]
+      },
+      "answer": {
+        "type": "fraction",
+        "numerator": 2,
+        "denominator": 3
+      },
+      "hints": [
+        "Hitung seluruh 36 pasangan sisi secara terpisah (kedua sisi angka 1 pada dadu B dihitung sendiri-sendiri).",
+        "Gunakan peluang komplemen: hasil kali ganjil hanya terjadi saat kedua dadu memunculkan sisi ganjil."
+      ],
+      "explanation": "Total ada 6 × 6 = 36 hasil yang sama mungkin. Sisi ganjil Dadu A: 1, 3, 5 (3 sisi). Sisi ganjil Dadu B: 1, 1, 3, 5 (4 sisi). Maka hasil kali ganjil ada 3 × 4 = 12 hasil, sehingga hasil kali genap ada 36 − 12 = 24 hasil. Peluangnya 24/36 = 2/3.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

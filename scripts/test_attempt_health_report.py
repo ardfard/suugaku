@@ -145,8 +145,8 @@ class TestContentIndex(unittest.TestCase):
         cls.content = ahr.load_content_index(REPO_ROOT / "content")
 
     def test_loads_real_content_catalog(self):
-        self.assertEqual(len(self.content.lessons), 77)
-        self.assertEqual(len(self.content.problems), 1096)
+        self.assertEqual(len(self.content.lessons), 84)
+        self.assertEqual(len(self.content.problems), 1173)
         l12_lessons = [l for l in self.content.lessons.values() if l.level in (1, 2)]
         self.assertEqual(len(l12_lessons), 42)
 

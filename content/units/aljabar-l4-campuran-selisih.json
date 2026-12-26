@@ -3,7 +3,7 @@
   "domain": "aljabar",
   "level": 4,
   "title": "Hitung Campuran & Jumlah-Selisih",
-  "description": "Urutan operasi, sifat distributif, soal jumlah-selisih, soal umur, dan soal ayam-kambing ala OSN SD.",
+  "description": "Urutan operasi, sifat distributif, soal jumlah-selisih, soal umur, perbandingan jumlah tetap, dan metode pengandaian ala OSN SD.",
   "competitions": [
     "osn-sd",
     "kmnr",
@@ -12,7 +12,8 @@
   ],
   "lessons": [
     "urutan-operasi",
-    "jumlah-dan-selisih"
+    "jumlah-dan-selisih",
+    "perbandingan-dan-pengandaian"
   ],
   "challenges": [
     "tantangan-aljabar-l4"

@@ -3,7 +3,7 @@
   "domain": "bilangan",
   "level": 4,
   "title": "FPB dan KPK",
-  "description": "Faktor, kelipatan, FPB, dan KPK beserta soal ceritanya ala OSN SD.",
+  "description": "Faktor, kelipatan, FPB, KPK, banyak faktor, bilangan kuadrat, dan soal sisa pembagian ala OSN SD.",
   "competitions": [
     "osn-sd",
     "kmnr",
@@ -12,7 +12,8 @@
   ],
   "lessons": [
     "faktor-dan-fpb",
-    "kelipatan-dan-kpk"
+    "kelipatan-dan-kpk",
+    "banyak-faktor-dan-sisa-bagi"
   ],
   "challenges": [
     "tantangan-bilangan-l4"

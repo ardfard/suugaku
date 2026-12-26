@@ -3,7 +3,7 @@
   "domain": "geometri",
   "level": 4,
   "title": "Sudut & Luas",
-  "description": "Jenis sudut, sudut pada garis lurus dan segitiga, sudut jarum jam, serta luas segitiga dan bangun gabungan.",
+  "description": "Jenis sudut, sudut pada garis lurus, segitiga, dan segi banyak, kejar-mengejar jarum jam, serta luas segitiga, bangun gabungan, dan arsiran.",
   "competitions": [
     "osn-sd",
     "kmnr",
@@ -12,7 +12,8 @@
   ],
   "lessons": [
     "mengenal-sudut",
-    "luas-segitiga-gabungan"
+    "luas-segitiga-gabungan",
+    "jarum-jam-dan-luas-arsiran"
   ],
   "challenges": [
     "tantangan-geometri-l4"
