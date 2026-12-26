@@ -53,7 +53,10 @@
     {
       "type": "explain",
       "text": "Jumlah ketiga sudut dalam setiap segitiga selalu 180°. Satu putaran penuh besarnya 360°.",
-      "visual": null
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 145\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"22,108 148,108 74,26\"/><text x=\"44\" y=\"100\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">a</text><text x=\"122\" y=\"100\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">b</text><text x=\"72\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">c</text><text x=\"85\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">a + b + c = 180°</text><line x1=\"252\" y1=\"70\" x2=\"306\" y2=\"70\"/><line x1=\"252\" y1=\"70\" x2=\"225\" y2=\"24\"/><line x1=\"252\" y1=\"70\" x2=\"218\" y2=\"104\"/><circle cx=\"252\" cy=\"70\" r=\"22\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"252\" y=\"132\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">1 putaran = 360°</text></svg>"
+      }
     },
     {
       "type": "example",
@@ -72,7 +75,10 @@
       "problem": {
         "id": "mengenal-sudut-c1",
         "prompt": "Sudut 120° termasuk sudut apa?",
-        "visual": null,
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"125\" y1=\"108\" x2=\"205.0\" y2=\"108.0\"/><line x1=\"125\" y1=\"108\" x2=\"85.0\" y2=\"38.7\"/><path d=\"M153.0 108.0 A28 28 0 0 0 111.0 83.8\" stroke-width=\"1.8\"/><text x=\"147.0\" y=\"69.9\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">120°</text></svg>"
+        },
         "answer": {
           "type": "choice",
           "options": [
@@ -96,7 +102,10 @@
     {
       "id": "mengenal-sudut-p01",
       "prompt": "Berapa derajat sudut siku-siku?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"56\" y1=\"104\" x2=\"156\" y2=\"104\"/><line x1=\"56\" y1=\"104\" x2=\"56\" y2=\"22\"/><polyline points=\"56,82 78,82 78,104\" stroke-width=\"1.8\"/><text x=\"98\" y=\"80\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 90,
@@ -112,7 +121,10 @@
     {
       "id": "mengenal-sudut-p02",
       "prompt": "Dua sudut bersebelahan membentuk garis lurus. Salah satunya 35°. Berapa sudut yang lain?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 125\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"20\" y1=\"102\" x2=\"220\" y2=\"102\"/><line x1=\"120\" y1=\"102\" x2=\"187.2\" y2=\"55.0\"/><path d=\"M152.0 102.0 A32 32 0 0 0 146.2 83.6\" stroke-width=\"1.8\"/><path d=\"M141.3 87.1 A26 26 0 0 0 94.0 102.0\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/><text x=\"169.6\" y=\"90.4\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">35°</text><text x=\"102.8\" y=\"63.3\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 145,
@@ -128,7 +140,10 @@
     {
       "id": "mengenal-sudut-p03",
       "prompt": "Dua sudut segitiga 70° dan 50°. Berapa sudut ketiga?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"32.0,130.0 157.1,130.0 69.9,26.0\"/><text x=\"56.0\" y=\"120.0\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">70°</text><text x=\"117.1\" y=\"120.0\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">50°</text><text x=\"71.9\" y=\"52.0\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 60,
@@ -144,7 +159,11 @@
     {
       "id": "mengenal-sudut-p04",
       "prompt": "Berapa derajat sudut antara jarum jam dan jarum menit pada pukul 3.00?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 3,
+        "minute": 0
+      },
       "answer": {
         "type": "number",
         "value": 90,
@@ -160,7 +179,10 @@
     {
       "id": "mengenal-sudut-p05",
       "prompt": "Sebuah segitiga siku-siku punya satu sudut 35°. Berapa sudut lancip yang lain?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 145\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"36,120 206,120 36,24\"/><polyline points=\"36,102 54,102 54,120\" stroke-width=\"1.8\"/><text x=\"150\" y=\"112\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">35°</text><text x=\"48\" y=\"58\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 55,
@@ -176,7 +198,10 @@
     {
       "id": "mengenal-sudut-p06",
       "prompt": "Ketiga sudut sebuah segitiga sama besar. Berapa besar setiap sudutnya?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"50,130 190,130 120.0,8.8\"/><path d=\"M72.0 130.0 A22 22 0 0 0 61.0 110.9\" stroke-width=\"1.8\"/><path d=\"M179.0 110.9 A22 22 0 0 0 168.0 130.0\" stroke-width=\"1.8\"/><path d=\"M109.0 27.8 A22 22 0 0 0 131.0 27.8\" stroke-width=\"1.8\"/><text x=\"78\" y=\"118\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"156\" y=\"118\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"120.0\" y=\"46.8\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 60,
@@ -192,7 +217,11 @@
     {
       "id": "mengenal-sudut-p07",
       "prompt": "Berapa derajat sudut terkecil antara jarum jam dan jarum menit pada pukul 5.00?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 5,
+        "minute": 0
+      },
       "answer": {
         "type": "number",
         "value": 150,
@@ -208,7 +237,10 @@
     {
       "id": "mengenal-sudut-p08",
       "prompt": "Pada segitiga ABC, sudut A dua kali sudut B, dan sudut C = 90°. Berapa sudut B?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 150\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"46,120 206,120 46,28\"/><polyline points=\"46,102 64,102 64,120\" stroke-width=\"1.8\"/><text x=\"34\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"218\" y=\"132\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"36\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"158\" y=\"112\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">∠B</text><text x=\"54\" y=\"64\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2 × ∠B</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 30,
@@ -225,7 +257,10 @@
     {
       "id": "mengenal-sudut-p09",
       "prompt": "Tiga sudut mengelilingi satu titik. Dua di antaranya 100° dan 140°. Berapa sudut ketiga?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"125\" y1=\"92\" x2=\"193.0\" y2=\"92.0\"/><line x1=\"125\" y1=\"92\" x2=\"113.2\" y2=\"25.0\"/><line x1=\"125\" y1=\"92\" x2=\"91.0\" y2=\"150.9\"/><path d=\"M149.0 92.0 A24 24 0 0 0 120.8 68.4\" stroke-width=\"1.6\"/><path d=\"M120.1 64.4 A28 28 0 0 0 111.0 116.2\" stroke-width=\"1.6\"/><path d=\"M114.0 111.1 A22 22 0 0 0 147.0 92.0\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"152.0\" y=\"63.8\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">100°</text><text x=\"81.7\" y=\"88.4\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">140°</text><text x=\"145.0\" y=\"130.6\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">?</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 120,

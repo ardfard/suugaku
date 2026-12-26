@@ -41,7 +41,27 @@
     {
       "type": "example",
       "problem": "Tentukan FPB dari 18 dan 24.",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bilangan",
+          "Semua Faktor"
+        ],
+        "rows": [
+          [
+            "18",
+            "1, 2, 3, 6, 9, 18"
+          ],
+          [
+            "24",
+            "1, 2, 3, 4, 6, 8, 12, 24"
+          ],
+          [
+            "Faktor persekutuan",
+            "1, 2, 3, 6 (terbesar: 6)"
+          ]
+        ]
+      },
       "solution": [
         "Faktor 18: 1, 2, 3, 6, 9, 18.",
         "Faktor 24: 1, 2, 3, 4, 6, 8, 12, 24.",
@@ -52,7 +72,10 @@
     {
       "type": "example",
       "problem": "Tentukan FPB dari 36 dan 60 dengan faktorisasi prima.",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 175\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"><text x=\"78\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">36</text><line x1=\"70\" y1=\"30\" x2=\"46\" y2=\"54\"/><line x1=\"86\" y1=\"30\" x2=\"110\" y2=\"54\"/><circle cx=\"42\" cy=\"64\" r=\"11\"/><text x=\"42\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"114\" y=\"69\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">18</text><line x1=\"106\" y1=\"76\" x2=\"84\" y2=\"98\"/><line x1=\"120\" y1=\"76\" x2=\"140\" y2=\"98\"/><circle cx=\"80\" cy=\"108\" r=\"11\"/><text x=\"80\" y=\"113\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"142\" y=\"113\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">9</text><line x1=\"136\" y1=\"120\" x2=\"118\" y2=\"142\"/><line x1=\"148\" y1=\"120\" x2=\"164\" y2=\"142\"/><circle cx=\"114\" cy=\"152\" r=\"11\"/><text x=\"114\" y=\"157\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">3</text><circle cx=\"166\" cy=\"152\" r=\"11\"/><text x=\"166\" y=\"157\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"250\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">60</text><line x1=\"242\" y1=\"30\" x2=\"218\" y2=\"54\"/><line x1=\"258\" y1=\"30\" x2=\"282\" y2=\"54\"/><circle cx=\"214\" cy=\"64\" r=\"11\"/><text x=\"214\" y=\"69\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"286\" y=\"69\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">30</text><line x1=\"278\" y1=\"76\" x2=\"256\" y2=\"98\"/><line x1=\"292\" y1=\"76\" x2=\"312\" y2=\"98\"/><circle cx=\"252\" cy=\"108\" r=\"11\"/><text x=\"252\" y=\"113\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"314\" y=\"113\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">15</text><line x1=\"308\" y1=\"120\" x2=\"290\" y2=\"142\"/><line x1=\"320\" y1=\"120\" x2=\"334\" y2=\"142\"/><circle cx=\"286\" cy=\"152\" r=\"11\"/><text x=\"286\" y=\"157\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">3</text><circle cx=\"336\" cy=\"152\" r=\"11\"/><text x=\"336\" y=\"157\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">5</text></svg>"
+      },
       "solution": [
         "36 = 2 × 2 × 3 × 3.",
         "60 = 2 × 2 × 3 × 5.",
@@ -134,7 +157,23 @@
     {
       "id": "faktor-dan-fpb-p04",
       "prompt": "Ibu punya 24 apel dan 36 jeruk. Semuanya dimasukkan ke kantong. Setiap kantong berisi apel sama banyak dan jeruk sama banyak, tanpa sisa. Paling banyak berapa kantong?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Buah",
+          "Jumlah"
+        ],
+        "rows": [
+          [
+            "Apel",
+            "24 buah"
+          ],
+          [
+            "Jeruk",
+            "36 buah"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12,
@@ -199,7 +238,10 @@
     {
       "id": "faktor-dan-fpb-p08",
       "prompt": "Lantai berukuran 120 cm × 84 cm ditutup ubin persegi yang sama besar tanpa dipotong. Berapa panjang sisi ubin terbesar?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 185\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"52\" y=\"24\" width=\"210\" height=\"126\"/><rect x=\"52\" y=\"24\" width=\"42\" height=\"42\" fill=\"currentColor\" fill-opacity=\"0.16\" stroke-dasharray=\"4 2\"/><rect x=\"94\" y=\"24\" width=\"42\" height=\"42\" stroke-dasharray=\"4 2\"/><rect x=\"52\" y=\"66\" width=\"42\" height=\"42\" stroke-dasharray=\"4 2\"/><text x=\"73\" y=\"49\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"157\" y=\"168\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">120 cm</text><text x=\"24\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">84 cm</text><text x=\"195\" y=\"94\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">ubin persegi sama besar</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 12,
@@ -215,7 +257,10 @@
     {
       "id": "faktor-dan-fpb-p09",
       "prompt": "Dengan ubin persegi bersisi 12 cm, berapa ubin yang dibutuhkan untuk lantai 120 cm × 84 cm?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 185\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"52\" y=\"24\" width=\"210\" height=\"126\"/><rect x=\"52\" y=\"24\" width=\"44\" height=\"44\" fill=\"currentColor\" fill-opacity=\"0.16\"/><text x=\"74\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">12 cm</text><text x=\"74\" y=\"57\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">× 12 cm</text><text x=\"157\" y=\"168\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">120 cm</text><text x=\"24\" y=\"92\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">84 cm</text><text x=\"186\" y=\"94\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">berapa ubin seluruhnya?</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 70,

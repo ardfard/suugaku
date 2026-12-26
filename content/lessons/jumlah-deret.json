@@ -44,7 +44,10 @@
     {
       "type": "explain",
       "text": "Ada 5 pasangan, jadi jumlahnya 5 × 11 = 55. Rumus umumnya: jumlah = banyak suku × (suku pertama + suku terakhir) : 2.",
-      "visual": null
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"34\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"72\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"110\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"170\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" fill=\"currentColor\" stroke=\"none\">…</text><text x=\"230\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">8</text><text x=\"268\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">9</text><text x=\"306\" y=\"96\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">10</text><path d=\"M34 78 Q170 2 306 78\" stroke-width=\"1.6\"/><path d=\"M72 78 Q170 24 268 78\" stroke-width=\"1.6\"/><path d=\"M110 78 Q170 46 230 78\" stroke-width=\"1.6\"/><text x=\"170\" y=\"20\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">1 + 10 = 11</text><text x=\"170\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">2 + 9 = 11</text><text x=\"170\" y=\"62\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">3 + 8 = 11</text><text x=\"170\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">5 pasangan × 11 = 55</text></svg>"
+      }
     },
     {
       "type": "example",
@@ -195,7 +198,10 @@
     {
       "id": "jumlah-deret-p08",
       "prompt": "Tumpukan kaleng: baris paling atas 1 kaleng, baris berikutnya 2, lalu 3, dan seterusnya. Ada 12 baris. Berapa kaleng seluruhnya?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 146\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"115\" cy=\"24\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><text x=\"206\" y=\"28\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">baris 1: 1</text><circle cx=\"105\" cy=\"44\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><circle cx=\"125\" cy=\"44\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><text x=\"206\" y=\"48\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">baris 2: 2</text><circle cx=\"95\" cy=\"64\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><circle cx=\"115\" cy=\"64\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><circle cx=\"135\" cy=\"64\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><text x=\"206\" y=\"68\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">baris 3: 3</text><circle cx=\"85\" cy=\"84\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><circle cx=\"105\" cy=\"84\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><circle cx=\"125\" cy=\"84\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><circle cx=\"145\" cy=\"84\" r=\"8\" fill=\"currentColor\" fill-opacity=\"0.16\"/><text x=\"206\" y=\"88\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">baris 4: 4</text><text x=\"115\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" stroke=\"none\">⋮</text><text x=\"206\" y=\"106\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">…</text><rect x=\"40\" y=\"116\" width=\"150\" height=\"18\" rx=\"9\" stroke-dasharray=\"4 2\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"115\" y=\"129\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">12 kaleng</text><text x=\"206\" y=\"129\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">baris 12: 12</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 78,

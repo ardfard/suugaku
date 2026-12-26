@@ -45,7 +45,10 @@
     {
       "type": "example",
       "problem": "Dari kota A ke B ada 3 jalan, dari B ke C ada 4 jalan. Ada berapa rute dari A ke C lewat B?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M52 70 Q108 26 164 70\"/><line x1=\"52\" y1=\"70\" x2=\"164\" y2=\"70\"/><path d=\"M52 70 Q108 114 164 70\"/><path d=\"M164 70 Q220 18 276 70\"/><path d=\"M164 70 Q220 48 276 70\"/><path d=\"M164 70 Q220 92 276 70\"/><path d=\"M164 70 Q220 122 276 70\"/><circle cx=\"52\" cy=\"70\" r=\"16\" fill=\"#FFFFFF\"/><text x=\"52\" y=\"75\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text><circle cx=\"164\" cy=\"70\" r=\"16\" fill=\"#FFFFFF\"/><text x=\"164\" y=\"75\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">B</text><circle cx=\"276\" cy=\"70\" r=\"16\" fill=\"#FFFFFF\"/><text x=\"276\" y=\"75\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"108\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">3 jalan</text><text x=\"220\" y=\"130\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">4 jalan</text></svg>"
+      },
       "solution": [
         "Pilih jalan A ke B: 3 cara.",
         "Pilih jalan B ke C: 4 cara.",
@@ -55,7 +58,10 @@
     {
       "type": "example",
       "problem": "Berapa bilangan tiga angka yang bisa dibentuk dari angka 1, 2, 3, 4 jika angka tidak boleh berulang?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 268 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"24\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"56\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Ratusan</text><rect x=\"102\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"134\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"134\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Puluhan</text><rect x=\"180\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"212\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"212\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Satuan</text><text x=\"134\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">pilihan angka tanpa berulang (1, 2, 3, 4)</text></svg>"
+      },
       "solution": [
         "Ratusan: 4 pilihan.",
         "Puluhan: 3 pilihan (satu angka sudah dipakai).",
@@ -86,7 +92,23 @@
     {
       "id": "aturan-perkalian-p01",
       "prompt": "Budi punya 5 kemeja dan 3 celana. Ada berapa pasangan kemeja dan celana?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Pakaian",
+          "Banyak pilihan"
+        ],
+        "rows": [
+          [
+            "Kemeja",
+            "5"
+          ],
+          [
+            "Celana",
+            "3"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 15
@@ -101,7 +123,23 @@
     {
       "id": "aturan-perkalian-p02",
       "prompt": "Sebuah warung menjual 3 jenis nasi dan 4 jenis lauk. Ada berapa pilihan satu nasi dengan satu lauk?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Menu",
+          "Banyak pilihan"
+        ],
+        "rows": [
+          [
+            "Jenis nasi",
+            "3"
+          ],
+          [
+            "Jenis lauk",
+            "4"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -116,7 +154,10 @@
     {
       "id": "aturan-perkalian-p03",
       "prompt": "Ada berapa cara menyusun 3 buku berbeda berjajar di rak?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 268 88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"24\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"56\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Posisi 1</text><rect x=\"102\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"134\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"134\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Posisi 2</text><rect x=\"180\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"212\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"212\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Posisi 3</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 6
@@ -146,7 +187,10 @@
     {
       "id": "aturan-perkalian-p05",
       "prompt": "Ada berapa cara 4 anak berdiri berjajar untuk difoto?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 346 88\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"24\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"56\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Posisi 1</text><rect x=\"102\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"134\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"134\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Posisi 2</text><rect x=\"180\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"212\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"212\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Posisi 3</text><rect x=\"258\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"290\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Posisi 4</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 24
@@ -176,7 +220,10 @@
     {
       "id": "aturan-perkalian-p07",
       "prompt": "Berapa bilangan tiga angka yang semua angkanya ganjil?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 268 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"24\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"56\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Ratusan</text><rect x=\"102\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"134\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"134\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Puluhan</text><rect x=\"180\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"212\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"212\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Satuan</text><text x=\"134\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Angka ganjil: 1, 3, 5, 7, 9</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 125
@@ -191,7 +238,10 @@
     {
       "id": "aturan-perkalian-p08",
       "prompt": "Berapa bilangan genap tiga angka yang bisa dibentuk dari angka 1, 2, 3, 4, 5 tanpa angka berulang?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 268 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"24\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"56\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Ratusan</text><rect x=\"102\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"134\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"134\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Puluhan</text><rect x=\"180\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"212\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">genap</text><text x=\"212\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Satuan</text><text x=\"134\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Angka tersedia: 1, 2, 3, 4, 5 (tanpa berulang)</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 24
@@ -207,7 +257,10 @@
     {
       "id": "aturan-perkalian-p09",
       "prompt": "Ada berapa cara menyusun huruf-huruf kata BOLA (semua huruf dipakai sekali) sehingga huruf B selalu di depan?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 346 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"24\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"56\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"56\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Huruf 1</text><rect x=\"102\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"134\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"134\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Huruf 2</text><rect x=\"180\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"212\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"212\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Huruf 3</text><rect x=\"258\" y=\"18\" width=\"64\" height=\"42\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"290\" y=\"45\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">?</text><text x=\"290\" y=\"76\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Huruf 4</text><text x=\"173\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Sisa huruf: O, L, A</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 6
