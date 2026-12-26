@@ -111,6 +111,32 @@ export function checkAnswer(answer: Answer, r: Response): boolean {
   }
 }
 
+/** Symbol units that attach directly to the number without a leading space (e.g. `135°`, `50%`, `25°C`). */
+const ATTACHED_UNIT_RE = /^[°%‰′″]/
+
+function groupThousands(intPart: string): string {
+  return intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+}
+
+/** Format a number in Indonesian style: `.` thousands separators and `,` decimal comma. */
+export function formatNumber(value: number): string {
+  if (!Number.isFinite(value)) return String(value)
+  const raw = String(Object.is(value, -0) ? 0 : value)
+  if (/[eE]/.test(raw)) return raw.replace('.', ',')
+  const neg = raw.startsWith('-')
+  const unsigned = neg ? raw.slice(1) : raw
+  const [intPart, fracPart] = unsigned.split('.')
+  const grouped = groupThousands(intPart)
+  const body = fracPart !== undefined ? `${grouped},${fracPart}` : grouped
+  return neg ? `-${body}` : body
+}
+
+function withUnit(value: string, unit?: string): string {
+  const u = unit?.trim()
+  if (!u) return value
+  return ATTACHED_UNIT_RE.test(u) ? `${value}${u}` : `${value} ${u}`
+}
+
 /** Human-readable correct answer, for the explanation after two misses. */
 export function correctAnswerText(answer: Answer): string | null {
   switch (answer.type) {
@@ -119,7 +145,7 @@ export function correctAnswerText(answer: Answer): string | null {
     case 'choice_visual':
       return null
     case 'number':
-      return `${String(answer.value).replace('.', ',')}${answer.unit ? ` ${answer.unit}` : ''}`
+      return withUnit(formatNumber(answer.value), answer.unit)
     case 'fraction':
       return `$\\frac{${answer.numerator}}{${answer.denominator}}$`
     case 'text':
@@ -145,10 +171,16 @@ function formatNumberTry(raw: string): string {
   const v = raw.trim()
   if (!v) return ''
   // Normalize a single decimal dot (e.g. "2.5" -> "2,5") while preserving Indonesian thousands ("1.000").
-  if (!v.includes(',') && (v.match(/\./g) ?? []).length === 1 && !/^-?[1-9]\d{0,2}\.\d{3}$/.test(v)) {
-    return v.replace('.', ',')
+  const normalized =
+    !v.includes(',') && (v.match(/\./g) ?? []).length === 1 && !/^-?[1-9]\d{0,2}\.\d{3}$/.test(v)
+      ? v.replace('.', ',')
+      : v
+  // Group plain ungrouped integers >= 1000 (keypad has no '.' thousands button) so tries match the answer key.
+  const plain = normalized.match(/^([-−]?)([1-9]\d{3,})(,\d*)?$/)
+  if (plain) {
+    return `${plain[1]}${groupThousands(plain[2])}${plain[3] ?? ''}`
   }
-  return v
+  return normalized
 }
 
 function formatSingleResponse(raw: unknown, answer: Answer): string | null {
@@ -166,7 +198,7 @@ function formatSingleResponse(raw: unknown, answer: Answer): string | null {
       if (typeof r.value !== 'string') return null
       const v = escapeMathDollars(formatNumberTry(r.value))
       if (!v) return null
-      return answer.type === 'number' && answer.unit ? `${v} ${answer.unit}` : v
+      return answer.type === 'number' ? withUnit(v, answer.unit) : v
     }
     case 'fraction': {
       if (typeof r.numerator !== 'string' || typeof r.denominator !== 'string') return null

@@ -2,7 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import {
   answerKeyLabel,
   checkAnswer,
+  correctAnswerText,
   formatAttemptResponse,
+  formatNumber,
   fractionsEqual,
   normalizeText,
   parseNumber,
@@ -126,6 +128,14 @@ describe('formatAttemptResponse', () => {
 
     const withUnit: Answer = { type: 'number', value: 4, unit: 'cm' }
     expect(formatAttemptResponse({ tries: [{ type: 'number', value: '6' }] }, withUnit)).toBe('6 cm')
+
+    const withDegree: Answer = { type: 'number', value: 135, unit: '°' }
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '90' }, { type: 'number', value: '135' }] }, withDegree)).toBe(
+      '90° → 135°',
+    )
+
+    const withPercent: Answer = { type: 'number', value: 50, unit: '%' }
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '50' }] }, withPercent)).toBe('50%')
   })
 
   test('formats fractions and text answers', () => {
@@ -143,12 +153,18 @@ describe('formatAttemptResponse', () => {
     expect(formatAttemptResponse({ tries: [{ type: 'text', value: '$x+1$' }] }, txt)).toBe('\\$x+1\\$')
   })
 
-  test('normalizes decimal dots and preserves KaTeX choice options', () => {
+  test('normalizes decimal dots, groups plain thousands, and preserves KaTeX choice options', () => {
     const num: Answer = { type: 'number', value: 2.5 }
     expect(formatAttemptResponse({ tries: [{ type: 'number', value: '2.5' }, { type: 'number', value: '2,5' }] }, num)).toBe(
       '2,5 → 2,5',
     )
     expect(formatAttemptResponse({ tries: [{ type: 'number', value: '1.000' }] }, num)).toBe('1.000')
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '1234.5' }] }, num)).toBe('1.234,5')
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '-2500' }] }, num)).toBe('-2.500')
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '0007' }] }, num)).toBe('0007')
+
+    const rupiah: Answer = { type: 'number', value: 2500, unit: 'rupiah' }
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '2500' }] }, rupiah)).toBe('2.500 rupiah')
 
     const katexChoice: Answer = { type: 'choice', options: ['$\\frac{1}{2}$', '$\\frac{3}{4}$'], correct: 1 }
     expect(formatAttemptResponse({ tries: [{ type: 'choice', index: 0 }] }, katexChoice)).toBe('$\\frac{1}{2}$')
@@ -170,7 +186,7 @@ describe('formatAttemptResponse', () => {
     ).toBe('7')
   })
 
-  test('answerKeyLabel includes choice_visual fallback', () => {
+  test('answerKeyLabel includes choice_visual fallback and formatted numbers', () => {
     const visual: Answer = {
       type: 'choice_visual',
       options: [
@@ -180,5 +196,35 @@ describe('formatAttemptResponse', () => {
       correct: 1,
     }
     expect(answerKeyLabel(visual)).toBe('Pilihan 2')
+    expect(answerKeyLabel({ type: 'number', value: 10000, unit: 'rupiah' })).toBe('10.000 rupiah')
+    expect(answerKeyLabel({ type: 'number', value: 135, unit: '°' })).toBe('135°')
+  })
+})
+
+describe('formatNumber and correctAnswerText', () => {
+  test('formats thousands with dots and decimals with commas', () => {
+    expect(formatNumber(0)).toBe('0')
+    expect(formatNumber(-0)).toBe('0')
+    expect(formatNumber(12)).toBe('12')
+    expect(formatNumber(999)).toBe('999')
+    expect(formatNumber(1000)).toBe('1.000')
+    expect(formatNumber(2500)).toBe('2.500')
+    expect(formatNumber(10000)).toBe('10.000')
+    expect(formatNumber(1000000)).toBe('1.000.000')
+    expect(formatNumber(-2500)).toBe('-2.500')
+    expect(formatNumber(2.5)).toBe('2,5')
+    expect(formatNumber(1234.5)).toBe('1.234,5')
+    expect(formatNumber(0.1234)).toBe('0,1234')
+    expect(formatNumber(-1234.5)).toBe('-1.234,5')
+  })
+
+  test('formats word units with a space and symbol units without a space', () => {
+    expect(correctAnswerText({ type: 'number', value: 2500 })).toBe('2.500')
+    expect(correctAnswerText({ type: 'number', value: 10000, unit: 'rupiah' })).toBe('10.000 rupiah')
+    expect(correctAnswerText({ type: 'number', value: 12, unit: 'cm' })).toBe('12 cm')
+    expect(correctAnswerText({ type: 'number', value: 135, unit: '°' })).toBe('135°')
+    expect(correctAnswerText({ type: 'number', value: 50, unit: '%' })).toBe('50%')
+    expect(correctAnswerText({ type: 'number', value: 25, unit: '°C' })).toBe('25°C')
+    expect(correctAnswerText({ type: 'number', value: 1250.5, unit: 'kg' })).toBe('1.250,5 kg')
   })
 })
