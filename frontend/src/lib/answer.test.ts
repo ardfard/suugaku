@@ -153,12 +153,18 @@ describe('formatAttemptResponse', () => {
     expect(formatAttemptResponse({ tries: [{ type: 'text', value: '$x+1$' }] }, txt)).toBe('\\$x+1\\$')
   })
 
-  test('normalizes decimal dots and preserves KaTeX choice options', () => {
+  test('normalizes decimal dots, groups plain thousands, and preserves KaTeX choice options', () => {
     const num: Answer = { type: 'number', value: 2.5 }
     expect(formatAttemptResponse({ tries: [{ type: 'number', value: '2.5' }, { type: 'number', value: '2,5' }] }, num)).toBe(
       '2,5 → 2,5',
     )
     expect(formatAttemptResponse({ tries: [{ type: 'number', value: '1.000' }] }, num)).toBe('1.000')
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '1234.5' }] }, num)).toBe('1.234,5')
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '-2500' }] }, num)).toBe('-2.500')
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '0007' }] }, num)).toBe('0007')
+
+    const rupiah: Answer = { type: 'number', value: 2500, unit: 'rupiah' }
+    expect(formatAttemptResponse({ tries: [{ type: 'number', value: '2500' }] }, rupiah)).toBe('2.500 rupiah')
 
     const katexChoice: Answer = { type: 'choice', options: ['$\\frac{1}{2}$', '$\\frac{3}{4}$'], correct: 1 }
     expect(formatAttemptResponse({ tries: [{ type: 'choice', index: 0 }] }, katexChoice)).toBe('$\\frac{1}{2}$')
