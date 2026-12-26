@@ -16,7 +16,10 @@
     {
       "type": "example",
       "problem": "AB + AB = 58. Berapa AB?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"90\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"90\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"124\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><line x1=\"22\" y1=\"76\" x2=\"142\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">8</text></svg>"
+      },
       "solution": [
         "AB + AB = 2 × AB = 58.",
         "AB = 29. Periksa: 29 + 29 = 58."
@@ -30,7 +33,10 @@
     {
       "type": "example",
       "problem": "AB + BA = 121 dan A − B = 5. Berapa AB?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 186 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"158\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"124\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"158\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><line x1=\"22\" y1=\"76\" x2=\"176\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"158\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">1</text></svg>"
+      },
       "solution": [
         "AB + BA = 10A + B + 10B + A = 11 × (A + B).",
         "11 × (A + B) = 121, jadi A + B = 11.",
@@ -42,7 +48,10 @@
       "problem": {
         "id": "kriptaritma-c1",
         "prompt": "A + A + A = 1A. (1A artinya bilangan dengan puluhan 1 dan satuan A.) Berapa A?",
-        "visual": null,
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 156\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"124\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"34\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"124\" y=\"98\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><line x1=\"22\" y1=\"108\" x2=\"142\" y2=\"108\"/><text x=\"90\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"124\" y=\"136\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text></svg>"
+        },
         "answer": {
           "type": "number",
           "value": 5
@@ -60,7 +69,10 @@
     {
       "id": "kriptaritma-p01",
       "prompt": "AB + AB = 86. Berapa AB?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"90\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"90\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"124\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><line x1=\"22\" y1=\"76\" x2=\"142\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">8</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">6</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 43
@@ -75,7 +87,10 @@
     {
       "id": "kriptaritma-p02",
       "prompt": "□4 + 3□ = 82. Berapa jumlah kedua angka di kotak? (Kedua kotak boleh berbeda.)",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"79\" y=\"15\" width=\"22\" height=\"22\" rx=\"3\" stroke-width=\"1.8\"/><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"90\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"113\" y=\"47\" width=\"22\" height=\"22\" rx=\"3\" stroke-width=\"1.8\"/><line x1=\"22\" y1=\"76\" x2=\"142\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">8</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">2</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 12
@@ -91,7 +106,10 @@
     {
       "id": "kriptaritma-p03",
       "prompt": "AA + A = 36. Berapa A?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"90\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"124\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><line x1=\"22\" y1=\"76\" x2=\"142\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">6</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 3
@@ -106,7 +124,10 @@
     {
       "id": "kriptaritma-p04",
       "prompt": "AB + BA = 132 dan A − B = 2. Berapa AB?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 186 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"158\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"124\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"158\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><line x1=\"22\" y1=\"76\" x2=\"176\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"158\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">2</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 75
@@ -121,7 +142,10 @@
     {
       "id": "kriptaritma-p05",
       "prompt": "AB − BA = 27 dan A + B = 11. Berapa AB?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"90\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">−</text><text x=\"90\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"124\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><line x1=\"22\" y1=\"76\" x2=\"142\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">7</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 74
@@ -136,7 +160,10 @@
     {
       "id": "kriptaritma-p06",
       "prompt": "AB + B = 6A. Berapa AB?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 152 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"90\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">+</text><text x=\"124\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><line x1=\"22\" y1=\"76\" x2=\"142\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 63
@@ -152,7 +179,10 @@
     {
       "id": "kriptaritma-p07",
       "prompt": "AB × 3 = 1AB. Berapa AB?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 186 124\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"124\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"158\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"34\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">×</text><text x=\"158\" y=\"66\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">3</text><line x1=\"22\" y1=\"76\" x2=\"176\" y2=\"76\"/><text x=\"90\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"124\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"158\" y=\"104\" text-anchor=\"middle\" font-size=\"22\" fill=\"currentColor\" stroke=\"none\">B</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 50

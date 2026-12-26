@@ -16,7 +16,23 @@
     {
       "type": "example",
       "problem": "Andi berkata, \"Budi pembohong.\" Budi berkata, \"Kami berdua jujur.\" Siapa yang jujur?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Penduduk",
+          "Ucapan"
+        ],
+        "rows": [
+          [
+            "Andi",
+            "\"Budi pembohong.\""
+          ],
+          [
+            "Budi",
+            "\"Kami berdua jujur.\""
+          ]
+        ]
+      },
       "solution": [
         "Misalkan Budi jujur. Maka keduanya jujur, sehingga Andi juga jujur. Tetapi Andi bilang Budi pembohong. Bertentangan.",
         "Jadi Budi pembohong. Maka kalimat Andi benar, sehingga Andi jujur.",
@@ -31,7 +47,27 @@
     {
       "type": "example",
       "problem": "Satu dari Siti, Rina, dan Dewi memecahkan vas. Siti: \"Bukan saya.\" Rina: \"Bukan saya.\" Dewi: \"Siti pelakunya.\" Hanya satu yang jujur. Siapa pelakunya?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak",
+          "Ucapan (tepat 1 jujur)"
+        ],
+        "rows": [
+          [
+            "Siti",
+            "\"Bukan saya.\""
+          ],
+          [
+            "Rina",
+            "\"Bukan saya.\""
+          ],
+          [
+            "Dewi",
+            "\"Siti pelakunya.\""
+          ]
+        ]
+      },
       "solution": [
         "Coba setiap anak sebagai pelaku, lalu hitung yang jujur.",
         "Siti pelaku: Rina dan Dewi jujur (2 orang). Tidak cocok.",
@@ -148,7 +184,27 @@
     {
       "id": "jujur-dan-bohong-p05",
       "prompt": "Satu di antara Rudi, Siti, dan Dewi makan kue. Rudi: \"Siti yang makan.\" Siti: \"Bukan saya.\" Dewi: \"Bukan saya.\" Hanya satu yang jujur. Siapa yang makan kue?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak",
+          "Ucapan (tepat 1 jujur)"
+        ],
+        "rows": [
+          [
+            "Rudi",
+            "\"Siti yang makan.\""
+          ],
+          [
+            "Siti",
+            "\"Bukan saya.\""
+          ],
+          [
+            "Dewi",
+            "\"Bukan saya.\""
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -168,7 +224,31 @@
     {
       "id": "jujur-dan-bohong-p06",
       "prompt": "Satu dari empat anak memecahkan kaca. A: \"B pelakunya.\" B: \"D pelakunya.\" C: \"Bukan saya.\" D: \"B berbohong.\" Hanya satu yang jujur. Siapa pelakunya?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak",
+          "Ucapan (tepat 1 jujur)"
+        ],
+        "rows": [
+          [
+            "A",
+            "\"B pelakunya.\""
+          ],
+          [
+            "B",
+            "\"D pelakunya.\""
+          ],
+          [
+            "C",
+            "\"Bukan saya.\""
+          ],
+          [
+            "D",
+            "\"B berbohong.\""
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -190,7 +270,27 @@
     {
       "id": "jujur-dan-bohong-p07",
       "prompt": "A berkata, \"B pembohong.\" B berkata, \"C pembohong.\" C berkata, \"A dan B pembohong.\" Berapa banyak yang jujur?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Penduduk",
+          "Ucapan"
+        ],
+        "rows": [
+          [
+            "A",
+            "\"B pembohong.\""
+          ],
+          [
+            "B",
+            "\"C pembohong.\""
+          ],
+          [
+            "C",
+            "\"A dan B pembohong.\""
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 1
@@ -205,7 +305,35 @@
     {
       "id": "jujur-dan-bohong-p08",
       "prompt": "Salah satu dari lima anak mendapat nilai tertinggi. A: \"Saya.\" B: \"Bukan C.\" C: \"E.\" D: \"A.\" E: \"C berbohong.\" Tepat satu yang jujur. Siapa yang mendapat nilai tertinggi?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Anak",
+          "Ucapan (tepat 1 jujur)"
+        ],
+        "rows": [
+          [
+            "A",
+            "\"Saya.\""
+          ],
+          [
+            "B",
+            "\"Bukan C.\""
+          ],
+          [
+            "C",
+            "\"E.\""
+          ],
+          [
+            "D",
+            "\"A.\""
+          ],
+          [
+            "E",
+            "\"C berbohong.\""
+          ]
+        ]
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -227,7 +355,10 @@
     {
       "id": "jujur-dan-bohong-p09",
       "prompt": "Di persimpangan ada dua penduduk pulau, satu jujur dan satu pembohong, tetapi kamu tidak tahu yang mana. Kamu bertanya kepada salah satunya, \"Jika saya bertanya kepada temanmu jalan mana ke desa, jalan mana yang akan dia tunjuk?\" Dia menunjuk jalan kiri. Ke mana kamu harus pergi?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 148\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"140\" y1=\"112\" x2=\"140\" y2=\"72\"/><line x1=\"140\" y1=\"72\" x2=\"54\" y2=\"30\"/><polyline points=\"68,26 54,30 60,43\"/><line x1=\"140\" y1=\"72\" x2=\"226\" y2=\"30\"/><polyline points=\"212,26 226,30 220,43\"/><text x=\"52\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Jalan Kiri</text><text x=\"228\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Jalan Kanan</text><circle cx=\"140\" cy=\"72\" r=\"5\" fill=\"currentColor\"/><text x=\"140\" y=\"134\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">1 jujur, 1 pembohong</text></svg>"
+      },
       "answer": {
         "type": "choice",
         "options": [

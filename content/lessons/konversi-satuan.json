@@ -39,7 +39,10 @@
     {
       "type": "explain",
       "text": "Berat memakai tangga yang sama: kg, hg, dag, g, dg, cg, mg. Juga 1 ton = 1.000 kg, 1 kuintal = 100 kg. Untuk isi: 1 liter = 1 dm³ = 1.000 ml = 1.000 cm³.",
-      "visual": null
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 165\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polyline points=\"22,22 62,22 62,40 102,40 102,58 142,58 142,76 182,76 182,94 222,94 222,112 262,112 262,130 302,130\" stroke-width=\"2\"/><text x=\"42\" y=\"18\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">kg</text><text x=\"82\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">hg</text><text x=\"122\" y=\"54\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">dag</text><text x=\"162\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">g</text><text x=\"202\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">dg</text><text x=\"242\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">cg</text><text x=\"282\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">mg</text><line x1=\"176\" y1=\"30\" x2=\"278\" y2=\"82\" stroke-width=\"1.6\"/><polyline points=\"268,83 278,82 273,73\" stroke-width=\"1.6\"/><text x=\"242\" y=\"48\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">turun × 10</text><line x1=\"146\" y1=\"148\" x2=\"48\" y2=\"98\" stroke-width=\"1.6\"/><polyline points=\"58,97 48,98 53,107\" stroke-width=\"1.6\"/><text x=\"78\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">naik : 10</text></svg>"
+      }
     },
     {
       "type": "example",
@@ -195,7 +198,10 @@
     {
       "id": "konversi-satuan-p08",
       "prompt": "Sebuah akuarium berukuran 50 cm × 30 cm × 40 cm. Berapa liter air yang bisa ditampung jika penuh?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 175\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"42\" y=\"60\" width=\"140\" height=\"80\" fill=\"currentColor\" fill-opacity=\"0.08\"/><polygon points=\"42,60 84,28 224,28 182,60\" fill=\"currentColor\" fill-opacity=\"0.14\"/><polygon points=\"182,60 224,28 224,108 182,140\" fill=\"currentColor\" fill-opacity=\"0.18\"/><line x1=\"84\" y1=\"28\" x2=\"84\" y2=\"108\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><line x1=\"42\" y1=\"140\" x2=\"84\" y2=\"108\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><line x1=\"84\" y1=\"108\" x2=\"224\" y2=\"108\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><text x=\"112\" y=\"160\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">50 cm</text><text x=\"218\" y=\"136\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">30 cm</text><text x=\"24\" y=\"105\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">40 cm</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 60,
@@ -212,7 +218,10 @@
     {
       "id": "konversi-satuan-p09",
       "prompt": "Seutas pita 3 m dipotong menjadi potongan-potongan 25 cm. Berapa potongan yang didapat?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"24\" y=\"34\" width=\"282\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.10\"/><line x1=\"70\" y1=\"34\" x2=\"70\" y2=\"62\" stroke-dasharray=\"4 2\"/><line x1=\"116\" y1=\"34\" x2=\"116\" y2=\"62\" stroke-dasharray=\"4 2\"/><line x1=\"260\" y1=\"34\" x2=\"260\" y2=\"62\" stroke-dasharray=\"4 2\"/><text x=\"47\" y=\"53\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">25 cm</text><text x=\"93\" y=\"53\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">25 cm</text><text x=\"188\" y=\"53\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">…</text><text x=\"283\" y=\"53\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">25 cm</text><path d=\"M24 24 L24 18 L306 18 L306 24\" stroke-width=\"1.5\"/><text x=\"165\" y=\"13\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">panjang pita 3 m</text><text x=\"165\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">berapa potongan?</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 12,

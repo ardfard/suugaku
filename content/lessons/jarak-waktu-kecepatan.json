@@ -36,7 +36,10 @@
     {
       "type": "explain",
       "text": "Dari rumus itu kita dapat dua rumus lain: waktu = jarak : kecepatan, dan kecepatan = jarak : waktu.",
-      "visual": null
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 155\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><polygon points=\"120,16 34,136 206,136\" fill=\"currentColor\" fill-opacity=\"0.06\"/><line x1=\"77\" y1=\"76\" x2=\"163\" y2=\"76\"/><line x1=\"120\" y1=\"76\" x2=\"120\" y2=\"136\"/><text x=\"120\" y=\"62\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">J</text><text x=\"90\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">K</text><text x=\"150\" y=\"114\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">W</text><text x=\"120\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Jarak = Kecepatan × Waktu</text></svg>"
+      }
     },
     {
       "type": "example",
@@ -144,7 +147,11 @@
     {
       "id": "jarak-waktu-kecepatan-p05",
       "prompt": "Budi berangkat pukul 07.15 dan bersepeda 15 km/jam ke rumah nenek yang jaraknya 10 km. Pukul berapa ia tiba?",
-      "visual": null,
+      "visual": {
+        "kind": "clock",
+        "hour": 7,
+        "minute": 15
+      },
       "answer": {
         "type": "choice",
         "options": [
@@ -166,7 +173,10 @@
     {
       "id": "jarak-waktu-kecepatan-p06",
       "prompt": "Dua kota berjarak 180 km. Mobil A melaju 50 km/jam dan mobil B 40 km/jam. Keduanya berangkat bersamaan dari kota masing-masing dan saling mendekat. Setelah berapa jam mereka bertemu?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"36\" y1=\"54\" x2=\"314\" y2=\"54\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><line x1=\"44\" y1=\"54\" x2=\"134\" y2=\"54\"/><polyline points=\"124,47 134,54 124,61\"/><line x1=\"306\" y1=\"54\" x2=\"226\" y2=\"54\"/><polyline points=\"236,47 226,54 236,61\"/><circle cx=\"36\" cy=\"54\" r=\"6\" fill=\"currentColor\"/><circle cx=\"314\" cy=\"54\" r=\"6\" fill=\"currentColor\"/><text x=\"36\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"314\" y=\"34\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"90\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">50 km/jam</text><text x=\"266\" y=\"42\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">40 km/jam</text><path d=\"M36 74 L36 82 L314 82 L314 74\" stroke-width=\"1.5\"/><text x=\"175\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">180 km</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 2,
@@ -182,7 +192,10 @@
     {
       "id": "jarak-waktu-kecepatan-p07",
       "prompt": "Andi berlari 6 km/jam. Lima belas menit kemudian Budi menyusul dari tempat yang sama dengan sepeda 12 km/jam. Berapa menit setelah Budi berangkat ia menyusul Andi?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"36\" y1=\"52\" x2=\"314\" y2=\"52\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><line x1=\"44\" y1=\"52\" x2=\"134\" y2=\"52\"/><polyline points=\"124,45 134,52 124,59\"/><line x1=\"184\" y1=\"52\" x2=\"254\" y2=\"52\"/><polyline points=\"244,45 254,52 244,59\"/><circle cx=\"36\" cy=\"52\" r=\"6\" fill=\"currentColor\"/><circle cx=\"178\" cy=\"52\" r=\"6\" fill=\"currentColor\"/><text x=\"36\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Budi</text><text x=\"90\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">12 km/jam</text><text x=\"178\" y=\"30\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Andi</text><text x=\"224\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">6 km/jam</text><path d=\"M36 70 L36 78 L178 78 L178 70\" stroke-width=\"1.5\"/><text x=\"107\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">Andi unggul 15 menit</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 15,
@@ -199,7 +212,10 @@
     {
       "id": "jarak-waktu-kecepatan-p08",
       "prompt": "Ayah pergi ke kantor dengan kecepatan 60 km/jam dan pulang dengan 40 km/jam. Jarak rumah ke kantor 24 km. Berapa menit total waktu perjalanan pergi-pulang?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"46\" cy=\"60\" r=\"6\" fill=\"currentColor\"/><circle cx=\"294\" cy=\"60\" r=\"6\" fill=\"currentColor\"/><text x=\"46\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Rumah</text><text x=\"294\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Kantor</text><path d=\"M56 50 Q170 20 284 50\"/><polyline points=\"274,42 284,50 272,54\"/><text x=\"170\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Pergi: 60 km/jam</text><path d=\"M284 70 Q170 100 56 70\"/><polyline points=\"66,78 56,70 68,66\"/><text x=\"170\" y=\"106\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Pulang: 40 km/jam</text><text x=\"170\" y=\"64\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">24 km</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 60,
@@ -215,7 +231,10 @@
     {
       "id": "jarak-waktu-kecepatan-p09",
       "prompt": "Kereta sepanjang 200 m melaju 20 m/detik melewati sebuah terowongan sepanjang 400 m. Berapa detik sejak kepala kereta masuk sampai ekor kereta keluar terowongan?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"16\" y1=\"68\" x2=\"334\" y2=\"68\" stroke-width=\"1.4\"/><rect x=\"28\" y=\"46\" width=\"82\" height=\"22\" fill=\"currentColor\" fill-opacity=\"0.18\"/><text x=\"69\" y=\"61\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">kereta 200 m</text><rect x=\"130\" y=\"34\" width=\"174\" height=\"34\" stroke-dasharray=\"5 3\" fill=\"currentColor\" fill-opacity=\"0.06\"/><text x=\"217\" y=\"55\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">terowongan 400 m</text><line x1=\"48\" y1=\"24\" x2=\"108\" y2=\"24\"/><polyline points=\"99,18 108,24 99,30\"/><text x=\"78\" y=\"16\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">20 m/detik</text><text x=\"175\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">kepala masuk sampai ekor keluar</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 30,

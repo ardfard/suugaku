@@ -16,7 +16,10 @@
     {
       "type": "example",
       "problem": "Sebuah dadu dilempar sekali. Berapa peluang muncul angka genap?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 296 90\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"18\" y=\"22\" width=\"34\" height=\"34\" rx=\"6\"/><text x=\"35\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">1</text><rect x=\"62\" y=\"22\" width=\"34\" height=\"34\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.16\"/><text x=\"79\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">2</text><rect x=\"106\" y=\"22\" width=\"34\" height=\"34\" rx=\"6\"/><text x=\"123\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">3</text><rect x=\"150\" y=\"22\" width=\"34\" height=\"34\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.16\"/><text x=\"167\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">4</text><rect x=\"194\" y=\"22\" width=\"34\" height=\"34\" rx=\"6\"/><text x=\"211\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">5</text><rect x=\"238\" y=\"22\" width=\"34\" height=\"34\" rx=\"6\" fill=\"currentColor\" fill-opacity=\"0.16\"/><text x=\"255\" y=\"45\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"148\" y=\"76\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">6 hasil sama mungkin (genap diarsir: 2, 4, 6)</text></svg>"
+      },
       "solution": [
         "Semua hasil: 1, 2, 3, 4, 5, 6 (ada 6).",
         "Hasil genap: 2, 4, 6 (ada 3).",
@@ -26,12 +29,27 @@
     {
       "type": "explain",
       "text": "Peluang selalu antara 0 dan 1. Peluang 0 berarti mustahil, peluang 1 berarti pasti terjadi.",
-      "visual": null
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 95\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><line x1=\"36\" y1=\"42\" x2=\"294\" y2=\"42\" stroke-width=\"2.4\"/><line x1=\"36\" y1=\"32\" x2=\"36\" y2=\"52\"/><line x1=\"165\" y1=\"34\" x2=\"165\" y2=\"50\"/><line x1=\"294\" y1=\"32\" x2=\"294\" y2=\"52\"/><text x=\"36\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">0</text><text x=\"165\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">1/2</text><text x=\"294\" y=\"24\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">1</text><text x=\"36\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">mustahil</text><text x=\"165\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">sama mungkin</text><text x=\"294\" y=\"74\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">pasti</text></svg>"
+      }
     },
     {
       "type": "example",
       "problem": "Dalam kantong ada 3 kelereng merah dan 5 biru. Diambil satu tanpa melihat. Berapa peluang terambil merah?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔵",
+          "🔵",
+          "🔵",
+          "🔵",
+          "🔵"
+        ]
+      },
       "solution": [
         "Semua kelereng: 8.",
         "Kelereng merah: 3.",
@@ -78,7 +96,21 @@
     {
       "id": "peluang-sederhana-p02",
       "prompt": "Kantong berisi 4 bola merah dan 6 bola putih. Berapa peluang terambil bola putih?",
-      "visual": null,
+      "visual": {
+        "kind": "emoji_row",
+        "items": [
+          "🔴",
+          "🔴",
+          "🔴",
+          "🔴",
+          "⚪",
+          "⚪",
+          "⚪",
+          "⚪",
+          "⚪",
+          "⚪"
+        ]
+      },
       "answer": {
         "type": "fraction",
         "numerator": 3,
@@ -141,7 +173,10 @@
     {
       "id": "peluang-sederhana-p06",
       "prompt": "Dari huruf-huruf kata MATEMATIKA diambil satu huruf secara acak. Berapa peluang terambil huruf A?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 74\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><rect x=\"12\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"26\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">M</text><rect x=\"44\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"58\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text><rect x=\"76\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"90\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">T</text><rect x=\"108\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"122\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">E</text><rect x=\"140\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"154\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">M</text><rect x=\"172\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"186\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text><rect x=\"204\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"218\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">T</text><rect x=\"236\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"250\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">I</text><rect x=\"268\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"282\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">K</text><rect x=\"300\" y=\"20\" width=\"28\" height=\"34\" rx=\"5\" fill=\"currentColor\" fill-opacity=\"0.08\"/><text x=\"314\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">A</text></svg>"
+      },
       "answer": {
         "type": "fraction",
         "numerator": 3,
@@ -157,7 +192,10 @@
     {
       "id": "peluang-sederhana-p07",
       "prompt": "Dua koin dilempar bersama. Berapa peluang keduanya muncul gambar?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 110\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"72\" cy=\"55\" r=\"38\"/><circle cx=\"72\" cy=\"55\" r=\"32\" stroke-width=\"1\"/><text x=\"72\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Koin 1</text><circle cx=\"188\" cy=\"55\" r=\"38\"/><circle cx=\"188\" cy=\"55\" r=\"32\" stroke-width=\"1\"/><text x=\"188\" y=\"60\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Koin 2</text></svg>"
+      },
       "answer": {
         "type": "fraction",
         "numerator": 1,
@@ -174,7 +212,74 @@
     {
       "id": "peluang-sederhana-p08",
       "prompt": "Dua dadu dilempar bersama. Berapa peluang jumlah mata dadu sama dengan 7?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Dadu 1 + Dadu 2",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "rows": [
+          [
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "3",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "4",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "5",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "6",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
       "answer": {
         "type": "fraction",
         "numerator": 1,
@@ -191,7 +296,74 @@
     {
       "id": "peluang-sederhana-p09",
       "prompt": "Dua dadu dilempar bersama. Berapa peluang kedua mata dadu sama?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Dadu 1, Dadu 2",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "rows": [
+          [
+            "1",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "2",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "3",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "4",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "5",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "6",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      },
       "answer": {
         "type": "fraction",
         "numerator": 1,

@@ -11,12 +11,18 @@
     {
       "type": "explain",
       "text": "Jika jumlah dua bilangan dan selisihnya diketahui: bilangan besar = (jumlah + selisih) : 2 dan bilangan kecil = (jumlah − selisih) : 2.",
-      "visual": null
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"39\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Besar</text><rect x=\"92\" y=\"20\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"224\" y=\"20\" width=\"64\" height=\"28\" stroke-dasharray=\"5 3\"/><text x=\"256\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">selisih</text><text x=\"10\" y=\"85\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kecil</text><rect x=\"92\" y=\"66\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M302 20 L312 20 L312 94 L302 94\" stroke-width=\"1.6\"/><text x=\"320\" y=\"62\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">jumlah</text></svg>"
+      }
     },
     {
       "type": "example",
       "problem": "Jumlah dua bilangan 30 dan selisihnya 8. Tentukan kedua bilangan itu.",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"39\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Besar</text><rect x=\"92\" y=\"20\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"224\" y=\"20\" width=\"64\" height=\"28\" stroke-dasharray=\"5 3\"/><text x=\"256\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">+8</text><text x=\"10\" y=\"85\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kecil</text><rect x=\"92\" y=\"66\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M302 20 L312 20 L312 94 L302 94\" stroke-width=\"1.6\"/><text x=\"320\" y=\"62\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">30</text></svg>"
+      },
       "solution": [
         "Bilangan besar = (30 + 8) : 2 = 19.",
         "Bilangan kecil = (30 − 8) : 2 = 11.",
@@ -26,12 +32,18 @@
     {
       "type": "explain",
       "text": "Pada soal umur, selisih umur dua orang selalu tetap. Jika ayah 30 tahun lebih tua dari anaknya sekarang, sepuluh tahun lagi ayah tetap 30 tahun lebih tua.",
-      "visual": null
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 186\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><text x=\"12\" y=\"20\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Sekarang (selisih 30 thn)</text><text x=\"12\" y=\"46\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Ayah</text><rect x=\"66\" y=\"30\" width=\"80\" height=\"22\" fill=\"currentColor\" fill-opacity=\"0.14\"/><rect x=\"146\" y=\"30\" width=\"120\" height=\"22\" stroke-dasharray=\"5 3\"/><text x=\"206\" y=\"45\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">30 thn</text><text x=\"12\" y=\"75\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Anak</text><rect x=\"66\" y=\"59\" width=\"80\" height=\"22\" fill=\"currentColor\" fill-opacity=\"0.14\"/><text x=\"12\" y=\"107\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">10 tahun lagi (keduanya +10, selisih tetap 30 thn)</text><text x=\"12\" y=\"134\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Ayah</text><rect x=\"66\" y=\"118\" width=\"44\" height=\"22\"/><text x=\"88\" y=\"133\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">+10</text><rect x=\"110\" y=\"118\" width=\"80\" height=\"22\" fill=\"currentColor\" fill-opacity=\"0.14\"/><rect x=\"190\" y=\"118\" width=\"120\" height=\"22\" stroke-dasharray=\"5 3\"/><text x=\"250\" y=\"133\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">30 thn</text><text x=\"12\" y=\"163\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Anak</text><rect x=\"66\" y=\"147\" width=\"44\" height=\"22\"/><text x=\"88\" y=\"162\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">+10</text><rect x=\"110\" y=\"147\" width=\"80\" height=\"22\" fill=\"currentColor\" fill-opacity=\"0.14\"/></svg>"
+      }
     },
     {
       "type": "example",
       "problem": "Umur Siti dan kakaknya berjumlah 24 tahun. Kakak 4 tahun lebih tua. Berapa umur Siti?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"39\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kakak</text><rect x=\"92\" y=\"20\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"224\" y=\"20\" width=\"64\" height=\"28\" stroke-dasharray=\"5 3\"/><text x=\"256\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">+4</text><text x=\"10\" y=\"85\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Siti</text><rect x=\"92\" y=\"66\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M302 20 L312 20 L312 94 L302 94\" stroke-width=\"1.6\"/><text x=\"320\" y=\"62\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">24</text></svg>"
+      },
       "solution": [
         "Siti yang lebih muda.",
         "Umur Siti = (24 − 4) : 2 = 10 tahun."
@@ -42,7 +54,10 @@
       "problem": {
         "id": "jumlah-dan-selisih-c1",
         "prompt": "Jumlah dua bilangan 50, selisihnya 10. Berapa bilangan yang lebih besar?",
-        "visual": null,
+        "visual": {
+          "kind": "svg",
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"39\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Besar</text><rect x=\"92\" y=\"20\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"224\" y=\"20\" width=\"64\" height=\"28\" stroke-dasharray=\"5 3\"/><text x=\"256\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">+10</text><text x=\"10\" y=\"85\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kecil</text><rect x=\"92\" y=\"66\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M302 20 L312 20 L312 94 L302 94\" stroke-width=\"1.6\"/><text x=\"320\" y=\"62\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">50</text></svg>"
+        },
         "answer": {
           "type": "number",
           "value": 30
@@ -60,7 +75,10 @@
     {
       "id": "jumlah-dan-selisih-p01",
       "prompt": "Jumlah dua bilangan 40 dan selisihnya 6. Berapa bilangan yang lebih kecil?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"39\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Besar</text><rect x=\"92\" y=\"20\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"224\" y=\"20\" width=\"64\" height=\"28\" stroke-dasharray=\"5 3\"/><text x=\"256\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">+6</text><text x=\"10\" y=\"85\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Kecil</text><rect x=\"92\" y=\"66\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M302 20 L312 20 L312 94 L302 94\" stroke-width=\"1.6\"/><text x=\"320\" y=\"62\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">40</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 17
@@ -75,7 +93,10 @@
     {
       "id": "jumlah-dan-selisih-p02",
       "prompt": "Andi dan Budi punya 36 kelereng. Kelereng Andi 8 lebih banyak. Berapa kelereng Andi?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"39\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Andi</text><rect x=\"92\" y=\"20\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"224\" y=\"20\" width=\"64\" height=\"28\" stroke-dasharray=\"5 3\"/><text x=\"256\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">+8</text><text x=\"10\" y=\"85\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Budi</text><rect x=\"92\" y=\"66\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M302 20 L312 20 L312 94 L302 94\" stroke-width=\"1.6\"/><text x=\"320\" y=\"62\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">36</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 22,
@@ -107,7 +128,10 @@
     {
       "id": "jumlah-dan-selisih-p04",
       "prompt": "Harga sebuah buku dan sebuah pensil Rp12.000. Buku Rp8.000 lebih mahal daripada pensil. Berapa rupiah harga pensil?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"39\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Buku</text><rect x=\"92\" y=\"20\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"224\" y=\"20\" width=\"64\" height=\"28\" stroke-dasharray=\"5 3\"/><text x=\"256\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">+8.000</text><text x=\"10\" y=\"85\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Pensil</text><rect x=\"92\" y=\"66\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M302 20 L312 20 L312 94 L302 94\" stroke-width=\"1.6\"/><text x=\"320\" y=\"62\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">12.000</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 2000,
@@ -123,7 +147,10 @@
     {
       "id": "jumlah-dan-selisih-p05",
       "prompt": "Sebuah kelas punya 32 siswa. Siswa perempuan 4 lebih banyak daripada siswa laki-laki. Berapa siswa laki-laki?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 114\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"10\" y=\"39\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Perempuan</text><rect x=\"92\" y=\"20\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"224\" y=\"20\" width=\"64\" height=\"28\" stroke-dasharray=\"5 3\"/><text x=\"256\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">+4</text><text x=\"10\" y=\"85\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Laki-laki</text><rect x=\"92\" y=\"66\" width=\"132\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M302 20 L312 20 L312 94 L302 94\" stroke-width=\"1.6\"/><text x=\"320\" y=\"62\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">32</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 14,
@@ -139,7 +166,10 @@
     {
       "id": "jumlah-dan-selisih-p06",
       "prompt": "Umur ibu sekarang 3 kali umur Dewi. Selisih umur mereka 24 tahun. Berapa umur Dewi sekarang?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 125\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"14\" y=\"42\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Ibu</text><rect x=\"74\" y=\"22\" width=\"70\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"144\" y=\"22\" width=\"70\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"214\" y=\"22\" width=\"70\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><text x=\"14\" y=\"88\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Dewi</text><rect x=\"74\" y=\"68\" width=\"70\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M144 104 L144 110 L284 110 L284 104\" stroke-width=\"1.6\"/><text x=\"214\" y=\"96\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">selisih 24 tahun</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 12,
@@ -156,7 +186,10 @@
     {
       "id": "jumlah-dan-selisih-p07",
       "prompt": "Jumlah tiga bilangan asli berurutan adalah 51. Berapa bilangan yang terbesar?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"12\" y=\"34\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Bil. 1</text><rect x=\"74\" y=\"16\" width=\"120\" height=\"24\" fill=\"currentColor\" fill-opacity=\"0.12\"/><text x=\"12\" y=\"68\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Bil. 2</text><rect x=\"74\" y=\"50\" width=\"120\" height=\"24\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"194\" y=\"50\" width=\"38\" height=\"24\" stroke-dasharray=\"4 2\"/><text x=\"213\" y=\"67\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">+1</text><text x=\"12\" y=\"102\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Bil. 3</text><rect x=\"74\" y=\"84\" width=\"120\" height=\"24\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"194\" y=\"84\" width=\"76\" height=\"24\" stroke-dasharray=\"4 2\"/><text x=\"232\" y=\"101\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">+2</text><path d=\"M284 16 L294 16 L294 108 L284 108\" stroke-width=\"1.6\"/><text x=\"318\" y=\"67\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">51</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 18
@@ -171,7 +204,10 @@
     {
       "id": "jumlah-dan-selisih-p08",
       "prompt": "Umur ayah 40 tahun dan umur Andi 10 tahun. Berapa tahun lagi umur ayah tepat 3 kali umur Andi?",
-      "visual": null,
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 130\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"12\" y=\"20\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Saat umur Ayah 3 × umur Andi (selisih tetap 30 thn):</text><text x=\"12\" y=\"56\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Ayah</text><rect x=\"74\" y=\"36\" width=\"72\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"146\" y=\"36\" width=\"72\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"218\" y=\"36\" width=\"72\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><text x=\"12\" y=\"102\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Andi</text><rect x=\"74\" y=\"82\" width=\"72\" height=\"28\" fill=\"currentColor\" fill-opacity=\"0.12\"/><path d=\"M146 72 L146 78 L290 78 L290 72\" stroke-width=\"1.6\"/><text x=\"218\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">30 tahun</text></svg>"
+      },
       "answer": {
         "type": "number",
         "value": 5,
@@ -188,7 +224,27 @@
     {
       "id": "jumlah-dan-selisih-p09",
       "prompt": "Di kandang ada ayam dan kambing, seluruhnya 20 ekor dengan 56 kaki. Berapa ekor kambing?",
-      "visual": null,
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Hewan",
+          "Kaki tiap ekor"
+        ],
+        "rows": [
+          [
+            "Ayam",
+            "2 kaki"
+          ],
+          [
+            "Kambing",
+            "4 kaki"
+          ],
+          [
+            "Seluruhnya",
+            "20 ekor, 56 kaki"
+          ]
+        ]
+      },
       "answer": {
         "type": "number",
         "value": 8,
