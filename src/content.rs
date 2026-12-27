@@ -347,6 +347,91 @@ impl Content {
             .iter()
             .filter_map(|id| self.simulasi.get(id))
     }
+
+    fn lessons_share_skill(&self, a_lid: &str, b_lid: &str) -> bool {
+        let (Some(a), Some(b)) = (self.lessons.get(a_lid), self.lessons.get(b_lid)) else {
+            return false;
+        };
+        a.skills.iter().any(|s| b.skills.contains(s))
+    }
+
+    /// True if `candidate_pid` is a valid sibling review problem for `orig_pid`:
+    /// a different `Practice` problem from the same lesson, or from another lesson
+    /// with the same level and domain sharing at least one skill.
+    pub fn is_review_sibling(&self, orig_pid: &str, candidate_pid: &str) -> bool {
+        if orig_pid == candidate_pid {
+            return false;
+        }
+        let (Some(orig), Some(cand)) = (
+            self.problems.get(orig_pid),
+            self.problems.get(candidate_pid),
+        ) else {
+            return false;
+        };
+        if cand.origin != ProblemOrigin::Practice {
+            return false;
+        }
+        let (Some(orig_lid), Some(cand_lid)) =
+            (orig.lesson_id.as_deref(), cand.lesson_id.as_deref())
+        else {
+            return false;
+        };
+        orig_lid == cand_lid
+            || (cand.level == orig.level
+                && cand.domain == orig.domain
+                && self.lessons_share_skill(orig_lid, cand_lid))
+    }
+
+    /// Eligible sibling `Practice` candidates for reviewing `orig_pid`, tagged with
+    /// tier `0` (same lesson) or `1` (another started lesson with same level,
+    /// domain, and at least one shared skill).
+    pub fn review_sibling_candidates<'a>(
+        &'a self,
+        orig_pid: &str,
+        started_lessons: &HashSet<&str>,
+    ) -> Vec<(&'a ProblemEntry, u8)> {
+        let Some(orig) = self.problems.get(orig_pid) else {
+            return Vec::new();
+        };
+        let Some(orig_lid) = orig.lesson_id.as_deref() else {
+            return Vec::new();
+        };
+        let Some(orig_lesson) = self.lessons.get(orig_lid) else {
+            return Vec::new();
+        };
+
+        let mut out = Vec::new();
+        for p in &orig_lesson.practice {
+            if p.id != orig_pid
+                && let Some(entry) = self.problems.get(&p.id)
+            {
+                out.push((entry, 0));
+            }
+        }
+        for u in self.ordered_units() {
+            if u.level != orig.level || u.domain != orig.domain {
+                continue;
+            }
+            for lid in &u.lessons {
+                if lid == orig_lid || !started_lessons.contains(lid.as_str()) {
+                    continue;
+                }
+                if !self.lessons_share_skill(orig_lid, lid) {
+                    continue;
+                }
+                if let Some(lesson) = self.lessons.get(lid) {
+                    for p in &lesson.practice {
+                        if p.id != orig_pid
+                            && let Some(entry) = self.problems.get(&p.id)
+                        {
+                            out.push((entry, 1));
+                        }
+                    }
+                }
+            }
+        }
+        out
+    }
 }
 
 /// All validation errors found in a content set.
@@ -1445,5 +1530,66 @@ mod tests {
         assert_eq!(stage_for_level(4), "sd-akhir");
         assert_eq!(stage_for_level(3), "sd-awal");
         assert_eq!(stage_for_level(6), "sd-akhir");
+    }
+
+    #[test]
+    fn review_sibling_matching() {
+        let content = ContentSource::Embedded.load().unwrap();
+
+        // Same-lesson Practice ↔ Practice and Check → Practice allowed; self and Practice → Check rejected.
+        assert!(content.is_review_sibling("keliling-p01", "keliling-p02"));
+        assert!(!content.is_review_sibling("keliling-p01", "keliling-p01"));
+        let keliling_lesson = &content.lessons["keliling"];
+        let check_id = keliling_lesson
+            .steps
+            .iter()
+            .find_map(|s| match s {
+                Step::Check { problem } => Some(problem.id.as_str()),
+                _ => None,
+            })
+            .expect("keliling should have a check step");
+        assert!(content.is_review_sibling(check_id, "keliling-p01"));
+        assert!(!content.is_review_sibling("keliling-p01", check_id));
+
+        // Challenge problems are never substituted and have no candidates.
+        assert!(!content.is_review_sibling("tantangan-pola-l1-01", "pola-gambar-berulang-p01"));
+        assert!(
+            content
+                .review_sibling_candidates("tantangan-pola-l1-01", &HashSet::new())
+                .is_empty()
+        );
+
+        // Same level + same domain + shared skill (`keliling` <-> `keliling-gabungan`, both L3 geometri).
+        assert!(content.is_review_sibling("keliling-p01", "keliling-gabungan-p01"));
+        let without_started = content.review_sibling_candidates("keliling-p01", &HashSet::new());
+        assert!(
+            without_started
+                .iter()
+                .all(|(e, tier)| *tier == 0 && e.lesson_id.as_deref() == Some("keliling"))
+        );
+        let started = HashSet::from(["keliling", "keliling-gabungan"]);
+        let with_started = content.review_sibling_candidates("keliling-p01", &started);
+        assert!(
+            with_started
+                .iter()
+                .any(|(e, tier)| *tier == 1 && e.lesson_id.as_deref() == Some("keliling-gabungan"))
+        );
+
+        // Cross-level / cross-domain shared skills must never match.
+        assert!(!content.is_review_sibling("puluhan-dan-satuan-p01", "kriptaritma-p01"));
+        assert!(!content.is_review_sibling("barisan-tambah-tetap-p01", "suku-ke-n-p01"));
+        let all_started: HashSet<&str> = content.lessons.keys().map(|s| s.as_str()).collect();
+        assert!(
+            content
+                .review_sibling_candidates("puluhan-dan-satuan-p01", &all_started)
+                .iter()
+                .all(|(e, _)| e.lesson_id.as_deref() != Some("kriptaritma"))
+        );
+        assert!(
+            content
+                .review_sibling_candidates("barisan-tambah-tetap-p01", &all_started)
+                .iter()
+                .all(|(e, _)| e.lesson_id.as_deref() != Some("suku-ke-n"))
+        );
     }
 }

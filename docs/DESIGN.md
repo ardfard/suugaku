@@ -256,7 +256,7 @@ review_items(profile_id, problem_id, lesson_id, box int, due_on date, pk(profile
 activity_days(profile_id, day date, pk(profile_id, day))
 settings(key text pk, value text)   -- parent_pin_hash, hmac_secret
 ```
-Leitner: salah → box 1, jatuh tempo besok. Benar saat ulangan → box+1, interval [1, 3, 7, 14] hari; lewat box 4 = keluar. Bintang: ≥90% benar di percobaan pertama = 3, ≥70% = 2, selesai = 1 (tanpa penalti petunjuk; `hints_used` tetap dicatat di `attempts` dan dikembalikan di `recent_attempts` pada laporan orang tua). Penguasaan unit = rata-rata (bintang/3) pelajaran di unit itu.
+Leitner: salah → box 1, jatuh tempo besok. Benar saat ulangan → box+1, interval [1, 3, 7, 14] hari; lewat box 4 = keluar. Di kotak genap (2 dan 4), Latihan Harian mengganti soal ulangan pelajaran dengan soal saudara (*sibling*) yang belum dicoba atau paling lama tidak dikerjakan dari pelajaran/keterampilan yang sama (level & bidang sama) untuk mencegah hafalan angka persis; `POST /api/attempts` tetap mencatat `problem_id` yang dikerjakan dan memajukan item Leitner milik `review_problem_id`. Bintang: ≥90% benar di percobaan pertama = 3, ≥70% = 2, selesai = 1 (tanpa penalti petunjuk; `hints_used` tetap dicatat di `attempts` dan dikembalikan di `recent_attempts` pada laporan orang tua). Penguasaan unit = rata-rata (bintang/3) pelajaran di unit itu.
 
 ### API (JSON, prefix `/api`)
 ```
@@ -276,7 +276,7 @@ GET    /api/challenges/:id                  -> tantangan lengkap
 GET    /api/simulasi                        -> daftar simulasi campuran + skor terbaik
 GET    /api/simulasi/:id                    -> simulasi lengkap (bagian berbobot poin + soal teresolusi)
 GET    /api/daily                           -> {problems:[Problem + lesson_id + level]}
-POST   /api/attempts {problem_id, lesson_id?, unit_id?, source, result, first_try, hints_used, duration_ms}
+POST   /api/attempts {problem_id, lesson_id?, unit_id?, source, result, first_try, hints_used, duration_ms, review_problem_id?}
 POST   /api/lessons/:id/complete {correct, total}            -> {stars}
 POST   /api/challenges/:id/complete {score, max_score}       -> {stars}
 POST   /api/simulasi/:id/complete {score, max_score}         -> {stars}
@@ -402,3 +402,4 @@ Mengikuti pola bunamateur:
 | 2026-12-02 | **Bintang bebas penalti petunjuk:** bintang dihitung murni dari ketepatan percobaan pertama agar anak kecil tidak dihukum karena meminta bantuan; `hints_used` tetap dicatat di `attempts` dan disertakan di laporan orang tua (§2, §6). |
 | 2026-12-02 | **Simulasi campuran (`content/simulasi/<id>.json`):** merujuk `problem_id` yang sudah ada dalam bagian berbobot poin (3/4/5) agar kepemilikan unit tunggal dan Leitner tetap utuh; v1 berbagi `challenge_progress` dengan validasi anti-bentrok ID dan `attempts.source = 'simulasi'`. |
 | 2026-12-02 | **Album stiker ketekunan & penguasaan (`/stiker`, `GET /api/stickers`):** diturunkan secara deterministik tanpa tabel unlock terpisah dari `attempts`, `lesson_progress`, dan `challenge_progress` (dengan indeks komposit `idx_attempts_profile_problem_created` untuk query *comeback* per soal unik); merayakan usaha bangkit setelah salah, pemakaian petunjuk, dan penguasaan unit/bidang — tidak pernah memberi hadiah untuk *streak* atau kecepatan (§2). |
+| 2026-12-26 | **Substitusi soal saudara pada ulangan Leitner (`suugaku-jjz`):** pada kotak genap (2 dan 4), `GET /api/daily` mengganti soal ulangan pelajaran dengan soal `practice` saudara yang belum dicoba atau paling lama tidak dikerjakan (prioritas: pelajaran yang sama, lalu pelajaran lain yang sudah dimulai dengan level, bidang, dan `skills` sama; diurutkan menurut tanggal lokal percobaan terakhir, kedekatan `difficulty`, lalu indeks) dan menyertakan `review_problem_id`. Kotak 1 dan 3 tetap mengulang soal asli; soal tantangan tidak diganti. `POST /api/attempts` mencatat `problem_id` yang dikerjakan di `attempts` tetapi memajukan/mereset `review_items` milik `review_problem_id`. |

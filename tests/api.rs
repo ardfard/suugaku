@@ -2339,3 +2339,298 @@ async fn parent_challenges_for_printing() {
     assert_eq!(r.status, StatusCode::OK);
     app.cleanup().await;
 }
+
+#[tokio::test]
+async fn daily_review_sibling_substitution() {
+    let app = TestApp::spawn().await;
+    let profile_id = uuid::Uuid::parse_str(&app.login_new_profile("Dewi", 1).await).unwrap();
+    let today = app.today();
+
+    // 1. Miss pola-gambar-berulang-p01 (diff 1) -> Box 1 due today -> exact problem, no substitution.
+    app.attempt("pola-gambar-berulang-p01", "practice", "incorrect", true)
+        .await;
+    set_due_today(&app, "pola-gambar-berulang-p01").await;
+    let d = app.get("/api/daily").await.body;
+    let first = &d["problems"][0];
+    assert_eq!(first["id"], "pola-gambar-berulang-p01");
+    assert_eq!(first["reason"], "review");
+    assert_eq!(first["box"], 1);
+    assert_eq!(first["review_problem_id"], Value::Null);
+
+    // 2. Pass p01 on Box 1 -> Box 2. When due, substitute unattempted diff-1 sibling p03 (p02 is diff 2).
+    let r = app
+        .attempt("pola-gambar-berulang-p01", "daily", "correct", true)
+        .await;
+    assert_eq!(r.body["review"]["box"], 2);
+    set_due_today(&app, "pola-gambar-berulang-p01").await;
+    let d = app.get("/api/daily").await.body;
+    let probs = d["problems"].as_array().unwrap();
+    assert_eq!(probs[0]["id"], "pola-gambar-berulang-p03");
+    assert_eq!(probs[0]["reason"], "review");
+    assert_eq!(probs[0]["box"], 2);
+    assert_eq!(probs[0]["review_problem_id"], "pola-gambar-berulang-p01");
+    // No duplicate problem IDs (substituted sibling must not also appear in "new").
+    let ids: Vec<&str> = probs.iter().map(|p| p["id"].as_str().unwrap()).collect();
+    let unique: std::collections::HashSet<&str> = ids.iter().copied().collect();
+    assert_eq!(ids.len(), unique.len(), "duplicate ids in daily: {ids:?}");
+
+    // 3. Submit solved sibling p03 with review_problem_id = p01 -> advances p01 to Box 3.
+    let sub_body = json!({
+        "problem_id": "pola-gambar-berulang-p03",
+        "source": "daily",
+        "result": "correct",
+        "first_try": true,
+        "review_problem_id": "pola-gambar-berulang-p01",
+    });
+    let r = app.post("/api/attempts", sub_body.clone()).await;
+    assert_eq!(r.status, StatusCode::CREATED, "{:?}", r.body);
+    assert_eq!(r.body["outcome"], "success");
+    assert_eq!(r.body["review"]["box"], 3);
+    assert_eq!(
+        r.body["review"]["due_on"],
+        day_str(today + Duration::days(7))
+    );
+    assert_eq!(r.body["graduated"], false);
+    let recorded_pid: String = sqlx::query_scalar(
+        "SELECT problem_id FROM attempts WHERE profile_id = $1 ORDER BY id DESC LIMIT 1",
+    )
+    .bind(profile_id)
+    .fetch_one(&app.pool)
+    .await
+    .unwrap();
+    assert_eq!(recorded_pid, "pola-gambar-berulang-p03");
+    assert_eq!(app.get("/api/me").await.body["due_reviews"], 0);
+
+    // Retry idempotency: submitting the exact same payload again does not double-advance to Box 4.
+    let r = app.post("/api/attempts", sub_body).await;
+    assert_eq!(r.status, StatusCode::CREATED);
+    assert_eq!(r.body["review"]["box"], 3);
+    assert_eq!(
+        r.body["review"]["due_on"],
+        day_str(today + Duration::days(7))
+    );
+
+    // 4. Box 3 due today -> exact problem p01, no substitution.
+    set_due_today(&app, "pola-gambar-berulang-p01").await;
+    let d = app.get("/api/daily").await.body;
+    assert_eq!(d["problems"][0]["id"], "pola-gambar-berulang-p01");
+    assert_eq!(d["problems"][0]["box"], 3);
+    assert_eq!(d["problems"][0]["review_problem_id"], Value::Null);
+
+    // 5. Pass p01 on Box 3 -> Box 4. When due, substitute a different unattempted sibling (p04).
+    let r = app
+        .attempt("pola-gambar-berulang-p01", "daily", "correct", true)
+        .await;
+    assert_eq!(r.body["review"]["box"], 4);
+    set_due_today(&app, "pola-gambar-berulang-p01").await;
+    let d = app.get("/api/daily").await.body;
+    assert_eq!(d["problems"][0]["id"], "pola-gambar-berulang-p04");
+    assert_eq!(d["problems"][0]["box"], 4);
+    assert_eq!(
+        d["problems"][0]["review_problem_id"],
+        "pola-gambar-berulang-p01"
+    );
+
+    // 6. Pass p04 with review_problem_id = p01 -> graduates p01.
+    let r = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "pola-gambar-berulang-p04",
+                "source": "daily",
+                "result": "correct",
+                "first_try": true,
+                "review_problem_id": "pola-gambar-berulang-p01",
+            }),
+        )
+        .await;
+    assert_eq!(r.status, StatusCode::CREATED);
+    assert_eq!(r.body["graduated"], true);
+    assert_eq!(r.body["review"], Value::Null);
+    let left: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM review_items WHERE profile_id = $1 AND problem_id = $2",
+    )
+    .bind(profile_id)
+    .bind("pola-gambar-berulang-p01")
+    .fetch_one(&app.pool)
+    .await
+    .unwrap();
+    assert_eq!(left, 0);
+
+    // 7. Failure on substituted sibling resets original to Box 1 without creating a sibling review item.
+    app.attempt("pola-gambar-tumbuh-p01", "practice", "incorrect", true)
+        .await;
+    sqlx::query(
+        "UPDATE review_items SET box = 2, due_on = $1 WHERE profile_id = $2 AND problem_id = $3",
+    )
+    .bind(today)
+    .bind(profile_id)
+    .bind("pola-gambar-tumbuh-p01")
+    .execute(&app.pool)
+    .await
+    .unwrap();
+    let d = app.get("/api/daily").await.body;
+    let tumbuh = d["problems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["review_problem_id"] == "pola-gambar-tumbuh-p01")
+        .expect("tumbuh-p01 should be substituted");
+    assert_eq!(tumbuh["id"], "pola-gambar-tumbuh-p02");
+    let r = app
+        .post(
+            "/api/attempts",
+            json!({
+                "problem_id": "pola-gambar-tumbuh-p02",
+                "source": "daily",
+                "result": "incorrect",
+                "first_try": true,
+                "review_problem_id": "pola-gambar-tumbuh-p01",
+            }),
+        )
+        .await;
+    assert_eq!(r.status, StatusCode::CREATED);
+    assert_eq!(r.body["review"]["box"], 1);
+    assert_eq!(
+        r.body["review"]["due_on"],
+        day_str(today + Duration::days(1))
+    );
+    let tumbuh_orig_box: i32 = sqlx::query_scalar(
+        "SELECT box FROM review_items WHERE profile_id = $1 AND problem_id = $2",
+    )
+    .bind(profile_id)
+    .bind("pola-gambar-tumbuh-p01")
+    .fetch_one(&app.pool)
+    .await
+    .unwrap();
+    assert_eq!(tumbuh_orig_box, 1);
+    let tumbuh_sub_rows: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM review_items WHERE profile_id = $1 AND problem_id = $2",
+    )
+    .bind(profile_id)
+    .bind("pola-gambar-tumbuh-p02")
+    .fetch_one(&app.pool)
+    .await
+    .unwrap();
+    assert_eq!(tumbuh_sub_rows, 0);
+
+    // 8. Fallback when all siblings are in review_items -> return original problem.
+    app.attempt("membilang-sampai-20-p01", "practice", "incorrect", true)
+        .await;
+    app.attempt("membilang-sampai-20-p02", "practice", "incorrect", true)
+        .await;
+    sqlx::query(
+        "UPDATE review_items SET box = 2, due_on = $1 WHERE profile_id = $2 AND problem_id = $3",
+    )
+    .bind(today)
+    .bind(profile_id)
+    .bind("membilang-sampai-20-p01")
+    .execute(&app.pool)
+    .await
+    .unwrap();
+    let d = app.get("/api/daily").await.body;
+    let m = d["problems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["id"] == "membilang-sampai-20-p01")
+        .expect("membilang-sampai-20-p01 should fall back to itself");
+    assert_eq!(m["box"], 2);
+    assert_eq!(m["review_problem_id"], Value::Null);
+
+    // 9. Challenge review at Box 2 is never substituted.
+    app.attempt("tantangan-pola-l1-01", "challenge", "incorrect", true)
+        .await;
+    sqlx::query(
+        "UPDATE review_items SET box = 2, due_on = $1 WHERE profile_id = $2 AND problem_id = $3",
+    )
+    .bind(today)
+    .bind(profile_id)
+    .bind("tantangan-pola-l1-01")
+    .execute(&app.pool)
+    .await
+    .unwrap();
+    let d = app.get("/api/daily").await.body;
+    let ch = d["problems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["id"] == "tantangan-pola-l1-01")
+        .expect("challenge review should keep original id");
+    assert_eq!(ch["box"], 2);
+    assert_eq!(ch["review_problem_id"], Value::Null);
+
+    // 10. Validation rejects bad review_problem_id payloads.
+    for (label, payload) in [
+        (
+            "non-daily source",
+            json!({
+                "problem_id": "pola-gambar-berulang-p03",
+                "source": "practice",
+                "result": "correct",
+                "first_try": true,
+                "review_problem_id": "pola-gambar-berulang-p01",
+            }),
+        ),
+        (
+            "unknown review_problem_id",
+            json!({
+                "problem_id": "pola-gambar-berulang-p03",
+                "source": "daily",
+                "result": "correct",
+                "first_try": true,
+                "review_problem_id": "does-not-exist",
+            }),
+        ),
+        (
+            "unrelated problem",
+            json!({
+                "problem_id": "pola-gambar-berulang-p01",
+                "source": "daily",
+                "result": "correct",
+                "first_try": true,
+                "review_problem_id": "pola-gambar-tumbuh-p01",
+            }),
+        ),
+    ] {
+        let r = app.post("/api/attempts", payload).await;
+        assert_eq!(r.status, StatusCode::BAD_REQUEST, "{label}: {:?}", r.body);
+    }
+
+    // 11. Least-recent attempted sibling selection when all siblings are attempted.
+    for pid in [
+        "pola-gambar-berulang-p02",
+        "pola-gambar-berulang-p05",
+        "pola-gambar-berulang-p06",
+    ] {
+        app.attempt(pid, "practice", "correct", true).await;
+    }
+    sqlx::query(
+        "UPDATE attempts SET created_at = now() - interval '5 days'
+         WHERE profile_id = $1 AND problem_id = $2",
+    )
+    .bind(profile_id)
+    .bind("pola-gambar-berulang-p05")
+    .execute(&app.pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO review_items (profile_id, problem_id, lesson_id, box, due_on)
+         VALUES ($1, 'pola-gambar-berulang-p01', 'pola-gambar-berulang', 2, $2)",
+    )
+    .bind(profile_id)
+    .bind(today)
+    .execute(&app.pool)
+    .await
+    .unwrap();
+    let d = app.get("/api/daily").await.body;
+    let picked = d["problems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["review_problem_id"] == "pola-gambar-berulang-p01")
+        .expect("oldest attempted sibling should be picked");
+    assert_eq!(picked["id"], "pola-gambar-berulang-p05");
+
+    app.cleanup().await;
+}

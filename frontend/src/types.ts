@@ -237,6 +237,7 @@ export interface DailyProblem extends Problem {
   stage?: Stage
   reason?: 'review' | 'new' | 'refresh'
   box?: number | null
+  review_problem_id?: string | null
 }
 
 export interface Daily {
@@ -326,6 +327,7 @@ export interface AttemptBody {
   hints_used: number
   duration_ms: number
   response?: AttemptResponse | null
+  review_problem_id?: string | null
 }
 
 export interface CompleteResult {

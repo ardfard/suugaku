@@ -1,6 +1,6 @@
 use crate::content::Content;
 use anyhow::{Context, Result};
-use chrono::{Duration, NaiveDate, Utc};
+use chrono::{DateTime, Duration, NaiveDate, Utc};
 use rand::RngCore;
 use sqlx::{PgPool, postgres::PgPoolOptions};
 use std::collections::{HashMap, VecDeque};
@@ -236,9 +236,14 @@ impl AppState {
         })
     }
 
+    /// Local calendar date for a UTC timestamp according to `tz_offset_minutes`.
+    pub fn local_date(&self, ts: DateTime<Utc>) -> NaiveDate {
+        (ts + Duration::minutes(self.config.tz_offset_minutes as i64)).date_naive()
+    }
+
     /// Local calendar date according to `tz_offset_minutes`.
     pub fn today(&self) -> NaiveDate {
-        (Utc::now() + Duration::minutes(self.config.tz_offset_minutes as i64)).date_naive()
+        self.local_date(Utc::now())
     }
 }
 

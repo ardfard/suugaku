@@ -67,6 +67,13 @@ pub fn next_review(
     }
 }
 
+/// Whether a due Leitner review at `review_box` should substitute a sibling
+/// problem to test skill transfer instead of repeating identical numbers.
+/// Box 1 and 3 keep the exact problem; Box 2 and 4 substitute a sibling.
+pub fn should_substitute_review(review_box: i32) -> bool {
+    matches!(review_box, 2 | 4)
+}
+
 /// Stars for a completed lesson/challenge: ≥90% → 3, ≥70% → 2, completed → 1.
 pub fn stars_for(correct: i32, total: i32) -> i32 {
     if total <= 0 {
@@ -462,6 +469,16 @@ mod tests {
                 due_on: d("2026-01-11")
             }
         );
+    }
+
+    #[test]
+    fn sibling_substitution_boxes() {
+        assert!(!should_substitute_review(0));
+        assert!(!should_substitute_review(1));
+        assert!(should_substitute_review(2));
+        assert!(!should_substitute_review(3));
+        assert!(should_substitute_review(4));
+        assert!(!should_substitute_review(5));
     }
 
     #[test]

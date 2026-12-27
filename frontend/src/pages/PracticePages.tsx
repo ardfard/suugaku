@@ -66,6 +66,7 @@ export function DailyPage() {
         domain: p.domain,
         lessonId: p.lesson_id,
         unitId: p.unit_id,
+        reviewProblemId: p.review_problem_id,
         tags: p.reason === 'review' ? ['Ulangan'] : undefined,
       }))}
       source="daily"
