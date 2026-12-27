@@ -1,0 +1,266 @@
+{
+  "id": "jarum-jam-dan-luas-arsiran",
+  "unit": "geometri-l4-sudut-luas",
+  "title": "Sudut Jarum Jam, Segi Banyak & Luas Arsiran",
+  "summary": "Kecepatan sudut jarum jam, jumlah sudut segi banyak, serta menghitung luas arsiran dengan metode pengurangan dan bagian.",
+  "skills": [
+    "sudut-jarum-jam",
+    "sudut-segi-banyak",
+    "luas-pengurangan",
+    "luas-pecahan-bagian"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Pada jam dinding, satu putaran penuh adalah 360° dan jarak antar dua angka berurutan adalah 30°. Jarum menit bergerak 6° per menit (360° : 60), sedangkan jarum jam bergerak 0,5° per menit (30° : 60). Jadi setiap menit jarum menit menyusul jarum jam sebesar 5,5° ($\\frac{11}{2}$°). Untuk segi-n, bagilah dari satu titik sudut menjadi n − 2 segitiga sehingga jumlah sudut dalamnya (n − 2) × 180°.",
+      "visual": {
+        "kind": "clock",
+        "hour": 4,
+        "minute": 30
+      }
+    },
+    {
+      "type": "example",
+      "problem": "(a) Berapa sudut terkecil jarum jam pada pukul 04.30? (b) Setelah pukul 03.00, kapan jarum menit tepat berimpit dengan jarum jam?",
+      "visual": null,
+      "solution": [
+        "(a) Pada pukul 04.30, jarum menit di angka 6 (180° dari angka 12). Jarum jam di 4 × 30° + 30 × 0,5° = 135°. Selisihnya 180° − 135° = 45°.",
+        "(b) Pada pukul 03.00, jarum menit tertinggal 90° dari jarum jam.",
+        "Karena jarum menit menyusul 5,5° per menit, waktu yang diperlukan 90 : 5,5 = 180/11 menit setelah pukul 03.00."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jarum-jam-dan-luas-arsiran-c1",
+        "prompt": "Berapa derajat sudut terkecil antara jarum jam dan jarum menit pada pukul 02.30?",
+        "visual": {
+          "kind": "clock",
+          "hour": 2,
+          "minute": 30
+        },
+        "answer": {
+          "type": "number",
+          "value": 105,
+          "unit": "°"
+        },
+        "hints": [
+          "Jarum menit di angka 6 berada di 180° dari angka 12; jarum jam sudah bergerak setengah jalan antara angka 2 dan angka 3."
+        ],
+        "explanation": "Posisi jarum menit: 30 × 6° = 180°. Posisi jarum jam: 2 × 30° + 30 × 0,5° = 75°. Sudut di antara keduanya adalah 180° − 75° = 105°.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Tiga trik luas arsiran ala olimpiade: (1) Metode pengurangan — luas segitiga miring = luas persegi panjang pembungkus dikurangi segitiga-segitiga siku-siku di pojok. (2) Pecahan bagian — di dalam persegi berluas L, segitiga siku-siku bersisi s dan $\\frac{1}{2}$s berluas $\\frac{1}{4}$L, sedangkan bersisi $\\frac{1}{2}$s dan $\\frac{1}{2}$s berluas $\\frac{1}{8}$L. (3) Rotasi 90° — jika sudut persegi kedua diletakkan di pusat O persegi pertama (memotong dua sisi bersebelahan), luas tumpang tindihnya selalu $\\frac{1}{4}$ luas persegi pertama.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 155\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"40,125 104,25 220,91\" fill=\"currentColor\" fill-opacity=\"0.16\"/><rect x=\"40\" y=\"25\" width=\"180\" height=\"100\"/><text x=\"30\" y=\"138\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"230\" y=\"138\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"230\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"30\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"104\" y=\"17\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"232\" y=\"95\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">F</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "ABCD adalah persegi panjang dengan AB = 10 cm dan AD = 6 cm. Titik E pada DC dengan DE = 4 cm, dan titik F pada BC dengan CF = 2 cm. Hitung luas segitiga AEF yang diarsir.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 165\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"50,125 122,29 230,61\" fill=\"currentColor\" fill-opacity=\"0.16\"/><rect x=\"50\" y=\"29\" width=\"180\" height=\"96\"/><text x=\"40\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"240\" y=\"138\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"240\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"40\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"122\" y=\"20\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"242\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">F</text><text x=\"140\" y=\"145\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">10 cm</text><text x=\"28\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">6 cm</text><text x=\"86\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">4</text><text x=\"176\" y=\"22\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"242\" y=\"47\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"242\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">4</text></svg>"
+      },
+      "solution": [
+        "Luas persegi panjang ABCD = 10 × 6 = 60 cm². Hitung EC = 10 − 4 = 6 cm dan FB = 6 − 2 = 4 cm.",
+        "Tiga segitiga di pojok: △ADE = (6 × 4) : 2 = 12 cm², △ECF = (6 × 2) : 2 = 6 cm², dan △ABF = (10 × 4) : 2 = 20 cm².",
+        "Jumlah luas pojok = 12 + 6 + 20 = 38 cm².",
+        "Jadi luas △AEF = 60 − 38 = 22 cm²."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "jarum-jam-dan-luas-arsiran-c2",
+        "prompt": "Berapa derajat jumlah seluruh sudut dalam sebuah segi enam?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 720,
+          "unit": "°"
+        },
+        "hints": [
+          "Bagilah segi enam dari satu titik sudut menjadi beberapa segitiga, lalu kalikan dengan 180°."
+        ],
+        "explanation": "Segi enam (n = 6) dapat dibagi menjadi 6 − 2 = 4 segitiga, sehingga jumlah seluruh sudut dalamnya adalah 4 × 180° = 720°.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p01",
+      "prompt": "Berapa derajat sudut terkecil antara jarum jam dan jarum menit pada pukul 08.30?",
+      "visual": {
+        "kind": "clock",
+        "hour": 8,
+        "minute": 30
+      },
+      "answer": {
+        "type": "number",
+        "value": 75,
+        "unit": "°"
+      },
+      "hints": [
+        "Jarum menit di angka 6 berada di 180°; hitung posisi jarum jam dengan 8 × 30° + 30 × 0,5°."
+      ],
+      "explanation": "Jarum menit di 180°. Jarum jam di 8 × 30° + 30 × 0,5° = 240° + 15° = 255°. Sudut terkecil di antara keduanya adalah 255° − 180° = 75°.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p02",
+      "prompt": "Sebuah segi lima memiliki empat sudut sebesar 90°, 90°, 110°, dan 120°. Berapa derajat besar sudut kelimanya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 130,
+        "unit": "°"
+      },
+      "hints": [
+        "Cari jumlah seluruh sudut dalam segi lima memakai (n − 2) × 180°, lalu kurangi jumlah keempat sudut yang diketahui."
+      ],
+      "explanation": "Jumlah sudut segi lima = (5 − 2) × 180° = 540°. Jumlah empat sudut yang diketahui = 90° + 90° + 110° + 120° = 410°. Sudut kelimanya = 540° − 410° = 130°.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p03",
+      "prompt": "ABCD adalah persegi bersisi 8 cm. Titik E terletak pada sisi DC dengan DE = 3 cm, dan titik F terletak pada sisi BC dengan CF = 2 cm. Berapa cm² luas segitiga AEF yang diarsir?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 250 185\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"55,145 103,25 175,55\" fill=\"currentColor\" fill-opacity=\"0.16\"/><rect x=\"55\" y=\"25\" width=\"120\" height=\"120\"/><text x=\"44\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"186\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"186\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"44\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"103\" y=\"17\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"187\" y=\"59\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">F</text><text x=\"115\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">8 cm</text><text x=\"32\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">8 cm</text><text x=\"79\" y=\"19\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">3</text><text x=\"139\" y=\"19\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">5</text><text x=\"190\" y=\"42\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"190\" y=\"104\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">6</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 23,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Kurangi luas persegi ABCD dengan luas tiga segitiga siku-siku yang tidak diarsir: △ADE, △ECF, dan △ABF."
+      ],
+      "explanation": "Luas persegi = 8 × 8 = 64 cm². EC = 5 cm dan FB = 6 cm. Tiga segitiga pojok: △ADE = (8 × 3) : 2 = 12 cm², △ECF = (5 × 2) : 2 = 5 cm², △ABF = (8 × 6) : 2 = 24 cm². Jumlah = 41 cm². Jadi luas △AEF = 64 − 41 = 23 cm².",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p04",
+      "prompt": "Berapa derajat sudut terkecil antara jarum jam dan jarum menit pada pukul 05.20?",
+      "visual": {
+        "kind": "clock",
+        "hour": 5,
+        "minute": 20
+      },
+      "answer": {
+        "type": "number",
+        "value": 40,
+        "unit": "°"
+      },
+      "hints": [
+        "Hitung posisi masing-masing jarum dari angka 12: menit 6° per menit, jam 30° per angka + 0,5° per menit."
+      ],
+      "explanation": "Jarum menit di menit ke-20 berada di 20 × 6° = 120°. Jarum jam berada di 5 × 30° + 20 × 0,5° = 150° + 10° = 160°. Selisih keduanya adalah 160° − 120° = 40°.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p05",
+      "prompt": "Sebuah segi enam mempunyai empat sudut yang masing-masing besarnya 110°. Dua sudut lainnya sama besar. Berapa derajat besar masing-masing dari dua sudut itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 140,
+        "unit": "°"
+      },
+      "hints": [
+        "Jumlah seluruh sudut dalam segi enam adalah 720°. Kurangi 4 × 110°, lalu bagi 2."
+      ],
+      "explanation": "Jumlah sudut segi enam = (6 − 2) × 180° = 720°. Empat sudut 110° berjumlah 440°. Sisa untuk dua sudut sama besar = 720° − 440° = 280°, sehingga masing-masing 280° : 2 = 140°.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p06",
+      "prompt": "ABCD adalah persegi panjang dengan panjang AB = 14 cm dan lebar AD = 10 cm. Titik E terletak pada sisi DC dengan DE = 6 cm, dan titik F terletak pada sisi BC dengan BF = 4 cm (sehingga CF = 6 cm). Berapa cm² luas segitiga AEF yang diarsir?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 190\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"52,145 130,25 234,97\" fill=\"currentColor\" fill-opacity=\"0.16\"/><rect x=\"52\" y=\"25\" width=\"182\" height=\"120\"/><text x=\"42\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"244\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"244\" y=\"21\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"42\" y=\"21\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"130\" y=\"17\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">E</text><text x=\"246\" y=\"101\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">F</text><text x=\"143\" y=\"166\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">14 cm</text><text x=\"28\" y=\"90\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">10 cm</text><text x=\"91\" y=\"19\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"182\" y=\"19\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">8</text><text x=\"249\" y=\"63\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">6</text><text x=\"249\" y=\"126\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">4</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 58,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Hitung EC = 14 − 6 terlebih dahulu, lalu kurangi luas persegi panjang dengan luas tiga segitiga siku-siku di pojok."
+      ],
+      "explanation": "Luas ABCD = 14 × 10 = 140 cm². EC = 14 − 6 = 8 cm. Tiga segitiga pojok: △ADE = (10 × 6) : 2 = 30 cm², △ECF = (8 × 6) : 2 = 24 cm², △ABF = (14 × 4) : 2 = 28 cm². Jumlah = 82 cm². Jadi luas △AEF = 140 − 82 = 58 cm².",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p07",
+      "prompt": "Setelah pukul 01.00 dan sebelum pukul 02.00, jarum jam dan jarum menit tepat berimpit (membentuk sudut 0°) pada satu saat. Berapa menit setelah pukul 01.00 saat itu terjadi? Tuliskan jawabanmu sebagai pecahan biasa (isi pembilang dan penyebut).",
+      "visual": null,
+      "answer": {
+        "type": "fraction",
+        "numerator": 60,
+        "denominator": 11
+      },
+      "hints": [
+        "Pada pukul 01.00, jarum menit tertinggal 30° di belakang jarum jam.",
+        "Setiap menit jarum menit menyusul 5,5° = 11/2°."
+      ],
+      "explanation": "Pada pukul 01.00 sudut di antara keduanya 30°. Untuk berimpit, jarum menit harus menyusul 30°. Karena kecepatan kejar 6° − 0,5° = 5,5° = 11/2° per menit, waktu yang diperlukan adalah 30 : (11/2) = 60/11 menit (sekitar 5 5/11 menit setelah pukul 01.00).",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p08",
+      "prompt": "ABCD adalah persegi. M adalah titik tengah sisi AB dan N adalah titik tengah sisi BC. Jika luas segitiga DMN yang diarsir adalah 24 cm², berapa cm panjang sisi persegi ABCD?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 185\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><polygon points=\"55,25 115,145 175,85\" fill=\"currentColor\" fill-opacity=\"0.16\"/><rect x=\"55\" y=\"25\" width=\"120\" height=\"120\"/><text x=\"44\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">A</text><text x=\"186\" y=\"158\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">B</text><text x=\"186\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">C</text><text x=\"44\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">D</text><text x=\"115\" y=\"161\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">M</text><text x=\"188\" y=\"89\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">N</text><text x=\"116\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">24 cm²</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "cm"
+      },
+      "hints": [
+        "Misalkan luas persegi adalah L. Nyatakan luas △ADM, △DCN, dan △MBN sebagai pecahan dari L.",
+        "Kurangkan ketiganya dari L untuk menemukan pecahan luas △DMN, lalu hitung L dan panjang sisinya."
+      ],
+      "explanation": "△ADM memiliki alas setengah sisi dan tinggi satu sisi, luasnya 1/4 L. Demikian pula △DCN = 1/4 L. △MBN memiliki dua sisi setengah panjang sisi, luasnya 1/8 L. Ketiganya berjumlah 1/4 + 1/4 + 1/8 = 5/8 L, sehingga △DMN = 3/8 L. Karena 3/8 L = 24, maka 1/8 L = 8 dan L = 64 cm². Jadi sisi persegi = 8 cm.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "jarum-jam-dan-luas-arsiran-p09",
+      "prompt": "Selembar kertas persegi bersisi 8 cm diletakkan di meja. Kertas persegi kedua bersisi 6 cm diletakkan di atasnya sehingga salah satu titik sudutnya tepat berada di titik pusat O kertas pertama (kedua sisi kertas kedua memotong dua sisi kertas pertama). Berapa cm² luas seluruh permukaan meja yang tertutup oleh gabungan kedua kertas itu?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 220\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><rect x=\"54\" y=\"34\" width=\"112\" height=\"112\" fill=\"currentColor\" fill-opacity=\"0.08\"/><polygon points=\"110,90 186.1,125.5 150.6,201.6 74.5,166.1\" fill=\"currentColor\" fill-opacity=\"0.12\"/><circle cx=\"110\" cy=\"90\" r=\"3\" fill=\"currentColor\"/><text x=\"102\" y=\"83\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">O</text><text x=\"110\" y=\"25\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">8 cm</text><text x=\"186\" y=\"174\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">6 cm</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 84,
+        "unit": "cm²"
+      },
+      "hints": [
+        "Luas bagian yang bertumpuk selalu tetap berapa pun sudut putar kertas kecil: sama dengan 1/4 luas kertas besar.",
+        "Luas gabungan dua kertas = luas kertas besar + luas kertas kecil − luas bagian yang bertumpuk."
+      ],
+      "explanation": "Dengan menarik dua garis tegak lurus dari O ke sisi kertas besar, kertas besar terbagi menjadi 4 persegi kecil 4 cm × 4 cm. Karena simetri putar 90° di sekitar O, bagian yang bertumpuk selalu seluas 1/4 × 64 = 16 cm². Maka luas gabungan kedua kertas = 64 + 36 − 16 = 84 cm².",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

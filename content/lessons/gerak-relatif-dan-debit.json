@@ -1,0 +1,239 @@
+{
+  "id": "gerak-relatif-dan-debit",
+  "unit": "pengukuran-l4-kecepatan-satuan",
+  "title": "Berpapasan, Menyusul, Kereta & Debit",
+  "summary": "Kecepatan berpapasan, menyusul, kecepatan rata-rata, soal kereta melewati jembatan, serta debit air dengan kebocoran.",
+  "skills": [
+    "berpapasan-menyusul",
+    "kecepatan-rata-rata",
+    "soal-kereta",
+    "debit-air"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Pada gerak dua benda: (1) Berpapasan (saling mendekat): jarak berkurang sebesar jumlah kedua kecepatan tiap jam, sehingga waktu = jarak : (kecepatan 1 + kecepatan 2). Jika salah satu beristirahat, hitung jarak per tahap waktu. (2) Menyusul (searah): hitung jarak unggul awal dulu, lalu waktu menyusul = jarak unggul : (kecepatan cepat − kecepatan lambat). (3) Kecepatan rata-rata selalu = total jarak : total waktu, bukan rata-rata biasa dari kedua kecepatan.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><text x=\"16\" y=\"24\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Berpapasan (saling mendekat): v₁ + v₂</text><line x1=\"36\" y1=\"42\" x2=\"324\" y2=\"42\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"46\" y1=\"42\" x2=\"126\" y2=\"42\"/><polyline points=\"116,35 126,42 116,49\"/><line x1=\"314\" y1=\"42\" x2=\"234\" y2=\"42\"/><polyline points=\"244,35 234,42 244,49\"/><circle cx=\"40\" cy=\"42\" r=\"6\" fill=\"currentColor\"/><circle cx=\"320\" cy=\"42\" r=\"6\" fill=\"currentColor\"/><text x=\"86\" y=\"33\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">v₁</text><text x=\"274\" y=\"33\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">v₂</text><text x=\"16\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Menyusul (searah): v₂ − v₁</text><line x1=\"36\" y1=\"98\" x2=\"324\" y2=\"98\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><line x1=\"46\" y1=\"98\" x2=\"136\" y2=\"98\"/><polyline points=\"126,91 136,98 126,105\"/><line x1=\"186\" y1=\"98\" x2=\"246\" y2=\"98\"/><polyline points=\"236,91 246,98 236,105\"/><circle cx=\"40\" cy=\"98\" r=\"6\" fill=\"currentColor\"/><circle cx=\"180\" cy=\"98\" r=\"6\" fill=\"currentColor\"/><text x=\"91\" y=\"89\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">cepat (v₂)</text><text x=\"216\" y=\"89\" text-anchor=\"middle\" font-size=\"11\" fill=\"currentColor\" stroke=\"none\">lambat (v₁)</text><text x=\"110\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">jarak unggul awal</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "(a) Dua kota berjarak 90 km. A melaju 40 km/jam dan B 20 km/jam berangkat bersamaan saling mendekat. Berapa menit sampai berpapasan? (b) Pergi 60 km dengan 30 km/jam, pulang 60 km dengan 20 km/jam. Berapa kecepatan rata-ratanya?",
+      "visual": null,
+      "solution": [
+        "(a) Setiap jam jarak berkurang 40 + 20 = 60 km. Waktu = 90 : 60 = 1,5 jam = 90 menit.",
+        "(b) Waktu pergi = 60 : 30 = 2 jam. Waktu pulang = 60 : 20 = 3 jam.",
+        "Total jarak = 60 + 60 = 120 km; total waktu = 2 + 3 = 5 jam.",
+        "Kecepatan rata-rata = 120 : 5 = 24 km/jam (bukan (30 + 20) : 2 = 25 km/jam)."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "gerak-relatif-dan-debit-c1",
+        "prompt": "Mobil A (45 km/jam) dan Mobil B (35 km/jam) berangkat bersamaan dari dua kota berjarak 120 km dan saling mendekat. Berapa menit sampai mereka berpapasan?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 90,
+          "unit": "menit"
+        },
+        "hints": [
+          "Jumlahkan kedua kecepatan untuk mencari pengurangan jarak tiap jam, lalu ubah jam ke menit."
+        ],
+        "explanation": "Kecepatan mendekat = 45 + 35 = 80 km/jam. Waktu berpapasan = 120 : 80 = 1,5 jam = 90 menit.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Pada soal kereta api: saat melewati tiang tipis, kereta menempuh jarak sepanjang kereta itu sendiri; saat melewati jembatan (dari kepala masuk sampai ekor keluar), kereta menempuh panjang jembatan + panjang kereta. Maka selisih waktunya dipakai tepat untuk menempuh panjang jembatan. Pada debit air: volume = debit × waktu, dengan 1 liter = 1 dm³ = 1.000 cm³ = 1.000 ml. Jika ada kebocoran, debit bersih = debit masuk − debit keluar.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 125\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><text x=\"16\" y=\"22\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Lewat tiang: jarak = panjang kereta</text><line x1=\"20\" y1=\"48\" x2=\"340\" y2=\"48\" stroke-width=\"1.2\"/><line x1=\"140\" y1=\"28\" x2=\"140\" y2=\"52\" stroke-width=\"3\"/><rect x=\"48\" y=\"33\" width=\"92\" height=\"15\" fill=\"currentColor\" fill-opacity=\"0.18\"/><text x=\"94\" y=\"44\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">kereta</text><text x=\"16\" y=\"76\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\" stroke=\"none\">Lewat jembatan: jarak = jembatan + kereta</text><line x1=\"20\" y1=\"104\" x2=\"340\" y2=\"104\" stroke-width=\"1.2\"/><rect x=\"110\" y=\"100\" width=\"130\" height=\"8\" fill=\"currentColor\" fill-opacity=\"0.25\"/><rect x=\"240\" y=\"89\" width=\"92\" height=\"15\" fill=\"currentColor\" fill-opacity=\"0.18\"/><text x=\"175\" y=\"96\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">jembatan</text><text x=\"286\" y=\"100\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">kereta</text><text x=\"175\" y=\"120\" text-anchor=\"middle\" font-size=\"10\" fill=\"currentColor\" stroke=\"none\">ekor keluar saat menempuh jembatan + kereta</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Sebuah kereta berkecepatan tetap melewati tiang listrik dalam 6 detik dan melewati jembatan sepanjang 240 m dalam 18 detik (sejak kepala masuk sampai ekor keluar). Berapa panjang kereta itu?",
+      "visual": null,
+      "solution": [
+        "Selisih waktu 18 − 6 = 12 detik dipakai tepat untuk menempuh 240 m (panjang jembatan).",
+        "Kecepatan kereta = 240 : 12 = 20 m/detik.",
+        "Saat melewati tiang (6 detik), kereta menempuh sepanjang keretanya: 20 × 6 = 120 m."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "gerak-relatif-dan-debit-c2",
+        "prompt": "Sebuah bak kosong berkapasitas 60 liter diisi keran berdebit 5 liter per menit, sementara dasar bak bocor 1 liter per menit. Berapa menit sampai bak penuh?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 15,
+          "unit": "menit"
+        },
+        "hints": [
+          "Cari dulu debit bersih air yang bertambah setiap menit: debit masuk dikurangi debit keluar."
+        ],
+        "explanation": "Debit bersih = 5 − 1 = 4 liter per menit. Waktu hingga penuh = 60 : 4 = 15 menit.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "gerak-relatif-dan-debit-p01",
+      "prompt": "Jarak rumah Ani dan rumah Budi 15 km. Keduanya berangkat bersamaan dan saling mendekat: Ani bersepeda 10 km/jam dan Budi bersepeda 20 km/jam. Setelah berapa menit mereka berpapasan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "menit"
+      },
+      "hints": [
+        "Setiap jam jarak mereka berkurang 10 + 20 km. Jangan lupa mengubah jam menjadi menit."
+      ],
+      "explanation": "Kecepatan mendekat = 10 + 20 = 30 km/jam. Waktu = 15 : 30 = 0,5 jam = 30 menit.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "gerak-relatif-dan-debit-p02",
+      "prompt": "Andi berjalan kaki dengan kecepatan 4 km/jam dan sudah berada 3 km di depan Budi. Budi mulai bersepeda dari belakang mengejar Andi dengan kecepatan 10 km/jam. Berapa menit sampai Budi menyusul Andi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "menit"
+      },
+      "hints": [
+        "Setiap jam Budi memperdekat jarak sebesar selisih kedua kecepatan."
+      ],
+      "explanation": "Selisih kecepatan = 10 − 4 = 6 km/jam. Untuk menutup jarak unggul 3 km dibutuhkan waktu 3 : 6 = 0,5 jam = 30 menit.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "gerak-relatif-dan-debit-p03",
+      "prompt": "Sebuah bak berbentuk balok kosong berukuran panjang 50 cm, lebar 40 cm, dan tinggi 30 cm. Bak diisi air dari keran berdebit 4 liter per menit (tanpa kebocoran). Berapa menit sampai bak penuh?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15,
+        "unit": "menit"
+      },
+      "hints": [
+        "Hitung volume bak dalam cm³, lalu ubah ke liter (1 liter = 1.000 cm³)."
+      ],
+      "explanation": "Volume bak = 50 × 40 × 30 = 60.000 cm³ = 60 liter. Waktu sampai penuh = 60 : 4 = 15 menit.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "gerak-relatif-dan-debit-p04",
+      "prompt": "Pukul 07.00 Siti berjalan kaki dari rumah dengan kecepatan 6 km/jam. Pukul 07.20 kakaknya menyusul dari rumah melalui jalan yang sama dengan sepeda berkecepatan 18 km/jam. Berapa menit setelah berangkat kakak menyusul Siti?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 10,
+        "unit": "menit"
+      },
+      "hints": [
+        "Hitung dulu berapa km jarak yang ditempuh Siti dalam 20 menit (1/3 jam) sebelum kakaknya berangkat.",
+        "Bagi jarak unggul itu dengan selisih kecepatan mereka."
+      ],
+      "explanation": "Dalam 20 menit = 1/3 jam, Siti sudah menempuh 6 × 1/3 = 2 km. Selisih kecepatan = 18 − 6 = 12 km/jam. Waktu menyusul = 2 : 12 = 1/6 jam = 10 menit (pukul 07.30).",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "gerak-relatif-dan-debit-p05",
+      "prompt": "Jarak rumah Pak Rudi ke danau 30 km. Pak Rudi bersepeda pergi dengan kecepatan 15 km/jam dan pulang melalui jalan yang sama dengan kecepatan 10 km/jam tanpa berhenti. Berapa km/jam kecepatan rata-rata seluruh perjalanan pergi-pulang?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "km/jam"
+      },
+      "hints": [
+        "Hitung waktu pergi dan waktu pulang secara terpisah, lalu bagi total jarak pergi-pulang dengan total waktunya."
+      ],
+      "explanation": "Waktu pergi = 30 : 15 = 2 jam. Waktu pulang = 30 : 10 = 3 jam. Total jarak = 30 + 30 = 60 km, total waktu = 2 + 3 = 5 jam. Kecepatan rata-rata = 60 : 5 = 12 km/jam.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "gerak-relatif-dan-debit-p06",
+      "prompt": "Sebuah kereta api berkecepatan tetap melewati tiang listrik di tepi rel dalam 5 detik, dan melewati jembatan sepanjang 200 m dalam 15 detik (sejak kepala masuk sampai ekor keluar). Berapa meter panjang kereta itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 100,
+        "unit": "m"
+      },
+      "hints": [
+        "Selisih waktu 15 − 5 detik dipakai tepat untuk menempuh 200 m panjang jembatan.",
+        "Hitung kecepatan kereta terlebih dahulu, lalu kalikan dengan waktu melewati tiang."
+      ],
+      "explanation": "Selisih waktu 15 − 5 = 10 detik dipakai untuk menempuh 200 m, sehingga kecepatan kereta = 200 : 10 = 20 m/detik. Panjang kereta = 20 × 5 = 100 m. Periksa: (200 + 100) : 20 = 15 detik.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "gerak-relatif-dan-debit-p07",
+      "prompt": "Sebuah bak mandi kosong berukuran panjang 80 cm, lebar 50 cm, dan tinggi 30 cm diisi air dari keran berdebit 6 liter per menit. Sayangnya, dasar bak bocor sehingga 1.200 ml air keluar setiap menit sejak awal pengisian. Berapa menit sampai bak itu penuh?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 25,
+        "unit": "menit"
+      },
+      "hints": [
+        "Samakan semua satuan volume ke ml (1 cm³ = 1 ml dan 1 liter = 1.000 ml).",
+        "Hitung debit bersih = debit masuk − debit keluar."
+      ],
+      "explanation": "Volume bak = 80 × 50 × 30 = 120.000 cm³ = 120.000 ml. Air masuk 6.000 ml per menit dan keluar 1.200 ml per menit, sehingga debit bersih 6.000 − 1.200 = 4.800 ml per menit. Waktu = 120.000 : 4.800 = 25 menit.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "gerak-relatif-dan-debit-p08",
+      "prompt": "Jarak Kota A dan Kota B 100 km. Pukul 08.00 Mobil X berangkat dari A menuju B dengan kecepatan 40 km/jam, dan pada saat yang sama Mobil Y berangkat dari B menuju A dengan kecepatan 20 km/jam. Setelah berjalan 1 jam, Mobil X beristirahat selama 30 menit lalu melanjutkan dengan kecepatan semula; Mobil Y tidak pernah berhenti. Pada jarak berapa km dari Kota A mereka berpapasan?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 60,
+        "unit": "km"
+      },
+      "hints": [
+        "Pecah perjalanan menjadi tiga tahap: pukul 08.00–09.00 (keduanya jalan), 09.00–09.30 (hanya Mobil Y jalan), lalu mulai pukul 09.30 sampai berpapasan."
+      ],
+      "explanation": "08.00–09.00: X menempuh 40 km, Y menempuh 20 km; sisa jarak 100 − 40 − 20 = 40 km. 09.00–09.30: X diam di km ke-40 dari A, Y maju 20 × 1/2 = 10 km; sisa jarak 30 km. Mulai 09.30 keduanya saling mendekat 40 + 20 = 60 km/jam, sehingga butuh 30 : 60 = 0,5 jam. Dalam 0,5 jam X maju 20 km lagi, sehingga mereka berpapasan di 40 + 20 = 60 km dari Kota A. Periksa: Y menempuh 20 + 10 + 10 = 40 km dari B; 60 + 40 = 100 km.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "gerak-relatif-dan-debit-p09",
+      "prompt": "Sebuah kereta api berkecepatan tetap melewati jembatan pertama sepanjang 180 m dalam 16 detik, dan melewati jembatan kedua sepanjang 300 m dalam 22 detik (keduanya dihitung dari kepala masuk sampai ekor keluar). Berapa meter panjang kereta itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 140,
+        "unit": "m"
+      },
+      "hints": [
+        "Selisih panjang kedua jembatan ditempuh tepat dalam selisih waktu kedua lintasan.",
+        "Setelah menemukan kecepatan, hitung total jarak pada jembatan pertama lalu kurangi 180 m."
+      ],
+      "explanation": "Selisih jarak = 300 − 180 = 120 m ditempuh dalam 22 − 16 = 6 detik, sehingga kecepatan kereta = 120 : 6 = 20 m/detik. Pada jembatan pertama, total jarak = 20 × 16 = 320 m. Jadi panjang kereta = 320 − 180 = 140 m. Periksa pada jembatan kedua: (300 + 140) : 20 = 22 detik.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

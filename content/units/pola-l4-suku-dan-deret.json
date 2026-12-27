@@ -3,7 +3,7 @@
   "domain": "pola",
   "level": 4,
   "title": "Suku ke-n & Jumlah Deret",
-  "description": "Rumus suku ke-n barisan aritmetika, menjumlahkan deret dengan cara Gauss, dan soal pola ala OSN SD.",
+  "description": "Rumus suku ke-n barisan aritmetika, jumlah deret Gauss, pola gambar, bilangan segitiga, dan menghitung kelipatan ala OSN SD.",
   "competitions": [
     "osn-sd",
     "kmnr",
@@ -12,7 +12,8 @@
   ],
   "lessons": [
     "suku-ke-n",
-    "jumlah-deret"
+    "jumlah-deret",
+    "pola-gambar-dan-kelipatan"
   ],
   "challenges": [
     "tantangan-pola-l4"

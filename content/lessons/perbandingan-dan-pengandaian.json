@@ -1,0 +1,248 @@
+{
+  "id": "perbandingan-dan-pengandaian",
+  "unit": "aljabar-l4-campuran-selisih",
+  "title": "Perbandingan & Metode Pengandaian",
+  "summary": "Perbandingan jumlah tetap saat berpindah, metode pengandaian, dan mengubah tanda tambah-kurang.",
+  "skills": [
+    "perbandingan-jumlah-tetap",
+    "metode-pengandaian",
+    "strategi-aljabar"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Jika benda hanya berpindah antar dua orang, jumlah seluruhnya tetap. Untuk membandingkan perbandingan sebelum dan sesudah perpindahan, samakan banyak bagian totalnya menggunakan KPK. Selain itu, pada soal selisih berantai tiga orang, sisihkan semua kelebihan terhadap yang terkecil terlebih dahulu lalu bagi 3.",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 140\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><text x=\"12\" y=\"36\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Sebelum</text><rect x=\"86\" y=\"18\" width=\"220\" height=\"26\" fill=\"currentColor\" fill-opacity=\"0.14\"/><rect x=\"306\" y=\"18\" width=\"44\" height=\"26\"/><line x1=\"108\" y1=\"18\" x2=\"108\" y2=\"44\"/><line x1=\"130\" y1=\"18\" x2=\"130\" y2=\"44\"/><line x1=\"152\" y1=\"18\" x2=\"152\" y2=\"44\"/><line x1=\"174\" y1=\"18\" x2=\"174\" y2=\"44\"/><line x1=\"196\" y1=\"18\" x2=\"196\" y2=\"44\"/><line x1=\"218\" y1=\"18\" x2=\"218\" y2=\"44\"/><line x1=\"240\" y1=\"18\" x2=\"240\" y2=\"44\"/><line x1=\"262\" y1=\"18\" x2=\"262\" y2=\"44\"/><line x1=\"284\" y1=\"18\" x2=\"284\" y2=\"44\"/><line x1=\"328\" y1=\"18\" x2=\"328\" y2=\"44\"/><text x=\"196\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">10 satuan</text><text x=\"328\" y=\"36\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">2</text><text x=\"12\" y=\"96\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Sesudah</text><rect x=\"86\" y=\"78\" width=\"198\" height=\"26\" fill=\"currentColor\" fill-opacity=\"0.14\"/><rect x=\"284\" y=\"78\" width=\"66\" height=\"26\"/><line x1=\"108\" y1=\"78\" x2=\"108\" y2=\"104\"/><line x1=\"130\" y1=\"78\" x2=\"130\" y2=\"104\"/><line x1=\"152\" y1=\"78\" x2=\"152\" y2=\"104\"/><line x1=\"174\" y1=\"78\" x2=\"174\" y2=\"104\"/><line x1=\"196\" y1=\"78\" x2=\"196\" y2=\"104\"/><line x1=\"218\" y1=\"78\" x2=\"218\" y2=\"104\"/><line x1=\"240\" y1=\"78\" x2=\"240\" y2=\"104\"/><line x1=\"262\" y1=\"78\" x2=\"262\" y2=\"104\"/><line x1=\"306\" y1=\"78\" x2=\"306\" y2=\"104\"/><line x1=\"328\" y1=\"78\" x2=\"328\" y2=\"104\"/><text x=\"185\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">9 satuan</text><text x=\"317\" y=\"96\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">3</text><path d=\"M295 48 L295 72\" stroke-dasharray=\"4 2\"/><text x=\"218\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">Total tetap 12 satuan (10 : 2 berubah menjadi 9 : 3)</text></svg>"
+      }
+    },
+    {
+      "type": "example",
+      "problem": "Mula-mula banyak kelereng Andi 3 kali banyak kelereng Budi. Setelah Andi memberikan 6 kelereng kepada Budi, banyak kelereng mereka menjadi sama (1 : 1). Berapa banyak kelereng Andi mula-mula?",
+      "visual": null,
+      "solution": [
+        "Jumlah kelereng tetap karena kelereng hanya berpindah tangan.",
+        "Mula-mula perbandingan 3 : 1 (total 4 bagian). Sesudahnya perbandingan 1 : 1 (total 2 bagian).",
+        "Samakan total menjadi KPK(4, 2) = 4 satuan: mula-mula 3 : 1, sesudahnya 2 : 2.",
+        "Kelereng Andi berkurang 3 − 2 = 1 satuan, yang bernilai 6 kelereng.",
+        "Jadi Andi mula-mula mempunyai 3 × 6 = 18 kelereng (Budi 6; setelah memberi 6 menjadi 12 dan 12)."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "perbandingan-dan-pengandaian-c1",
+        "prompt": "Banyak kelereng Raka 4 kali banyak kelereng Dito. Setelah Raka memberikan 10 kelereng kepada Dito, banyak kelereng Raka menjadi 2 kali banyak kelereng Dito. Berapa banyak kelereng Raka mula-mula?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 60,
+          "unit": "kelereng"
+        },
+        "hints": [
+          "Jumlah kelereng tetap; samakan total 5 bagian (4 : 1) dan 3 bagian (2 : 1) menggunakan KPK(5, 3).",
+          "Setelah diubah menjadi 12 : 3 dan 10 : 5, cocokkan penurunan bagian Raka dengan 10 kelereng."
+        ],
+        "explanation": "Total mula-mula 4 + 1 = 5 bagian, sesudahnya 2 + 1 = 3 bagian. Samakan ke KPK(5, 3) = 15 satuan: mula-mula 12 : 3, sesudahnya 10 : 5. Kelereng Raka turun 12 − 10 = 2 satuan = 10 kelereng, sehingga 1 satuan = 5 kelereng. Mula-mula Raka punya 12 × 5 = 60 kelereng (Dito 15; sesudahnya 50 dan 25).",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Metode pengandaian: untuk dua jenis benda, andaikan seluruhnya adalah jenis yang nilainya lebih kecil, lalu bagi selisihnya dengan beda nilai tiap benda. Jika ada tiga jenis dan dua di antaranya sama banyak, pasangkan kedua jenis itu menjadi satu kelompok (2 benda sekaligus). Pada soal tanda + atau −, mengganti + menjadi − di depan bilangan k mengurangi hasil sebesar 2 × k, bukan hanya k.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "(a) Di kandang ada 15 ekor ayam (2 kaki) dan kambing (4 kaki) dengan 44 kaki seluruhnya. Berapa ekor kambing? (b) Isi kotak pada 1 □ 2 □ 3 □ 4 = 4 dengan + atau −.",
+      "visual": null,
+      "solution": [
+        "(a) Andaikan semua 15 hewan adalah ayam: 15 × 2 = 30 kaki. Kekurangannya 44 − 30 = 14 kaki.",
+        "Setiap mengganti 1 ayam dengan 1 kambing menambah 4 − 2 = 2 kaki, jadi ada 14 : 2 = 7 kambing (dan 8 ayam).",
+        "(b) Jika semua bertanda +, hasilnya 1 + 2 + 3 + 4 = 10, berlebih 10 − 4 = 6.",
+        "Karena mengubah + ke − di depan k mengurangi 2 × k, jumlah bilangan bertanda − harus 6 : 2 = 3.",
+        "Dari pilihan {2, 3, 4}, hanya 3 yang berjumlah 3. Jadi susunannya 1 + 2 − 3 + 4 = 4."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "perbandingan-dan-pengandaian-c2",
+        "prompt": "Di sebuah garasi terdapat sepeda (2 roda) dan becak (3 roda), seluruhnya 14 kendaraan dengan 33 roda. Berapa banyak becak di garasi itu?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 5,
+          "unit": "becak"
+        },
+        "hints": [
+          "Andaikan seluruh 14 kendaraan adalah sepeda (2 roda), lalu hitung kekurangan rodanya dari 33.",
+          "Setiap mengganti 1 sepeda menjadi 1 becak, banyak roda bertambah 1."
+        ],
+        "explanation": "Jika semua 14 kendaraan adalah sepeda, banyak roda 14 × 2 = 28. Kurang 33 − 28 = 5 roda. Setiap becak memiliki 3 − 2 = 1 roda lebih banyak daripada sepeda, jadi ada 5 : 1 = 5 becak (dan 9 sepeda; 9 × 2 + 5 × 3 = 18 + 15 = 33).",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "perbandingan-dan-pengandaian-p01",
+      "prompt": "Ani, Budi, dan Citra mempunyai 45 stiker seluruhnya. Stiker Budi 3 lebih banyak daripada stiker Ani. Stiker Citra 6 lebih banyak daripada stiker Budi. Berapa banyak stiker Citra?",
+      "visual": {
+        "kind": "svg",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><text x=\"16\" y=\"30\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Ani</text><rect x=\"68\" y=\"14\" width=\"120\" height=\"22\" fill=\"currentColor\" fill-opacity=\"0.12\"/><text x=\"16\" y=\"66\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Budi</text><rect x=\"68\" y=\"50\" width=\"120\" height=\"22\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"188\" y=\"50\" width=\"36\" height=\"22\" stroke-dasharray=\"4 2\"/><text x=\"206\" y=\"66\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">+3</text><text x=\"16\" y=\"102\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">Citra</text><rect x=\"68\" y=\"86\" width=\"120\" height=\"22\" fill=\"currentColor\" fill-opacity=\"0.12\"/><rect x=\"188\" y=\"86\" width=\"36\" height=\"22\" stroke-dasharray=\"4 2\"/><text x=\"206\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">+3</text><rect x=\"224\" y=\"86\" width=\"72\" height=\"22\" stroke-dasharray=\"4 2\"/><text x=\"260\" y=\"102\" text-anchor=\"middle\" font-size=\"12\" fill=\"currentColor\" stroke=\"none\">+6</text><path d=\"M308 14 L318 14 L318 108 L308 108\"/><text x=\"336\" y=\"66\" text-anchor=\"middle\" font-size=\"13\" fill=\"currentColor\" stroke=\"none\">45</text></svg>"
+      },
+      "answer": {
+        "type": "number",
+        "value": 20,
+        "unit": "stiker"
+      },
+      "hints": [
+        "Stiker Citra lebih banyak 3 + 6 daripada stiker Ani.",
+        "Sisihkan kelebihan Budi dan Citra dari 45, lalu bagi 3 untuk mencari stiker Ani terlebih dahulu."
+      ],
+      "explanation": "Citra punya 3 + 6 = 9 stiker lebih banyak daripada Ani. Sisihkan kelebihan 3 dan 9: tersisa 45 − 3 − 9 = 33 stiker untuk 3 bagian sama besar. Jadi Ani 33 : 3 = 11, Budi 11 + 3 = 14, dan Citra 14 + 6 = 20 stiker. Periksa: 11 + 14 + 20 = 45.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perbandingan-dan-pengandaian-p02",
+      "prompt": "Banyak kelereng Dodi 3 kali banyak kelereng Eko. Setelah Dodi memberikan 10 kelereng kepada Eko, banyak kelereng mereka menjadi sama. Berapa banyak kelereng Dodi mula-mula?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 30,
+        "unit": "kelereng"
+      },
+      "hints": [
+        "Jumlah kelereng tetap: samakan perbandingan 3 : 1 (4 bagian) dan 1 : 1 (2 bagian) menjadi 4 satuan.",
+        "Bagian Dodi berkurang dari 3 satuan menjadi 2 satuan."
+      ],
+      "explanation": "Mula-mula perbandingan 3 : 1 (4 satuan) dan sesudahnya 2 : 2 (4 satuan). Dodi berkurang 3 − 2 = 1 satuan yang sama dengan 10 kelereng. Jadi mula-mula Dodi punya 3 × 10 = 30 kelereng (Eko 10; sesudahnya keduanya 20).",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perbandingan-dan-pengandaian-p03",
+      "prompt": "Di tempat parkir terdapat mobil (4 roda) dan sepeda motor (2 roda), seluruhnya 18 kendaraan dengan 52 roda. Berapa banyak mobil di tempat parkir itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "mobil"
+      },
+      "hints": [
+        "Andaikan ke-18 kendaraan semuanya sepeda motor (2 roda), lalu bandingkan jumlah rodanya dengan 52.",
+        "Setiap mobil menambah 2 roda dibandingkan sepeda motor."
+      ],
+      "explanation": "Andaikan semua sepeda motor: 18 × 2 = 36 roda. Kekurangan 52 − 36 = 16 roda. Setiap mobil memberi 4 − 2 = 2 roda tambahan, sehingga ada 16 : 2 = 8 mobil (dan 10 sepeda motor; 8 × 4 + 10 × 2 = 32 + 20 = 52).",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "perbandingan-dan-pengandaian-p04",
+      "prompt": "Banyak kartu Rina 4 kali banyak kartu Sita. Setelah Rina memberikan 12 kartu kepada Sita, banyak kartu Rina menjadi 2 kali banyak kartu Sita. Berapa banyak kartu Rina mula-mula?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 72,
+        "unit": "kartu"
+      },
+      "hints": [
+        "Total kartu tetap: ubah total 5 bagian (4 : 1) dan 3 bagian (2 : 1) ke KPK(5, 3).",
+        "Selisih satuan kartu Rina sebelum dan sesudah perpindahan bernilai 12 kartu."
+      ],
+      "explanation": "Samakan total 5 dan 3 ke KPK(5, 3) = 15 satuan. Mula-mula Rina : Sita = 12 : 3; sesudahnya 10 : 5. Kartu Rina turun 12 − 10 = 2 satuan = 12 kartu, sehingga 1 satuan = 6 kartu. Mula-mula Rina punya 12 × 6 = 72 kartu (Sita 18; sesudahnya 60 dan 30).",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perbandingan-dan-pengandaian-p05",
+      "prompt": "Umur Ibu sekarang 38 tahun dan umur Lala 14 tahun. Berapa tahun yang lalu umur Ibu tepat 3 kali umur Lala?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 2,
+        "unit": "tahun"
+      },
+      "hints": [
+        "Selisih umur Ibu dan Lala selalu tetap berapa pun tahun berlalu.",
+        "Saat umur Ibu 3 kali umur Lala, selisihnya terdiri atas 2 bagian umur Lala."
+      ],
+      "explanation": "Selisih umur tetap 38 − 14 = 24 tahun. Saat umur Ibu 3 bagian dan Lala 1 bagian, selisihnya 3 − 1 = 2 bagian = 24 tahun, sehingga 1 bagian = 12 tahun. Saat itu Lala berumur 12 tahun, yaitu 14 − 12 = 2 tahun yang lalu. Periksa: 36 = 3 × 12.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perbandingan-dan-pengandaian-p06",
+      "prompt": "Dalam lomba 20 soal, setiap jawaban benar mendapat skor +4 dan setiap jawaban salah mendapat skor −1. Bima menjawab seluruh 20 soal dan memperoleh skor 55. Berapa soal yang dijawab benar oleh Bima?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 15,
+        "unit": "soal"
+      },
+      "hints": [
+        "Andaikan Bima menjawab seluruh 20 soal dengan benar, lalu hitung selisihnya terhadap skor 55.",
+        "Mengubah 1 jawaban benar (+4) menjadi salah (−1) menurunkan skor sebesar 5 poin."
+      ],
+      "explanation": "Jika seluruh 20 soal benar, skor 20 × 4 = 80. Skor sebenarnya 55, berkurang 80 − 55 = 25 poin. Setiap 1 jawaban salah menggantikan benar menurunkan 4 − (−1) = 5 poin. Jadi ada 25 : 5 = 5 jawaban salah dan 20 − 5 = 15 jawaban benar. Periksa: 15 × 4 − 5 = 55.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "perbandingan-dan-pengandaian-p07",
+      "prompt": "Setiap kotak pada kalimat 1 □ 2 □ 3 □ 4 □ 5 □ 6 = 3 diisi tanda + atau −. Ada berapa cara mengisi kelima kotak itu sehingga kalimatnya benar?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 3,
+        "unit": "cara"
+      },
+      "hints": [
+        "Jika semua kotak diisi tanda +, jumlahnya 21. Hitung selisihnya dengan target 3.",
+        "Mengganti + menjadi − di depan bilangan k mengurangi hasil sebesar 2 × k, jadi cari semua himpunan bagian dari {2, 3, 4, 5, 6} yang jumlahnya setengah dari selisih itu."
+      ],
+      "explanation": "Jika semua +, hasilnya 1 + 2 + 3 + 4 + 5 + 6 = 21, lebih 18 dari 3. Karena setiap tanda − menggantikan + mengurangi 2 × k, bilangan bertanda − (dipilih dari 2, 3, 4, 5, 6) harus berjumlah 18 : 2 = 9. Pilihannya: {3, 6}, {4, 5}, dan {2, 3, 4}. Tidak ada pilihan 1 bilangan (maks 6) atau 4 bilangan (min 2+3+4+5 = 14). Jadi ada 3 cara: 1 + 2 − 3 + 4 + 5 − 6, 1 + 2 + 3 − 4 − 5 + 6, dan 1 − 2 − 3 − 4 + 5 + 6.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "perbandingan-dan-pengandaian-p08",
+      "prompt": "Banyak buku Fajar 5 kali banyak buku Gilang. Setelah Fajar memberikan 15 buku kepada Gilang, perbandingan banyak buku Fajar dan Gilang menjadi 7 : 5. Berapa banyak buku Fajar mula-mula?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 50,
+        "unit": "buku"
+      },
+      "hints": [
+        "Jumlah seluruh buku tetap: samakan 5 : 1 (6 bagian) dan 7 : 5 (12 bagian) ke KPK(6, 12).",
+        "Selisih satuan milik Fajar sebelum dan sesudah perpindahan bernilai 15 buku."
+      ],
+      "explanation": "Samakan total 6 dan 12 menjadi 12 satuan. Mula-mula Fajar : Gilang = 10 : 2; sesudahnya 7 : 5. Buku Fajar berkurang 10 − 7 = 3 satuan, yang bernilai 15 buku, jadi 1 satuan = 5 buku. Mula-mula Fajar punya 10 × 5 = 50 buku (Gilang 10; sesudahnya 35 dan 25, perbandingan 7 : 5).",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "perbandingan-dan-pengandaian-p09",
+      "prompt": "Di sebuah taman ada bebek (2 kaki), kambing (4 kaki), dan kumbang (6 kaki). Banyak bebek sama dengan banyak kambing. Seluruhnya ada 20 kepala dan 84 kaki. Berapa ekor kumbang di taman itu?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "ekor"
+      },
+      "hints": [
+        "Karena banyak bebek dan kambing sama, pasangkan 1 bebek + 1 kambing (2 kepala, 6 kaki).",
+        "Andaikan ke-20 kepala semuanya kumbang (6 kaki). Mengganti 2 kumbang dengan 1 pasangan bebek-kambing mengurangi 6 kaki."
+      ],
+      "explanation": "Satu pasangan bebek + kambing punya 2 kepala dan 2 + 4 = 6 kaki. Andaikan semua 20 kepala adalah kumbang: 20 × 6 = 120 kaki, berlebih 120 − 84 = 36 kaki. Mengganti 2 kumbang (2 kepala, 12 kaki) dengan 1 pasangan (2 kepala, 6 kaki) mengurangi 6 kaki. Jadi ada 36 : 6 = 6 pasangan (6 bebek dan 6 kambing), sehingga kumbang berjumlah 20 − 12 = 8 ekor. Periksa: 6 × 2 + 6 × 4 + 8 × 6 = 12 + 24 + 48 = 84.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

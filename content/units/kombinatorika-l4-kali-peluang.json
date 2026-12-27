@@ -3,7 +3,7 @@
   "domain": "kombinatorika",
   "level": 4,
   "title": "Aturan Perkalian & Peluang",
-  "description": "Aturan perkalian, menyusun bilangan dan benda berjajar, serta peluang sederhana dengan koin dan dadu.",
+  "description": "Aturan perkalian, menyusun bilangan, metode blok dan celah, rute petak, serta peluang sederhana dan komplemen.",
   "competitions": [
     "osn-sd",
     "kmnr",
@@ -12,7 +12,8 @@
   ],
   "lessons": [
     "aturan-perkalian",
-    "peluang-sederhana"
+    "peluang-sederhana",
+    "strategi-membilang-dan-peluang"
   ],
   "challenges": [
     "tantangan-kombinatorika-l4"

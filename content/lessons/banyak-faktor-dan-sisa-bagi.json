@@ -1,0 +1,274 @@
+{
+  "id": "banyak-faktor-dan-sisa-bagi",
+  "unit": "bilangan-l4-fpb-kpk",
+  "title": "Banyak Faktor & Sisa Pembagian",
+  "summary": "Menghitung banyak faktor, sifat bilangan kuadrat, mencari dua bilangan dari FPB-KPK, dan soal sisa pembagian.",
+  "skills": [
+    "banyak-faktor",
+    "bilangan-kuadrat",
+    "sisa-pembagian",
+    "fpb-kpk-lanjutan"
+  ],
+  "steps": [
+    {
+      "type": "explain",
+      "text": "Faktor suatu bilangan selalu datang berpasangan, kecuali pasangan kembar pada bilangan kuadrat (seperti 4 × 4 = 16). Oleh karena itu, hanya bilangan kuadrat yang memiliki banyak faktor ganjil. Jika faktorisasi prima suatu bilangan adalah $p^a \\times q^b$, maka banyak seluruh faktornya adalah $(a + 1) \\times (b + 1)$.",
+      "visual": {
+        "kind": "table",
+        "header": [
+          "Bilangan",
+          "Pasangan Faktor",
+          "Banyak Faktor",
+          "Genap / Ganjil"
+        ],
+        "rows": [
+          [
+            "12",
+            "1×12, 2×6, 3×4",
+            "6",
+            "Genap"
+          ],
+          [
+            "16",
+            "1×16, 2×8, 4×4",
+            "5",
+            "Ganjil (kuadrat)"
+          ],
+          [
+            "18",
+            "1×18, 2×9, 3×6",
+            "6",
+            "Genap"
+          ],
+          [
+            "25",
+            "1×25, 5×5",
+            "3",
+            "Ganjil (kuadrat)"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "problem": "(a) Berapa banyak bilangan dari 1 sampai 50 yang memiliki banyak faktor ganjil? (b) Berapa bilangan asli terkecil yang memiliki tepat 6 faktor?",
+      "visual": null,
+      "solution": [
+        "(a) Bilangan yang banyak faktornya ganjil adalah bilangan kuadrat: 1, 4, 9, 16, 25, 36, dan 49. Ada 7 bilangan.",
+        "(b) Banyak faktor = 6 dapat ditulis sebagai 6 (dari $p^5$) atau 3 × 2 (dari $p^2 \\times q^1$).",
+        "Untuk hasil terkecil, beri pangkat lebih besar pada bilangan prima terkecil: $2^5 = 32$ atau $2^2 \\times 3 = 12$.",
+        "Jadi bilangan asli terkecil dengan tepat 6 faktor adalah 12."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "banyak-faktor-dan-sisa-bagi-c1",
+        "prompt": "Faktorisasi prima dari 72 adalah $2^3 \\times 3^2$. Berapa banyak seluruh faktor dari 72?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 12,
+          "unit": "faktor"
+        },
+        "hints": [
+          "Untuk faktorisasi prima $p^a \\times q^b$, banyak faktornya dihitung dengan $(a + 1) \\times (b + 1)$."
+        ],
+        "explanation": "Pangkatnya adalah 3 dan 2, sehingga banyak seluruh faktor 72 adalah (3 + 1) × (2 + 1) = 4 × 3 = 12 faktor.",
+        "difficulty": 1,
+        "source": null
+      }
+    },
+    {
+      "type": "explain",
+      "text": "Pada soal sisa pembagian berpola: jika suatu bilangan dibagi beberapa pembagi selalu bersisa sama $r$, bentuknya adalah kelipatan KPK + $r$. Jika sisanya selalu kurang $k$ dari pembagi (misalnya dibagi 3 sisa 2, dibagi 4 sisa 3, semuanya kurang 1), tambahkan $k$ agar habis dibagi, sehingga bentuknya kelipatan KPK − $k$. Selain itu, untuk dua bilangan dengan FPB $d$ dan KPK $K$, keduanya adalah kelipatan $d$ dan hasil kalinya selalu $d \\times K$.",
+      "visual": null
+    },
+    {
+      "type": "example",
+      "problem": "Tentukan bilangan asli terkecil yang jika dibagi 3 bersisa 2, jika dibagi 4 bersisa 3, dan jika dibagi 5 bersisa 4.",
+      "visual": null,
+      "solution": [
+        "Setiap sisa kurang 1 dari pembaginya (2 = 3 − 1, 3 = 4 − 1, 4 = 5 − 1).",
+        "Jika bilangan itu ditambah 1, hasilnya habis dibagi 3, 4, dan 5 sekaligus, yaitu kelipatan KPK(3, 4, 5).",
+        "KPK(3, 4, 5) = 60, sehingga bilangan terkecilnya 60 − 1 = 59.",
+        "Periksa: 59 = 19 × 3 + 2 = 14 × 4 + 3 = 11 × 5 + 4."
+      ]
+    },
+    {
+      "type": "check",
+      "problem": {
+        "id": "banyak-faktor-dan-sisa-bagi-c2",
+        "prompt": "Berapakah bilangan asli terkecil yang jika dibagi 4 bersisa 3 dan jika dibagi 6 bersisa 5?",
+        "visual": null,
+        "answer": {
+          "type": "number",
+          "value": 11
+        },
+        "hints": [
+          "Kedua sisa sama-sama kurang 1 dari pembaginya.",
+          "Jika bilangan itu ditambah 1, hasilnya habis dibagi 4 dan 6 sekaligus."
+        ],
+        "explanation": "Karena kedua sisa kurang 1 dari pembagi, bilangan + 1 harus kelipatan KPK(4, 6) = 12. Yang terkecil adalah 12 − 1 = 11. Periksa: 11 = 2 × 4 + 3 dan 11 = 1 × 6 + 5.",
+        "difficulty": 1,
+        "source": null
+      }
+    }
+  ],
+  "practice": [
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p01",
+      "prompt": "Berapa banyak seluruh faktor dari 60?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "faktor"
+      },
+      "hints": [
+        "Ubah 60 ke faktorisasi prima: $2^2 \\times 3^1 \\times 5^1$.",
+        "Tambahkan 1 pada setiap pangkatnya, lalu kalikan."
+      ],
+      "explanation": "60 = $2^2 \\times 3^1 \\times 5^1$. Banyak faktornya (2 + 1) × (1 + 1) × (1 + 1) = 3 × 2 × 2 = 12 faktor.",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p02",
+      "prompt": "Manakah di antara bilangan berikut yang memiliki banyak faktor ganjil?",
+      "visual": null,
+      "answer": {
+        "type": "choice",
+        "options": [
+          "18",
+          "24",
+          "36",
+          "40"
+        ],
+        "correct": 2
+      },
+      "hints": [
+        "Faktor selalu berpasangan, kecuali satu pasangan kembar pada bilangan kuadrat."
+      ],
+      "explanation": "Hanya bilangan kuadrat yang banyak faktornya ganjil. Dari keempat pilihan, hanya 36 = 6 × 6 yang merupakan bilangan kuadrat (faktornya 1, 2, 3, 4, 6, 9, 12, 18, 36, yaitu 9 faktor).",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p03",
+      "prompt": "Bus A menempuh rute selama 25 menit lalu beristirahat 5 menit sebelum berangkat lagi. Bus B menempuh rute selama 36 menit lalu beristirahat 9 menit sebelum berangkat lagi. Pukul 07.00 keduanya berangkat bersama dari terminal. Setelah berapa menit keduanya berangkat bersama lagi untuk pertama kalinya?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 90,
+        "unit": "menit"
+      },
+      "hints": [
+        "Hitung lama satu siklus tiap bus: waktu perjalanan ditambah waktu istirahat.",
+        "Cari KPK dari kedua lama siklus tersebut."
+      ],
+      "explanation": "Siklus Bus A adalah 25 + 5 = 30 menit, dan siklus Bus B adalah 36 + 9 = 45 menit. Keduanya berangkat bersama lagi setelah KPK(30, 45) = 90 menit (pukul 08.30).",
+      "difficulty": 1,
+      "source": null
+    },
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p04",
+      "prompt": "Bu Sari memiliki 42 pensil, 56 buku tulis, dan 70 penghapus untuk dibagikan ke sebanyak mungkin paket hadiah dengan isi yang sama banyak di setiap paket tanpa tersisa. Berapa banyak barang seluruhnya (pensil + buku + penghapus) di dalam satu paket?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 12,
+        "unit": "barang"
+      },
+      "hints": [
+        "Banyak paket terbanyak adalah FPB(42, 56, 70).",
+        "Setelah menemukan banyak paket, bagi tiap jenis barang dengan FPB lalu jumlahkan."
+      ],
+      "explanation": "42 = 2 × 3 × 7, 56 = $2^3 \\times 7$, dan 70 = 2 × 5 × 7, sehingga FPB(42, 56, 70) = 2 × 7 = 14 paket. Tiap paket berisi 42 : 14 = 3 pensil, 56 : 14 = 4 buku, dan 70 : 14 = 5 penghapus. Jumlahnya 3 + 4 + 5 = 12 barang.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p05",
+      "prompt": "Banyak permen Budi lebih dari 50 butir. Jika dimasukkan ke wadah berisi 3 butir bersisa 2 butir, ke wadah berisi 4 butir bersisa 3 butir, dan ke wadah berisi 6 butir bersisa 5 butir. Paling sedikit berapa butir permen Budi?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 59,
+        "unit": "permen"
+      },
+      "hints": [
+        "Setiap sisa kurang 1 dari isi wadah, jadi banyak permen ditambah 1 habis dibagi 3, 4, dan 6.",
+        "Uji kelipatan KPK(3, 4, 6) dikurangi 1 sampai melewati 50."
+      ],
+      "explanation": "KPK(3, 4, 6) = 12. Banyak permen berbentuk kelipatan 12 dikurangi 1: 11, 23, 35, 47, 59, ... Yang terkecil lebih dari 50 adalah 60 − 1 = 59. Periksa: 59 = 19 × 3 + 2 = 14 × 4 + 3 = 9 × 6 + 5.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p06",
+      "prompt": "Berapakah bilangan asli terkecil yang mempunyai tepat 9 faktor?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 36
+      },
+      "hints": [
+        "Uraikan banyak faktor 9 sebagai perkalian: 9 saja atau 3 × 3.",
+        "Bandingkan bentuk $2^8$ dengan bentuk $2^2 \\times 3^2$."
+      ],
+      "explanation": "Banyak faktor = 9 berasal dari bentuk $p^8$ (terkecil $2^8 = 256$) atau $p^2 \\times q^2$ (terkecil $2^2 \\times 3^2 = 4 \\times 9 = 36$). Jadi bilangan asli terkecil dengan tepat 9 faktor adalah 36.",
+      "difficulty": 2,
+      "source": null
+    },
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p07",
+      "prompt": "Jumlah dua bilangan asli adalah 48. FPB kedua bilangan itu 4 dan KPK-nya 140. Berapakah bilangan yang lebih besar?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 28
+      },
+      "hints": [
+        "Untuk dua bilangan, hasil kali keduanya sama dengan FPB × KPK.",
+        "Karena FPB-nya 4, daftar pasangan kelipatan 4 yang berjumlah 48 lalu cek hasil kalinya."
+      ],
+      "explanation": "Hasil kali kedua bilangan = 4 × 140 = 560. Pasangan kelipatan 4 yang berjumlah 48: (4, 44) → hasil kali 176; (8, 40) → 320; (12, 36) → 432; (16, 32) → 512; (20, 28) → 560. Periksa: FPB(20, 28) = 4 dan KPK(20, 28) = 140. Jadi bilangan yang lebih besar adalah 28.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p08",
+      "prompt": "Di sebuah sekolah ada 80 loker bernomor 1 sampai 80, dan mula-mula semua loker tertutup. Sebanyak 80 siswa berjalan satu per satu: siswa ke-k mengubah keadaan setiap loker yang nomornya kelipatan k (tertutup menjadi terbuka, terbuka menjadi tertutup). Setelah siswa ke-80 selesai, berapa banyak loker yang terbuka?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 8,
+        "unit": "loker"
+      },
+      "hints": [
+        "Loker nomor n diubah keadaannya sebanyak banyak faktor dari n; loker berakhir terbuka jika ditekan ganjil kali.",
+        "Hitung banyak bilangan kuadrat dari 1 sampai 80."
+      ],
+      "explanation": "Loker yang berakhir terbuka adalah loker dengan banyak faktor ganjil, yaitu bilangan kuadrat. Bilangan kuadrat dari 1 sampai 80 adalah 1, 4, 9, 16, 25, 36, 49, dan 64 (9 × 9 = 81 sudah melewati 80). Seluruhnya ada 8 loker yang terbuka.",
+      "difficulty": 3,
+      "source": null
+    },
+    {
+      "id": "banyak-faktor-dan-sisa-bagi-p09",
+      "prompt": "Berapakah bilangan asli terkecil yang lebih dari 100 dan jika dibagi 4 bersisa 2, dibagi 5 bersisa 3, serta dibagi 6 bersisa 4?",
+      "visual": null,
+      "answer": {
+        "type": "number",
+        "value": 118
+      },
+      "hints": [
+        "Semua sisa sama-sama kurang 2 dari pembaginya, jadi bilangan + 2 habis dibagi 4, 5, dan 6.",
+        "Cari kelipatan KPK(4, 5, 6) lalu kurangi 2 hingga melewati 100."
+      ],
+      "explanation": "Setiap sisa kurang 2 dari pembaginya (2 = 4 − 2, 3 = 5 − 2, 4 = 6 − 2). Maka bilangan + 2 adalah kelipatan KPK(4, 5, 6) = 60. Kelipatan 60 dikurangi 2: 58, 118, 178, ... Yang terkecil lebih dari 100 adalah 118. Periksa: 118 = 29 × 4 + 2 = 23 × 5 + 3 = 19 × 6 + 4.",
+      "difficulty": 3,
+      "source": null
+    }
+  ]
+}

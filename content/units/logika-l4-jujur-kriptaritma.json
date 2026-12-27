@@ -3,7 +3,7 @@
   "domain": "logika",
   "level": 4,
   "title": "Jujur-Bohong & Kriptaritma",
-  "description": "Teka-teki penduduk jujur dan pembohong, mencari pelaku dari pernyataan, serta kriptaritma ala OSN SD.",
+  "description": "Teka-teki penduduk jujur dan pembohong, pembuktian kontradiksi, meja bundar, eliminasi ganda, serta analisis simpanan kriptaritma ala OSN SD.",
   "competitions": [
     "osn-sd",
     "kmnr",
@@ -12,7 +12,8 @@
   ],
   "lessons": [
     "jujur-dan-bohong",
-    "kriptaritma"
+    "kriptaritma",
+    "kontradiksi-dan-simpanan"
   ],
   "challenges": [
     "tantangan-logika-l4"

@@ -3,7 +3,7 @@
   "domain": "pengukuran",
   "level": 4,
   "title": "Kecepatan & Tangga Satuan",
-  "description": "Jarak, waktu, dan kecepatan (termasuk berpapasan dan menyusul), konversi satuan panjang, berat, dan isi.",
+  "description": "Jarak, waktu, kecepatan (berpapasan, menyusul, rata-rata), soal kereta, debit air, serta konversi satuan panjang, berat, dan isi.",
   "competitions": [
     "osn-sd",
     "kmnr",
@@ -12,7 +12,8 @@
   ],
   "lessons": [
     "jarak-waktu-kecepatan",
-    "konversi-satuan"
+    "konversi-satuan",
+    "gerak-relatif-dan-debit"
   ],
   "challenges": [
     "tantangan-pengukuran-l4"
