@@ -18,6 +18,7 @@ struct EmbeddedContent;
 
 pub const DOMAIN_COLORS: &[&str] = &["coral", "amber", "lime", "teal", "sky", "violet", "pink"];
 pub const MAX_DISCUSSION_PROMPT_CHARS: usize = 300;
+pub const MAX_SIBLING_DIFFICULTY_GAP: i32 = 1;
 
 pub const KNOWN_COMPETITIONS: &[&str] = &[
     "kangaroo-pre-ecolier",
@@ -119,6 +120,8 @@ pub struct Problem {
     pub difficulty: i32,
     #[serde(default)]
     pub source: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub skill: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -346,6 +349,112 @@ impl Content {
         self.simulasi_order
             .iter()
             .filter_map(|id| self.simulasi.get(id))
+    }
+
+    fn effective_skill<'a>(&'a self, entry: &'a ProblemEntry) -> Option<&'a str> {
+        if let Some(s) = entry.problem.skill.as_deref() {
+            return Some(s);
+        }
+        let lesson = self.lessons.get(entry.lesson_id.as_deref()?)?;
+        if lesson.skills.len() == 1 {
+            Some(lesson.skills[0].as_str())
+        } else {
+            None
+        }
+    }
+
+    /// True if `candidate_pid` is a valid sibling review problem for `orig_pid`:
+    /// a different `Practice` problem with the same effective skill and
+    /// `|difficulty gap| <= MAX_SIBLING_DIFFICULTY_GAP`, either from the same lesson
+    /// or from another lesson with the same level and domain.
+    pub fn is_review_sibling(&self, orig_pid: &str, candidate_pid: &str) -> bool {
+        if orig_pid == candidate_pid {
+            return false;
+        }
+        let (Some(orig), Some(cand)) = (
+            self.problems.get(orig_pid),
+            self.problems.get(candidate_pid),
+        ) else {
+            return false;
+        };
+        if cand.origin != ProblemOrigin::Practice {
+            return false;
+        }
+        let (Some(orig_lid), Some(cand_lid)) =
+            (orig.lesson_id.as_deref(), cand.lesson_id.as_deref())
+        else {
+            return false;
+        };
+        if (cand.problem.difficulty - orig.problem.difficulty).abs() > MAX_SIBLING_DIFFICULTY_GAP {
+            return false;
+        }
+        let (Some(orig_skill), Some(cand_skill)) =
+            (self.effective_skill(orig), self.effective_skill(cand))
+        else {
+            return false;
+        };
+        if orig_skill != cand_skill {
+            return false;
+        }
+        orig_lid == cand_lid || (cand.level == orig.level && cand.domain == orig.domain)
+    }
+
+    /// Eligible sibling `Practice` candidates for reviewing `orig_pid`, tagged with
+    /// tier `0` (same lesson) or `1` (another started lesson with same level,
+    /// domain, and matching effective skill).
+    pub fn review_sibling_candidates<'a>(
+        &'a self,
+        orig_pid: &str,
+        started_lessons: &HashSet<&str>,
+    ) -> Vec<(&'a ProblemEntry, u8)> {
+        let Some(orig) = self.problems.get(orig_pid) else {
+            return Vec::new();
+        };
+        let Some(orig_lid) = orig.lesson_id.as_deref() else {
+            return Vec::new();
+        };
+        let Some(orig_lesson) = self.lessons.get(orig_lid) else {
+            return Vec::new();
+        };
+        let Some(orig_skill) = self.effective_skill(orig) else {
+            return Vec::new();
+        };
+
+        let mut out = Vec::new();
+        for p in &orig_lesson.practice {
+            if self.is_review_sibling(orig_pid, &p.id)
+                && let Some(entry) = self.problems.get(&p.id)
+            {
+                out.push((entry, 0));
+            }
+        }
+        for u in self.ordered_units() {
+            if u.level != orig.level || u.domain != orig.domain {
+                continue;
+            }
+            for lid in &u.lessons {
+                if lid == orig_lid || !started_lessons.contains(lid.as_str()) {
+                    continue;
+                }
+                if !self
+                    .lessons
+                    .get(lid)
+                    .is_some_and(|l| l.skills.iter().any(|s| s == orig_skill))
+                {
+                    continue;
+                }
+                if let Some(lesson) = self.lessons.get(lid) {
+                    for p in &lesson.practice {
+                        if self.is_review_sibling(orig_pid, &p.id)
+                            && let Some(entry) = self.problems.get(&p.id)
+                        {
+                            out.push((entry, 1));
+                        }
+                    }
+                }
+            }
+        }
+        out
     }
 }
 
@@ -705,7 +814,13 @@ pub fn svg_problems(svg: &str) -> Vec<String> {
     out
 }
 
-fn check_problem(ctx: &mut Ctx, file: &str, path: &str, p: &Problem) {
+fn check_problem(
+    ctx: &mut Ctx,
+    file: &str,
+    path: &str,
+    p: &Problem,
+    lesson_skills: Option<&[String]>,
+) {
     check_slug(ctx, file, &format!("{path}.id"), &p.id);
     check_text(ctx, file, &format!("{path}.prompt"), &p.prompt);
     if let Some(v) = &p.visual {
@@ -739,6 +854,18 @@ fn check_problem(ctx: &mut Ctx, file: &str, path: &str, p: &Problem) {
             &format!("{path}.source"),
             "use null instead of an empty string",
         );
+    }
+    if let Some(s) = &p.skill {
+        check_slug(ctx, file, &format!("{path}.skill"), s);
+        if let Some(skills) = lesson_skills
+            && !skills.iter().any(|ls| ls == s)
+        {
+            ctx.err(
+                file,
+                &format!("{path}.skill"),
+                format!("skill `{s}` is not listed in lesson skills"),
+            );
+        }
     }
     match &p.explanation {
         Some(e) => check_text(ctx, file, &format!("{path}.explanation"), e),
@@ -1147,7 +1274,7 @@ impl Content {
                     }
                     Step::Check { problem } => {
                         let ppath = format!("{path}.problem");
-                        check_problem(&mut ctx, file, &ppath, problem);
+                        check_problem(&mut ctx, file, &ppath, problem, Some(&lesson.skills));
                         register_problem(
                             &mut ctx,
                             file,
@@ -1168,7 +1295,7 @@ impl Content {
             }
             for (i, problem) in lesson.practice.iter().enumerate() {
                 let ppath = format!("practice[{i}]");
-                check_problem(&mut ctx, file, &ppath, problem);
+                check_problem(&mut ctx, file, &ppath, problem, Some(&lesson.skills));
                 register_problem(
                     &mut ctx,
                     file,
@@ -1267,7 +1394,7 @@ impl Content {
                 else {
                     continue;
                 };
-                check_problem(&mut ctx, file, &path, &problem);
+                check_problem(&mut ctx, file, &path, &problem, None);
                 register_problem(
                     &mut ctx,
                     file,
@@ -1445,5 +1572,103 @@ mod tests {
         assert_eq!(stage_for_level(4), "sd-akhir");
         assert_eq!(stage_for_level(3), "sd-awal");
         assert_eq!(stage_for_level(6), "sd-akhir");
+    }
+
+    #[test]
+    fn review_sibling_matching() {
+        let content = ContentSource::Embedded.load().unwrap();
+
+        // Single-skill lesson: Practice ↔ Practice within diff gap <= 1 and Check → Practice allowed;
+        // self, Practice → Check, and diff gap > 1 (p01 d=1 vs p07 d=3) rejected.
+        assert!(content.is_review_sibling("keliling-p01", "keliling-p02"));
+        assert!(content.is_review_sibling("keliling-p01", "keliling-p04"));
+        assert!(!content.is_review_sibling("keliling-p01", "keliling-p07"));
+        assert!(!content.is_review_sibling("keliling-p01", "keliling-p01"));
+        let keliling_lesson = &content.lessons["keliling"];
+        let check_id = keliling_lesson
+            .steps
+            .iter()
+            .find_map(|s| match s {
+                Step::Check { problem } => Some(problem.id.as_str()),
+                _ => None,
+            })
+            .expect("keliling should have a check step");
+        assert!(content.is_review_sibling(check_id, "keliling-p01"));
+        assert!(!content.is_review_sibling("keliling-p01", check_id));
+
+        // Tagged multi-skill lesson (`gerak-relatif-dan-debit`): matches only same skill and diff gap <= 1.
+        assert!(
+            content.is_review_sibling("gerak-relatif-dan-debit-p01", "gerak-relatif-dan-debit-p02")
+        );
+        assert!(
+            content.is_review_sibling("gerak-relatif-dan-debit-p01", "gerak-relatif-dan-debit-p04")
+        );
+        assert!(
+            !content
+                .is_review_sibling("gerak-relatif-dan-debit-p01", "gerak-relatif-dan-debit-p03")
+        );
+        assert!(
+            !content
+                .is_review_sibling("gerak-relatif-dan-debit-p01", "gerak-relatif-dan-debit-p08")
+        );
+        assert!(
+            content
+                .review_sibling_candidates("gerak-relatif-dan-debit-p05", &HashSet::new())
+                .is_empty()
+        );
+        assert!(
+            content
+                .review_sibling_candidates("gerak-relatif-dan-debit-p03", &HashSet::new())
+                .is_empty()
+        );
+
+        // Untagged multi-skill lesson (`konversi-satuan`): never substitutes across mixed skills.
+        assert!(!content.is_review_sibling("konversi-satuan-p01", "konversi-satuan-p02"));
+        let all_started: HashSet<&str> = content.lessons.keys().map(|s| s.as_str()).collect();
+        assert!(
+            content
+                .review_sibling_candidates("konversi-satuan-p01", &all_started)
+                .is_empty()
+        );
+
+        // Challenge problems are never substituted and have no candidates.
+        assert!(!content.is_review_sibling("tantangan-pola-l1-01", "pola-gambar-berulang-p01"));
+        assert!(
+            content
+                .review_sibling_candidates("tantangan-pola-l1-01", &HashSet::new())
+                .is_empty()
+        );
+
+        // Same level + same domain + matching effective skill (`keliling` <-> tagged `keliling-gabungan`).
+        assert!(content.is_review_sibling("keliling-p01", "keliling-gabungan-p01"));
+        let without_started = content.review_sibling_candidates("keliling-p01", &HashSet::new());
+        assert!(
+            without_started
+                .iter()
+                .all(|(e, tier)| *tier == 0 && e.lesson_id.as_deref() == Some("keliling"))
+        );
+        let started = HashSet::from(["keliling", "keliling-gabungan"]);
+        let with_started = content.review_sibling_candidates("keliling-p01", &started);
+        assert!(
+            with_started
+                .iter()
+                .any(|(e, tier)| *tier == 1 && e.lesson_id.as_deref() == Some("keliling-gabungan"))
+        );
+
+        // Cross-level / cross-domain shared skills must never match.
+        assert!(!content.is_review_sibling("puluhan-dan-satuan-p01", "kriptaritma-p01"));
+        assert!(!content.is_review_sibling("barisan-tambah-tetap-p01", "suku-ke-n-p01"));
+        assert!(
+            content
+                .review_sibling_candidates("puluhan-dan-satuan-p01", &all_started)
+                .iter()
+                .all(|(e, _)| e.lesson_id.as_deref() != Some("kriptaritma"))
+        );
+        assert!(
+            content
+                .review_sibling_candidates("barisan-tambah-tetap-p01", &all_started)
+                .iter()
+                .all(|(e, _)| e.lesson_id.as_deref() != Some("suku-ke-n"))
+        );
     }
 }

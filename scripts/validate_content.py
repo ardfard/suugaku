@@ -31,7 +31,7 @@ SIMULASI_KEYS = {"id", "title", "description", "levels", "sections"}
 SIMULASI_OPTIONAL = {"time_limit_minutes"}
 SIMULASI_SECTION_KEYS = {"title", "points", "problem_ids"}
 PROBLEM_REQUIRED = {"id", "prompt", "visual", "answer", "hints", "difficulty"}
-PROBLEM_OPTIONAL = {"explanation", "source"}
+PROBLEM_OPTIONAL = {"explanation", "source", "skill"}
 
 # kind -> (required keys, optional keys)
 VISUAL_KINDS = {
@@ -397,7 +397,7 @@ def check_hint_spoilers(ctx, where, answer, hints):
                 break
 
 
-def check_problem(ctx, where, p, owner, in_challenge=False, level=None):
+def check_problem(ctx, where, p, owner, in_challenge=False, level=None, lesson_skills=None):
     opt = PROBLEM_OPTIONAL | ({"points"} if in_challenge else set())
     req = PROBLEM_REQUIRED | ({"points"} if in_challenge else set())
     if not check_keys(ctx, where, p, req, opt):
@@ -426,6 +426,12 @@ def check_problem(ctx, where, p, owner, in_challenge=False, level=None):
         ctx.err(where, "difficulty must be 1, 2 or 3")
     if "source" in p and p["source"] is not None and not nonempty_str(p["source"]):
         ctx.err(where, "source must be null or a non-empty string")
+    if "skill" in p and p["skill"] is not None:
+        sk = p["skill"]
+        if not isinstance(sk, str) or not SLUG_RE.match(sk):
+            ctx.err(f"{where}.skill", "skill must be null or a lowercase slug")
+        elif lesson_skills is not None and sk not in lesson_skills:
+            ctx.err(f"{where}.skill", f"skill {sk!r} is not listed in lesson skills")
     if in_challenge and p.get("points") not in CHALLENGE_POINTS:
         ctx.err(where, f"points must be one of {sorted(CHALLENGE_POINTS)}")
 
@@ -438,7 +444,7 @@ def check_discussion_prompt(ctx, where, value):
         ctx.err(where, f"must be at most {MAX_DISCUSSION_PROMPT_CHARS} characters")
 
 
-def check_step(ctx, where, s, owner, level=None):
+def check_step(ctx, where, s, owner, level=None, lesson_skills=None):
     if not isinstance(s, dict) or "type" not in s:
         ctx.err(where, "step must be an object with 'type'")
         return
@@ -454,7 +460,7 @@ def check_step(ctx, where, s, owner, level=None):
             check_str_list(ctx, f"{where}.solution", s["solution"])
     elif t == "check":
         if check_keys(ctx, where, s, {"type", "problem"}):
-            check_problem(ctx, f"{where}.problem", s["problem"], owner, level=level)
+            check_problem(ctx, f"{where}.problem", s["problem"], owner, level=level, lesson_skills=lesson_skills)
     else:
         ctx.err(where, f"unknown step type {t!r}")
 
@@ -618,18 +624,23 @@ def validate(root: Path) -> Ctx:
             if "discussion_prompt" in lesson:
                 check_discussion_prompt(ctx, f"{lw}.discussion_prompt", lesson["discussion_prompt"])
             check_str_list(ctx, f"{lw}.skills", lesson["skills"])
+            lesson_skills = (
+                set(lesson["skills"])
+                if isinstance(lesson["skills"], list) and all(isinstance(x, str) for x in lesson["skills"])
+                else None
+            )
             steps = lesson["steps"]
             if not isinstance(steps, list) or not 3 <= len(steps) <= 8:
                 ctx.err(lw, "steps must be a list of 3..8 steps")
                 steps = steps if isinstance(steps, list) else []
             for i, s in enumerate(steps):
-                check_step(ctx, f"{lw}.steps[{i}]", s, lw, level=lvl)
+                check_step(ctx, f"{lw}.steps[{i}]", s, lw, level=lvl, lesson_skills=lesson_skills)
             practice = lesson["practice"]
             if not isinstance(practice, list) or not practice:
                 ctx.err(lw, "practice must be a non-empty list")
                 practice = []
             for i, p in enumerate(practice):
-                check_problem(ctx, f"{lw}.practice[{i}]", p, lw, level=lvl)
+                check_problem(ctx, f"{lw}.practice[{i}]", p, lw, level=lvl, lesson_skills=lesson_skills)
 
         for cid in u["challenges"]:
             cw = f"challenges/{cid}.json"

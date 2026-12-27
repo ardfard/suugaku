@@ -317,5 +317,95 @@ class TestSimulasiValidation(unittest.TestCase):
             )
 
 
+class TestProblemSkill(unittest.TestCase):
+    def _validate_lesson(self, skill_value):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "units").mkdir()
+            (root / "lessons").mkdir()
+            (root / "challenges").mkdir()
+            (root / "curriculum.json").write_text(
+                json.dumps(
+                    {
+                        "domains": [
+                            {
+                                "id": "bilangan",
+                                "title": "Bilangan",
+                                "color": "coral",
+                                "icon": "123",
+                                "description": "Angka.",
+                            }
+                        ],
+                        "units": ["bilangan-l1-test"],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (root / "units" / "bilangan-l1-test.json").write_text(
+                json.dumps(
+                    {
+                        "id": "bilangan-l1-test",
+                        "domain": "bilangan",
+                        "level": 1,
+                        "title": "Test",
+                        "description": "Unit uji.",
+                        "competitions": [],
+                        "lessons": ["contoh-uji"],
+                        "challenges": [],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            prob = {
+                "id": "contoh-uji-p01",
+                "prompt": "1 + 1 = ?",
+                "visual": None,
+                "answer": {"type": "number", "value": 2},
+                "hints": ["Hitung satu tambah satu."],
+                "explanation": "1 + 1 = 2.",
+                "difficulty": 1,
+                "source": None,
+                "skill": skill_value,
+            }
+            (root / "lessons" / "contoh-uji.json").write_text(
+                json.dumps(
+                    {
+                        "id": "contoh-uji",
+                        "unit": "bilangan-l1-test",
+                        "title": "Contoh Uji",
+                        "summary": "Ringkas.",
+                        "skills": ["tambah-dasar", "hitung-cepat"],
+                        "steps": [
+                            {"type": "explain", "text": "Satu.", "visual": None},
+                            {"type": "explain", "text": "Dua.", "visual": None},
+                            {"type": "explain", "text": "Tiga.", "visual": None},
+                        ],
+                        "practice": [prob],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            return vc.validate(root)
+
+    def test_valid_skill_passes(self):
+        ctx = self._validate_lesson("tambah-dasar")
+        self.assertEqual(ctx.errors, [])
+
+    def test_null_skill_passes(self):
+        ctx = self._validate_lesson(None)
+        self.assertEqual(ctx.errors, [])
+
+    def test_bad_slug_fails(self):
+        ctx = self._validate_lesson("Bad Skill")
+        self.assertTrue(any(".skill" in e and "lowercase slug" in e for e in ctx.errors), ctx.errors)
+
+    def test_skill_not_in_lesson_skills_fails(self):
+        ctx = self._validate_lesson("tidak-ada")
+        self.assertTrue(
+            any(".skill" in e and "not listed in lesson skills" in e for e in ctx.errors),
+            ctx.errors,
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

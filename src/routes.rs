@@ -935,7 +935,12 @@ async fn simulasi_detail(
     })))
 }
 
-fn daily_item(entry: &ProblemEntry, reason: &str, review_box: Option<i32>) -> Value {
+fn daily_item(
+    entry: &ProblemEntry,
+    reason: &str,
+    review_box: Option<i32>,
+    review_problem_id: Option<&str>,
+) -> Value {
     let v = serde_json::to_value(&entry.problem).unwrap_or(Value::Null);
     with_fields(
         v,
@@ -948,8 +953,40 @@ fn daily_item(entry: &ProblemEntry, reason: &str, review_box: Option<i32>) -> Va
             "stage": stage_for_level(entry.level),
             "reason": reason,
             "box": review_box,
+            "review_problem_id": review_problem_id,
         }),
     )
+}
+
+fn pick_review_sibling<'a>(
+    content: &'a Content,
+    orig_pid: &str,
+    started_set: &HashSet<&str>,
+    in_review: &HashSet<&str>,
+    chosen: &HashSet<String>,
+    last_attempt: &HashMap<&str, DateTime<Utc>>,
+    local_date: impl Fn(DateTime<Utc>) -> NaiveDate,
+) -> Option<&'a ProblemEntry> {
+    let orig = content.problems.get(orig_pid)?;
+    content
+        .review_sibling_candidates(orig_pid, started_set)
+        .into_iter()
+        .filter(|(cand, _)| {
+            let pid = cand.problem.id.as_str();
+            !in_review.contains(pid) && !chosen.contains(pid)
+        })
+        .min_by_key(|(cand, tier)| {
+            let ts = last_attempt.get(cand.problem.id.as_str()).copied();
+            (
+                *tier,
+                (cand.problem.difficulty - orig.problem.difficulty).abs(),
+                ts.map(&local_date),
+                ts,
+                cand.index,
+                cand.problem.id.as_str(),
+            )
+        })
+        .map(|(cand, _)| cand)
 }
 
 const DAILY_SIZE: usize = 10;
@@ -975,19 +1012,13 @@ async fn daily(
         .collect();
     due.sort_by(|a, b| (a.2, a.1, &a.0).cmp(&(b.2, b.1, &b.0)));
 
-    let mut chosen: HashSet<String> = HashSet::new();
-    let mut items: Vec<Value> = Vec::new();
-    for (pid, b, _) in due.into_iter().take(size) {
-        items.push(daily_item(&content.problems[pid], "review", Some(*b)));
-        chosen.insert(pid.clone());
-    }
-    let review_count = items.len();
+    let needs_history = due
+        .iter()
+        .take(size)
+        .any(|(_, b, _)| progress::should_substitute_review(*b))
+        || due.len() < size;
 
-    // New problems: unattempted practice problems from started lessons,
-    // round-robin across lessons (most recently active first).
-    let mut new_count = 0;
-    let mut refresh_count = 0;
-    if items.len() < size {
+    let (started, last_attempt) = if needs_history {
         let started = started_lessons(&state, profile.id).await?;
         let last_attempt = sqlx::query_as::<_, (String, DateTime<Utc>)>(
             "SELECT problem_id, MAX(created_at) FROM attempts WHERE profile_id = $1
@@ -996,6 +1027,44 @@ async fn daily(
         .bind(profile.id)
         .fetch_all(&state.pool)
         .await?;
+        (started, last_attempt)
+    } else {
+        (Vec::new(), Vec::new())
+    };
+    let started_set: HashSet<&str> = started.iter().map(|s| s.as_str()).collect();
+    let last_attempt_map: HashMap<&str, DateTime<Utc>> = last_attempt
+        .iter()
+        .map(|(pid, ts)| (pid.as_str(), *ts))
+        .collect();
+
+    let mut chosen: HashSet<String> = HashSet::new();
+    let mut items: Vec<Value> = Vec::new();
+    for (pid, b, _) in due.into_iter().take(size) {
+        if progress::should_substitute_review(*b)
+            && let Some(sub) = pick_review_sibling(
+                content,
+                pid,
+                &started_set,
+                &in_review,
+                &chosen,
+                &last_attempt_map,
+                |ts| state.local_date(ts),
+            )
+        {
+            items.push(daily_item(sub, "review", Some(*b), Some(pid.as_str())));
+            chosen.insert(sub.problem.id.clone());
+        } else {
+            items.push(daily_item(&content.problems[pid], "review", Some(*b), None));
+            chosen.insert(pid.clone());
+        }
+    }
+    let review_count = items.len();
+
+    // New problems: unattempted practice problems from started lessons,
+    // round-robin across lessons (most recently active first).
+    let mut new_count = 0;
+    let mut refresh_count = 0;
+    if items.len() < size {
         let attempted: HashSet<&str> = last_attempt.iter().map(|r| r.0.as_str()).collect();
 
         let mut queues: Vec<std::collections::VecDeque<&str>> = started
@@ -1005,7 +1074,11 @@ async fn daily(
                     .practice
                     .iter()
                     .map(|p| p.id.as_str())
-                    .filter(|pid| !attempted.contains(pid) && !in_review.contains(pid))
+                    .filter(|pid| {
+                        !attempted.contains(pid)
+                            && !in_review.contains(pid)
+                            && !chosen.contains(*pid)
+                    })
                     .collect()
             })
             .collect();
@@ -1016,7 +1089,7 @@ async fn daily(
                     break 'outer;
                 }
                 if let Some(pid) = q.pop_front() {
-                    items.push(daily_item(&content.problems[pid], "new", None));
+                    items.push(daily_item(&content.problems[pid], "new", None, None));
                     chosen.insert(pid.to_string());
                     new_count += 1;
                     progressed = true;
@@ -1029,7 +1102,6 @@ async fn daily(
 
         // Refresh: least-recently attempted practice problems from started
         // lessons that are not scheduled in Leitner.
-        let started_set: HashSet<&str> = started.iter().map(|s| s.as_str()).collect();
         for (pid, _) in &last_attempt {
             if items.len() >= size {
                 break;
@@ -1046,7 +1118,7 @@ async fn daily(
                 && !in_review.contains(pid.as_str())
                 && !chosen.contains(pid)
             {
-                items.push(daily_item(entry, "refresh", None));
+                items.push(daily_item(entry, "refresh", None, None));
                 chosen.insert(pid.clone());
                 refresh_count += 1;
             }
@@ -1176,6 +1248,8 @@ struct AttemptBody {
     duration_ms: i64,
     #[serde(default)]
     response: Option<Value>,
+    #[serde(default)]
+    review_problem_id: Option<String>,
 }
 
 async fn create_attempt(
@@ -1207,6 +1281,25 @@ async fn create_attempt(
             "hints_used dan duration_ms tidak boleh negatif.",
         ));
     }
+    let review_origin_entry = match body.review_problem_id.as_deref() {
+        Some(rpid) if rpid != body.problem_id.as_str() => {
+            if body.source != "daily" {
+                return Err(ApiError::bad_request(
+                    "review_problem_id hanya berlaku untuk source `daily`.",
+                ));
+            }
+            let orig = state.content.problems.get(rpid).ok_or_else(|| {
+                ApiError::bad_request(format!("Soal ulangan `{rpid}` tidak dikenal."))
+            })?;
+            if !state.content.is_review_sibling(rpid, &body.problem_id) {
+                return Err(ApiError::bad_request(
+                    "Soal tidak cocok sebagai pengganti ulangan.",
+                ));
+            }
+            Some(orig)
+        }
+        _ => None,
+    };
     let response = sanitize_attempt_response(body.response, "create_attempt");
     let hints_used = body.hints_used.min(10);
     let duration_ms = body.duration_ms.min(i32::MAX as i64) as i32;
@@ -1236,13 +1329,38 @@ async fn create_attempt(
     .await?;
     record_activity(&mut *tx, profile.id, today).await?;
 
-    let current = sqlx::query_as::<_, (i32, NaiveDate)>(
-        "SELECT box, due_on FROM review_items WHERE profile_id = $1 AND problem_id = $2 FOR UPDATE",
-    )
-    .bind(profile.id)
-    .bind(&body.problem_id)
-    .fetch_optional(&mut *tx)
-    .await?;
+    let (review_target_id, review_target_lesson_id, current) = if let Some(orig) =
+        review_origin_entry
+    {
+        let orig_current = sqlx::query_as::<_, (i32, NaiveDate)>(
+                "SELECT box, due_on FROM review_items WHERE profile_id = $1 AND problem_id = $2 FOR UPDATE",
+            )
+            .bind(profile.id)
+            .bind(&orig.problem.id)
+            .fetch_optional(&mut *tx)
+            .await?;
+        if orig_current.is_some() {
+            (orig.problem.id.as_str(), &orig.lesson_id, orig_current)
+        } else {
+            let self_current = sqlx::query_as::<_, (i32, NaiveDate)>(
+                    "SELECT box, due_on FROM review_items WHERE profile_id = $1 AND problem_id = $2 FOR UPDATE",
+                )
+                .bind(profile.id)
+                .bind(&body.problem_id)
+                .fetch_optional(&mut *tx)
+                .await?;
+            (body.problem_id.as_str(), &lesson_id, self_current)
+        }
+    } else {
+        let self_current = sqlx::query_as::<_, (i32, NaiveDate)>(
+                "SELECT box, due_on FROM review_items WHERE profile_id = $1 AND problem_id = $2 FOR UPDATE",
+            )
+            .bind(profile.id)
+            .bind(&body.problem_id)
+            .fetch_optional(&mut *tx)
+            .await?;
+        (body.problem_id.as_str(), &lesson_id, self_current)
+    };
     let outcome = progress::outcome(&body.result, body.first_try);
     let transition = progress::next_review(current, outcome, today);
     let review = match transition {
@@ -1254,8 +1372,8 @@ async fn create_attempt(
                  DO UPDATE SET box = EXCLUDED.box, due_on = EXCLUDED.due_on, lesson_id = EXCLUDED.lesson_id",
             )
             .bind(profile.id)
-            .bind(&body.problem_id)
-            .bind(&lesson_id)
+            .bind(review_target_id)
+            .bind(review_target_lesson_id)
             .bind(r#box)
             .bind(due_on)
             .execute(&mut *tx)
@@ -1265,7 +1383,7 @@ async fn create_attempt(
         ReviewTransition::Remove => {
             sqlx::query("DELETE FROM review_items WHERE profile_id = $1 AND problem_id = $2")
                 .bind(profile.id)
-                .bind(&body.problem_id)
+                .bind(review_target_id)
                 .execute(&mut *tx)
                 .await?;
             None
@@ -2384,4 +2502,136 @@ async fn api_method_not_allowed() -> ApiError {
         "method_not_allowed",
         "Metode tidak didukung.",
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::content::ContentSource;
+    use chrono::TimeZone;
+
+    fn wib_date(ts: DateTime<Utc>) -> NaiveDate {
+        (ts + chrono::Duration::hours(7)).date_naive()
+    }
+
+    fn utc(y: i32, m: u32, d: u32, h: u32, min: u32) -> DateTime<Utc> {
+        Utc.with_ymd_and_hms(y, m, d, h, min, 0).unwrap()
+    }
+
+    #[test]
+    fn pick_review_sibling_ranking_and_tier_fallback() {
+        let content = ContentSource::Embedded.load().unwrap();
+        let started = HashSet::from(["keliling"]);
+        let empty_set: HashSet<&str> = HashSet::new();
+        let empty_chosen: HashSet<String> = HashSet::new();
+
+        // keliling-p01 is diff 1; p02/p03 are diff 1, p04..p06 are diff 2, p07..p09 are diff 3.
+        // 1. Unattempted sibling beats attempted sibling; closer difficulty wins among unattempted.
+        let mut last_attempt = HashMap::new();
+        last_attempt.insert("keliling-p02", utc(2026, 12, 1, 10, 0));
+        let picked = pick_review_sibling(
+            &content,
+            "keliling-p01",
+            &started,
+            &empty_set,
+            &empty_chosen,
+            &last_attempt,
+            wib_date,
+        )
+        .unwrap();
+        assert_eq!(picked.problem.id, "keliling-p03");
+
+        // Difficulty distance ranks BEFORE attempt status: attempted d=1 (p02) beats unattempted d=2 (p04).
+        last_attempt.insert("keliling-p03", utc(2026, 12, 1, 10, 0));
+        let picked = pick_review_sibling(
+            &content,
+            "keliling-p01",
+            &started,
+            &empty_set,
+            &empty_chosen,
+            &last_attempt,
+            wib_date,
+        )
+        .unwrap();
+        assert_eq!(picked.problem.id, "keliling-p02");
+
+        // When all d=1 siblings (p02, p03) are excluded, closer d=2 (p04) is picked (d=3 is excluded by cap).
+        let picked = pick_review_sibling(
+            &content,
+            "keliling-p01",
+            &started,
+            &HashSet::from(["keliling-p02", "keliling-p03"]),
+            &empty_chosen,
+            &last_attempt,
+            wib_date,
+        )
+        .unwrap();
+        assert_eq!(picked.problem.id, "keliling-p04");
+
+        // 2. When all same-lesson siblings are attempted:
+        //    difficulty distance ranks BEFORE local date (p03 d=1 Dec 3 beats p02 d=1 Dec 5 and p04 d=2 Dec 1).
+        let mut all_attempted = HashMap::new();
+        for pid in ["keliling-p02", "keliling-p05", "keliling-p06"] {
+            all_attempted.insert(pid, utc(2026, 12, 5, 10, 0));
+        }
+        all_attempted.insert("keliling-p03", utc(2026, 12, 3, 10, 0));
+        all_attempted.insert("keliling-p04", utc(2026, 12, 1, 10, 0));
+        let picked = pick_review_sibling(
+            &content,
+            "keliling-p01",
+            &started,
+            &empty_set,
+            &empty_chosen,
+            &all_attempted,
+            wib_date,
+        )
+        .unwrap();
+        assert_eq!(picked.problem.id, "keliling-p03");
+
+        // 3. Same difficulty and same local date: earlier timestamp wins (p03 at 11:00 beats p02 at 12:00).
+        all_attempted.insert("keliling-p02", utc(2026, 12, 5, 12, 0));
+        all_attempted.insert("keliling-p03", utc(2026, 12, 5, 11, 0));
+        all_attempted.insert("keliling-p04", utc(2026, 12, 5, 8, 0));
+        let picked = pick_review_sibling(
+            &content,
+            "keliling-p01",
+            &started,
+            &empty_set,
+            &empty_chosen,
+            &all_attempted,
+            wib_date,
+        )
+        .unwrap();
+        assert_eq!(picked.problem.id, "keliling-p03");
+
+        // 4. Difficulty gap > 1 (p07..p09 are d=3 for d=1 p01) is never chosen even when d=1/d=2 are excluded.
+        let in_review = HashSet::from(["keliling-p02", "keliling-p03", "keliling-p04"]);
+        let chosen = HashSet::from(["keliling-p05".to_string(), "keliling-p06".to_string()]);
+        // Without Tier 1 lesson started → None (does NOT fall back to d=3 p07..p09).
+        assert!(
+            pick_review_sibling(
+                &content,
+                "keliling-p01",
+                &started,
+                &in_review,
+                &chosen,
+                &HashMap::new(),
+                wib_date,
+            )
+            .is_none()
+        );
+        // With Tier 1 lesson (`keliling-gabungan`, tagged skill `keliling`) started → picks d=1 Tier 1 sibling.
+        let started_both = HashSet::from(["keliling", "keliling-gabungan"]);
+        let picked = pick_review_sibling(
+            &content,
+            "keliling-p01",
+            &started_both,
+            &in_review,
+            &chosen,
+            &HashMap::new(),
+            wib_date,
+        )
+        .unwrap();
+        assert_eq!(picked.problem.id, "keliling-gabungan-p01");
+    }
 }

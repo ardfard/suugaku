@@ -48,7 +48,8 @@
         ],
         "explanation": "Sama dengan keliling persegi 3 × 3: 3 + 3 + 3 + 3 = 12 cm.",
         "difficulty": 1,
-        "source": null
+        "source": null,
+        "skill": "keliling"
       }
     },
     {
@@ -72,7 +73,8 @@
         ],
         "explanation": "10 + 2 + 10 + 2 = 24 cm. Atau: 14 + 14 − 2 − 2 = 24.",
         "difficulty": 2,
-        "source": null
+        "source": null,
+        "skill": "keliling"
       }
     }
   ],
@@ -94,7 +96,8 @@
       ],
       "explanation": "Atas 3, bawah 3, kiri 1, kanan 1. Jumlahnya 8 cm.",
       "difficulty": 1,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     },
     {
       "id": "keliling-gabungan-p02",
@@ -113,7 +116,8 @@
       ],
       "explanation": "2 + 2 + 2 + 2 = 8 cm.",
       "difficulty": 1,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     },
     {
       "id": "keliling-gabungan-p03",
@@ -132,7 +136,8 @@
       ],
       "explanation": "Sama dengan persegi 2 × 2: 8 cm.",
       "difficulty": 1,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     },
     {
       "id": "keliling-gabungan-p04",
@@ -151,7 +156,8 @@
       ],
       "explanation": "Setiap ujung plus punya 3 sisi di tepi. 4 ujung × 3 = 12 cm.",
       "difficulty": 2,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     },
     {
       "id": "keliling-gabungan-p05",
@@ -167,7 +173,8 @@
       ],
       "explanation": "6 + 2 + 6 + 2 = 16 cm.",
       "difficulty": 2,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     },
     {
       "id": "keliling-gabungan-p06",
@@ -186,7 +193,8 @@
       ],
       "explanation": "Bangun menjadi persegi panjang 8 cm × 6 cm. Kelilingnya 8 + 6 + 8 + 6 = 28 cm.",
       "difficulty": 2,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     },
     {
       "id": "keliling-gabungan-p07",
@@ -206,7 +214,8 @@
       ],
       "explanation": "Hitung berkeliling: ada 12 sisi petak di tepi. Lekukan membuat keliling lebih panjang dari bingkainya.",
       "difficulty": 3,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     },
     {
       "id": "keliling-gabungan-p08",
@@ -229,7 +238,8 @@
       ],
       "explanation": "Dua sisi di luar hilang, dua sisi di dalam muncul. Kelilingnya tetap 16.",
       "difficulty": 3,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     },
     {
       "id": "keliling-gabungan-p09",
@@ -246,7 +256,8 @@
       ],
       "explanation": "20 + 20 = 40. Sisi yang menempel dihitung dua kali: 40 − 10 = 30 cm.",
       "difficulty": 3,
-      "source": null
+      "source": null,
+      "skill": "keliling"
     }
   ]
 }

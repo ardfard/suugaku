@@ -226,13 +226,17 @@ Problems are resolved from the canonical `ProblemEntry` index so unit ownership,
   "review_count": 1, "new_count": 8, "refresh_count": 1,
   "problems": [ Problem + {
     "lesson_id": string|null, "challenge_id": string|null, "unit_id", "domain",
-    "level", "stage", "reason": "review"|"new"|"refresh", "box": 1..4|null
+    "level", "stage", "reason": "review"|"new"|"refresh", "box": 1..4|null,
+    "review_problem_id": string|null
   } ]
 }
 ```
 The queue has `size` problems (always 10). It is filled in this order and may be shorter, or empty if no lesson has been started:
 1. **review**: Leitner items due today or earlier, oldest due date first, then lowest box. Challenge problems can appear here.
-2. **new**: practice problems never attempted, taken from lessons the student has started. The queue alternates between lessons, starting with the most recently active one.
+   - On boxes **2** and **4**, a due lesson problem is substituted with an eligible `practice` sibling (not already in `review_items` or already chosen today) to test skill transfer instead of repeating identical numbers. `review_problem_id` carries the original due problem's id on substituted items (`null` otherwise). Boxes **1** and **3** and challenge problems keep the original problem.
+   - A candidate is eligible only when its effective skill matches the original's (`problem.skill` if set, otherwise the lesson's sole skill when `lesson.skills.len() == 1`; untagged problems in multi-skill lessons do not substitute) and `|cand.difficulty - orig.difficulty| <= 1`.
+   - Eligible candidates are ranked by: same lesson first (else another started lesson with the same level, domain, and skill), smallest difficulty distance, unattempted before oldest local attempt date, earliest attempt timestamp, lesson index, and id. If no eligible sibling exists, the original problem is returned with `review_problem_id: null`.
+2. **new**: practice problems never attempted (and not already chosen as a review substitute), taken from lessons the student has started. The queue alternates between lessons, starting with the most recently active one.
 3. **refresh**: practice problems from started lessons that were already attempted but are not scheduled in Leitner, least recently attempted first.
 
 Check-step problems are never offered as new or refresh. They only appear as reviews after a miss.
@@ -244,7 +248,8 @@ Body:
  "source": "lesson"|"practice"|"daily"|"challenge"|"simulasi",
  "result": "correct"|"incorrect",
  "first_try": bool, "hints_used"?: int, "duration_ms"?: int,
- "response"?: {"tries": [StoredResponse, ...]}}
+ "response"?: {"tries": [StoredResponse, ...]},
+ "review_problem_id"?: "..." | null}
 ```
 → `201`
 ```json
@@ -255,11 +260,12 @@ Body:
 - Send **one attempt per problem shown**, with the final result. If the first answer was wrong and the retry was right, send `result: "correct", first_try: false`.
 - `response` is an optional JSON object (or `null`) matching `{"tries": [StoredResponse, ...]}` (1–5 tries, each string ≤ 128 chars, serialized ≤ 2048 bytes), e.g. `{"tries": [{"type": "number", "value": "31"}, {"type": "number", "value": "13"}]}`. If `response` is malformed or oversized, the server logs a warning and stores `NULL` rather than rejecting the attempt.
 - The server takes `lesson_id` and `unit_id` from the content. The client values are only used when the content has none.
+- When `GET /api/daily` returns a substituted review item (`review_problem_id` non-null), the client must forward `review_problem_id` here. The `attempts` row is recorded under the solved sibling (`problem_id`, with its own `lesson_id` and `unit_id`), while the Leitner transition below is applied to `review_problem_id`'s `review_items` row (preserving that original item's `lesson_id`). If `review_problem_id` is no longer in `review_items` (e.g. already graduated), the transition falls back to `problem_id`.
 - **Leitner:** a *success* is `correct` with `first_try: true`. Everything else is a *failure*.
   - failure → box 1, due tomorrow.
   - success on an item that is due → box + 1, due in 3, 7, or 14 days (boxes 2, 3, 4). A success in box 4 removes the item (`review: null, graduated: true`).
   - success on an item not yet due, or on a problem that has no item → no change. `review` then shows the current item, or `null`.
-- `400` for an unknown `problem_id`, `source`, or `result`.
+- `400` for an unknown `problem_id`, `source`, or `result`, negative `hints_used`/`duration_ms`, or an invalid `review_problem_id` (different from `problem_id` when `source != "daily"`, unknown `review_problem_id`, or `problem_id` is not a valid sibling of `review_problem_id` — e.g. non-`practice`, different/missing effective skill, cross-level/domain, or difficulty gap `> 1`).
 
 ### `POST /api/reports`
 Student-side problem report (SD Akhir only, `stage == "sd-akhir"`).

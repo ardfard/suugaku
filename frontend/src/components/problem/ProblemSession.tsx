@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Flame, X } from 'lucide-react'
-import type { AttemptSource, Domain, Problem } from '../../types'
+import type { AttemptBody, AttemptSource, Domain, Problem } from '../../types'
 import { api } from '../../api'
 import { domainSwatch } from '../../lib/colors'
 import { sfx } from '../../lib/sound'
@@ -16,8 +16,28 @@ export interface SessionProblem {
   domain?: string | null
   lessonId?: string | null
   unitId?: string | null
+  reviewProblemId?: string | null
   points?: number
   tags?: string[]
+}
+
+export function buildAttemptBody(
+  sp: Pick<SessionProblem, 'lessonId' | 'unitId' | 'reviewProblemId'>,
+  o: ProblemOutcome,
+  source: AttemptSource,
+): AttemptBody {
+  return {
+    problem_id: o.problemId,
+    lesson_id: sp.lessonId ?? null,
+    unit_id: sp.unitId ?? null,
+    source,
+    result: o.result,
+    first_try: o.firstTry,
+    hints_used: o.hintsUsed,
+    duration_ms: o.durationMs,
+    response: o.response,
+    ...(sp.reviewProblemId ? { review_problem_id: sp.reviewProblemId } : {}),
+  }
 }
 
 export interface SessionSummary {
@@ -62,17 +82,7 @@ export function ProblemSession({
 
   const post = useCallback(
     (sp: SessionProblem, o: ProblemOutcome) => {
-      const body = {
-        problem_id: o.problemId,
-        lesson_id: sp.lessonId ?? null,
-        unit_id: sp.unitId ?? null,
-        source,
-        result: o.result,
-        first_try: o.firstTry,
-        hints_used: o.hintsUsed,
-        duration_ms: o.durationMs,
-        response: o.response,
-      }
+      const body = buildAttemptBody(sp, o, source)
       const p = api
         .attempt(body)
         .catch(() => new Promise((r) => setTimeout(r, 1200)).then(() => api.attempt(body)))
