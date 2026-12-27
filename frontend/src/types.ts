@@ -43,6 +43,7 @@ export interface Problem {
   explanation?: string | null
   difficulty: number
   source?: string | null
+  skill?: string | null
   /** Challenge problems only. */
   points?: number
 }

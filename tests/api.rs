@@ -2514,10 +2514,40 @@ async fn daily_review_sibling_substitution() {
     .unwrap();
     assert_eq!(tumbuh_sub_rows, 0);
 
-    // 8. Fallback when all siblings are in review_items -> return original problem.
-    app.attempt("membilang-sampai-20-p01", "practice", "incorrect", true)
+    // 8. Single-skill lesson substitutes adjacent-difficulty sibling, and falls back when all siblings are in review_items.
+    app.attempt("luas-persegi-panjang-p01", "practice", "incorrect", true)
         .await;
-    app.attempt("membilang-sampai-20-p02", "practice", "incorrect", true)
+    sqlx::query(
+        "UPDATE review_items SET box = 2, due_on = $1 WHERE profile_id = $2 AND problem_id = $3",
+    )
+    .bind(today)
+    .bind(profile_id)
+    .bind("luas-persegi-panjang-p01")
+    .execute(&app.pool)
+    .await
+    .unwrap();
+    let d = app.get("/api/daily").await.body;
+    let l = d["problems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["review_problem_id"] == "luas-persegi-panjang-p01")
+        .expect("luas-persegi-panjang-p01 should substitute p02");
+    assert_eq!(l["id"], "luas-persegi-panjang-p02");
+    app.attempt("luas-persegi-panjang-p02", "practice", "incorrect", true)
+        .await;
+    let d = app.get("/api/daily").await.body;
+    let l = d["problems"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["id"] == "luas-persegi-panjang-p01")
+        .expect("luas-persegi-panjang-p01 should fall back to itself");
+    assert_eq!(l["box"], 2);
+    assert_eq!(l["review_problem_id"], Value::Null);
+
+    // 8b. Untagged multi-skill lesson falls back to original problem (never substitutes across mixed skills).
+    app.attempt("membilang-sampai-20-p01", "practice", "incorrect", true)
         .await;
     sqlx::query(
         "UPDATE review_items SET box = 2, due_on = $1 WHERE profile_id = $2 AND problem_id = $3",
@@ -2534,7 +2564,7 @@ async fn daily_review_sibling_substitution() {
         .unwrap()
         .iter()
         .find(|p| p["id"] == "membilang-sampai-20-p01")
-        .expect("membilang-sampai-20-p01 should fall back to itself");
+        .expect("untagged multi-skill membilang-sampai-20-p01 should fall back to itself");
     assert_eq!(m["box"], 2);
     assert_eq!(m["review_problem_id"], Value::Null);
 
@@ -2590,6 +2620,26 @@ async fn daily_review_sibling_substitution() {
                 "result": "correct",
                 "first_try": true,
                 "review_problem_id": "pola-gambar-tumbuh-p01",
+            }),
+        ),
+        (
+            "difficulty gap > 1",
+            json!({
+                "problem_id": "pola-gambar-tumbuh-p04",
+                "source": "daily",
+                "result": "correct",
+                "first_try": true,
+                "review_problem_id": "pola-gambar-tumbuh-p01",
+            }),
+        ),
+        (
+            "untagged multi-skill lesson",
+            json!({
+                "problem_id": "membilang-sampai-20-p02",
+                "source": "daily",
+                "result": "correct",
+                "first_try": true,
+                "review_problem_id": "membilang-sampai-20-p01",
             }),
         ),
     ] {

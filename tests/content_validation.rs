@@ -342,3 +342,25 @@ fn simulasi_validation() {
     assert_has(&errors, "levels: must list at least one level");
     assert_has(&errors, "sections: a simulasi needs at least one section");
 }
+
+#[test]
+fn problem_skill_validation() {
+    let mut files = fixture_files();
+    edit(&mut files, "lessons/membilang-sampai-20.json", |v| {
+        v["practice"][0]["skill"] = json!("membilang");
+        v["practice"][1]["skill"] = json!("nilai-tempat");
+    });
+    assert!(Content::from_files(&files).is_ok());
+
+    let mut files = fixture_files();
+    edit(&mut files, "lessons/membilang-sampai-20.json", |v| {
+        v["practice"][0]["skill"] = json!("Bad Skill");
+        v["practice"][1]["skill"] = json!("tidak-ada");
+    });
+    let errors = errors_of(&files);
+    assert_has(&errors, "practice[0].skill");
+    assert_has(
+        &errors,
+        "practice[1].skill: skill `tidak-ada` is not listed in lesson skills",
+    );
+}

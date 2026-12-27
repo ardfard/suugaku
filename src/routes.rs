@@ -979,8 +979,8 @@ fn pick_review_sibling<'a>(
             let ts = last_attempt.get(cand.problem.id.as_str()).copied();
             (
                 *tier,
-                ts.map(&local_date),
                 (cand.problem.difficulty - orig.problem.difficulty).abs(),
+                ts.map(&local_date),
                 ts,
                 cand.index,
                 cand.problem.id.as_str(),
@@ -2541,7 +2541,7 @@ mod tests {
         .unwrap();
         assert_eq!(picked.problem.id, "keliling-p03");
 
-        // If p01..p03 are unavailable (orig/attempted/excluded), closer diff 2 (p04) beats diff 3 (p07).
+        // Difficulty distance ranks BEFORE attempt status: attempted d=1 (p02) beats unattempted d=2 (p04).
         last_attempt.insert("keliling-p03", utc(2026, 12, 1, 10, 0));
         let picked = pick_review_sibling(
             &content,
@@ -2553,39 +2553,29 @@ mod tests {
             wib_date,
         )
         .unwrap();
-        assert_eq!(picked.problem.id, "keliling-p04");
+        assert_eq!(picked.problem.id, "keliling-p02");
 
-        // 2. When all same-lesson siblings are attempted:
-        //    older local date wins even if difficulty is farther (p07 on Dec 2 vs p02 on Dec 5).
-        let mut all_attempted = HashMap::new();
-        for pid in [
-            "keliling-p02",
-            "keliling-p03",
-            "keliling-p04",
-            "keliling-p05",
-            "keliling-p06",
-            "keliling-p08",
-            "keliling-p09",
-        ] {
-            all_attempted.insert(pid, utc(2026, 12, 5, 10, 0));
-        }
-        all_attempted.insert("keliling-p07", utc(2026, 12, 2, 10, 0));
+        // When all d=1 siblings (p02, p03) are excluded, closer d=2 (p04) is picked (d=3 is excluded by cap).
         let picked = pick_review_sibling(
             &content,
             "keliling-p01",
             &started,
-            &empty_set,
+            &HashSet::from(["keliling-p02", "keliling-p03"]),
             &empty_chosen,
-            &all_attempted,
+            &last_attempt,
             wib_date,
         )
         .unwrap();
-        assert_eq!(picked.problem.id, "keliling-p07");
+        assert_eq!(picked.problem.id, "keliling-p04");
 
-        // 3. Same local date: closer difficulty wins over earlier timestamp (p02 at 12:00 vs p07 at 08:00).
-        all_attempted.insert("keliling-p07", utc(2026, 12, 5, 8, 0));
-        all_attempted.insert("keliling-p02", utc(2026, 12, 5, 12, 0));
-        all_attempted.insert("keliling-p03", utc(2026, 12, 5, 11, 0));
+        // 2. When all same-lesson siblings are attempted:
+        //    difficulty distance ranks BEFORE local date (p03 d=1 Dec 3 beats p02 d=1 Dec 5 and p04 d=2 Dec 1).
+        let mut all_attempted = HashMap::new();
+        for pid in ["keliling-p02", "keliling-p05", "keliling-p06"] {
+            all_attempted.insert(pid, utc(2026, 12, 5, 10, 0));
+        }
+        all_attempted.insert("keliling-p03", utc(2026, 12, 3, 10, 0));
+        all_attempted.insert("keliling-p04", utc(2026, 12, 1, 10, 0));
         let picked = pick_review_sibling(
             &content,
             "keliling-p01",
@@ -2598,20 +2588,26 @@ mod tests {
         .unwrap();
         assert_eq!(picked.problem.id, "keliling-p03");
 
-        // 4. Siblings in `in_review` or `chosen` are skipped.
-        let in_review = HashSet::from([
-            "keliling-p02",
-            "keliling-p03",
-            "keliling-p04",
-            "keliling-p05",
-        ]);
-        let chosen = HashSet::from([
-            "keliling-p06".to_string(),
-            "keliling-p07".to_string(),
-            "keliling-p08".to_string(),
-            "keliling-p09".to_string(),
-        ]);
-        // Without Tier 1 lesson started → None.
+        // 3. Same difficulty and same local date: earlier timestamp wins (p03 at 11:00 beats p02 at 12:00).
+        all_attempted.insert("keliling-p02", utc(2026, 12, 5, 12, 0));
+        all_attempted.insert("keliling-p03", utc(2026, 12, 5, 11, 0));
+        all_attempted.insert("keliling-p04", utc(2026, 12, 5, 8, 0));
+        let picked = pick_review_sibling(
+            &content,
+            "keliling-p01",
+            &started,
+            &empty_set,
+            &empty_chosen,
+            &all_attempted,
+            wib_date,
+        )
+        .unwrap();
+        assert_eq!(picked.problem.id, "keliling-p03");
+
+        // 4. Difficulty gap > 1 (p07..p09 are d=3 for d=1 p01) is never chosen even when d=1/d=2 are excluded.
+        let in_review = HashSet::from(["keliling-p02", "keliling-p03", "keliling-p04"]);
+        let chosen = HashSet::from(["keliling-p05".to_string(), "keliling-p06".to_string()]);
+        // Without Tier 1 lesson started → None (does NOT fall back to d=3 p07..p09).
         assert!(
             pick_review_sibling(
                 &content,
@@ -2624,7 +2620,7 @@ mod tests {
             )
             .is_none()
         );
-        // With Tier 1 lesson (`keliling-gabungan`) started → picks closest-difficulty Tier 1 sibling.
+        // With Tier 1 lesson (`keliling-gabungan`, tagged skill `keliling`) started → picks d=1 Tier 1 sibling.
         let started_both = HashSet::from(["keliling", "keliling-gabungan"]);
         let picked = pick_review_sibling(
             &content,
