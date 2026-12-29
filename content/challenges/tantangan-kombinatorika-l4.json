@@ -3,7 +3,7 @@
   "unit": "kombinatorika-l4-kali-peluang",
   "level": 4,
   "title": "Tantangan Membilang & Peluang (gaya OSN SD)",
-  "time_limit_minutes": null,
+  "time_limit_minutes": 40,
   "problems": [
     {
       "id": "tantangan-kombinatorika-l4-p11",

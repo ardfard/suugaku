@@ -5,6 +5,7 @@ import type { SimulasiDetail, SimulasiSection } from '../types'
 import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { starsFor } from '../lib/answer'
+import { offeredTimeLimit } from '../lib/countdown'
 import { Button, EmptyState, ErrorState, Loading, ThemeScope } from '../components/ui'
 import type { ProblemOutcome } from '../components/problem/ProblemCard'
 import { ProblemSession, type SessionProblem, type SessionSummary } from '../components/problem/ProblemSession'
@@ -160,6 +161,7 @@ export function SimulasiPlayer() {
       key={run}
       problems={sessionProblems}
       source="simulasi"
+      timeLimitMinutes={offeredTimeLimit(s.time_limit_minutes, stage)}
       domains={curriculum?.domains}
       onExit={() => navigate('/simulasi')}
       onFinish={async (summary, outcomes) => {

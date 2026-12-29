@@ -3,7 +3,7 @@
   "unit": "geometri-l4-sudut-luas",
   "level": 4,
   "title": "Tantangan Sudut & Luas (gaya OSN SD)",
-  "time_limit_minutes": null,
+  "time_limit_minutes": 40,
   "problems": [
     {
       "id": "tantangan-geometri-l4-p11",

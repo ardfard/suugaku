@@ -3,7 +3,7 @@
   "unit": "aljabar-l4-campuran-selisih",
   "level": 4,
   "title": "Tantangan Hitung Campuran (gaya OSN SD)",
-  "time_limit_minutes": null,
+  "time_limit_minutes": 40,
   "problems": [
     {
       "id": "tantangan-aljabar-l4-p11",

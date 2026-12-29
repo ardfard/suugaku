@@ -3,7 +3,7 @@
   "unit": "logika-l4-jujur-kriptaritma",
   "level": 4,
   "title": "Tantangan Logika & Kriptaritma (gaya OSN SD)",
-  "time_limit_minutes": null,
+  "time_limit_minutes": 40,
   "problems": [
     {
       "id": "tantangan-logika-l4-p11",

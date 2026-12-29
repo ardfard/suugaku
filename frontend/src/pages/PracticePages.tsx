@@ -5,6 +5,7 @@ import type { Challenge, Daily } from '../types'
 import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { starsFor } from '../lib/answer'
+import { offeredTimeLimit } from '../lib/countdown'
 import { stageFromLevel } from '../lib/stage'
 import { competitionLabel } from '../lib/competitions'
 import { Button, EmptyState, ErrorState, Loading, ThemeScope } from '../components/ui'
@@ -149,6 +150,7 @@ export function ChallengePage() {
         tags: [comp ? competitionLabel(comp) : null, `${p.points ?? 1} poin`].filter(Boolean) as string[],
       }))}
       source="challenge"
+      timeLimitMinutes={offeredTimeLimit(c.time_limit_minutes, stage)}
       domains={curriculum?.domains}
       onExit={() => navigate(`/unit/${c.unit}`)}
       onFinish={async (s) => {

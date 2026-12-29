@@ -319,6 +319,8 @@ Endpoint siswa mengembalikan 401 `{"error": "..."}` jika belum memilih profil.
 ```
 `points` mengikuti gaya lomba: 3/4/5 (Kangaroo) atau 1 (OSN isian).
 
+`time_limit_minutes` (tantangan dan simulasi) adalah durasi hitung mundur **opsional**. Aplikasi hanya menawarkannya pada tahap SD Akhir; pada SD Awal nilainya diabaikan. Anak menyalakannya sendiri di soal pertama dan boleh mematikannya kapan saja. Saat waktu habis, anak memilih melihat hasil (soal yang belum dijawab bernilai 0 poin dan tidak masuk ulangan) atau melanjutkan tanpa timer.
+
 ### Simulasi Campuran (simulasi/<id>.json)
 ```json
 { "id": "kangaroo-pre-ecolier-1", "title": "Simulasi Kangaroo Pre-Ecolier 1",
@@ -425,3 +427,4 @@ Mengikuti pola bunamateur:
 | 2026-12-02 | **Album stiker ketekunan & penguasaan (`/stiker`, `GET /api/stickers`):** diturunkan secara deterministik tanpa tabel unlock terpisah dari `attempts`, `lesson_progress`, dan `challenge_progress` (dengan indeks komposit `idx_attempts_profile_problem_created` untuk query *comeback* per soal unik); merayakan usaha bangkit setelah salah, pemakaian petunjuk, dan penguasaan unit/bidang — tidak pernah memberi hadiah untuk *streak* atau kecepatan (§2). |
 | 2026-12-26 | **Substitusi soal saudara pada ulangan Leitner (`suugaku-jjz`):** pada kotak genap (2 dan 4), `GET /api/daily` mengganti soal ulangan pelajaran dengan soal `practice` saudara berketerampilan efektif sama (`problem.skill`, atau satu-satunya keterampilan pada pelajaran tunggal; pelajaran multi-keterampilan tanpa label tetap memakai soal asli) dan selisih `difficulty` maksimal 1 (prioritas: pelajaran yang sama, lalu pelajaran lain yang sudah dimulai dengan level, bidang, dan keterampilan sama; diurutkan menurut kedekatan `difficulty`, tanggal lokal percobaan terakhir, timestamp, lalu indeks) dan menyertakan `review_problem_id`. Kotak 1 dan 3 tetap mengulang soal asli; soal tantangan tidak diganti. `POST /api/attempts` mencatat `problem_id` yang dikerjakan di `attempts` tetapi memajukan/mereset `review_items` milik `review_problem_id`. |
 | 2026-12-26 | **Backlog silabus L5–L6 OSN SD & IMSO (`suugaku-qmf`):** daftar topik olimpiade L5–L6 di seluruh 7 bidang dicatat di §3 (`Backlog Silabus L5–L6`) lengkap dengan pemetaan fondasi L3–L4 dan catatan implementasi (3 pelajaran + tantangan bertingkat, label `skill` per soal, visual SVG, audit kunci jawaban buta). Konten tetap ditunda sampai anak mendekati kelas 4–5. |
+| 2026-12-29 | **Hitung mundur opsional SD Akhir (`suugaku-716`):** `time_limit_minutes` = 40 pada ketujuh tantangan L4 (10 soal, ±4 menit per soal). Timer mati secara bawaan, tidak pernah ditawarkan di SD Awal, dan tidak memengaruhi bintang atau stiker; layar hasil hanya menampilkan catatan waktu yang netral (§2, §5). |
