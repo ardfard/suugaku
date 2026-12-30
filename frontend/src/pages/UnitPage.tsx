@@ -4,6 +4,7 @@ import { api, ApiError } from '../api'
 import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { domainSwatch, swatch } from '../lib/colors'
+import { offeredTimeLimit } from '../lib/countdown'
 import { competitionLabel } from '../lib/competitions'
 import { sfx } from '../lib/sound'
 import { Button, EmptyState, ErrorState, IconButton, Loading, Stars, ThemeScope } from '../components/ui'
@@ -140,7 +141,7 @@ export function UnitPage() {
               <span className="font-display text-xl font-semibold text-white sm:text-2xl">{c.title}</span>
               <span className="font-body text-base text-ink-soft">
                 {c.problem_count} soal gaya lomba · maks. {c.max_score} poin
-                {c.time_limit_minutes ? ` · ${c.time_limit_minutes} menit` : ''}
+                {offeredTimeLimit(c.time_limit_minutes, u.stage) ? ` · timer opsional ${c.time_limit_minutes} menit` : ''}
               </span>
             </span>
             {c.completed && (

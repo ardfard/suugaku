@@ -3,7 +3,7 @@
   "unit": "pola-l4-suku-dan-deret",
   "level": 4,
   "title": "Tantangan Barisan & Deret (gaya OSN SD)",
-  "time_limit_minutes": null,
+  "time_limit_minutes": 40,
   "problems": [
     {
       "id": "tantangan-pola-l4-p11",

@@ -4,6 +4,7 @@ import { api } from '../api'
 import type { SimulasiSummary } from '../types'
 import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
+import { offeredTimeLimit } from '../lib/countdown'
 import { levelsLabel } from '../lib/format'
 import { sfx } from '../lib/sound'
 import { TopBar } from '../components/TopBar'
@@ -80,6 +81,7 @@ export function SimulasiList() {
 }
 
 function SimulasiCard({ item, index }: { item: SimulasiSummary; index: number }) {
+  const timeLimit = offeredTimeLimit(item.time_limit_minutes, item.stage)
   const bestTotal = item.best_total ?? item.max_points
   return (
     <Link
@@ -96,7 +98,7 @@ function SimulasiCard({ item, index }: { item: SimulasiSummary; index: number })
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-3 py-1 font-body text-sm font-bold text-ink-2">
               <Clock aria-hidden className="h-3.5 w-3.5" />
-              {item.time_limit_minutes ? `${item.time_limit_minutes} menit` : 'Tanpa batas waktu'}
+              {timeLimit ? `Timer opsional ${timeLimit} menit` : 'Tanpa batas waktu'}
             </span>
           </div>
           {item.completed && <Stars value={item.stars} size={20} />}

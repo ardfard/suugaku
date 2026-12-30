@@ -5,6 +5,7 @@ import type { SimulasiDetail, SimulasiSection } from '../types'
 import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { starsFor } from '../lib/answer'
+import { offeredTimeLimit } from '../lib/countdown'
 import { Button, EmptyState, ErrorState, Loading, ThemeScope } from '../components/ui'
 import type { ProblemOutcome } from '../components/problem/ProblemCard'
 import { ProblemSession, type SessionProblem, type SessionSummary } from '../components/problem/ProblemSession'
@@ -53,7 +54,7 @@ export function SimulasiPlayer() {
   const [result, setResult] = useState<{
     summary: SessionSummary
     breakdown: SectionBreakdown[]
-    stars: number
+    stars: number | null
     saving: boolean
   } | null>(null)
 
@@ -160,11 +161,18 @@ export function SimulasiPlayer() {
       key={run}
       problems={sessionProblems}
       source="simulasi"
+      timeLimitMinutes={offeredTimeLimit(s.time_limit_minutes, stage)}
       domains={curriculum?.domains}
       onExit={() => navigate('/simulasi')}
       onFinish={async (summary, outcomes) => {
         const finalSummary = { ...summary, maxScore: maxPoints || summary.maxScore }
         const breakdown = computeSectionBreakdown(s.sections, outcomes)
+        if (!summary.reachedAll) {
+          // Cut short by the timer: show the result, but it isn't a completion.
+          setResult({ summary: finalSummary, breakdown, stars: null, saving: false })
+          void refresh()
+          return
+        }
         const clampedScore = Math.min(finalSummary.score, finalSummary.maxScore)
         setResult({
           summary: finalSummary,

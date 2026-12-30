@@ -99,6 +99,8 @@ function LessonFlow({ lesson, startInPractice }: { lesson: Lesson; startInPracti
       score: 0,
       maxScore: 0,
       saveFailed: false,
+      reachedAll: true,
+      timer: null,
     })
   }, [lesson.practice.length, checkOutcomes, complete])
 

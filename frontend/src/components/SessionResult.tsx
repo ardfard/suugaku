@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { ArrowRight, CircleCheck, CloudOff, Lightbulb, Repeat, RotateCcw, Star, Timer, Trophy } from 'lucide-react'
 import type { Stage } from '../types'
 import type { SessionSummary } from './problem/ProblemSession'
+import { timerResultLabel } from '../lib/countdown'
 import { minutesLabel } from '../lib/format'
 import { sfx } from '../lib/sound'
 import { ConfettiBurst, SparkleBurst } from './Effects'
@@ -106,6 +107,13 @@ export function SessionResult({
           <Stat delay={320} icon={<Lightbulb aria-hidden className="h-7 w-7 text-star" />} value={String(summary.hintsUsed)} label="petunjuk dipakai" />
           <Stat delay={400} icon={<Timer aria-hidden className="h-7 w-7 text-sky" />} value={minutesLabel(summary.durationMs)} label="waktu belajar" />
         </div>
+        {summary.timer && (
+          <p className="m-0 flex items-center gap-3 rounded-full bg-surface-2 px-5 py-3.5 font-body text-[17px] font-bold text-ink-2 anim-rise" style={{ animationDelay: '440ms' }}>
+            <Timer aria-hidden className="h-5 w-5 shrink-0" />
+            {timerResultLabel(summary.timer)}
+            {!summary.reachedAll && ' Selesaikan semua soal untuk mendapat bintang.'}
+          </p>
+        )}
         {summary.toReview > 0 && (
           <p className="m-0 flex items-center gap-3 rounded-full bg-violet-tint px-5 py-3.5 font-body text-[17px] font-bold text-violet anim-rise" style={{ animationDelay: '460ms' }}>
             <Repeat aria-hidden className="h-5 w-5 shrink-0" />

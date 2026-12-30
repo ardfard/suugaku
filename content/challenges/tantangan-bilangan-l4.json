@@ -3,7 +3,7 @@
   "unit": "bilangan-l4-fpb-kpk",
   "level": 4,
   "title": "Tantangan FPB & KPK (gaya OSN SD)",
-  "time_limit_minutes": null,
+  "time_limit_minutes": 40,
   "problems": [
     {
       "id": "tantangan-bilangan-l4-p11",

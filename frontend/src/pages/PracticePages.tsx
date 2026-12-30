@@ -5,6 +5,7 @@ import type { Challenge, Daily } from '../types'
 import { useSession } from '../lib/session'
 import { errorMessage, useAsync } from '../lib/useAsync'
 import { starsFor } from '../lib/answer'
+import { offeredTimeLimit } from '../lib/countdown'
 import { stageFromLevel } from '../lib/stage'
 import { competitionLabel } from '../lib/competitions'
 import { Button, EmptyState, ErrorState, Loading, ThemeScope } from '../components/ui'
@@ -89,7 +90,7 @@ export function ChallengePage() {
   const navigate = useNavigate()
   const ch = useAsync(() => api.challenge(id), [id])
   const [run, setRun] = useState(0)
-  const [result, setResult] = useState<{ summary: SessionSummary; stars: number; saving: boolean } | null>(null)
+  const [result, setResult] = useState<{ summary: SessionSummary; stars: number | null; saving: boolean } | null>(null)
 
   if (ch.loading) return <Loading label="Menyiapkan tantangan…" />
   if (ch.error || !ch.data) {
@@ -149,10 +150,17 @@ export function ChallengePage() {
         tags: [comp ? competitionLabel(comp) : null, `${p.points ?? 1} poin`].filter(Boolean) as string[],
       }))}
       source="challenge"
+      timeLimitMinutes={offeredTimeLimit(c.time_limit_minutes, stage)}
       domains={curriculum?.domains}
       onExit={() => navigate(`/unit/${c.unit}`)}
       onFinish={async (s) => {
         const summary = { ...s, maxScore: maxScore || s.maxScore }
+        if (!s.reachedAll) {
+          // Cut short by the timer: show the result, but it isn't a completion.
+          setResult({ summary, stars: null, saving: false })
+          void refresh()
+          return
+        }
         setResult({ summary, stars: starsFor(summary.score, summary.maxScore), saving: true })
         let stars: number | null = null
         let failed = s.saveFailed
