@@ -250,6 +250,7 @@ export function Dialog({
   children,
   labelledBy = 'dialog-title',
   size = 'md',
+  dismissible = true,
 }: {
   open: boolean
   onClose: () => void
@@ -257,12 +258,18 @@ export function Dialog({
   children: ReactNode
   labelledBy?: string
   size?: 'md' | 'lg'
+  /** False = only the buttons inside close it: no backdrop tap, no Escape, no button focused for a stray Enter. */
+  dismissible?: boolean
 }) {
   const ref = useRef<HTMLDialogElement>(null)
+  const show = () => {
+    ref.current?.showModal()
+    if (!dismissible) ref.current?.focus()
+  }
   useEffect(() => {
     const d = ref.current
     if (!d) return
-    if (open && !d.open) d.showModal()
+    if (open && !d.open) show()
     if (!open && d.open) d.close()
   }, [open])
   const widthClass = size === 'lg' ? 'w-[min(94vw,640px)]' : 'w-[min(92vw,480px)]'
@@ -270,15 +277,20 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby={labelledBy}
-      onClose={onClose}
+      tabIndex={dismissible ? undefined : -1}
+      onClose={() => {
+        // Browsers may force-close on a repeated Escape; put it back.
+        if (!dismissible && open) show()
+        else onClose()
+      }}
       onCancel={(e) => {
         e.preventDefault()
-        onClose()
+        if (dismissible) onClose()
       }}
       onClick={(e) => {
-        if (e.target === ref.current) onClose()
+        if (dismissible && e.target === ref.current) onClose()
       }}
-      className={`m-auto max-h-[90dvh] overflow-y-auto rounded-card-lg bg-surface p-0 text-ink shadow-2xl backdrop:bg-ink/40 ${widthClass}`}
+      className={`m-auto max-h-[90dvh] overflow-y-auto rounded-card-lg bg-surface p-0 text-ink shadow-2xl outline-none backdrop:bg-ink/40 ${widthClass}`}
     >
       {open && (
         <div className="flex flex-col gap-5 p-6 anim-dialog-pop sm:p-8">
@@ -301,6 +313,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   tone = 'primary',
+  dismissible = true,
 }: {
   open: boolean
   title: string
@@ -310,12 +323,13 @@ export function ConfirmDialog({
   onConfirm: () => void
   onCancel: () => void
   tone?: 'primary' | 'warn'
+  dismissible?: boolean
 }) {
   return (
-    <Dialog open={open} onClose={onCancel} title={title}>
+    <Dialog open={open} onClose={onCancel} title={title} dismissible={dismissible}>
       <p className="font-body text-lg text-ink-2">{message}</p>
       <div className="flex flex-wrap justify-end gap-3">
-        <Button variant="secondary" size="md" onClick={onCancel} autoFocus>
+        <Button variant="secondary" size="md" onClick={onCancel} autoFocus={dismissible}>
           {cancelLabel}
         </Button>
         <Button variant={tone === 'warn' ? 'warn' : 'primary'} size="md" onClick={onConfirm}>

@@ -319,7 +319,7 @@ Endpoint siswa mengembalikan 401 `{"error": "..."}` jika belum memilih profil.
 ```
 `points` mengikuti gaya lomba: 3/4/5 (Kangaroo) atau 1 (OSN isian).
 
-`time_limit_minutes` (tantangan dan simulasi) adalah durasi hitung mundur **opsional**. Aplikasi hanya menawarkannya pada tahap SD Akhir; pada SD Awal nilainya diabaikan. Anak menyalakannya sendiri di soal pertama dan boleh mematikannya kapan saja. Saat waktu habis, anak memilih melihat hasil (soal yang belum dijawab bernilai 0 poin dan tidak masuk ulangan) atau melanjutkan tanpa timer.
+`time_limit_minutes` (tantangan dan simulasi) adalah durasi hitung mundur **opsional**. Aplikasi hanya menawarkannya pada tahap SD Akhir; pada SD Awal nilainya diabaikan. Anak menyalakannya sendiri di soal pertama dan boleh mematikannya kapan saja. Saat waktu habis, anak memilih melihat hasil (soal yang belum dijawab bernilai 0 poin dan tidak masuk ulangan; paket yang belum tuntas tidak dicatat sebagai selesai dan tidak memberi bintang) atau melanjutkan tanpa timer.
 
 ### Simulasi Campuran (simulasi/<id>.json)
 ```json

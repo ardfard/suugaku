@@ -111,6 +111,7 @@ export function SessionResult({
           <p className="m-0 flex items-center gap-3 rounded-full bg-surface-2 px-5 py-3.5 font-body text-[17px] font-bold text-ink-2 anim-rise" style={{ animationDelay: '440ms' }}>
             <Timer aria-hidden className="h-5 w-5 shrink-0" />
             {timerResultLabel(summary.timer)}
+            {!summary.reachedAll && ' Selesaikan semua soal untuk mendapat bintang.'}
           </p>
         )}
         {summary.toReview > 0 && (

@@ -3,7 +3,6 @@ import { Flame, X } from 'lucide-react'
 import type { AttemptBody, AttemptSource, Domain, Problem } from '../../types'
 import { api } from '../../api'
 import { domainSwatch } from '../../lib/colors'
-import type { TimerResult } from '../../lib/countdown'
 import { sfx } from '../../lib/sound'
 import { stageFromLevel } from '../../lib/stage'
 import { SoundToggle } from '../Effects'
@@ -11,6 +10,7 @@ import { AutoReadToggle } from '../ReadAloud'
 import { ConfirmDialog, IconButton, ProgressBar, ThemeScope } from '../ui'
 import { CountdownChip, CountdownOffer } from './Countdown'
 import { ProblemCard, type ProblemOutcome } from './ProblemCard'
+import { answeredAtExpiry, summarizeSession, type SessionSummary, type TimerRun } from './sessionSummary'
 
 export interface SessionProblem {
   problem: Problem
@@ -42,20 +42,7 @@ export function buildAttemptBody(
   }
 }
 
-export interface SessionSummary {
-  total: number
-  firstTryCorrect: number
-  correct: number
-  hintsUsed: number
-  durationMs: number
-  /** Problems that go to Leitner review (not right on the first try). */
-  toReview: number
-  score: number
-  maxScore: number
-  saveFailed: boolean
-  /** Set when the child used the opt-in countdown. */
-  timer?: TimerResult | null
-}
+export type { SessionSummary }
 
 /** Problem player shared by practice, daily and challenge. */
 export function ProblemSession({
@@ -86,7 +73,7 @@ export function ProblemSession({
   const [endsAt, setEndsAt] = useState<number | null>(null)
   const [confirmTimerOff, setConfirmTimerOff] = useState(false)
   const [timeUp, setTimeUp] = useState(false)
-  const timer = useRef<{ startedAt: number; limitMs: number; answeredAtExpiry: number | null } | null>(null)
+  const timer = useRef<TimerRun | null>(null)
   /** Resolved, but the child hasn't pressed "Lanjut" yet. */
   const resolved = useRef<ProblemOutcome | null>(null)
   const finishing = useRef(false)
@@ -118,42 +105,10 @@ export function ProblemSession({
   const finishSession = useCallback(async () => {
     if (finishing.current) return
     finishing.current = true
-    const t = timer.current
-    const usedMs = t ? Date.now() - t.startedAt : 0
-    const durationMs = Math.round(performance.now() - started.current)
+    const run = { durationMs: Math.round(performance.now() - started.current), timer: timer.current, now: Date.now() }
     await Promise.all(pending.current)
-    // Outcomes line up with the start of `problems`; the rest were not reached before time ran out.
     const os = outcomes.current
-    let score = 0
-    let maxScore = 0
-    problems.forEach((p, i) => {
-      const pts = p.points ?? 1
-      maxScore += pts
-      const oc = os[i]
-      if (!oc) return
-      if (oc.correct && oc.firstTry) score += pts
-    })
-    onFinish(
-      {
-        total: os.length,
-        firstTryCorrect: os.filter((x) => x.correct && x.firstTry).length,
-        correct: os.filter((x) => x.correct).length,
-        hintsUsed: os.reduce((s, x) => s + x.hintsUsed, 0),
-        durationMs,
-        toReview: os.filter((x) => !(x.correct && x.firstTry)).length,
-        score,
-        maxScore,
-        saveFailed: failed.current,
-        timer: t && {
-          limitMs: t.limitMs,
-          usedMs: Math.min(usedMs, t.limitMs),
-          answeredInTime: t.answeredAtExpiry ?? os.length,
-          total: problems.length,
-          expired: t.answeredAtExpiry !== null,
-        },
-      },
-      os,
-    )
+    onFinish(summarizeSession(problems, os, { ...run, saveFailed: failed.current }), os)
   }, [problems, onFinish])
 
   const onDone = useCallback(
@@ -195,11 +150,11 @@ export function ProblemSession({
   const onExpire = useCallback(() => {
     const t = timer.current
     if (!t || t.answeredAtExpiry !== null || finishing.current) return
-    const done = outcomes.current.length + (resolved.current ? 1 : 0)
+    const answered = answeredAtExpiry(outcomes.current.length, resolved.current !== null, problems.length)
     setEndsAt(null)
     // Everything is answered already, only "Selesai" is left to press.
-    if (done >= problems.length) return
-    t.answeredAtExpiry = done
+    if (answered === null) return
+    t.answeredAtExpiry = answered
     setConfirmExit(false)
     setConfirmTimerOff(false)
     setTimeUp(true)
@@ -308,6 +263,7 @@ export function ProblemSession({
       <ConfirmDialog
         open={timeUp}
         title="Waktu habis"
+        dismissible={false}
         message="Kamu boleh melanjutkan soal yang tersisa tanpa timer, atau melihat hasilnya sekarang."
         confirmLabel="Lihat hasil"
         cancelLabel="Lanjut tanpa timer"

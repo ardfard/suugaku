@@ -54,7 +54,7 @@ export function SimulasiPlayer() {
   const [result, setResult] = useState<{
     summary: SessionSummary
     breakdown: SectionBreakdown[]
-    stars: number
+    stars: number | null
     saving: boolean
   } | null>(null)
 
@@ -167,6 +167,12 @@ export function SimulasiPlayer() {
       onFinish={async (summary, outcomes) => {
         const finalSummary = { ...summary, maxScore: maxPoints || summary.maxScore }
         const breakdown = computeSectionBreakdown(s.sections, outcomes)
+        if (!summary.reachedAll) {
+          // Cut short by the timer: show the result, but it isn't a completion.
+          setResult({ summary: finalSummary, breakdown, stars: null, saving: false })
+          void refresh()
+          return
+        }
         const clampedScore = Math.min(finalSummary.score, finalSummary.maxScore)
         setResult({
           summary: finalSummary,
